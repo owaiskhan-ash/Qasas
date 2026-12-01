@@ -1,17 +1,22 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { audio } from './audioEngine'
 import { saveProgress } from './store'
-import type { Chapter } from '../data/stories'
+import type { Chapter, ChapterRef } from '../data/stories'
 
 /** Binds a chapter to the single shared audio engine. */
-export function usePlayer(chapter: Chapter | null) {
+export function usePlayer(chapter: Chapter | ChapterRef | null) {
   const snap = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
 
   useEffect(() => {
     if (!chapter) return
     void audio.load(
       chapter.id,
-      chapter.scenes.map((s) => ({ id: s.id, text: s.text })),
+      chapter.scenes.map((s) => ({ id: s.id, text: s.text, image: s.image })),
+      {
+        title: `${chapter.kicker} — ${chapter.title}`,
+        album: `${(chapter as ChapterRef).storyTitle ?? 'Qasas'} · Qasas`,
+        cover: chapter.scenes[0]?.image ? `assets/scenes/${chapter.scenes[0].image}` : undefined,
+      },
     )
   }, [chapter])
 

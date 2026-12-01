@@ -1,44 +1,43 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { parseFile } from 'music-metadata'
 
 /**
- * Builds public/audio/manifest.json from the per-scene clips.
+ * Builds public/audio/manifest.json.
  *
- * Each scene in a chapter is ONE audio clip. The player plays them in
- * sequence, so the image changes exactly when the clip ends — no
- * estimated timestamps, no drift, nothing to re-time when audio changes.
+ * Clip naming is <chapter>-<sceneIndex>.mp3, e.g. yusuf-3-0.mp3 is the first
+ * scene of chapter yusuf-3. We derive the manifest from this convention and
+ * read real durations from the files, so nothing can fall out of sync.
  */
 
-
-
-const clips = [
-  { chapter: 'yusuf-1', scene: 'dream-stars', file: 'yusuf-1-0.mp3' },
-  { chapter: 'yusuf-1', scene: 'moon-bow', file: 'yusuf-1-1.mp3' },
-  { chapter: 'yusuf-1', scene: 'canaan', file: 'yusuf-1-2.mp3' },
-  // chapters 1-2 use 5 beats; scene ids repeat after the 3rd (see stories.ts order)
-  { chapter: 'yusuf-1', scene: 'dream-stars', file: 'yusuf-1-3.mp3' },
-  { chapter: 'yusuf-1', scene: 'canaan', file: 'yusuf-1-4.mp3' },
-  { chapter: 'yusuf-2', scene: 'road', file: 'yusuf-2-0.mp3' },
-  { chapter: 'yusuf-2', scene: 'well', file: 'yusuf-2-1.mp3' },
-  { chapter: 'yusuf-2', scene: 'night', file: 'yusuf-2-2.mp3' },
-  { chapter: 'yusuf-2', scene: 'road', file: 'yusuf-2-3.mp3' },
-  { chapter: 'yusuf-2', scene: 'well', file: 'yusuf-2-4.mp3' },
-]
+const chapters = ['yusuf-1', 'yusuf-2', 'yusuf-3', 'yusuf-4', 'yusuf-5']
+const SCENE_COUNTS = { 'yusuf-1': 5, 'yusuf-2': 5, 'yusuf-3': 5, 'yusuf-4': 4, 'yusuf-5': 3 }
 
 const manifest = {}
+let total = 0
+let seconds = 0
 
-for (const clip of clips) {
-  const path = `public/audio/${clip.file}`
-  try {
-    const meta = await parseFile(path)
-    const duration = meta.format.duration ?? 0
-    ;(manifest[clip.chapter] ??= []).push({ file: clip.file, scene: clip.scene, duration })
-    console.log(`${clip.file.padEnd(18)} ${duration.toFixed(2)}s  → ${clip.scene}`)
-  } catch (err) {
-    console.warn("skip " + clip.file + ": " + err.message)
+for (const ch of chapters) {
+  const count = SCENE_COUNTS[ch]
+  const list = []
+  for (let i = 0; i < count; i++) {
+    const file = `${ch}-${i}.mp3`
+    const path = `public/audio/${file}`
+    try {
+      const meta = await parseFile(path)
+      const duration = meta.format.duration ?? 0
+      list.push({ file, scene: i, duration: +duration.toFixed(3) })
+      seconds += duration
+      total++
+      console.log(`${file.padEnd(16)} ${duration.toFixed(2).padStart(6)}s`)
+    } catch {
+      // Keep a placeholder so scene indices never shift. The player holds
+      // these scenes for a read-time estimate instead of the wrong clip.
+      list.push({ file: '', scene: i, duration: 0 })
+      console.warn(`silent  ${file.padEnd(16)} (no audio yet)`)
+    }
   }
+  manifest[ch] = list
 }
 
 writeFileSync('public/audio/manifest.json', JSON.stringify(manifest, null, 2))
-const total = clips.length
-console.log(`\n✓ manifest.json — ${total} clips, ${Object.keys(manifest).length} chapters`)
+console.log(`\n✓ ${total} clips · ${Math.round(seconds)}s (${(seconds / 60).toFixed(1)} min) · ${Object.keys(manifest).length} chapters`)

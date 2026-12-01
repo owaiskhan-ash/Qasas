@@ -191,32 +191,133 @@ const yusufNet3: Chapter = {
       'hall.png',
       'A hall of tall columns at dawn, a silver cup on a low table',
       'The reading of the dream',
-      'And even there, people came to him with their questions, and he answered them kindly. Then one night a king dreamed: seven thin cows eating seven fat ones, seven dry ears of corn. Nobody could read it. But the man in the prison could — seven years of plenty, seven of hunger; store the grain, prepare. And so a prisoner walked out of a prison and into a palace in a single morning, on the strength of a dream he had been given long ago, in a field.',
+      'And even there, people came to him with their questions, and he answered them kindly. Then one night a king dreamed: seven thin cows eating seven fat ones, seven dry ears of corn. Nobody could read it. But the man in the prison could — seven years of plenty, seven of hunger. Store the grain. And so a prisoner walked out of a prison and into a palace in a single morning.',
     ),
     scene(
       'reunion',
       'reunion.png',
       'Warm golden light in a quiet courtyard with palms',
       'The shirt, returned',
-      'Then came the day his brothers stood before him asking for grain, not knowing his face. He could have refused them. He had every right to. Instead he asked for one thing: bring me the shirt. And he sent it back down the road he had once been carried.',
+      'Then came the day his brothers stood before him asking for grain, not knowing his face. He could have refused them. He had every right to. Instead he asked for one thing: bring me the shirt. And he sent it back down the road he had once been carried down.',
     ),
     scene(
       'canaan',
       'canaan.png',
-      'A lantern in the sand at dawn',
+      'A lantern burning in the sand at night',
       'His sight returned',
-      'In Canaan, an old man lifted the shirt to his face and breathed in, and the light came back into his eyes. Before it even reached him he had said: “I can smell Yusuf.” The dream had come true — not in a night, but in a lifetime. And it came true.',
+      'In the caravan, an old man among his family said: “I can smell Yusuf.” They told him he was lost in his old thoughts. But he said: “I know from God what you do not know.” Then the bearer of good news arrived, and threw the shirt over his face — and his sight came back.',
       {
         ref: 'Qur’an 12:96',
         arabic: 'فَلَمَّا أَن جَاءَ الْبَشِيرُ أَلْقَاهُ عَلَىٰ وَجْهِهِ فَارْتَدَّ بَصِيرًا',
         english: '“Then, when the bearer of good news arrived, he cast it over his face — and his sight returned.”',
       },
     ),
+    scene(
+      'night',
+      'dream-stars.png',
+      'Stars over the dunes',
+      'Not in a night, but in a lifetime',
+      'The dream had come true. Not in a night — in a lifetime. And it came true.',
+    ),
   ],
   leftOut: [
     {
       claim: 'The number of years they were apart, and Yaqub’s age.',
-      reason: 'Given only in later reports, which disagree. The Qur’an simply says “many years” — so we say that too.',
+      reason: 'Given only in later reports, which disagree with one another. The Qur’an simply says “many years” — so we say that too.',
+    },
+  ],
+}
+
+const yusufNet4: Chapter = {
+  id: 'yusuf-4',
+  title: 'The Cup',
+  kicker: 'Night 4',
+  tint: ['#1E2A3A', '#4A3A52'],
+  scenes: [
+    scene(
+      'hall',
+      'hall.png',
+      'A silver cup on a low table in a columned hall',
+      'Bring me your brother',
+      'When Yusuf had gathered the grain of those years, he said to them: “Bring me a brother of yours, that I may see him.” And they set out with the youngest of them all.',
+    ),
+    scene(
+      'caravan',
+      'caravan.png',
+      'A road at dusk, camels and saddlebags',
+      'The cup',
+      'He gave them their measure, and placed the silver cup in his brother’s bag. Then a voice called out across the courtyard: “You are thieves.”',
+    ),
+    scene(
+      'reunion',
+      'reunion.png',
+      'Warm light in a courtyard, cloth moving in the breeze',
+      'You are truly Yusuf',
+      'The brothers stammered — we have lost one brother already, and now this. And then Yusuf raised his voice and said: “Do you know what you did to Yusuf and his brother, when you were ignorant?” They looked at him, and the whole world tilted. “Are you truly Yusuf?”',
+      {
+        ref: 'Qur’an 12:89',
+        arabic: 'قَالَ أَنَا يُوسُفُ وَهَٰذَا أَخِي',
+        english: '“I am Yusuf — and this is my brother.”',
+      },
+    ),
+    scene(
+      'canaan',
+      'canaan.png',
+      'A quiet camp at golden hour',
+      'No blame upon you today',
+      'He said: “I am Yusuf, and this is my brother. God has been good to us. Whoever is mindful of God and is patient — God does not waste the reward of those who do good.” They said: “By God, God has preferred you over us.” And he answered: “No blame upon you today. May God forgive you — He is the most merciful of the merciful.”',
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'The exact plan by which the cup was hidden, and whether the brothers were told its trick.',
+      reason: 'Narrated as story rather than report. The Qur’an gives the outcome — the cup was found in the saddlebag — and leaves the mechanics unspoken.',
+    },
+  ],
+}
+
+const yusufNet5: Chapter = {
+  id: 'yusuf-5',
+  title: 'The Dream Comes True',
+  kicker: 'Night 5',
+  tint: ['#4A3320', '#7A5A38'],
+  scenes: [
+    scene(
+      'reunion',
+      'reunion.png',
+      'Golden sunrise light in a courtyard with tall palms',
+      'They bowed',
+      'He lifted his parents onto the dais, and they all fell down before him — the sun, the moon, the eleven. And he said: “This is the interpretation of my dream from long ago. My Lord has made it come true.”',
+      {
+        ref: 'Qur’an 12:100',
+        arabic: 'وَرَفَعَ أَبَوَيْهِ عَلَى الْعَرْشِ وَخَرُّوا لَهُ سُجَّدًا',
+        english: '“And he raised his parents upon the throne, and they fell down before him in prostration.”',
+      },
+    ),
+    scene(
+      'canaan',
+      'canaan.png',
+      'The dunes at dawn, soft and wide',
+      'The prayer',
+      'And then, standing at the top of his life, he did not speak about himself. He said: “My Lord, You have given me a share of the kingdom, and taught me something of the meaning of dreams. Creator of the heavens and the earth — You are my protector in this world and the next. Take my soul in the fold of those who surrendered to You, and join me with the righteous.”',
+      {
+        ref: 'Qur’an 12:101',
+        arabic: 'تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ',
+        english: '“Take my soul in the fold of those who surrendered — and join me with the righteous.”',
+      },
+    ),
+    scene(
+      'dream-stars',
+      'dream-stars.png',
+      'Eleven stars above a sleeping desert',
+      'The best of stories',
+      'The dream came true in a lifetime. The boy who was thrown into a well stood above a kingdom — and the first thing he did with that height was to fall down in gratitude. And here is the strange, quiet thing the story keeps for you: he was never as poor as he was in that well, and never as rich as the moment he remembered it. That is the whole of it. That is the best of stories.',
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'What became of Yusuf after this, and where he is buried.',
+      reason: 'The Qur’an ends the story here. Everything after is later history, and it is not ours to narrate.',
     },
   ],
 }
@@ -232,7 +333,7 @@ export const stories: Story[] = [
     cover: 'dream-stars.png',
     accent: '#7C6CF5',
     status: 'ready',
-    chapters: [yusufNet1, yusufNet2, yusufNet3],
+    chapters: [yusufNet1, yusufNet2, yusufNet3, yusufNet4, yusufNet5],
   },
   {
     id: 'nuh',

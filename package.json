@@ -12,16 +12,16 @@
     "apk": "npm run sync:android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
-    "@capacitor/android": "^7.6.11",
-    "@capacitor/core": "^7.6.11",
-    "@capacitor/status-bar": "^7.0.6",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "@fontsource/amiri": "^5.3.0",
     "@fontsource/nunito": "^5.3.0",
+    "capacitor-music-controls-plugin": "^8.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.6.11",
+    "@capacitor/cli": "^8.6.3",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.3.0",

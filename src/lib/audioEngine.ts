@@ -7,7 +7,9 @@
  * exact moment the previous clip ends.
  */
 
-export type Clip = { file: string; scene: string; duration: number }
+import { attachMediaSession, detachMediaSession, setPlaying } from './mediaSession'
+
+export type Clip = { file: string; scene: string | number; duration: number }
 export type Snapshot = {
   chapterId: string | null
   sceneIndex: number
@@ -36,6 +38,8 @@ class AudioEngine {
   private offsets: number[] = []
   private clipsByChapter: Record<string, Clip[]> = {}
   private manifestLoaded: Promise<void> | null = null
+  private chapterMeta: { id: string; title: string; album: string } | null = null
+  private sessionBound = false
   private gapTimer: number | null = null
   private snap: Snapshot = initial
   private listeners = new Set<Listener>()
@@ -103,7 +107,11 @@ class AudioEngine {
   /* ── public API ── */
 
   /** Load a chapter and prepare its clips. Safe to call repeatedly. */
-  async load(chapterId: string, scenes: { id: string; text: string }[]) {
+  async load(
+    chapterId: string,
+    scenes: { id: string; text: string; image?: string }[],
+    meta?: { title: string; album: string; cover?: string },
+  ) {
     if (this.snap.chapterId === chapterId && this.snap.ready) return
     this.stopGap()
     this.ensureElement()
@@ -112,12 +120,20 @@ class AudioEngine {
     await this.ensureManifest()
 
     const found = this.clipsByChapter[chapterId] ?? []
-    this.clips = scenes.map((s, i) => ({
-      file: found[i]?.file ?? '',
-      scene: s.id,
-      // Fallback only — real durations come from music-metadata.
-      duration: found[i]?.duration ?? Math.max(3, s.text.split(/\s+/).length / 2.5),
-    }))
+    // Index by the manifest's own scene number, not array position, so a
+    // missing clip can never make a picture play against the wrong narration.
+    const byScene = new Map<number, Clip>(found.map((c) => [Number(c.scene), c]))
+    this.clips = scenes.map((s, i) => {
+      const meta = byScene.get(i)
+      const hasAudio = !!meta?.file && (meta.duration ?? 0) > 0
+      return {
+        file: hasAudio ? meta!.file : '',
+        scene: s.id,
+        // Real durations come from music-metadata; a scene with no audio is
+        // held for a reading-time estimate instead.
+        duration: hasAudio ? meta!.duration : Math.max(3, s.text.split(/\s+/).length / 2.5),
+      }
+    })
 
     this.offsets = []
     let acc = 0
@@ -127,12 +143,23 @@ class AudioEngine {
     }
 
     this.set({ duration: acc, ready: true, sceneIndex: 0, elapsed: 0 })
+
+    // Hand control to the platform media session so audio survives a locked
+    // screen (Android suspends the WebView otherwise).
+    if (meta) {
+      this.chapterMeta = { id: chapterId, title: meta.title, album: meta.album }
+      if (!this.sessionBound) {
+        this.sessionBound = true
+        this.bindSession(meta.cover)
+      }
+    }
   }
 
   async play() {
     if (!this.clips.length || !this.snap.ready) return
     this.stopGap()
     this.set({ playing: true })
+    void setPlaying(true, this.snap.elapsed)
     const el = this.ensureElement()
     if (!el.src || el.paused) {
       const clip = this.clips[this.snap.sceneIndex]
@@ -157,11 +184,18 @@ class AudioEngine {
     this.stopGap()
     this.el?.pause()
     this.set({ playing: false })
+    void setPlaying(false, this.snap.elapsed)
   }
 
   toggle() {
     if (this.snap.playing) this.pause()
     else void this.play()
+  }
+
+  /** Called when the app is torn down. */
+  release() {
+    this.pause()
+    void detachMediaSession()
   }
 
   seek(fraction: number) {
@@ -189,6 +223,25 @@ class AudioEngine {
     if (!this.clips.length) return
     const i = Math.max(0, Math.min(this.clips.length - 1, index))
     this.seek((this.offsets[i] ?? 0) / (this.snap.duration || 1))
+  }
+
+  private bindSession(cover?: string) {
+    void attachMediaSession(
+      {
+        title: this.chapterMeta?.title ?? 'Qasas',
+        album: this.chapterMeta?.album ?? '',
+        artist: 'Qasas',
+        cover,
+        duration: this.snap.duration,
+      },
+      {
+        onPlay: () => void this.play(),
+        onPause: () => this.pause(),
+        onNext: () => this.jumpToScene(this.snap.sceneIndex + 1),
+        onPrev: () => this.jumpToScene(this.snap.sceneIndex - 1),
+        onSeek: (sec) => this.seek(this.snap.duration ? sec / this.snap.duration : 0),
+      },
+    )
   }
 
   /* ── internals ── */
