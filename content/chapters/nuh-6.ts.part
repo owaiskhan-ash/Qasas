@@ -1,0 +1,112 @@
+/* ═══════════════════════ NIGHT 6: THE MOUNTAIN OF REST ═══════════════════════ */
+
+const nuh6: Chapter = {
+  id: 'nuh-6',
+  title: 'The Mountain of Rest',
+  kicker: 'Night VI',
+  tint: ['#080A0A', '#171412'],
+  scenes: [
+    scene(
+      'nuh-judiyy',
+      'nuh-judiyy.png',
+      'A dark mountain ridge across still black water, its summit lost in low cloud',
+      'Earth, swallow',
+      'The end of the flood is not a gradual thing. It is an address, and the Qur’an gives it in the imperative, spoken to the world itself. Earth, swallow your water. Sky, hold back. And the water receded, and the matter was decided, and the ark came to rest on al-Jūdī. Four clauses, and the whole catastrophe is put away like a task finished. There is no account of the dying, no inventory of what was lost. Only the command, the falling water, and the hull settling onto a mountain.',
+      "سیلاب کا خاتمہ کوئی آہستہ آہستہ ہونے والی چیز نہیں۔ یہ ایک خطاب ہے، اور قرآن اسے حکم کے صیغے میں دیتا ہے، خود دنیا سے کہا ہوا۔ اے زمین، اپنا پانی نگل جا۔ اے آسمان، رک جا۔ اور پانی اتر گیا، اور معاملہ طے ہو گیا، اور کشتی جودی پر جا ٹھہری۔ چار جملے، اور پوری تباہی ایسے رکھ دی گئی جیسے کوئی کام مکمل ہو گیا ہو۔ مرنے والوں کا کوئی بیان نہیں، کیا کھویا اس کی کوئی فہرست نہیں۔ صرف حکم، اترتا پانی، اور پہاڑ پر ٹھہرتی ہوئی کشتی۔",
+      [Q('11:44')],
+      {
+        ref: 'Qur’an 11:44',
+        arabic: 'وَقِيلَ يَـٰٓأَرۡضُ ٱبۡلَعِي مَآءَكِ وَيَٰسَمَآءُ أَقۡلِعِي وَغِيضَ ٱلۡمَآءُ وَقُضِيَ ٱلۡأَمۡرُ وَٱسۡتَوَتۡ عَلَى ٱلۡجُودِي',
+        english: '“And it was said: earth, swallow your water; sky, hold back. And the water receded, and the matter was decided, and it came to rest on al-Jūdī.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto flooded ground',
+      'Away with the wrongdoers',
+      'And the verse does not stop there, because the last clause is not about the ship. And it was said: away with the wrongdoing people. That is the ending the Qur’an gives the flood, and it is not a description of a punishment so much as a verdict on a project. A people who had been warned for nine hundred and fifty years, by a man standing in front of them, are dismissed in five words. No triumph, no gloating, and no letter of explanation. Just the sentence, and then the stillness.',
+      "اور آیت وہیں نہیں رکتی، کیونکہ آخری جملہ کشتی کے بارے میں نہیں۔ اور کہا گیا: ظالم لوگوں پر لعنت ہو۔ یہی انجام قرآن سیلاب کو دیتا ہے، اور یہ کسی سزا کی تصویر سے زیادہ ایک منصوبے پر فیصلہ ہے۔ نو سو پچاس سال تک ڈرائے گئے لوگ، ایک آدمی کے سامنے کھڑے ہو کر، پانچ لفظوں میں رخصت کر دیے جاتے ہیں۔ کوئی فتح نہیں، کوئی غرور نہیں، کوئی وضاحتی خط نہیں۔ صرف جملہ، اور پھر خاموشی۔",
+      [Q('11:44')],
+      {
+        ref: 'Qur’an 11:44',
+        arabic: 'وَقِيلَ بُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِين',
+        english: '“And it was said: away with the wrongdoing people.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'Go down, in peace',
+      'And then a word is spoken that no one in the boat could have expected. Go down, in peace from Us, and blessings upon you and upon the communities that will come from those with you. Peace, from the one who had just ended the world, and blessings, and a future plural: nations, more than one, coming out of a handful of survivors on a mountainside. And the same sentence, without a pause, says there are other nations who will be given their time and then a painful punishment. Both halves, in one breath.',
+      "اور پھر ایسا لفظ کہا گیا جس کی کشتی میں کسی کو امید نہیں تھی۔ اتر جاؤ، ہماری طرف سے سلامتی کے ساتھ، اور برکتیں تم پر اور ان امتوں پر جو تمہارے ساتھ والوں سے ہوں گی۔ سلامتی، اس ذات کی طرف سے جس نے ابھی دنیا ختم کی تھی، اور برکتیں، اور ایک جمع کا مستقبل: امتیں، ایک سے زیادہ، پہاڑ کے دامن میں مٹھی بھر بچ جانے والوں سے۔ اور وہی جملہ بغیر کسی وقفے کے کہتا ہے کہ اور بھی امتیں ہیں جنہیں کچھ وقت دیا جائے گا اور پھر دردناک عذاب چھوئے گا۔ دونوں حصے، ایک ہی سانس میں۔",
+      [Q('11:48')],
+      {
+        ref: 'Qur’an 11:48',
+        arabic: 'قِيلَ يَٰنُوحُ ٱهۡبِطۡ بِسَلَٰمٖ مِّنَّا وَبَرَكَٰتٍ عَلَيۡكَ وَعَلَىٰٓ أُمَمٖ مِّمَّن مَّعَك',
+        english: '“It was said: Nūḥ, go down in peace from Us, and blessings upon you and upon communities from those with you.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, standing stones on the horizon',
+      'And he prayed against them',
+      'And then the Qur’an records the last thing Nūḥ says, and it is not gentle. My Lord, do not leave on the earth a single dweller of the disbelievers. If You leave them they will mislead Your servants, and they will beget only the wicked and the ungrateful. This is the same man who refused to drive away the poor believers in Night I. He is not contradicting himself: he is asking that a machine for producing harm be stopped, and the next verse shows what he wants instead, and it is not revenge.',
+      "اور پھر قرآن نوح کا آخری قول لکھتا ہے، اور وہ نرم نہیں۔ اے میرے رب، زمین پر کافروں میں سے کوئی رہنے والا نہ چھوڑ۔ اگر تو نے انہیں چھوڑا تو وہ تیرے بندوں کو گمراہ کریں گے، اور وہ صرف بدکار اور ناشکر ہی جنیں گے۔ یہ وہی شخص ہے جس نے پہلی رات میں غریب مومنوں کو نکالنے سے انکار کیا تھا۔ وہ اپنے خلاف نہیں جا رہا: وہ یہ مانگ رہا ہے کہ نقصان پیدا کرنے والی ایک مشین بند ہو، اور اگلی آیت دکھاتی ہے کہ وہ اس کے بدلے کیا چاہتا ہے، اور وہ بدلہ نہیں ہے۔",
+      [Q('71:26'), Q('71:27')],
+      {
+        ref: 'Qur’an 71:26',
+        arabic: 'وَقَالَ نُوحٞ رَّبِّ لَا تَذَرۡ عَلَى ٱلۡأَرۡضِ مِنَ ٱلۡكَٰفِرِينَ دَيَّارًا',
+        english: '“And Nūḥ said: my Lord, do not leave on the earth a single dweller of the disbelievers.”',
+      },
+    ),
+    scene(
+      'nuh-oven',
+      'nuh-oven.png',
+      'A low clay oven sunk into dark ground, its mouth still faintly ember red',
+      'Forgive me, my parents',
+      'And the season ends on the prayer that answers it, and it is the widest prayer in the Qur’an. My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women. After the flood, after his son, after a millennium of refusal, his last recorded words are a request for forgiveness, for himself first, then the two who raised him, then everyone who would ever shelter in his house, then every believing man and woman, everywhere, in every generation.',
+      "اور سیزن اس دعا پر ختم ہوتا ہے جو اس کا جواب ہے، اور یہ قرآن کی سب سے فراخ دعا ہے۔ اے میرے رب، مجھے معاف کر، اور میرے والدین کو، اور جو بھی مومن ہو کر میرے گھر میں داخل ہو، اور مومن مردوں اور مومن عورتوں کو۔ سیلاب کے بعد، اپنے بیٹے کے بعد، ہزار سال کے انکار کے بعد، ان کے آخری محفوظ الفاظ معافی کی درخواست ہیں، پہلے اپنے لیے، پھر ان کے لیے جنہوں نے انہیں پالا، پھر ہر ایک کے لیے جو کبھی ان کے گھر میں پناہ لے، پھر ہر مومن مرد اور عورت کے لیے، ہر جگہ، ہر نسل میں۔",
+      [Q('71:28')],
+      {
+        ref: 'Qur’an 71:28',
+        arabic: 'رَّبِّ ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِمَن دَخَلَ بَيۡتِيَ مُؤۡمِنٗا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰت',
+        english: '“My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women.”',
+      },
+    ),
+    scene(
+      'nuh-surge',
+      'nuh-surge.png',
+      'Vast dark water settling over a dark plain',
+      'Not a story',
+      'And the last thing the Qur’an says about this story is not about Nūḥ at all. These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient: the outcome belongs to the mindful. It is a reminder that the whole season has been a report, delivered to a man who was not there, about a man he never met, so that the patience of both could be the point. The flood ends. The instruction does not.',
+      "اور اس کہانی کے بارے میں قرآن آخری بات نوح کے بارے میں نہیں کہتا۔ یہ غیب کی خبریں ہیں جو ہم تیری طرف وحی کرتے ہیں۔ نہ تو انہیں جانتا تھا، نہ تیری قوم، اس سے پہلے۔ پس صبر کر: انجام متقین کا ہے۔ یہ یاد دہانی ہے کہ پورا سیزن ایک رپورٹ رہا ہے، ایسے شخص کو پہنچایا گیا جو وہاں موجود نہ تھا، ایسے شخص کے بارے میں جس سے وہ کبھی نہ ملا، تاکہ دونوں کا صبر ہی اصل مقصد ٹھہرے۔ سیلاب ختم ہوتا ہے۔ ہدایت نہیں۔",
+      [Q('11:49')],
+      {
+        ref: 'Qur’an 11:49',
+        arabic: 'تِلۡكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهَآ إِلَيۡكَۖ مَا كُنتَ تَعۡلَمُهَآ أَنتَ وَلَا قَوۡمُكَ مِن قَبۡلِ هَٰذَاۖ فَٱصۡبِر',
+        english: '“These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the ark came to rest on al-Jūdī in the month of Muḥarram, or on a specific day of a specific month.',
+      reason: 'The Qur’an names al-Jūdī and gives no calendar. Dates for the resting come from later narrative and are not consistent with one another.',
+    },
+    {
+      claim: 'That Nūḥ was told to make the land fertile again, or to plant the first vineyard after the flood, or that he was given a covenant with a rainbow.',
+      reason: 'The rainbow and the vineyard belong to other traditions. The Qur’an gives peace, blessings, and communities, and says nothing about a sign in the sky or a first crop.',
+    },
+    {
+      claim: 'That al-Jūdī is a particular mountain in a particular modern country, identified by travellers.',
+      reason: 'The name is in the Qur’an; the location is a matter of later geography and dispute. We name the mountain and leave the map alone.',
+    },
+    {
+      claim: 'That Nūḥ lived three hundred and fifty years after the flood, or that his grave is in a named town.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. Lifespans and burial places for him are given in later sources, in figures that do not agree.',
+    },
+  ],
+}

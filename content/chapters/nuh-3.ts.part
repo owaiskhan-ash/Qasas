@@ -1,0 +1,98 @@
+/* ═══════════════════════════ NIGHT 3: THE ARK ═══════════════════════════ */
+
+const nuh3: Chapter = {
+  id: 'nuh-3',
+  title: 'The Ark',
+  kicker: 'Night III',
+  tint: ['#08090A', '#191512'],
+  scenes: [
+    scene(
+      'nuh-ark',
+      'nuh-ark.png',
+      'The dark flank of a wooden hull seen close, heavy planks and wet seams between them',
+      'Under Our eyes',
+      'The instruction is short and it is the strangest commission in the Qur’an: build a ship. Not on water, not beside water, on dry ground, in front of a people who have spent centuries telling him he is a liar. And the phrase that governs it is worth holding on to: under Our eyes, and by Our revelation. He is not building a boat against a flood he can see coming. He is building an argument out of timber, and he is being watched while he does it.',
+      "ہدایت مختصر ہے اور یہ قرآن کا سب سے عجیب فرمان ہے: کشتی بناؤ۔ پانی پر نہیں، پانی کے کنارے نہیں، خشک زمین پر، ان لوگوں کے سامنے جنہوں نے صدیوں تک اسے جھوٹا کہا۔ اور جو جملہ اس کام پر حاکم ہے وہ تھامنے کے قابل ہے: ہماری آنکھوں کے سامنے، اور ہماری وحی سے۔ وہ کسی نظر آنے والے سیلاب کے خلاف کشتی نہیں بنا رہا۔ وہ لکڑی سے ایک دلیل بنا رہا ہے، اور اسے بناتے ہوئے دیکھا جا رہا ہے۔",
+      [Q('11:37'), Q('23:27')],
+      {
+        ref: 'Qur’an 23:27',
+        arabic: 'فَأَوۡحَيۡنَآ إِلَيۡهِ أَنِ ٱصۡنَعِ ٱلۡفُلۡكَ بِأَعۡيُنِنَا وَوَحۡيِنَا',
+        english: '“So We revealed to him: build the ark under Our eyes and by Our revelation.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, small standing stones on the horizon',
+      'And they laughed',
+      'And this is the detail that makes the scene real: every time a group of his people passed him, they mocked him. Not once, at the announcement. Every time, at the work. They watched a very old man measure and saw and haul timber across a plain, day after day, and they made him a joke. And his answer is the most patient sentence in the season. If you mock us now, we will mock you as you mock, and then you will know who it is that a humbling punishment comes to.',
+      "اور یہی وہ تفصیل ہے جو منظر کو حقیقی بناتی ہے: جب بھی ان کی قوم کا کوئی گروہ اس کے پاس سے گزرتا، وہ اس کا مذاق اڑاتا۔ ایک بار نہیں، اعلان کے وقت نہیں۔ ہر بار، کام کے وقت۔ وہ ایک بہت بوڑھے آدمی کو میدان میں ناپتے، چیرتے اور لکڑی ڈھوتے دیکھتے رہے، دن بہ دن، اور اسے مذاق بنا دیا۔ اور اس کا جواب سیزن کا سب سے صبر والا جملہ ہے۔ اگر تم اب ہم پر ہنستے ہو، تو ہم بھی تم پر ایسے ہنسیں گے جیسے تم ہنستے ہو، اور پھر تم جان لو گے کہ رسوا کرنے والا عذاب کس پر آتا ہے۔",
+      [Q('11:38'), Q('11:39')],
+      {
+        ref: 'Qur’an 11:38',
+        arabic: 'وَيَصۡنَعُ ٱلۡفُلۡكَ وَكُلَّمَا مَرَّ عَلَيۡهِ مَلَأٞ مِّن قَوۡمِهِۦ سَخِرُواْ مِنۡه',
+        english: '“And he built the ark, and every time a group of his people passed by they mocked him.”',
+      },
+    ),
+    scene(
+      'nuh-oven',
+      'nuh-oven.png',
+      'A low clay oven sunk into dark ground, its mouth glowing ember red, thin smoke rising',
+      'Until the oven',
+      'The sign is not thunder and it is not an angel. It is an oven. When Our command comes and the oven boils over, load it with two of every kind, and your family, except those against whom the word has already passed, and whoever believes. That is the whole signal, and it is deliberately ordinary: a domestic thing, in a house, in a village, boiling when it should not. And the verse closes with the number that carries the rest of the night: and none believed with him except a few.',
+      "نشانی گرج نہیں ہے اور فرشتہ نہیں۔ یہ ایک تنور ہے۔ جب ہمارا حکم آ جائے اور تنور ابلنے لگے، تو اس میں ہر قسم کے دو دو سوار کر لو، اور اپنے گھر والے، سوائے اس کے جس کے بارے میں بات پہلے ہو چکی ہے، اور جو ایمان لائے۔ پورا اشارہ یہی ہے، اور یہ جان بوجھ کر معمولی ہے: گھر کی ایک چیز، ایک گاؤں میں، جب ابلنا نہ چاہیے تب ابل رہی ہے۔ اور آیت اسی عدد پر ختم ہوتی ہے جو باقی رات اٹھائے ہوئے ہے: اور ان کے ساتھ کچھ ہی لوگ ایمان لائے تھے۔",
+      [Q('11:40'), Q('23:27')],
+      {
+        ref: 'Qur’an 11:40',
+        arabic: 'حَتَّىٰٓ إِذَا جَآءَ أَمۡرُنَا وَفَارَ ٱلتَّنُّورُ قُلۡنَا ٱحۡمِلۡ فِيهَا مِن كُلّٖ زَوۡجَيۡنِ ٱثۡنَيۡن',
+        english: '“Until, when Our command came and the oven boiled over, We said: load it with two of every kind.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'A few',
+      'Hold on that last clause, because it is the most surprising thing in a story remembered for a ship full of animals. And none believed with him except a few. Not a multitude rescued from a wicked world. A few. After nine hundred and fifty years of speaking, in the same tone, by day and by night, openly and in secret, with a promise of rain and forgiveness and children. The yield of the longest sermon in history, and the Qur’an states it without a word of complaint.',
+      "اس آخری جملے کو تھام لیں، کیونکہ یہ اس کہانی کی سب سے حیران کن بات ہے جسے جانوروں سے بھری کشتی کی کہانی کے طور پر یاد رکھا جاتا ہے۔ اور ان کے ساتھ کچھ ہی لوگ ایمان لائے۔ کسی ظالم دنیا سے بچائے گئے ہزاروں نہیں۔ چند ایک۔ نو سو پچاس سال تک اسی لہجے میں، دن اور رات، اعلانیہ اور چپکے سے، بارش اور معافی اور اولاد کے وعدے کے ساتھ بولنے کے بعد۔ تاریخ کے سب سے لمبے وعظ کی حاصل، اور قرآن اسے بغیر کسی شکایت کے بیان کر دیتا ہے۔",
+      [Q('11:40')],
+      {
+        ref: 'Qur’an 11:40',
+        arabic: 'وَمَآ ءَامَنَ مَعَهُۥٓ إِلَّا قَلِيلٞ',
+        english: '“And none believed with him except a few.”',
+      },
+    ),
+    scene(
+      'nuh-judiyy',
+      'nuh-judiyy.png',
+      'A dark mountain ridge across still black water, its summit lost in low cloud',
+      'Pairs',
+      'And the cargo is stated with the same spareness. Two of every kind, so that the thing being saved is not a household but a living world, and your family, and whoever believes. No measurements, no manifest, no list of species, no system for feeding them. The Qur’an gives the principle and refuses the inventory, which is the same discipline it keeps everywhere else in this season: say what was said, and let the silence stay silent.',
+      "اور سامان بھی اسی مختصر انداز میں بتایا گیا۔ ہر قسم کے دو دو، تاکہ جو بچایا جا رہا ہے وہ کوئی گھر نہ ہو بلکہ ایک زندہ دنیا ہو، اور اپنے گھر والے، اور جو ایمان لائے۔ کوئی پیمائش نہیں، کوئی فہرست نہیں، کسی نوع کے نام نہیں، انہیں کھلانے کا کوئی نظام نہیں۔ قرآن اصول دیتا ہے اور فہرست سے انکار کر دیتا ہے، اور یہی وہ نظم ہے جو وہ اس پورے سیزن میں ہر جگہ برتتا ہے: جو کہا گیا وہ کہو، اور خاموشی کو خاموش رہنے دو۔",
+      [Q('11:40'), Q('23:27'), Q('11:41')],
+      {
+        ref: 'Qur’an 11:41',
+        arabic: 'وَقَالَ ٱرۡكَبُواْ فِيهَا بِسۡمِ ٱللَّهِ مَجۡرٜىٰهَا وَمُرۡسَىٰهَا',
+        english: '“And he said: embark in it, in the name of God, in its course and its coming to rest.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the ark carried every species on earth, or a fixed number such as eighty people and their pairs of animals.',
+      reason: 'The Qur’an says two of every kind and gives no count of people or species. The traditional figures are later reports and differ from one another; presenting one as the number would be dressing a guess as revelation.',
+    },
+    {
+      claim: 'That the oven that boiled was in a particular house, or that it was a sign Adam had left, or that it was the oven of a specific woman.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. The verses say the oven boiled. Everything about whose oven and which town is later narrative.',
+    },
+    {
+      claim: 'That the unbelievers were invited aboard and refused, one by one, as the water rose.',
+      reason: 'Not in the Qur’an. The verses give an instruction to load and a statement that few believed. No scene of refusal at the ramp is narrated.',
+    },
+    {
+      claim: 'That the ship had three decks, or was built of a particular wood, or took a hundred years to build.',
+      reason: 'Absent from the Qur’an and from the Two Ṣaḥīḥs. Giving a build time would also contradict the plain sense of 29:14, which states how long he stayed among them and not how long he worked.',
+    },
+  ],
+}
