@@ -1074,6 +1074,104 @@ const adam6: Chapter = {
 }
 
 
+const adam7: Chapter = {
+  id: 'adam-7',
+  title: 'The Word He Was Taught',
+  kicker: 'Night VII',
+  tint: ['#080A0B', '#151310'],
+  scenes: [
+    scene(
+      'adam-word',
+      'adam-word.png',
+      'A single narrow shaft of pale light falling through total darkness onto bare dark earth',
+      'He was given the words',
+      'The verse does not say Adam found the words, or thought of them, or composed a prayer that was accepted. It says he received them. They were put in front of him at the worst moment of his life by the one he had just disobeyed, and they were the only reason anything could be said afterwards. Whatever repentance is in this story, it began as a gift, and the very first thing that happens after the fall is teaching.',
+      "آیت یہ نہیں کہتی کہ آدم نے یہ الفاظ ڈھونڈے، یا سوچے، یا کوئی دعا لکھی جو قبول ہو گئی۔ یہ کہتی ہے کہ اسے یہ الفاظ ملے۔ انہیں اس کی زندگی کے بدترین لمحے میں اسی ذات نے سامنے رکھا جس کی اس نے ابھی نافرمانی کی تھی، اور یہی واحد وجہ تھی کہ اس کے بعد کچھ کہا جا سکا۔ اس کہانی میں توبہ کچھ بھی ہو، وہ ایک عطیے کے طور پر شروع ہوئی، اور زوال کے بعد سب سے پہلے جو ہوا وہ تعلیم تھی۔",
+      [Q('2:37')],
+      {
+        ref: 'Qur’an 2:37',
+        arabic: 'فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتٖ فَتَابَ عَلَيۡهِۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ',
+        english: '“Then Adam received words from his Lord, and He turned to him in mercy. He is the Ever Returning, the Merciful.”',
+      },
+    ),
+    scene(
+      'adam-dawn',
+      'adam-dawn.png',
+      'A wide horizon at first light graded from indigo through ash to a warm band of light on the earth',
+      'And what the words were',
+      'The words are given to us, and they are two of them, and they are the shortest and heaviest sentence in the whole season. Our Lord, we have wronged ourselves. And if You do not forgive us, and have mercy on us, we will surely be among the losers. Look at who is speaking. Not a serpent, not a woman, not one person passing it to another. Both of them, saying it together, taking it between them with no blame distributed.',
+      "یہ الفاظ ہمیں دے دیے گئے، اور وہ دو ہیں، اور وہ پورے سیزن کا مختصر اور سب سے بھاری جملہ ہیں۔ اے ہمارے رب، ہم نے اپنے آپ پر ظلم کیا۔ اور اگر تو نے ہمیں معاف نہ کیا اور ہم پر رحم نہ کیا، تو ہم یقیناً نقصان اٹھانے والوں میں سے ہو جائیں گے۔ دیکھیں کون کہہ رہا ہے۔ کوئی سانپ نہیں، کوئی عورت نہیں، کوئی شخص کسی دوسرے کو بات نہیں پکڑا رہا۔ دونوں، ساتھ ساتھ، الفاظ کو اپنے درمیان لے کر، اور الزام کہیں تقسیم نہیں ہوا۔",
+      [Q('7:23'), Q('2:37')],
+      {
+        ref: 'Qur’an 7:23',
+        arabic: 'قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ',
+        english: '“They both said: our Lord, we have wronged ourselves, and if You do not forgive us and have mercy on us, we will surely be among the losers.”',
+      },
+    ),
+    scene(
+      'adam-earth',
+      'adam-earth.png',
+      'Dark earth broken open and layered, lit by a low pale light',
+      'Wronged ourselves',
+      'And the confession is exact, which is why it is worth hearing slowly. They do not say we sinned against You. They say we wronged ourselves. The harm is stated where it actually landed, and the ones who did it are the ones naming it, without a defence and without a comparison to anyone else. That is what the Qur’an keeps calling tawbah: not an apology offered to avert a punishment, but a person finally describing the damage accurately in the presence of the one who can repair it.',
+      "اور اعتراف بالکل درست ہے، اسی لیے اسے آہستہ سننا چاہیے۔ انہوں نے یہ نہیں کہا کہ ہم نے تیرے خلاف گناہ کیا۔ انہوں نے کہا کہ ہم نے اپنے آپ پر ظلم کیا۔ نقصان وہیں بتایا گیا جہاں وہ واقع ہوا تھا، اور جس نے کیا وہی اس کا نام لے رہا ہے، بغیر کسی صفائی کے اور بغیر کسی سے موازنے کے۔ قرآن اسی کو توبہ کہتا رہتا ہے: سزا ٹالنے کے لیے معافی مانگنا نہیں، بلکہ یہ کہ انسان آخرکار نقصان کو درست نام دے، اس ذات کی موجودگی میں جو اسے ٹھیک کر سکتی ہے۔",
+      [Q('7:23'), Q('2:37')],
+      {
+        ref: 'Qur’an 7:23',
+        arabic: 'رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا',
+        english: '“Our Lord, we have wronged ourselves.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'Chosen, not tolerated',
+      'Now watch the order of the verbs in the verse that reports the outcome, because it is not the order anyone would write. He was chosen. His repentance was accepted. He was guided. Three things, and the first is not forgiveness but selection: he was picked out, at the lowest point, before he had done anything. And all of it is stated in one verse that runs past the failure without pausing on it. The fall is not the end of the story and it is not even the centre of it.',
+      "اب اس آیت میں فعل کی ترتیب دیکھیں جو نتیجہ بتاتی ہے، کیونکہ یہ وہ ترتیب نہیں جو کوئی لکھتا۔ اسے چن لیا گیا۔ اس کی توبہ قبول کی گئی۔ اسے ہدایت دی گئی۔ تین چیزیں، اور پہلی معافی نہیں بلکہ انتخاب ہے: اسے سب سے نیچے کے مقام پر، کچھ کرنے سے پہلے چن لیا گیا۔ اور یہ سب ایک ہی آیت میں کہا گیا ہے جو ناکامی کو بغیر رکے پیچھے چھوڑ دیتی ہے۔ زوال کہانی کا انجام نہیں، اور مرکز بھی نہیں۔",
+      [Q('20:122'), Q('2:37')],
+      {
+        ref: 'Qur’an 20:122',
+        arabic: 'ثُمَّ ٱجۡتَبَٰهُ رَبُّهُۥ فَتَابَ عَلَيۡهِ وَهَدَىٰ',
+        english: '“Then his Lord chose him, and turned to him in mercy, and guided him.”',
+      },
+    ),
+    scene(
+      'adam-guidance',
+      'adam-guidance.png',
+      'A worn pale path crossing a dark plain toward a distant band of warm light',
+      'The promise that outlasts the door',
+      'The season ends outside the garden, and it ends with a promise rather than a sentence. Go down, all of you, from here. Then, in the same breath: if guidance comes to you from Me, whoever follows My guidance will have no fear and will not grieve. And the other side of it is said too, plainly, because the Qur’an does not soften a warning to make a story end well: whoever turns away will have a cramped life and will be raised blind on the Day of Rising, and will ask why.',
+      "سیزن باغ کے باہر ختم ہوتا ہے، اور یہ کسی سزا کے بجائے ایک وعدے پر ختم ہوتا ہے۔ تم سب یہاں سے اتر جاؤ۔ پھر اسی سانس میں: اگر تمہارے پاس میری طرف سے ہدایت آئے، تو جو میری ہدایت کی پیروی کرے گا اس پر نہ کوئی خوف ہوگا اور نہ وہ غمگین ہوں گے۔ اور دوسری طرف بھی صاف کہی گئی ہے، کیونکہ قرآن کہانی اچھی طرح ختم کرنے کے لیے تنبیہ کو نرم نہیں کرتا: جو منہ موڑے گا اس کی زندگی تنگ ہوگی اور قیامت کے دن وہ اندھا اٹھایا جائے گا، اور پوچھے گا کیوں۔",
+      [Q('2:38'), Q('2:39'), Q('20:123'), Q('20:124')],
+      {
+        ref: 'Qur’an 2:38',
+        arabic: 'فَإِمَّا يَأۡتِيَنَّكُم مِّنِّي هُدٗى فَمَن تَبِعَ هُدَايَ فَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ',
+        english: '“If guidance comes to you from Me, whoever follows My guidance, no fear will be upon them, nor will they grieve.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the words Adam received were a specific formula to be recited, with a set number of repetitions or a fixed time.',
+      reason: 'The Qur’an gives the words themselves in 7:23 and calls them words from his Lord. It gives no instruction to recite them a set number of times, and no report in the Two Ṣaḥīḥs attaches a count. What is given is the content, and the content is the lesson.',
+    },
+    {
+      claim: 'That Adam and Hawwa were sent to different places on earth, or that they were separated for a period and reunited at Arafat.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. The verses send them down together, and the reunion narrative is later material. It also quietly reintroduces the idea that she was the cause, which the text refuses.',
+    },
+    {
+      claim: 'That the descent was a punishment from which they were later released.',
+      reason: 'The Qur’an reports the choosing, the acceptance and the guidance before it reports the descent. The leaving is the setting of the next act, not the sentence of a court.',
+    },
+    {
+      claim: 'That this life is the punishment for the fall, and that every child is born owing a debt for it.',
+      reason: 'The Qur’an says no soul bears the burden of another, and it gives the promise of guidance to whoever follows it, without a debt to be paid first. The inherited-guilt reading is not in the text.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -1097,7 +1195,7 @@ export const stories: Story[] = [
     cover: 'stars.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [adam1, adam2, adam3, adam4, adam5, adam6],
+    chapters: [adam1, adam2, adam3, adam4, adam5, adam6, adam7],
   },
   {
     id: 'nuh',
