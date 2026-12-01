@@ -16,33 +16,52 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Release builds are signed with a locally generated key so assembleRelease
-    // and bundleRelease work on a clean checkout with no secrets. This is a
-    // locally signed build, not a Play-ready one: Play requires the
-    // developer's own upload key, which is never in this repository.
+    // Signing.
+    //
+    // Two paths, in priority order:
+    //
+    //   1. A real upload key supplied through the environment. CI writes the
+    //      keystore from a base64 secret and passes the passwords in. This is
+    //      the one to use for a Play upload.
+    //   2. A key generated on this machine at configure time. This keeps
+    //      assembleRelease and bundleRelease working on a clean checkout with
+    //      no secrets, which is what local development and CI fall back to.
+    //
+    // The generated key is not an upload key and must not be used for a real
+    // Play listing: Play ties a listing to the key that first uploaded it.
     signingConfigs {
-        local {
-            def ks = rootProject.file('app/local.keystore')
-            if (!ks.exists()) {
-                def kt = System.getenv('JAVA_HOME') ? "${System.getenv('JAVA_HOME')}/bin/keytool" : 'keytool'
-                exec {
-                    commandLine kt, '-genkeypair', '-keystore', ks, '-storepass', 'qasaslocal',
-                        '-keypass', 'qasaslocal', '-alias', 'local', '-keyalg', 'RSA',
-                        '-keysize', '2048', '-validity', '10000',
-                        '-dname', 'CN=Qasas, OU=Qasas, O=Qasas, L=Mumbai, S=Maharashtra, C=IN'
+        releaseKey {
+            def encoded = System.getenv('ANDROID_KEYSTORE_BASE64')
+            if (encoded && !encoded.trim().isEmpty()) {
+                def ks = rootProject.file('app/upload.keystore')
+                ks.bytes = encoded.decodeBase64()
+                storeFile ks
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'upload'
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            } else {
+                def ks = rootProject.file('app/local.keystore')
+                if (!ks.exists()) {
+                    def kt = System.getenv('JAVA_HOME') ? "${System.getenv('JAVA_HOME')}/bin/keytool" : 'keytool'
+                    exec {
+                        commandLine kt, '-genkeypair', '-keystore', ks, '-storepass', 'qasaslocal',
+                            '-keypass', 'qasaslocal', '-alias', 'local', '-keyalg', 'RSA',
+                            '-keysize', '2048', '-validity', '10000',
+                            '-dname', 'CN=Qasas, OU=Qasas, O=Qasas, L=Mumbai, S=Maharashtra, C=IN'
+                    }
                 }
+                storeFile ks
+                storePassword 'qasaslocal'
+                keyAlias 'local'
+                keyPassword 'qasaslocal'
             }
-            storeFile ks
-            storePassword 'qasaslocal'
-            keyAlias 'local'
-            keyPassword 'qasaslocal'
         }
     }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.local
+            signingConfig signingConfigs.releaseKey
         }
     }
 }

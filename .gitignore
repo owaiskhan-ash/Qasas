@@ -17,5 +17,14 @@ android/app/src/main/assets/public/
 android/app/src/main/assets/capacitor.config.json
 android/app/src/main/res/xml/config.xml
 
+# Signing material is never committed. The keystore lives in the repository
+# secrets; the generated one is local only.
+*.jks
+*.keystore
+*.p12
+android/app/local.keystore
+android/app/upload.keystore
+keys/
+
 # Working scratch
 art/style-candidates/
