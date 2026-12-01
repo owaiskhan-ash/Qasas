@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>Qasas · Stories of the Prophets, read aloud</title>
     <meta
       name="description"
@@ -67,9 +67,17 @@
       <!-- ─── hero ─── -->
       <section class="hero grain" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
-          <img class="on" src="assets/landing/hero-stars.jpg" alt="" />
-          <img src="assets/scenes/well.jpg" alt="" />
-          <img src="assets/scenes/hall.jpg" alt="" />
+          <img
+            class="on"
+            src="assets/landing/hero-stars.jpg"
+            srcset="assets/landing/hero-stars-m.jpg 1080w, assets/landing/hero-stars.jpg 1376w"
+            sizes="100vw"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+          <img src="assets/landing/well-m.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="assets/landing/hall-m.jpg" alt="" loading="lazy" decoding="async" />
         </div>
 
         <div class="rail">
@@ -220,10 +228,10 @@
             <div class="device reveal" role="img" aria-label="A phone showing the Qasas player: the scene art, the scene name, the current line, and its citation tag">
               <div class="screen" aria-hidden="true">
                 <div class="screen-art" aria-hidden="true">
-                  <img class="on" src="assets/scenes/hall.jpg" alt="" />
-                  <img src="assets/scenes/dawn.jpg" alt="" />
-                  <img src="assets/scenes/well.jpg" alt="" />
-                  <img src="assets/scenes/n6-telling.jpg" alt="" />
+                  <img class="on" src="assets/scenes/hall.jpg" alt="" decoding="async" />
+                  <img src="assets/scenes/dawn.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/scenes/well.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/scenes/n6-telling.jpg" alt="" loading="lazy" decoding="async" />
                 </div>
                 <div class="screen-body">
                   <div class="status">
@@ -275,7 +283,7 @@
                     </div>
 
                     <div class="mini">
-                      <img src="assets/scenes/stars.jpg" alt="" />
+                      <img src="assets/scenes/stars.jpg" alt="" loading="lazy" decoding="async" />
                       <span class="txt">
                         <span class="k">Up next · Night I</span>
                         <span class="n" style="display: block">The Dream</span>
