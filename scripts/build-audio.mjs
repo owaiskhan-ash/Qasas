@@ -11,7 +11,7 @@ import { parseFile } from 'music-metadata'
 
 const LANGS = ['en', 'ur']
 const chapters = ['yusuf-1', 'yusuf-2', 'yusuf-3', 'yusuf-4', 'yusuf-5']
-const SCENE_COUNTS = { 'yusuf-1': 5, 'yusuf-2': 5, 'yusuf-3': 5, 'yusuf-4': 4, 'yusuf-5': 3 }
+const SCENE_COUNTS = { 'yusuf-1': 5, 'yusuf-2': 5, 'yusuf-3': 5, 'yusuf-4': 5, 'yusuf-5': 4 }
 
 const manifest = {}
 let total = 0

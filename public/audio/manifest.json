@@ -65,9 +65,9 @@
       "duration": 24.764
     },
     {
-      "file": "",
+      "file": "yusuf-3-2.mp3",
       "scene": 2,
-      "duration": 0
+      "duration": 14.655
     },
     {
       "file": "yusuf-3-3.mp3",
@@ -75,9 +75,9 @@
       "duration": 18.364
     },
     {
-      "file": "",
+      "file": "yusuf-3-4.mp3",
       "scene": 4,
-      "duration": 0
+      "duration": 16.64
     }
   ],
   "en/yusuf-4": [
@@ -100,6 +100,11 @@
       "file": "yusuf-4-3.mp3",
       "scene": 3,
       "duration": 23.223
+    },
+    {
+      "file": "yusuf-4-4.mp3",
+      "scene": 4,
+      "duration": 18.599
     }
   ],
   "en/yusuf-5": [
@@ -117,6 +122,11 @@
       "file": "yusuf-5-2.mp3",
       "scene": 2,
       "duration": 25.391
+    },
+    {
+      "file": "yusuf-5-3.mp3",
+      "scene": 3,
+      "duration": 17.267
     }
   ],
   "ur/yusuf-1": [
@@ -220,23 +230,33 @@
       "file": "yusuf-4-3.mp3",
       "scene": 3,
       "duration": 20.064
+    },
+    {
+      "file": "yusuf-4-4.mp3",
+      "scene": 4,
+      "duration": 19.344
     }
   ],
   "ur/yusuf-5": [
     {
-      "file": "",
+      "file": "yusuf-5-0.mp3",
       "scene": 0,
-      "duration": 0
+      "duration": 17.736
     },
     {
-      "file": "",
+      "file": "yusuf-5-1.mp3",
       "scene": 1,
-      "duration": 0
+      "duration": 20.688
     },
     {
-      "file": "",
+      "file": "yusuf-5-2.mp3",
       "scene": 2,
-      "duration": 0
+      "duration": 17.976
+    },
+    {
+      "file": "yusuf-5-3.mp3",
+      "scene": 3,
+      "duration": 20.904
     }
   ]
 }
