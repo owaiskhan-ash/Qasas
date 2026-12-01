@@ -54,6 +54,11 @@ export const keptStore = {
   has(loc: string) {
     return kept.some((k) => k.loc === loc)
   },
+  clear() {
+    kept = []
+    save()
+    emit()
+  },
   /** Returns the new state: true if it is now kept. */
   toggle(loc: string, chapterId: string) {
     const isKept = kept.some((k) => k.loc === loc)

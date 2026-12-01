@@ -71,5 +71,18 @@ ok('gain at fade edge', gain(20) === 1)
 ok('gain halfway through fade', Math.abs(gain(10) - 0.5) < 1e-9)
 ok('gain zero at the mark', gain(0) === 0)
 
+// 6. every nightly chapter resolves to a distinct opening painting, because the
+// season map draws its bars from them
+const opens = allChapters.map((c) => c.scenes[0].image)
+ok('every night has an opening image', opens.every(Boolean), opens.length + ' nights')
+ok('no night reuses another night opening', new Set(opens).size === opens.length, opens.join(' '))
+
+// 7. no scene ships without Urdu, since the language switch swaps the script
+const noUrdu = allChapters.flatMap((c) => c.scenes.filter((s) => !s.textUr).map((s) => `${c.id}/${s.id}`))
+ok('every scene has Urdu script', noUrdu.length === 0, noUrdu.join(', '))
+
+// 8. the reader must never be handed a night that answers to nothing
+ok('every chapter id is unique', new Set(allChapters.map((c) => c.id)).size === allChapters.length)
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

@@ -69,7 +69,8 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
     const apply = () => {
       const s = sleepStore.get()
       if (s.mode.kind === 'off') return
-      audio.setGain(sleepStore.gain())
+      // A hard stop at the mark is available for anyone who finds the fade odd.
+      audio.setGain(prefsStore.get().fade ? sleepStore.gain() : 1)
       if (s.mode.kind === 'minutes' && s.remaining <= 0) {
         audio.pause()
         audio.setGain(1)

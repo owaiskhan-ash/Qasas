@@ -6,7 +6,7 @@ import { usePlayer } from '../lib/usePlayer'
 import { useLang } from '../lib/lang'
 import { font, t } from '../lib/theme'
 import { useSleep, sleepStore } from '../lib/sleep'
-import { usePrefs, prefsStore, SPEEDS, scaleFor, type Speed } from '../lib/prefs'
+import { usePrefs, prefsStore, scaleFor } from '../lib/prefs'
 import { keptStore, useKept } from '../lib/kept'
 import { tick, press } from '../lib/haptics'
 import { RefRow } from './RefTag'
@@ -47,7 +47,7 @@ export function Player({
 }) {
   const player = usePlayer(chapter)
   const { lang, setLang } = useLang()
-  const { speed, size } = usePrefs()
+  const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
   const [cast, setCast] = useState(false)
@@ -59,26 +59,26 @@ export function Player({
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
 
+  // Keep the spoken scene in view by scrolling ONLY the script panel.
+  //
+  // scrollIntoView() walks up and scrolls every scrollable ancestor, so it was
+  // dragging the whole page with it and fighting the reader's own position.
+  // Setting scrollTop on the panel does exactly one thing.
   useEffect(() => {
     if (lastScene.current === player.sceneIndex) return
     const first = lastScene.current === -1
     lastScene.current = player.sceneIndex
-    textRef.current
-      ?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"]`)
-      ?.scrollIntoView({ behavior: first ? 'auto' : 'smooth', block: 'center' })
+    const panel = textRef.current
+    const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"]`)
+    if (panel && node) {
+      const target = node.offsetTop - panel.clientHeight / 2 + node.offsetHeight / 2
+      panel.scrollTo({ top: Math.max(0, target), behavior: first ? 'auto' : 'smooth' })
+    }
     if (!first) void tick()
   }, [player.sceneIndex])
 
   const isLast = player.sceneIndex === chapter.scenes.length - 1
 
-  // When a night ends, wait a beat (so the last line lands) then move on.
-  const [autoPlay, setAutoPlay] = useState(() => {
-    try {
-      return localStorage.getItem('qasas.autoplay') !== '0'
-    } catch {
-      return true
-    }
-  })
   const finished = player.ready && !player.playing && player.progress >= 0.999
   const advanced = useRef(false)
 
@@ -94,14 +94,8 @@ export function Player({
   }, [finished, next, autoPlay, sleepNight, onOpenChapter])
 
   const toggleAutoPlay = () => {
-    setAutoPlay((v) => {
-      try {
-        localStorage.setItem('qasas.autoplay', v ? '0' : '1')
-      } catch {
-        /* ignore */
-      }
-      return !v
-    })
+    void tick()
+    prefsStore.set('autoplay', !autoPlay)
   }
 
   const revealVerse = (loc: string, arabic: string) => {
@@ -129,7 +123,9 @@ export function Player({
               objectFit: 'cover',
               opacity: i === player.sceneIndex ? 1 : 0,
               transform: i === player.sceneIndex ? 'scale(1.06)' : 'scale(1.12)',
-              transition: 'opacity 1400ms cubic-bezier(.4,0,.1,1), transform 16000ms linear',
+              transition: crossfade
+                ? 'opacity 1400ms cubic-bezier(.4,0,.1,1), transform 16000ms linear'
+                : 'opacity 0ms linear',
               filter: 'saturate(0.9) contrast(1.06)',
             }}
           />
@@ -210,7 +206,18 @@ export function Player({
       </div>
 
       {/* ══ the script ══ */}
-      <div ref={textRef} style={{ flex: 1, overflowY: 'auto', padding: '26px 24px 10px', scrollbarWidth: 'none' }}>
+      <div
+        ref={textRef}
+        style={{
+          flex: 1,
+          overflowY: 'auto',
+          // never hand a scroll gesture back to the page underneath
+          overscrollBehavior: 'contain',
+          WebkitOverflowScrolling: 'touch',
+          padding: '26px 24px 10px',
+          scrollbarWidth: 'none',
+        }}
+      >
         {cast && (
           <div
             style={{
@@ -240,7 +247,10 @@ export function Player({
         {chapter.scenes.map((s, i) => {
           const active = i === player.sceneIndex
           const past = i < player.sceneIndex
-          const spoken = active ? readingIndex(shownText(s, lang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter)) : -1
+          const spoken =
+            active && highlight
+              ? readingIndex(shownText(s, lang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter))
+              : -1
           return (
             <div
               key={i}
@@ -262,6 +272,7 @@ export function Player({
                 past={past}
                 spoken={spoken}
                 scale={scale}
+                live={active && highlight}
               />
               {active && s.refs.length > 0 && <RefRow refs={s.refs} />}
               {active &&
@@ -540,25 +551,12 @@ export function Player({
               })}
             </Row>
 
-            <Row label="Speed">
-              {(SPEEDS as readonly Speed[]).map((s) => (
-                <Chip key={s} on={speed === s} onClick={() => prefsStore.setSpeed(s)}>
-                  {s === 1 ? 'Normal' : `${s}x`}
-                </Chip>
-              ))}
-            </Row>
-
-            <Row label="Script">
-              {[0, 1, 2].map((s) => (
-                <Chip key={s} on={size === s} onClick={() => prefsStore.setSize(s as 0 | 1 | 2)}>
-                  {['Small', 'Normal', 'Large'][s]}
-                </Chip>
-              ))}
-            </Row>
-
             <div style={{ fontFamily: font.body, fontSize: 11.5, color: '#5C5A56', lineHeight: 1.7, marginTop: 14, fontWeight: 300 }}>
-              A sleep timer fades the last {player.fadeSeconds} seconds out rather than cutting.
+              {prefsStore.get().fade
+                ? `A sleep timer fades the last ${player.fadeSeconds} seconds out rather than cutting.`
+                : 'A sleep timer stops playback at the mark.'}
               {sleepNight ? ' Set to end with this night, so nothing follows you into the next.' : ''}
+              {' '}Speed and script size are in Settings.
             </div>
           </div>
         </div>
@@ -757,6 +755,7 @@ function SceneText({
   past,
   spoken,
   scale,
+  live,
 }: {
   scene: Scene
   lang: 'en' | 'ur'
@@ -764,6 +763,8 @@ function SceneText({
   past: boolean
   spoken: number
   scale: number
+  /** Whether the spoken sentence should be picked out. */
+  live: boolean
 }) {
   const urdu = lang === 'ur' && !!scene.textUr
   const text = shownText(scene, lang)
@@ -779,8 +780,9 @@ function SceneText({
     textAlign: urdu ? 'right' : 'left',
   }
 
-  // A single sentence is just a paragraph; no need to split it.
-  if (parts.length < 2) {
+  // A single sentence is just a paragraph, and with the highlight off every
+  // scene reads as one plain block.
+  if (parts.length < 2 || !live) {
     return (
       <p dir={urdu ? 'rtl' : 'ltr'} style={{ ...base, color: active ? t.bone : past ? '#4A4844' : '#332F2A' }}>
         {text}

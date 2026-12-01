@@ -8,10 +8,12 @@ export function Home({
   onOpenStory,
   onOpenChapter,
   onOpenCategories,
+  currentId,
 }: {
   onOpenStory: (id: string) => void
   onOpenChapter: (c: ChapterRef) => void
   onOpenCategories: () => void
+  currentId: string | null
 }) {
   const progress = loadProgress()
   const featured = readyStories[0]
@@ -170,7 +172,13 @@ export function Home({
         )}
 
         {/* ── where the reader is in the whole arc ── */}
-        <SeasonMap chapters={featured.chapters} progress={progress} onOpen={onOpenChapter} featured={featured} />
+        <SeasonMap
+          chapters={featured.chapters}
+          progress={progress}
+          onOpen={onOpenChapter}
+          featured={featured}
+          currentId={currentId}
+        />
 
         {/* ── the nights ── */}
         <SectionLabel>The Nights</SectionLabel>
@@ -396,67 +404,143 @@ export function Home({
  * The season as one object.
  *
  * Six nights is short enough to hold in your head as a shape, and long enough
- * that people lose track of where they are in the arc. Each night is a bar;
- * the fill is how much of it has been heard.
+ * that people lose track of where they are in the arc. Each night shows its own
+ * opening painting; the wash rising inside it is how much has been heard.
  */
 function SeasonMap({
   chapters,
   progress,
   onOpen,
   featured,
+  currentId,
 }: {
-  chapters: { id: string; title: string; kicker: string; scenes: unknown[] }[]
+  chapters: { id: string; title: string; kicker: string; scenes: { image: string }[] }[]
   progress: Record<string, { scene: number; done?: boolean }>
   onOpen: (c: ChapterRef) => void
   featured: { id: string; prophet: string }
+  currentId: string | null
 }) {
-  const touched = chapters.filter((c) => progress[c.id]).length
+  const started = chapters.filter((c) => progress[c.id]).length
   return (
-    <div style={{ marginBottom: 32 }}>
+    <div style={{ marginBottom: 34 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
         <span style={{ fontFamily: font.mono, fontSize: 9.5, letterSpacing: 3, color: t.ash, textTransform: 'uppercase' }}>
           The whole arc
         </span>
         <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.6, color: '#4A4844' }}>
-          {touched} of {chapters.length}
+          {started} of {chapters.length} heard
         </span>
       </div>
+
       <div style={{ display: 'flex', gap: 5 }}>
         {chapters.map((c, i) => {
           const p = progress[c.id]
-          const done = p?.done
-          const frac = done ? 1 : p ? Math.min(1, (p.scene + 1) / c.scenes.length) : 0
+          const done = !!p?.done
+          const heard = done ? 1 : p ? Math.min(1, (p.scene + 1) / c.scenes.length) : 0
+          const current = currentId === c.id
           return (
             <button
               key={c.id}
-              onClick={() =>
-                onOpen({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i } as ChapterRef)
-              }
-              aria-label={`Night ${i + 1}: ${c.title}`}
+              onClick={() => onOpen({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i } as ChapterRef)}
+              aria-label={`Night ${i + 1}, ${c.title}${done ? ', finished' : heard > 0 ? `, scene ${(p?.scene ?? 0) + 1}` : ', not started'}`}
               style={{
-                flex: 1,
-                height: 40,
-                border: 'none',
-                background: t.smoke,
-                borderRadius: 1,
-                padding: 0,
-                cursor: 'pointer',
                 position: 'relative',
+                flex: 1,
+                aspectRatio: '3 / 4',
+                minWidth: 0,
+                border: 'none',
+                borderRadius: 2,
+                padding: 0,
                 overflow: 'hidden',
+                cursor: 'pointer',
+                background: t.smoke,
+                outline: current ? `1px solid ${t.ember}` : 'none',
+                outlineOffset: 1,
               }}
             >
+              <img
+                src={asset(c.scenes[0].image)}
+                alt=""
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  filter: heard > 0 ? 'saturate(0.8) brightness(0.95)' : 'saturate(0.35) brightness(0.45)',
+                  transition: 'filter 600ms ease',
+                }}
+              />
+
+              {/* how much of this night has been heard, rising from the floor */}
               <span
                 style={{
                   position: 'absolute',
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  height: `${frac * 100}%`,
-                  background: done ? '#3F3D38' : `${t.ember}90`,
-                  transition: 'height 700ms ease',
+                  height: `${heard * 100}%`,
+                  background: done
+                    ? 'linear-gradient(to top, rgba(140,138,133,0.5), rgba(140,138,133,0.06))'
+                    : 'linear-gradient(to top, rgba(201,162,39,0.62), rgba(201,162,39,0.08))',
+                  transition: 'height 800ms cubic-bezier(.2,.7,.2,1)',
                 }}
               />
+
+              {/* the floor line: ember while unfinished, ash once done */}
+              <span
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: 2,
+                  background: done ? t.ash : heard > 0 ? t.ember : '#2A2723',
+                }}
+              />
+
+              <span
+                style={{
+                  position: 'absolute',
+                  left: 6,
+                  top: 5,
+                  fontFamily: font.mono,
+                  fontSize: 8.5,
+                  letterSpacing: 1,
+                  color: heard > 0 ? t.bone : '#5C5A56',
+                  textShadow: '0 1px 3px rgba(0,0,0,0.9)',
+                }}
+              >
+                {roman[i]}
+              </span>
             </button>
+          )
+        })}
+      </div>
+
+      {/* name the night under the row so the images are not the only clue */}
+      <div style={{ display: 'flex', gap: 5, marginTop: 7 }}>
+        {chapters.map((c) => {
+          const p = progress[c.id]
+          const done = !!p?.done
+          return (
+            <div
+              key={c.id}
+              style={{
+                flex: 1,
+                minWidth: 0,
+                fontFamily: font.body,
+                fontSize: 9,
+                lineHeight: 1.25,
+                fontWeight: 300,
+                color: done ? '#4A4844' : p ? t.ash : '#3F3D38',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {c.title}
+            </div>
           )
         })}
       </div>

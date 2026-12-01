@@ -51,3 +51,12 @@ export function saveProgress(chapterId: string, scene: number, done = false) {
     /* storage may be unavailable; playback still works */
   }
 }
+
+/** Forget every night's place. Kept verses live elsewhere and are untouched. */
+export function clearProgress() {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    /* ignore */
+  }
+}
