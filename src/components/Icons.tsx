@@ -133,3 +133,17 @@ export const SettingsIcon = ({ size = 20, color = 'currentColor', strokeWidth = 
     </svg>
   )
 }
+
+/** A closed padlock. Drawn as body plus shackle so it reads at 12px. */
+export const LockIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.7 }: P) => (
+  <svg {...base(size)}>
+    <rect x="5" y="10.4" width="14" height="10.2" rx="1.6" stroke={color} strokeWidth={strokeWidth} />
+    <path
+      d="M8.4 10.4V7.9a3.6 3.6 0 0 1 7.2 0v2.5"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+    />
+    <circle cx="12" cy="15.4" r="1.15" fill={color} />
+  </svg>
+)

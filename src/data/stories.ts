@@ -540,7 +540,7 @@ export const stories: Story[] = [
     title: 'The Palm Tree',
     prophet: 'Maryam',
     arabic: 'مريم',
-    categories: ['sorrow', 'mercy'].filter((c) => c !== 'sorrow'),
+    categories: ['mercy'],
     blurb: 'Alone and accused, under the weight of an impossible thing.',
     cover: 'ruins.png',
     accent: '#8A8578',
