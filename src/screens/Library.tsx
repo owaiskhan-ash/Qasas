@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { asset, categories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
-import { ChevronRight, ClockIcon } from '../components/Icons'
+import { ChevronRight, ClockIcon, LockIcon } from '../components/Icons'
 import { SectionLabel } from './Home'
 
 
@@ -66,18 +66,81 @@ export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void 
               opacity: s.status === 'ready' ? 1 : 0.42,
             }}
           >
-            <img
-              src={asset(s.cover)}
-              alt=""
-              style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.6) brightness(0.85)' }}
-            />
+            <div style={{ position: 'relative', flex: '0 0 auto' }}>
+              <img
+                src={asset(s.cover)}
+                alt=""
+                style={{
+                  width: 64,
+                  height: 64,
+                  objectFit: 'cover',
+                  borderRadius: 2,
+                  filter: s.status === 'ready' ? 'saturate(0.7) brightness(0.9)' : 'grayscale(1) brightness(0.42) contrast(0.9)',
+                }}
+              />
+              {s.status !== 'ready' && (
+                <>
+                  {/* a wash so the lock sits on darkness, not on detail */}
+                  <span
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 2,
+                      background: 'linear-gradient(to top, rgba(7,8,10,0.72), rgba(7,8,10,0.28))',
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <LockIcon size={19} color="#6E6B64" />
+                  </span>
+                </>
+              )}
+            </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontFamily: font.display, fontSize: 21, color: t.bone, lineHeight: 1.15 }}>{s.prophet}</div>
-              <div style={{ fontFamily: font.body, fontSize: 11.5, color: '#5C5A56', marginTop: 3, lineHeight: 1.5, fontWeight: 300 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <span style={{ fontFamily: font.display, fontSize: 21, color: s.status === 'ready' ? t.bone : '#7A7770', lineHeight: 1.15 }}>
+                  {s.prophet}
+                </span>
+                {s.status !== 'ready' && (
+                  <span
+                    style={{
+                      fontFamily: font.mono,
+                      fontSize: 7.5,
+                      letterSpacing: 1.6,
+                      textTransform: 'uppercase',
+                      color: '#6E6B64',
+                      border: '1px solid #2A2723',
+                      borderRadius: 2,
+                      padding: '2px 5px',
+                      flex: '0 0 auto',
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    Locked
+                  </span>
+                )}
+              </div>
+              <div style={{ fontFamily: font.body, fontSize: 11.5, color: s.status === 'ready' ? '#5C5A56' : '#4E4B46', marginTop: 3, lineHeight: 1.5, fontWeight: 300 }}>
                 {s.blurb}
               </div>
+              {s.status !== 'ready' && (
+                <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.5, textTransform: 'uppercase', color: '#3F3D38', marginTop: 6 }}>
+                  Not yet told
+                </div>
+              )}
             </div>
-            <ChevronRight size={15} color={s.status === 'ready' ? t.ember : '#3F3D38'} />
+            {s.status === 'ready' ? (
+              <ChevronRight size={15} color={t.ember} />
+            ) : (
+              <LockIcon size={14} color="#3F3D38" />
+            )}
           </button>
         ))}
         <div style={{ borderTop: `1px solid ${t.smoke}` }} />

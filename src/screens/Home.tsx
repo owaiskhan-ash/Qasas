@@ -1,6 +1,6 @@
 import { asset, categories, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
-import { ChevronRight, ClockIcon } from '../components/Icons'
+import { ChevronRight, ClockIcon, LockIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
 
 
@@ -343,35 +343,26 @@ export function Home({
                   padding: '16px 0',
                 }}
               >
-                <div style={{ fontFamily: font.display, fontSize: 19, color: t.ash, width: 62, flex: '0 0 auto' }}>
-                  {s.prophet}
+                <div style={{ position: 'relative', flex: '0 0 auto' }}>
+                  <img
+                    src={asset(s.cover)}
+                    alt=""
+                    style={{ width: 46, height: 46, objectFit: 'cover', borderRadius: 2, filter: 'grayscale(1) brightness(0.4)' }}
+                  />
+                  <span style={{ position: 'absolute', inset: 0, borderRadius: 2, background: 'rgba(7,8,10,0.45)' }} />
+                  <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <LockIcon size={15} color="#6E6B64" />
+                  </span>
                 </div>
-                <div
-                  style={{
-                    flex: 1,
-                    fontFamily: font.body,
-                    fontSize: 12,
-                    color: '#5C5A56',
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {s.blurb}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontFamily: font.display, fontSize: 19, color: '#7A7770', lineHeight: 1.2 }}>
+                    {s.prophet}
+                  </div>
+                  <div style={{ fontFamily: font.body, fontSize: 11, color: '#4E4B46', lineHeight: 1.45, marginTop: 2, fontWeight: 300 }}>
+                    {s.blurb}
+                  </div>
                 </div>
-                <div
-                  style={{
-                    fontFamily: font.mono,
-                    fontSize: 8.5,
-                    letterSpacing: 1.6,
-                    color: t.ash,
-                    border: `1px solid ${t.smoke}`,
-                    padding: '3px 7px',
-                    borderRadius: 2,
-                    textTransform: 'uppercase',
-                    flex: '0 0 auto',
-                  }}
-                >
-                  Later
-                </div>
+                <LockIcon size={14} color="#3F3D38" />
               </div>
             ))}
           <div style={{ borderTop: `1px solid ${t.smoke}` }} />
