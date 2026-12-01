@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef } from '../data/stories'
 import { asset, nextChapter } from '../data/stories'
+import { verseText } from '../data/verses'
 import { usePlayer } from '../lib/usePlayer'
 import { useLang } from '../lib/lang'
 import { font, t } from '../lib/theme'
@@ -22,7 +23,7 @@ export function Player({
   const player = usePlayer(chapter)
   const { lang, setLang } = useLang()
   const [cast, setCast] = useState(false)
-  const [verse, setVerse] = useState<number | null>(null)
+  const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string } | null>(null)
   const lastScene = useRef(-1)
   const textRef = useRef<HTMLDivElement>(null)
 
@@ -38,7 +39,35 @@ export function Player({
   }, [player.sceneIndex])
 
   const isLast = player.sceneIndex === chapter.scenes.length - 1
-  const showVerse = verse === player.sceneIndex && !!scene?.verse
+
+  // When a night ends, wait a beat (so the last line lands) then move on.
+  const [autoPlay, setAutoPlay] = useState(() => {
+    try {
+      return localStorage.getItem('qasas.autoplay') !== '0'
+    } catch {
+      return true
+    }
+  })
+  const finished = player.ready && !player.playing && player.progress >= 0.999
+  const advanced = useRef(false)
+
+  useEffect(() => {
+    if (!finished || !next || !autoPlay || advanced.current) return
+    advanced.current = true
+    const timer = setTimeout(() => onOpenChapter(next.id), 2200)
+    return () => clearTimeout(timer)
+  }, [finished, next, autoPlay, onOpenChapter])
+
+  const toggleAutoPlay = () => {
+    setAutoPlay((v) => {
+      try {
+        localStorage.setItem('qasas.autoplay', v ? '0' : '1')
+      } catch {
+        /* ignore */
+      }
+      return !v
+    })
+  }
 
   return (
     <div style={{ position: 'absolute', inset: 0, background: t.ink, display: 'flex', flexDirection: 'column', zIndex: 40 }}>
@@ -84,19 +113,45 @@ export function Player({
         />
 
         {/* top bar */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <button onClick={onClose} aria-label="Back" style={iconBtn}>
-            <BackIcon size={18} color={t.bone} />
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            paddingTop: 'max(env(safe-area-inset-top), 14px)',
+            paddingBottom: 10,
+            paddingLeft: 18,
+            paddingRight: 18,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            zIndex: 10,
+          }}
+        >
+          <button onClick={onClose} aria-label="Back" style={{ ...iconBtn, width: 40, height: 40 }}>
+            <BackIcon size={19} color={t.bone} />
           </button>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button onClick={() => setCast((v) => !v)} style={{ ...iconBtn, width: 'auto', padding: '0 12px' }}>
-              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.8, textTransform: 'uppercase', color: cast ? t.ember : t.ash }}>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <button onClick={() => setCast((v) => !v)} aria-label="Cast" style={iconBtn}>
+              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.6, textTransform: 'uppercase', color: cast ? t.ember : t.ash }}>
                 Cast
               </span>
             </button>
-            <button onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')} style={{ ...iconBtn, width: 'auto', padding: '0 12px' }}>
-              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.8, textTransform: 'uppercase', color: t.ember }}>
-                {lang === 'ur' ? 'اردو' : 'EN'}
+            {/* language switch, always visible: shows the language you can switch TO */}
+            <button
+              onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
+              aria-label="Switch narration language"
+              style={{
+                ...iconBtn,
+                padding: '0 13px',
+                border: `1px solid ${t.ember}80`,
+                background: `${t.ember}14`,
+                gap: 6,
+              }}
+            >
+              <span style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.4, color: t.ash, textTransform: 'uppercase' }}>
+                {lang === 'ur' ? 'EN' : 'اردو'}
               </span>
             </button>
           </div>
@@ -175,32 +230,41 @@ export function Player({
                 {lang === 'ur' && s.textUr ? s.textUr : s.text}
               </p>
               {active && s.refs.length > 0 && <RefRow refs={s.refs} />}
-              {active && s.verse && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setVerse(i)
-                  }}
-                  style={{
-                    marginTop: 14,
-                    border: `1px solid ${t.ember}40`,
-                    background: 'transparent',
-                    borderRadius: 2,
-                    padding: '10px 14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    cursor: 'pointer',
-                    width: '100%',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.8, color: t.ember, textTransform: 'uppercase' }}>
-                    Reveal the verse · {s.verse.ref.replace('Qur’an ', '')}
-                  </span>
-                  <ChevronRight size={13} color={t.ember} />
-                </button>
-              )}
+              {active &&
+                s.refs
+                  .filter((r) => r.degree === 'quran')
+                  .map((r) => {
+                    const arabic = verseText(r.loc)
+                    if (!arabic) return null
+                    const isSeeded = s.verse && r.loc === s.verse.ref.replace('Qur’an ', '')
+                    return (
+                      <button
+                        key={r.loc}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setOpenVerse({ loc: r.loc, arabic })
+                        }}
+                        style={{
+                          marginTop: 10,
+                          border: `1px solid ${t.ember}${isSeeded ? '45' : '2E'}`,
+                          background: 'transparent',
+                          borderRadius: 2,
+                          padding: '10px 13px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 10,
+                          cursor: 'pointer',
+                          width: '100%',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <span style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.7, color: t.ember, textTransform: 'uppercase' }}>
+                          Reveal the verse {r.loc}
+                        </span>
+                        <ChevronRight size={12} color={t.ember} />
+                      </button>
+                    )
+                  })}
             </div>
           )
         })}
@@ -230,6 +294,40 @@ export function Player({
           </div>
         )}
 
+        {isLast && next && autoPlay && (
+          <div
+            style={{
+              fontFamily: font.mono,
+              fontSize: 8.5,
+              letterSpacing: 2,
+              color: '#57554F',
+              textTransform: 'uppercase',
+              textAlign: 'center',
+              marginBottom: 10,
+            }}
+          >
+            Continues automatically
+          </div>
+        )}
+        {next && (
+          <button
+            onClick={toggleAutoPlay}
+            style={{
+              width: '100%',
+              border: 'none',
+              background: 'transparent',
+              color: autoPlay ? t.ember : '#57554F',
+              padding: '4px 0 12px',
+              fontFamily: font.mono,
+              fontSize: 8.5,
+              letterSpacing: 2,
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+            }}
+          >
+            Autoplay next night: {autoPlay ? 'on' : 'off'}
+          </button>
+        )}
         {isLast && next && (
           <button
             onClick={() => onOpenChapter(next.id)}
@@ -258,9 +356,9 @@ export function Player({
       </div>
 
       {/* ══ verse overlay ══ */}
-      {showVerse && scene?.verse && (
+      {openVerse && (
         <div
-          onClick={() => setVerse(null)}
+          onClick={() => setOpenVerse(null)}
           style={{
             position: 'absolute',
             inset: 0,
@@ -285,7 +383,7 @@ export function Player({
               direction: 'rtl',
             }}
           >
-            {scene.verse.arabic}
+            {openVerse.arabic}
           </div>
           <div style={{ width: 26, height: 1, background: `${t.ember}60`, margin: '28px 0' }} />
           <div
@@ -299,10 +397,12 @@ export function Player({
               maxWidth: 320,
             }}
           >
-            {scene.verse.english}
+            {scene?.verse && scene.verse.ref.replace('Qur’an ', '') === openVerse.loc
+              ? scene.verse.english
+              : 'Tap and hold the verse number to read it in full.'}
           </div>
           <div style={{ marginTop: 30, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
-            {scene.verse.ref}
+            Qur’an {openVerse.loc}
           </div>
         </div>
       )}
@@ -362,8 +462,48 @@ export function Player({
           </button>
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 14, fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.2, color: '#3F3D38', textTransform: 'uppercase' }}>
-          Scene {player.sceneIndex + 1} / {chapter.scenes.length}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginTop: 12,
+            paddingTop: 12,
+            borderTop: `1px solid ${t.smoke}`,
+          }}
+        >
+          <button
+            onClick={onClose}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 9,
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            <img
+              src={asset(scene?.image ?? 'stars.png')}
+              alt=""
+              style={{ width: 34, height: 34, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
+            />
+            <span
+              style={{
+                fontFamily: font.mono,
+                fontSize: 8.5,
+                letterSpacing: 1.8,
+                color: t.ash,
+                textTransform: 'uppercase',
+              }}
+            >
+              Back to season
+            </span>
+          </button>
+          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.2, color: '#3F3D38', textTransform: 'uppercase' }}>
+            Scene {player.sceneIndex + 1} / {chapter.scenes.length}
+          </div>
         </div>
       </div>
     </div>
