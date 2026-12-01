@@ -1,4 +1,5 @@
 import { Haptics, ImpactStyle } from '@capacitor/haptics'
+import { prefsStore } from './prefs'
 
 /**
  * Haptics, but never a hard dependency.
@@ -17,7 +18,13 @@ const safe = async (fn: () => Promise<void>) => {
 }
 
 /** Short, light tick. Used for scene changes. */
-export const tick = () => safe(() => Haptics.impact({ style: ImpactStyle.Light }))
+export const tick = () => {
+  if (!prefsStore.get().haptics) return
+  void safe(() => Haptics.impact({ style: ImpactStyle.Light }))
+}
 
 /** Slightly firmer. Used for meaningful moments like keeping a verse. */
-export const press = () => safe(() => Haptics.impact({ style: ImpactStyle.Medium }))
+export const press = () => {
+  if (!prefsStore.get().haptics) return
+  void safe(() => Haptics.impact({ style: ImpactStyle.Medium }))
+}

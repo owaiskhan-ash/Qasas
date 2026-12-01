@@ -3,10 +3,11 @@ import { chapterById, asset, type ChapterRef } from './data/stories'
 import { Home } from './screens/Home'
 import { Categories, StoryDetail } from './screens/Library'
 import { Search } from './screens/Search'
+import { Settings } from './screens/Settings'
 import { Player } from './components/Player'
 import { MiniPlayer } from './components/MiniPlayer'
 import { font, t } from './lib/theme'
-import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon } from './components/Icons'
+import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon, SettingsIcon, BackIcon } from './components/Icons'
 import { playback, usePlayback, loadProgress } from './lib/store'
 import { useLang } from './lib/lang'
 import { useKept } from './lib/kept'
@@ -15,7 +16,11 @@ import { verseText } from './data/verses'
 import { roman } from './data/stories'
 
 type Tab = 'home' | 'themes' | 'library' | 'search'
-type Route = { name: 'tabs'; tab: Tab } | { name: 'story'; id: string } | { name: 'player'; chapterId: string }
+type Route =
+  | { name: 'tabs'; tab: Tab }
+  | { name: 'story'; id: string }
+  | { name: 'player'; chapterId: string }
+  | { name: 'settings' }
 
 export default function App() {
   const [route, setRoute] = useState<Route>({ name: 'tabs', tab: 'home' })
@@ -101,36 +106,71 @@ export default function App() {
               zIndex: 5,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
-              <span
+            {route.name === 'settings' ? (
+              <button
+                onClick={back}
+                aria-label="Back"
                 style={{
-                  fontFamily: font.mono,
-                  fontSize: 10,
-                  letterSpacing: 4.5,
-                  color: t.bone,
-                  textTransform: 'uppercase',
+                  border: `1px solid ${t.smoke}`,
+                  background: 'transparent',
+                  borderRadius: 2,
+                  padding: '5px 9px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  cursor: 'pointer',
                 }}
               >
-                Qasas
-              </span>
-              <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.6, color: '#3F3D38' }}>قصص</span>
+                <BackIcon size={15} color={t.ash} />
+              </button>
+            ) : (
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
+                <span
+                  style={{
+                    fontFamily: font.mono,
+                    fontSize: 10,
+                    letterSpacing: 4.5,
+                    color: t.bone,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Qasas
+                </span>
+                <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.6, color: '#3F3D38' }}>قصص</span>
+              </div>
+            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <button
+                onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
+                aria-label="Switch narration language"
+                style={{
+                  border: `1px solid ${t.smoke}`,
+                  background: 'transparent',
+                  borderRadius: 2,
+                  padding: '4px 9px',
+                  fontFamily: lang === 'ur' ? font.urdu : font.mono,
+                  fontSize: lang === 'ur' ? 11 : 9,
+                  letterSpacing: lang === 'ur' ? 0 : 1.8,
+                  color: t.ash,
+                  cursor: 'pointer',
+                }}
+              >
+                {lang === 'ur' ? 'اردو' : 'EN'}
+              </button>
+              <button
+                onClick={() => push({ name: 'settings' })}
+                aria-label="Settings"
+                style={{
+                  border: 'none',
+                  background: 'none',
+                  padding: 2,
+                  display: 'flex',
+                  alignItems: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <SettingsIcon size={18} color={t.ash} />
+              </button>
             </div>
-            <button
-              onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
-              style={{
-                border: `1px solid ${t.smoke}`,
-                background: 'transparent',
-                borderRadius: 2,
-                padding: '4px 9px',
-                fontFamily: lang === 'ur' ? font.urdu : font.mono,
-                fontSize: lang === 'ur' ? 11 : 9,
-                letterSpacing: lang === 'ur' ? 0 : 1.8,
-                color: t.ash,
-                cursor: 'pointer',
-              }}
-            >
-              {lang === 'ur' ? 'اردو' : 'EN'}
-            </button>
           </div>
         )}
 
@@ -150,12 +190,14 @@ export default function App() {
               onOpenStory={(id) => push({ name: 'story', id })}
               onOpenChapter={openChapter}
               onOpenCategories={() => setRoute({ name: 'tabs', tab: 'themes' })}
+              currentId={chapterId}
             />
           )}
           {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push({ name: 'story', id })} />}
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
           {route.name === 'tabs' && route.tab === 'search' && <Search onOpenChapter={openChapter} />}
           {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
+          {route.name === 'settings' && <Settings onClose={back} />}
         </div>
 
         {/* ── mini player ── */}
