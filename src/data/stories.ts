@@ -673,6 +673,99 @@ const adam2: Chapter = {
 }
 
 
+const adam3: Chapter = {
+  id: 'adam-3',
+  title: 'The Names',
+  kicker: 'Night III',
+  tint: ['#08090B', '#191410'],
+  scenes: [
+    scene(
+      'adam-names',
+      'adam-names.png',
+      'Many small unlike objects scattered on dark earth in pale light, each separate from the others',
+      'He taught him the names',
+      'The argument was not settled by power. It was settled by a lesson. God taught the man the names of things, all of them, and then set the named things out in front of the angels and asked them to give what they were. If the angels had been right about the creature being a lesser thing, this would have been a small question. It was not a small question.',
+      "یہ بحث طاقت سے طے نہیں ہوئی، ایک سبق سے طے ہوئی۔ اللہ نے انسان کو چیزوں کے نام سکھائے، سب کے سب، پھر ان نام رکھی ہوئی چیزوں کو فرشتوں کے سامنے رکھا اور پوچھا کہ انہیں بتائیں کہ یہ کیا ہیں۔ اگر فرشتے اس مخلوق کے بارے میں سچے ہوتے تو یہ معمولی سوال ہوتا۔ یہ معمولی سوال نہ تھا۔",
+      [Q('2:31')],
+      {
+        ref: 'Qur’an 2:31',
+        arabic: 'وَعَلَّمَ ءَادَمَ ٱلۡأَسۡمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمۡ عَلَى ٱلۡمَلَٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِي بِأَسۡمَآءِ هَٰٓؤُلَآءِ إِن كُنتُمۡ صَٰدِقِينَ',
+        english: '“And He taught Adam the names, all of them, then set them before the angels and said: tell Me the names of these, if you are truthful.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A blade of amber light falling on one bare patch of dark earth',
+      'What the angels said',
+      'Their answer is the best answer available to anyone who has not been given the knowledge. They did not guess and they did not argue. They said: glory be to You, nothing is ours to know except what You taught us. Then they named two of His names, the All-Knowing and the All-Wise, which is to say: this is not a gap in us, it is a limit You set.',
+      "ان کا جواب وہ بہترین جواب ہے جو ہر اس شخص کو میسر ہو جسے یہ علم نہ دیا گیا ہو۔ انہوں نے اندازہ نہیں لگایا اور بحث نہیں کی۔ انہوں نے کہا: پاک ہے تو، ہمارے پاس کچھ علم نہیں سوائے اس کے جو تو نے سکھایا۔ پھر انہوں نے اس کے دو نام لیے، سب کچھ جاننے والا اور حکمت والا، یعنی یہ ہماری کمی نہیں، یہ تیری مقرر کی ہوئی حد ہے۔",
+      [Q('2:32')],
+      {
+        ref: 'Qur’an 2:32',
+        arabic: 'قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ',
+        english: '“They said: glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise.”',
+      },
+    ),
+    scene(
+      'adam-barren',
+      'adam-barren.png',
+      'Dark wet earth stretching to a low horizon, with one shallow hollow prepared in it',
+      'Say their names',
+      'Then the command turned. Not to the angels this time: to the man. Speak. And he spoke, and what he said was correct, and the question was closed in front of everyone who had asked it. But the verse does not end on the man. It ends on the two sentences God had been holding the whole time: I know what is hidden in the heavens and the earth, and I know what you make plain and what you conceal.',
+      "پھر حکم پلٹ گیا۔ اس بار فرشتوں سے نہیں: انسان سے۔ بول۔ اور اس نے کہا، اور اس نے جو کہا وہ درست تھا، اور سوال ہر اس کے سامنے بند ہو گیا جس نے اسے پوچھا تھا۔ لیکن آیت انسان پر ختم نہیں ہوتی۔ وہ ان دو جملوں پر ختم ہوتی ہے جو اللہ شروع سے تھامے ہوئے تھا: میں جانتا ہوں جو آسمانوں اور زمین میں چھپا ہے، اور میں جانتا ہوں جو تم ظاہر کرتے ہو اور جو تم چھپاتے ہو۔",
+      [Q('2:33')],
+      {
+        ref: 'Qur’an 2:33',
+        arabic: 'قَالَ يَٰٓـَٔادَمُ أَنبِئۡهُم بِأَسۡمَآئِهِمۡۖ ... قَالَ أَلَمۡ أَقُل لَّكُمۡ إِنِّيٓ أَعۡلَمُ غَيۡبَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَأَعۡلَمُ مَا تُبۡدُونَ وَمَا كُنتُمۡ تَكۡتُمُونَ',
+        english: '“O Adam, tell them their names. ... Did I not tell you: I know the unseen of the heavens and the earth, and I know what you disclose and what you concealed.”',
+      },
+    ),
+    scene(
+      'adam-refusal',
+      'adam-refusal.png',
+      'A level field of pale light, and one tall column of dark smoke standing upright at its edge',
+      'But one',
+      'Then the command that this whole night was arranged to reach. Bow to him. And they bowed, all of them together, everything created from light going low at once. Except one. Not because the command had been unclear, and not because he had a question, but because he had an answer: I am better than him. Of all the ground in the story, this is the first field that is claimed rather than given.',
+      "پھر وہ حکم جس تک پوری یہ رات پہنچنے کے لیے ترتیب دی گئی تھی۔ اس کے آگے جھکو۔ اور وہ جھک گئے، سب کے سب، نور سے بنی ہر چیز ایک ساتھ نیچے آئی۔ سوائے ایک کے۔ اس لیے نہیں کہ حکم واضح نہ تھا، اور اس لیے نہیں کہ اس کا کوئی سوال تھا، بلکہ اس لیے کہ اس کے پاس جواب تھا: میں اس سے بہتر ہوں۔ کہانی کی ساری زمینوں میں سے یہ پہلی زمین ہے جو عطا نہیں کی گئی، دعوی کی گئی ہے۔",
+      [Q('2:34'), Q('15:30'), Q('15:31'), Q('7:11')],
+    ),
+    scene(
+      'adam-ink',
+      'adam-ink.png',
+      'A wall of black cloud pressing down over a thin strip of lit horizon',
+      'Not one of them',
+      'The Qur’an makes one thing very clear about him, and it is easy to miss. He was not an angel who disobeyed. He was of the jinn, made of fire, standing in the ranks of angels when a command meant for the angels was given. Tirmidhī and Muslim record the difference the Prophet drew between the three: angels from light, jinn from smokeless fire, and man from what was described to you. The creature who refused was the one made of the other thing.',
+      "قرآن اس کے بارے میں ایک بات بالکل واضح کرتا ہے، اور اسے چھوڑ دینا آسان ہے۔ وہ کوئی نافرمان فرشتہ نہیں تھا۔ وہ جنوں میں سے تھا، آگ سے بنایا گیا، اور جب فرشتوں سے متعلق حکم آیا تو وہ فرشتوں کی صفوں میں کھڑا تھا۔ ترمذی اور مسلم اس فرق کو محفوظ رکھتے ہیں جو نبی کریم صلی اللہ علیہ وسلم نے تین چیزوں کے درمیان بتایا: فرشتے نور سے، جن بے دھوئیں آگ سے، اور انسان اسی چیز سے جس کا تمہیں بتایا گیا۔ جس نے انکار کیا وہ دوسری چیز سے بنایا گیا تھا۔",
+      [Q('18:50'), { work: 'Ṣaḥīḥ Muslim', loc: '2996', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: 'on the three creations', degree: 'hasan' }],
+      {
+        ref: 'Qur’an 18:50',
+        arabic: 'إِلَّآ إِبۡلِيسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦ',
+        english: '“Except Iblīs: he was of the jinn, and he broke away from the command of his Lord.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That Iblīs was an angel, or a fallen angel, or once the chief of the angels.',
+      reason: 'The Qur’an states in 18:50 that he was of the jinn. The reports calling him an angel are contradicted by the verse, and Ibn Kathīr resolves it the same way.',
+    },
+    {
+      claim: 'That Adam named every animal and bird in a garden, species by species, as a display.',
+      reason: 'The verses say "the names, all of them" and set them out, but they do not list what was named. Ibn Kathīr mentions the opinions of the early authorities and does not settle them. We narrate the fact and not the inventory.',
+    },
+    {
+      claim: 'That Iblīs was ordered to prostrate and refused, and was then questioned about his lineage or his origin in detail.',
+      reason: 'The dialogue about fire and clay is in 7:12 and 38:76, but the exchanges the storytellers add, about his name, his former rank, and his service among the angels, are not in the Qur’an or the Two Ṣaḥīḥs. He refuses in Night IV, where the questioning belongs.',
+    },
+    {
+      claim: 'What exactly was set before the angels, and whether it was every creature or a selection.',
+      reason: 'The text says the named things were set before them. It does not identify them, and no ṣaḥīḥ report does either.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -696,7 +789,7 @@ export const stories: Story[] = [
     cover: 'stars.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [adam1, adam2],
+    chapters: [adam1, adam2, adam3],
   },
   {
     id: 'nuh',
