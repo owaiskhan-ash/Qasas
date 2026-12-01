@@ -1,22 +1,24 @@
-// Design tokens — soft, cute, warm. Rounded everything.
+// Qasas — cinematic, heavy, restrained.
+// Five values. No bright fills. One light source: a low ember.
+
 export const t = {
-  cream: '#FFF7EC',
-  sand: '#F6E7D2',
-  sandDeep: '#EED9BE',
-  ink: '#2C2440',
-  inkSoft: '#6A6180',
-  plum: '#6C5CE7',
-  coral: '#F2795E',
-  teal: '#2A8C8C',
-  gold: '#F5B942',
+  ink: '#07080A', // the ground; nearly all of the surface
+  coal: '#0E1013', // raised panel
+  smoke: '#171A1E', // hairline / divider
+  ash: '#8C8A85', // secondary text
+  bone: '#E8E2D6', // primary text
+  ember: '#C9A227', // the single accent — light, never decoration
+  emberDim: '#8A6F1C',
+  blood: '#6B2A24', // reserved for the heaviest beats
   white: '#FFFFFF',
-  shadow: '0 10px 30px -12px rgba(44,36,64,0.28)',
-  shadowSoft: '0 6px 18px -10px rgba(44,36,64,0.22)',
-  radius: 26,
-  radiusSm: 18,
 } as const
 
 export const font = {
-  body: "'Nunito', system-ui, -apple-system, sans-serif",
-  arabic: "'Amiri', 'Nunito', serif",
+  display: "'Amiri', Georgia, serif",
+  body: "'Nunito Sans', system-ui, sans-serif",
+  mono: "'JetBrains Mono', ui-monospace, monospace",
+  arabic: "'Amiri Quran', 'Amiri', serif",
+  urdu: "'Noto Nastaliq Urdu', 'Amiri', serif",
 } as const
+
+export const space = (n: number) => n * 4

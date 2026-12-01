@@ -1,11 +1,13 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { audio } from './audioEngine'
+import { langStore, useLang } from './lang'
 import { saveProgress } from './store'
 import type { Chapter, ChapterRef } from '../data/stories'
 
 /** Binds a chapter to the single shared audio engine. */
 export function usePlayer(chapter: Chapter | ChapterRef | null) {
   const snap = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
+  const { lang } = useLang()
 
   useEffect(() => {
     if (!chapter) return
@@ -19,6 +21,12 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
       },
     )
   }, [chapter])
+
+  // Switching language re-points the same chapter at the other narration track.
+  useEffect(() => {
+    audio.reloadForLanguage()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang])
 
   // Persist the reader's place whenever the scene advances.
   useEffect(() => {

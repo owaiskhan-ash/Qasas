@@ -9,6 +9,7 @@ import { parseFile } from 'music-metadata'
  * read real durations from the files, so nothing can fall out of sync.
  */
 
+const LANGS = ['en', 'ur']
 const chapters = ['yusuf-1', 'yusuf-2', 'yusuf-3', 'yusuf-4', 'yusuf-5']
 const SCENE_COUNTS = { 'yusuf-1': 5, 'yusuf-2': 5, 'yusuf-3': 5, 'yusuf-4': 4, 'yusuf-5': 3 }
 
@@ -16,12 +17,13 @@ const manifest = {}
 let total = 0
 let seconds = 0
 
+for (const lang of LANGS) {
 for (const ch of chapters) {
   const count = SCENE_COUNTS[ch]
   const list = []
   for (let i = 0; i < count; i++) {
     const file = `${ch}-${i}.mp3`
-    const path = `public/audio/${file}`
+    const path = `public/audio/${lang}/${file}`
     try {
       const meta = await parseFile(path)
       const duration = meta.format.duration ?? 0
@@ -36,7 +38,8 @@ for (const ch of chapters) {
       console.warn(`silent  ${file.padEnd(16)} (no audio yet)`)
     }
   }
-  manifest[ch] = list
+  manifest[`${lang}/${ch}`] = list
+}
 }
 
 writeFileSync('public/audio/manifest.json', JSON.stringify(manifest, null, 2))

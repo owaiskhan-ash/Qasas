@@ -1,30 +1,30 @@
 import { useCallback, useEffect, useState } from 'react'
-import { chapterById, nextChapter, asset, asset as img, type ChapterRef } from './data/stories'
+import { chapterById, asset, type ChapterRef } from './data/stories'
 import { Home } from './screens/Home'
 import { Categories, StoryDetail } from './screens/Library'
 import { Player } from './components/Player'
 import { MiniPlayer } from './components/MiniPlayer'
 import { font, t } from './lib/theme'
-import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon, BackIcon } from './components/Icons'
+import { HomeIcon, GridIcon, BookmarkIcon } from './components/Icons'
 import { playback, usePlayback, loadProgress, saveProgress } from './lib/store'
+import { useLang } from './lib/lang'
 
-type Tab = 'home' | 'categories' | 'saved'
-
-type Route =
-  | { name: 'tabs'; tab: Tab }
-  | { name: 'story'; id: string }
-  | { name: 'search' }
-  | { name: 'player'; chapterId: string }
+type Tab = 'home' | 'themes' | 'library'
+type Route = { name: 'tabs'; tab: Tab } | { name: 'story'; id: string } | { name: 'player'; chapterId: string }
 
 export default function App() {
   const [route, setRoute] = useState<Route>({ name: 'tabs', tab: 'home' })
   const [history, setHistory] = useState<Route[]>([])
   const { chapterId } = usePlayback()
+  const { lang, setLang } = useLang()
 
-  const push = useCallback((r: Route) => {
-    setHistory((h) => [...h, route])
-    setRoute(r)
-  }, [route])
+  const push = useCallback(
+    (r: Route) => {
+      setHistory((h) => [...h, route])
+      setRoute(r)
+    },
+    [route],
+  )
 
   const back = useCallback(() => {
     setHistory((h) => {
@@ -46,10 +46,9 @@ export default function App() {
     [push],
   )
 
-  const activeChapter = chapterId ? chapterById(chapterId) : undefined
   const onPlayerScreen = route.name === 'player'
+  const activeChapter = chapterId ? chapterById(chapterId) : undefined
 
-  // Android hardware back button support.
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       e.preventDefault()
@@ -59,15 +58,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop)
   }, [back])
 
-  // Persist a "finished" marker once the last scene is reached.
-  useEffect(() => {
-    if (!activeChapter) return
-    const p = loadProgress()[activeChapter.id]
-    if (p?.scene >= activeChapter.scenes.length - 1) saveProgress(activeChapter.id, activeChapter.scenes.length - 1, true)
-  }, [activeChapter])
-
   return (
-    <div style={{ position: 'fixed', inset: 0, display: 'flex', justifyContent: 'center', background: '#EDE4D6' }}>
+    <div style={{ position: 'fixed', inset: 0, display: 'flex', justifyContent: 'center', background: '#000' }}>
       <GlobalStyle />
       <div
         style={{
@@ -75,14 +67,63 @@ export default function App() {
           width: '100%',
           maxWidth: 480,
           height: '100%',
-          background: t.cream,
+          background: t.ink,
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 0 60px rgba(44,36,64,0.16)',
         }}
       >
-        {/* ── scroll area ── */}
+        {/* ── masthead ── */}
+        {!onPlayerScreen && (
+          <div
+            style={{
+              flex: '0 0 auto',
+              paddingTop: 'max(env(safe-area-inset-top), 18px)',
+              paddingBottom: 12,
+              paddingLeft: 24,
+              paddingRight: 24,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              borderBottom: `1px solid ${t.smoke}`,
+              background: t.ink,
+              zIndex: 5,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
+              <span
+                style={{
+                  fontFamily: font.mono,
+                  fontSize: 10,
+                  letterSpacing: 4.5,
+                  color: t.bone,
+                  textTransform: 'uppercase',
+                }}
+              >
+                Qasas
+              </span>
+              <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.6, color: '#3F3D38' }}>قصص</span>
+            </div>
+            <button
+              onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
+              style={{
+                border: `1px solid ${t.smoke}`,
+                background: 'transparent',
+                borderRadius: 2,
+                padding: '4px 9px',
+                fontFamily: lang === 'ur' ? font.urdu : font.mono,
+                fontSize: lang === 'ur' ? 11 : 9,
+                letterSpacing: lang === 'ur' ? 0 : 1.8,
+                color: t.ash,
+                cursor: 'pointer',
+              }}
+            >
+              {lang === 'ur' ? 'اردو' : 'EN'}
+            </button>
+          </div>
+        )}
+
+        {/* ── content ── */}
         <div
           style={{
             flex: 1,
@@ -90,31 +131,19 @@ export default function App() {
             scrollbarWidth: 'none',
             opacity: onPlayerScreen ? 0 : 1,
             pointerEvents: onPlayerScreen ? 'none' : 'auto',
-            transition: 'opacity 220ms ease',
+            paddingTop: onPlayerScreen ? 0 : 0,
           }}
         >
-          <div style={{ paddingTop: 'max(env(safe-area-inset-top), 30px)' }} />
-
           {route.name === 'tabs' && route.tab === 'home' && (
             <Home
               onOpenStory={(id) => push({ name: 'story', id })}
               onOpenChapter={openChapter}
-              onOpenCategories={() => setRoute({ name: 'tabs', tab: 'categories' })}
-              onSearch={() => push({ name: 'search' })}
+              onOpenCategories={() => setRoute({ name: 'tabs', tab: 'themes' })}
             />
           )}
-
-          {route.name === 'tabs' && route.tab === 'categories' && (
-            <Categories onOpenStory={(id) => push({ name: 'story', id })} />
-          )}
-
-          {route.name === 'tabs' && route.tab === 'saved' && <Saved onOpen={openChapter} onOpenChapter={openChapter} />}
-
-          {route.name === 'story' && (
-            <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />
-          )}
-
-          {route.name === 'search' && <Search onBack={back} onOpenChapter={openChapter} />}
+          {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push({ name: 'story', id })} />}
+          {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
+          {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
         </div>
 
         {/* ── mini player ── */}
@@ -130,15 +159,14 @@ export default function App() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-around',
-              padding: '10px 14px calc(14px + env(safe-area-inset-bottom))',
-              background: 'rgba(255,247,236,0.94)',
-              backdropFilter: 'blur(14px)',
-              borderTop: `1px solid ${t.sandDeep}80`,
+              padding: '12px 14px calc(14px + env(safe-area-inset-bottom))',
+              background: t.ink,
+              borderTop: `1px solid ${t.smoke}`,
             }}
           >
-            <TabBtn icon={<HomeIcon size={22} />} label="Home" active={route.tab === 'home'} onClick={() => setRoute({ name: 'tabs', tab: 'home' })} />
-            <TabBtn icon={<GridIcon size={22} />} label="Categories" active={route.tab === 'categories'} onClick={() => setRoute({ name: 'tabs', tab: 'categories' })} />
-            <TabBtn icon={<BookmarkIcon size={22} />} label="Saved" active={route.tab === 'saved'} onClick={() => setRoute({ name: 'tabs', tab: 'saved' })} />
+            <TabBtn icon={<HomeIcon size={19} />} label="Season" active={route.tab === 'home'} onClick={() => setRoute({ name: 'tabs', tab: 'home' })} />
+            <TabBtn icon={<GridIcon size={19} />} label="Themes" active={route.tab === 'themes'} onClick={() => setRoute({ name: 'tabs', tab: 'themes' })} />
+            <TabBtn icon={<BookmarkIcon size={19} />} label="Kept" active={route.tab === 'library'} onClick={() => setRoute({ name: 'tabs', tab: 'library' })} />
           </div>
         )}
 
@@ -162,17 +190,7 @@ export default function App() {
   )
 }
 
-function TabBtn({
-  icon,
-  label,
-  active,
-  onClick,
-}: {
-  icon: React.ReactNode
-  label: string
-  active: boolean
-  onClick: () => void
-}) {
+function TabBtn({ icon, label, active, onClick }: { icon: React.ReactNode; label: string; active: boolean; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
@@ -182,22 +200,21 @@ function TabBtn({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 4,
+        gap: 6,
         cursor: 'pointer',
-        padding: '4px 18px',
-        color: active ? t.coral : '#B4ABC2',
-        transition: 'color 200ms ease',
+        padding: '2px 22px',
+        color: active ? t.ember : '#3F3D38',
       }}
     >
-      <div style={{ color: 'currentColor', display: 'flex' }}>{icon}</div>
-      <span style={{ fontSize: 10.5, fontWeight: 800, fontFamily: font.body, letterSpacing: 0.1 }}>{label}</span>
+      <div style={{ display: 'flex', color: 'currentColor' }}>{icon}</div>
+      <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 2, textTransform: 'uppercase' }}>{label}</span>
     </button>
   )
 }
 
-/* ───────────────────────────── saved ───────────────────────────── */
+/* ─────────────── Kept (progress) ─────────────── */
 
-function Saved({ onOpen, onOpenChapter }: { onOpen: (c: ChapterRef) => void; onOpenChapter: (c: ChapterRef) => void }) {
+function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
   const progress = loadProgress()
   const entries = Object.entries(progress)
     .map(([id, v]) => ({ chapter: chapterById(id), v }))
@@ -205,177 +222,48 @@ function Saved({ onOpen, onOpenChapter }: { onOpen: (c: ChapterRef) => void; onO
     .sort((a, b) => b.v.at - a.v.at)
 
   return (
-    <div style={{ padding: '0 20px 140px' }}>
-      <div style={{ padding: '8px 0 20px' }}>
-        <div style={{ fontFamily: font.body, fontSize: 26, fontWeight: 900, color: t.ink, letterSpacing: -0.5 }}>Saved</div>
-        <div style={{ fontSize: 13.5, fontWeight: 700, color: t.inkSoft, marginTop: 3 }}>Pick up where you left off</div>
+    <div style={{ padding: '4px 24px 150px' }}>
+      <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: '0 0 6px', letterSpacing: -0.8 }}>Kept</h1>
+      <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, fontWeight: 300, marginBottom: 26 }}>
+        Nights you have opened, and where you stopped.
       </div>
 
       {entries.length === 0 && (
-        <div
-          style={{
-            background: '#fff',
-            borderRadius: t.radius,
-            padding: '40px 24px',
-            textAlign: 'center',
-            boxShadow: t.shadowSoft,
-          }}
-        >
-          <img src={img('home-dawn.png')} alt="" style={{ width: 120, height: 90, objectFit: 'cover', borderRadius: 18, marginBottom: 16 }} />
-          <div style={{ fontFamily: font.body, fontSize: 15.5, fontWeight: 800, color: t.ink }}>Nothing yet</div>
-          <div style={{ fontSize: 13, fontWeight: 600, color: t.inkSoft, marginTop: 4, lineHeight: 1.5 }}>
-            The thread is still being spun. Start with Night 1.
-          </div>
+        <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 40, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+          Nothing yet.
+          <br />
+          <span style={{ color: t.ash }}>The thread is still being spun.</span>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         {entries.map(({ chapter, v }) => (
           <button
             key={chapter!.id}
             onClick={() => onOpen(chapter!)}
             style={{
-              border: 'none',
-              textAlign: 'left',
-              background: '#fff',
-              borderRadius: 22,
-              padding: 12,
               display: 'flex',
-              gap: 13,
+              gap: 15,
               alignItems: 'center',
-              cursor: 'pointer',
-              boxShadow: t.shadowSoft,
-            }}
-          >
-            <img src={asset(chapter!.scenes[0].image)} alt="" style={{ width: 62, height: 62, borderRadius: 18, objectFit: 'cover' }} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 10, fontWeight: 900, letterSpacing: 0.9, color: t.coral, textTransform: 'uppercase' }}>
-                {chapter!.kicker}
-              </div>
-              <div style={{ fontFamily: font.body, fontSize: 15.5, fontWeight: 800, color: t.ink }}>{chapter!.title}</div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: t.inkSoft, marginTop: 2 }}>
-                {v.done ? 'Finished' : `Scene ${v.scene + 1} of ${chapter!.scenes.length}`}
-              </div>
-            </div>
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ───────────────────────────── search ───────────────────────────── */
-
-function Search({ onBack, onOpenChapter }: { onBack: () => void; onOpenChapter: (c: ChapterRef) => void }) {
-  const [q, setQ] = useState('')
-  const all = ['yusuf']
-  const results = q.trim()
-    ? all
-        .map((id) => chapterById(id))
-        .filter(Boolean)
-        .filter((c) => !!c)
-    : []
-
-  const found = q.trim()
-    ? ['yusuf-1', 'yusuf-2', 'yusuf-3']
-        .map(chapterById)
-        .filter((c): c is ChapterRef => !!c)
-        .filter(
-          (c) =>
-            c.title.toLowerCase().includes(q.toLowerCase()) ||
-            c.scenes.some((s) => s.text.toLowerCase().includes(q.toLowerCase())),
-        )
-    : []
-
-  return (
-    <div style={{ padding: '0 20px 40px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0 18px' }}>
-        <button
-          onClick={onBack}
-          style={{
-            border: 'none',
-            background: t.sand,
-            width: 38,
-            height: 38,
-            borderRadius: 14,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-          }}
-        >
-          <BackIcon size={18} color={t.ink} />
-        </button>
-        <div
-          style={{
-            flex: 1,
-            background: '#fff',
-            borderRadius: 16,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '11px 14px',
-            boxShadow: t.shadowSoft,
-          }}
-        >
-          <SearchIcon size={17} color={t.inkSoft} />
-          <input
-            autoFocus
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search a night…"
-            style={{
-              border: 'none',
-              outline: 'none',
+              textAlign: 'left',
               background: 'none',
-              fontFamily: font.body,
-              fontSize: 14.5,
-              fontWeight: 700,
-              color: t.ink,
-              width: '100%',
-            }}
-          />
-        </div>
-      </div>
-
-      {!q.trim() && (
-        <div style={{ fontSize: 13, fontWeight: 700, color: t.inkSoft, textAlign: 'center', paddingTop: 40 }}>
-          Try “well”, “dream”, or “patience”.
-        </div>
-      )}
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {found.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => onOpenChapter(c)}
-            style={{
               border: 'none',
-              textAlign: 'left',
-              background: '#fff',
-              borderRadius: 20,
-              padding: 10,
-              display: 'flex',
-              gap: 12,
-              alignItems: 'center',
+              borderTop: `1px solid ${t.smoke}`,
+              padding: '18px 0',
               cursor: 'pointer',
-              boxShadow: t.shadowSoft,
             }}
           >
-            <img src={asset(c.scenes[0].image)} alt="" style={{ width: 52, height: 52, borderRadius: 15, objectFit: 'cover' }} />
-            <div>
-              <div style={{ fontFamily: font.body, fontSize: 15, fontWeight: 800, color: t.ink }}>{c.title}</div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: t.inkSoft }}>
-                {c.kicker} · {c.storyTitle}
+            <img src={asset(chapter!.scenes[0].image)} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.85)' }} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>{chapter!.kicker}</div>
+              <div style={{ fontFamily: font.display, fontSize: 19, color: t.bone, marginTop: 2 }}>{chapter!.title}</div>
+              <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+                {v.done ? 'Finished' : `Stopped at scene ${v.scene + 1} of ${chapter!.scenes.length}`}
               </div>
             </div>
           </button>
         ))}
-        {q.trim() && !found.length && (
-          <div style={{ fontSize: 13, fontWeight: 700, color: t.inkSoft, textAlign: 'center', paddingTop: 30 }}>
-            Nothing found. Try another word.
-          </div>
-        )}
+        {entries.length > 0 && <div style={{ borderTop: `1px solid ${t.smoke}` }} />}
       </div>
     </div>
   )
@@ -384,11 +272,12 @@ function Search({ onBack, onOpenChapter }: { onBack: () => void; onOpenChapter: 
 function GlobalStyle() {
   return (
     <style>{`
-      @keyframes fadeUp { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+      @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
       * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-      body { margin: 0; overscroll-behavior: none; }
+      body { margin: 0; overscroll-behavior: none; background: #000; }
       ::-webkit-scrollbar { display: none; }
-      button:active { transform: scale(0.975); }
+      button:active { opacity: 0.72; }
     `}</style>
   )
 }

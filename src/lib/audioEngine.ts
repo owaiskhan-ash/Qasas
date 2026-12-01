@@ -8,6 +8,7 @@
  */
 
 import { attachMediaSession, detachMediaSession, setPlaying } from './mediaSession'
+import { langStore } from './lang'
 
 export type Clip = { file: string; scene: string | number; duration: number }
 export type Snapshot = {
@@ -39,6 +40,8 @@ class AudioEngine {
   private clipsByChapter: Record<string, Clip[]> = {}
   private manifestLoaded: Promise<void> | null = null
   private chapterMeta: { id: string; title: string; album: string } | null = null
+  private loadedLang: 'en' | 'ur' = 'en'
+  private scenesCache: { id: string; text: string; image?: string }[] = []
   private sessionBound = false
   private gapTimer: number | null = null
   private snap: Snapshot = initial
@@ -112,14 +115,19 @@ class AudioEngine {
     scenes: { id: string; text: string; image?: string }[],
     meta?: { title: string; album: string; cover?: string },
   ) {
-    if (this.snap.chapterId === chapterId && this.snap.ready) return
+    const lang = langStore.get()
+    if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
     this.ensureElement()
     this.set({ chapterId, ready: false, playing: false, sceneIndex: 0, elapsed: 0, duration: 0 })
 
     await this.ensureManifest()
 
-    const found = this.clipsByChapter[chapterId] ?? []
+    this.scenesCache = scenes
+    this.loadedLang = langStore.get()
+    const found = (this.clipsByChapter[`${this.loadedLang}/${chapterId}`] ??
+      this.clipsByChapter[chapterId] ??
+      []) as Clip[]
     // Index by the manifest's own scene number, not array position, so a
     // missing clip can never make a picture play against the wrong narration.
     const byScene = new Map<number, Clip>(found.map((c) => [Number(c.scene), c]))
@@ -164,8 +172,8 @@ class AudioEngine {
     if (!el.src || el.paused) {
       const clip = this.clips[this.snap.sceneIndex]
       if (clip?.file) {
-        if (!el.src.endsWith(clip.file)) {
-          el.src = `audio/${clip.file}`
+        if (!el.src.endsWith(this.fileFor(clip))) {
+          el.src = this.fileFor(clip)
           el.currentTime = 0
         }
         try {
@@ -211,7 +219,7 @@ class AudioEngine {
     const el = this.ensureElement()
     const clip = this.clips[i]
     if (clip?.file) {
-      el.src = `audio/${clip.file}`
+      el.src = this.fileFor(clip)
       el.currentTime = Math.max(0, target - this.offsets[i])
       if (wasPlaying) void el.play().catch(() => {})
     } else if (wasPlaying) {
@@ -244,6 +252,23 @@ class AudioEngine {
     )
   }
 
+  private fileFor(clip: Clip) {
+    return `audio/${this.loadedLang}/${clip.file}`
+  }
+
+  /** Re-load the current chapter in a new narration language. */
+  reloadForLanguage() {
+    if (!this.snap.chapterId || !this.scenesCache.length) return
+    const wasPlaying = this.snap.playing
+    const at = this.snap.elapsed
+    void this.load(this.snap.chapterId, this.scenesCache, this.chapterMeta ?? undefined).then(() => {
+      if (wasPlaying) {
+        this.seek(this.snap.duration ? at / this.snap.duration : 0)
+        void this.play()
+      }
+    })
+  }
+
   /* ── internals ── */
 
   private advance() {
@@ -254,7 +279,7 @@ class AudioEngine {
         const clip = this.clips[next]
         const el = this.ensureElement()
         if (clip?.file) {
-          el.src = `audio/${clip.file}`
+          el.src = this.fileFor(clip)
           el.currentTime = 0
           void el.play().catch(() => this.set({ playing: false }))
         } else {
@@ -276,7 +301,7 @@ class AudioEngine {
         const clip = this.clips[next]
         if (clip?.file) {
           const el = this.ensureElement()
-          el.src = `audio/${clip.file}`
+          el.src = this.fileFor(clip)
           el.currentTime = 0
           void el.play().catch(() => this.set({ playing: false }))
         } else {

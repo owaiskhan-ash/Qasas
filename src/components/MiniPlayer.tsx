@@ -4,45 +4,48 @@ import { font, t } from '../lib/theme'
 import { PauseIcon, PlayIcon, ChevronRight } from './Icons'
 import { usePlayer } from '../lib/usePlayer'
 
-/** Persistent mini-player. Drives the same shared engine as the full player. */
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+
 export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: () => void }) {
   const player = usePlayer(chapter)
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
 
   return (
-    <div style={{ position: 'absolute', left: 12, right: 12, bottom: 84, zIndex: 30 }}>
+    <div style={{ position: 'absolute', left: 10, right: 10, bottom: 82, zIndex: 30 }}>
       <div
         style={{
-          background: '#fff',
-          borderRadius: 22,
-          boxShadow: '0 14px 34px -14px rgba(44,36,64,0.45)',
+          background: 'rgba(14,16,19,0.97)',
+          border: `1px solid ${t.smoke}`,
+          borderRadius: 3,
           overflow: 'hidden',
-          animation: 'fadeUp 320ms ease both',
+          backdropFilter: 'blur(14px)',
+          boxShadow: '0 18px 40px -18px rgba(0,0,0,0.9)',
+          animation: 'fadeIn 400ms ease both',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '9px 10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px' }}>
           <img
             src={asset(scene.image)}
             alt=""
             onClick={onOpen}
-            style={{ width: 44, height: 44, borderRadius: 14, objectFit: 'cover', cursor: 'pointer', flex: '0 0 auto' }}
+            style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 2, cursor: 'pointer', filter: 'saturate(0.8)', flex: '0 0 auto' }}
           />
           <div onClick={onOpen} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}>
+            <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>
+              Night {roman[chapter.index]} \
+            </div>
             <div
               style={{
-                fontFamily: font.body,
-                fontSize: 13.5,
-                fontWeight: 900,
-                color: t.ink,
+                fontFamily: font.display,
+                fontSize: 17,
+                color: t.bone,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
+                marginTop: 1,
               }}
             >
               {chapter.title}
-            </div>
-            <div style={{ fontSize: 11, fontWeight: 700, color: t.inkSoft }}>
-              {chapter.kicker} · {scene?.caption}
             </div>
           </div>
           <button
@@ -52,8 +55,8 @@ export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: (
               width: 38,
               height: 38,
               borderRadius: '50%',
-              border: 'none',
-              background: t.coral,
+              border: `1px solid ${t.ember}70`,
+              background: 'transparent',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -61,23 +64,19 @@ export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: (
               flex: '0 0 auto',
             }}
           >
-            {player.playing ? <PauseIcon size={16} color="#fff" /> : <PlayIcon size={16} color="#fff" />}
+            {player.playing ? <PauseIcon size={15} color={t.ember} /> : <PlayIcon size={15} color={t.ember} />}
           </button>
-          <button
-            onClick={onOpen}
-            aria-label="Open player"
-            style={{ border: 'none', background: 'none', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: '0 2px 0 0' }}
-          >
-            <ChevronRight size={17} color="#C9C2D6" />
+          <button onClick={onOpen} aria-label="Open" style={{ border: 'none', background: 'none', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: 0 }}>
+            <ChevronRight size={15} color="#3F3D38" />
           </button>
         </div>
-        <div style={{ height: 3, background: t.sandDeep }}>
+        <div style={{ height: 1, background: '#211F1B' }}>
           <div
             style={{
               height: '100%',
               width: `${player.progress * 100}%`,
-              background: `linear-gradient(90deg, ${t.gold}, ${t.coral})`,
-              transition: 'width 240ms linear',
+              background: t.ember,
+              transition: 'width 300ms linear',
             }}
           />
         </div>

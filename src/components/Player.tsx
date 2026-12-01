@@ -2,14 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef } from '../data/stories'
 import { asset, nextChapter } from '../data/stories'
 import { usePlayer } from '../lib/usePlayer'
+import { useLang } from '../lib/lang'
 import { font, t } from '../lib/theme'
-import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, BookIcon, ClockIcon } from './Icons'
+import { RefRow } from './RefTag'
+import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ChevronRight } from './Icons'
 
-const pad = (s: number) => {
-  const m = Math.floor(s / 60)
-  const r = Math.floor(s % 60)
-  return `${m}:${r.toString().padStart(2, '0')}`
-}
+const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
 
 export function Player({
   chapter,
@@ -21,386 +20,370 @@ export function Player({
   onOpenChapter: (id: string) => void
 }) {
   const player = usePlayer(chapter)
-  const playing = player.playing
-  const [showVerse, setShowVerse] = useState(false)
-  const [seen, setSeen] = useState<number[]>([])
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const textRef = useRef<HTMLDivElement>(null)
+  const { lang, setLang } = useLang()
+  const [cast, setCast] = useState(false)
+  const [verse, setVerse] = useState<number | null>(null)
   const lastScene = useRef(-1)
+  const textRef = useRef<HTMLDivElement>(null)
 
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
 
-  // Keep the current scene's paragraph in view.
   useEffect(() => {
     if (lastScene.current === player.sceneIndex) return
     lastScene.current = player.sceneIndex
     textRef.current
-      ?.querySelector<HTMLElement>(`[data-scene="${player.sceneIndex}"]`)
+      ?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"]`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }, [player.sceneIndex])
 
-  // A verse fades in once per scene that has one.
-  useEffect(() => {
-    const s = chapter.scenes[player.sceneIndex]
-    if (!s?.verse) return
-    if (seen.includes(player.sceneIndex)) return
-    setSeen((v) => [...v, player.sceneIndex])
-    setShowVerse(true)
-  }, [player.sceneIndex, chapter.scenes, seen])
-
   const isLast = player.sceneIndex === chapter.scenes.length - 1
+  const showVerse = verse === player.sceneIndex && !!scene?.verse
 
   return (
-    <div style={{ position: 'absolute', inset: 0, background: t.cream, display: 'flex', flexDirection: 'column', zIndex: 40 }}>
-      {/* ── hero scene ── */}
-      <div style={{ position: 'relative', flex: '0 0 auto' }}>
+    <div style={{ position: 'absolute', inset: 0, background: t.ink, display: 'flex', flexDirection: 'column', zIndex: 40 }}>
+      {/* ══ the frame ══ */}
+      <div style={{ position: 'relative', flex: '0 0 auto', height: '48vh', background: '#000' }}>
+        {chapter.scenes.map((s, i) => (
+          <img
+            key={i}
+            src={asset(s.image)}
+            alt={s.alt}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              opacity: i === player.sceneIndex ? 1 : 0,
+              transform: i === player.sceneIndex ? 'scale(1.06)' : 'scale(1.12)',
+              transition: 'opacity 1400ms cubic-bezier(.4,0,.1,1), transform 16000ms linear',
+              filter: 'saturate(0.9) contrast(1.06)',
+            }}
+          />
+        ))}
+
+        {/* heavy cinematic grading */}
         <div
           style={{
-            position: 'relative',
-            height: 356,
-            margin: '0 12px',
-            borderRadius: 30,
-            overflow: 'hidden',
-            boxShadow: t.shadow,
-            background: '#000',
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(to top, #07080A 1%, rgba(7,8,10,0.72) 26%, rgba(7,8,10,0.05) 62%, rgba(7,8,10,0.7) 100%)',
+            pointerEvents: 'none',
           }}
-        >
-          {chapter.scenes.map((s, i) => (
-            <img
-              key={i}
-              src={asset(s.image)}
-              alt={s.alt}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                opacity: i === player.sceneIndex ? 1 : 0,
-                transform: i === player.sceneIndex ? 'scale(1.02)' : 'scale(1.08)',
-                transition: 'opacity 900ms ease, transform 9000ms linear',
-              }}
-            />
-          ))}
+        />
+        {/* vignette */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            boxShadow: 'inset 0 0 120px 40px rgba(0,0,0,0.85)',
+            pointerEvents: 'none',
+          }}
+        />
 
-          {/* top controls over the image */}
-          <button
-            onClick={onClose}
-            aria-label="Back"
-            style={roundBtn}
-          >
-            <BackIcon size={20} color={t.ink} />
+        {/* top bar */}
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <button onClick={onClose} aria-label="Back" style={iconBtn}>
+            <BackIcon size={18} color={t.bone} />
           </button>
-
-          <div style={{ position: 'absolute', left: 20, bottom: 18, right: 20 }}>
-            <div
-              style={{
-                display: 'inline-block',
-                background: 'rgba(255,247,236,0.94)',
-                padding: '6px 13px',
-                borderRadius: 999,
-                fontSize: 11,
-                fontWeight: 800,
-                letterSpacing: 0.6,
-                color: t.inkSoft,
-                textTransform: 'uppercase',
-                fontFamily: font.body,
-              }}
-            >
-              {chapter.kicker} · {scene?.caption}
-            </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button onClick={() => setCast((v) => !v)} style={{ ...iconBtn, width: 'auto', padding: '0 12px' }}>
+              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.8, textTransform: 'uppercase', color: cast ? t.ember : t.ash }}>
+                Cast
+              </span>
+            </button>
+            <button onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')} style={{ ...iconBtn, width: 'auto', padding: '0 12px' }}>
+              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.8, textTransform: 'uppercase', color: t.ember }}>
+                {lang === 'ur' ? 'اردو' : 'EN'}
+              </span>
+            </button>
           </div>
+        </div>
+
+        {/* bottom meta */}
+        <div style={{ position: 'absolute', left: 22, right: 22, bottom: 18 }}>
+          <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 10 }}>
+            Night {roman[chapter.index]} · {scene?.caption}
+          </div>
+          <h1 style={{ fontFamily: font.display, fontSize: 40, lineHeight: 1, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
+            {chapter.title}
+          </h1>
         </div>
       </div>
 
-      {/* ── transcript ── */}
-      <div
-        ref={scrollRef}
-        style={{ flex: 1, overflowY: 'auto', padding: '22px 26px 8px', scrollbarWidth: 'none' }}
-      >
-        <h1
-          style={{
-            fontFamily: font.body,
-            fontSize: 27,
-            fontWeight: 900,
-            color: t.ink,
-            margin: '0 0 2px',
-            letterSpacing: -0.4,
-          }}
-        >
-          {chapter.title}
-        </h1>
-        <div style={{ fontSize: 13.5, color: t.inkSoft, fontWeight: 700, marginBottom: 18 }}>
-          {chapter.storyTitle} · {chapter.scenes.length} scenes
-        </div>
+      {/* ══ the script ══ */}
+      <div ref={textRef} style={{ flex: 1, overflowY: 'auto', padding: '26px 24px 10px', scrollbarWidth: 'none' }}>
+        {cast && (
+          <div
+            style={{
+              border: `1px solid ${t.smoke}`,
+              background: t.coal,
+              borderRadius: 2,
+              padding: '14px 16px',
+              marginBottom: 24,
+              fontFamily: font.mono,
+              fontSize: 10,
+              lineHeight: 2.1,
+              letterSpacing: 1.1,
+              color: t.ash,
+            }}
+          >
+            <div style={{ color: t.bone, letterSpacing: 2.4, marginBottom: 8, textTransform: 'uppercase' }}>Season Cast</div>
+            Narrator · <span style={{ color: t.bone }}>Qasas</span>
+            <br />
+            {chapter.storyTitle} · <span style={{ color: t.bone }}>{chapter.kicker}</span>
+            <br />
+            Recitation · <span style={{ color: t.ember }}>human reciter</span>
+            <br />
+            Language · <span style={{ color: t.bone }}>{lang === 'ur' ? 'Urdu' : 'English'}</span>
+          </div>
+        )}
 
-        <div ref={textRef}>
-          {chapter.scenes.map((s, i) => {
-            const isCurrent = i === player.sceneIndex
-            const isPast = i < player.sceneIndex
-            return (
+        {chapter.scenes.map((s, i) => {
+          const active = i === player.sceneIndex
+          const past = i < player.sceneIndex
+          return (
+            <div
+              key={i}
+              data-s={i}
+              onClick={() => player.jumpToScene(i)}
+              style={{
+                marginBottom: active ? 30 : 22,
+                paddingLeft: 14,
+                borderLeft: `1px solid ${active ? t.ember : past ? '#211F1B' : '#181613'}`,
+                transition: 'border-color 700ms ease',
+                cursor: 'pointer',
+                scrollMarginTop: 120,
+              }}
+            >
               <p
-                key={i}
-                data-scene={i}
-                onClick={() => player.jumpToScene(i)}
                 style={{
                   fontFamily: font.body,
-                  fontSize: isCurrent ? 19 : 17,
-                  lineHeight: 1.62,
-                  fontWeight: isCurrent ? 700 : 500,
-                  color: isCurrent ? t.ink : isPast ? '#A9A2B8' : '#BEB7CA',
-                  margin: '0 0 16px',
-                  transition: 'color 500ms ease, font-size 400ms ease',
-                  cursor: 'pointer',
-                  scrollMarginTop: 100,
+                  fontSize: active ? 16.5 : 15,
+                  lineHeight: 1.92,
+                  fontWeight: active ? 400 : 300,
+                  color: active ? t.bone : past ? '#4A4844' : '#332F2A',
+                  margin: 0,
+                  transition: 'color 700ms ease',
                 }}
               >
                 {s.text}
               </p>
-            )
-          })}
-
-          {chapter.leftOut && (
-            <div
-              style={{
-                marginTop: 8,
-                marginBottom: 26,
-                background: t.sand,
-                borderRadius: 22,
-                padding: '18px 18px 16px',
-                border: `1.5px dashed ${t.sandDeep}`,
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 7,
-                  fontSize: 11,
-                  fontWeight: 900,
-                  letterSpacing: 0.8,
-                  color: t.coral,
-                  textTransform: 'uppercase',
-                  marginBottom: 10,
-                }}
-              >
-                <BookIcon size={15} color={t.coral} /> What we left out
-              </div>
-              {chapter.leftOut.map((l, i) => (
-                <div key={i} style={{ marginBottom: i === chapter.leftOut!.length - 1 ? 0 : 12 }}>
-                  <div style={{ fontSize: 14.5, fontWeight: 800, color: t.ink, lineHeight: 1.45 }}>{l.claim}</div>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: t.inkSoft, lineHeight: 1.5, marginTop: 2 }}>
-                    {l.reason}
-                  </div>
-                </div>
-              ))}
+              {active && s.refs.length > 0 && <RefRow refs={s.refs} />}
+              {active && s.verse && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setVerse(i)
+                  }}
+                  style={{
+                    marginTop: 14,
+                    border: `1px solid ${t.ember}40`,
+                    background: 'transparent',
+                    borderRadius: 2,
+                    padding: '10px 14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    cursor: 'pointer',
+                    width: '100%',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.8, color: t.ember, textTransform: 'uppercase' }}>
+                    Reveal the verse · {s.verse.ref.replace('Qur’an ', '')}
+                  </span>
+                  <ChevronRight size={13} color={t.ember} />
+                </button>
+              )}
             </div>
-          )}
+          )
+        })}
 
-          {isLast && next && (
-            <button
-              onClick={() => onOpenChapter(next.id)}
-              style={{
-                width: '100%',
-                border: 'none',
-                background: t.plum,
-                color: '#fff',
-                borderRadius: 20,
-                padding: '16px 18px',
-                fontFamily: font.body,
-                fontSize: 15,
-                fontWeight: 800,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
-                marginBottom: 22,
-                boxShadow: '0 10px 24px -14px rgba(108,92,231,0.9)',
-              }}
-            >
-              <span>Continue the thread · {next.kicker}</span>
-              <NextIcon size={18} color="#fff" />
-            </button>
-          )}
-        </div>
+        {chapter.leftOut && (
+          <div
+            style={{
+              marginTop: 34,
+              borderTop: `1px solid ${t.smoke}`,
+              paddingTop: 20,
+              paddingBottom: 26,
+            }}
+          >
+            <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 14 }}>
+              What we left out
+            </div>
+            {chapter.leftOut.map((l, i) => (
+              <div key={i} style={{ marginBottom: 16 }}>
+                <div style={{ fontFamily: font.body, fontSize: 13.5, color: t.bone, lineHeight: 1.6, fontWeight: 400 }}>
+                  {l.claim}
+                </div>
+                <div style={{ fontFamily: font.body, fontSize: 12.5, color: '#5C5A56', lineHeight: 1.65, marginTop: 3, fontWeight: 300 }}>
+                  {l.reason}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {isLast && next && (
+          <button
+            onClick={() => onOpenChapter(next.id)}
+            style={{
+              width: '100%',
+              border: `1px solid ${t.ember}55`,
+              background: 'transparent',
+              color: t.ember,
+              padding: '15px 18px',
+              borderRadius: 2,
+              fontFamily: font.mono,
+              fontSize: 10,
+              letterSpacing: 2.2,
+              textTransform: 'uppercase',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              cursor: 'pointer',
+              marginBottom: 26,
+            }}
+          >
+            <span>Night {roman[next.index]} — {next.title}</span>
+            <NextIcon size={13} color={t.ember} />
+          </button>
+        )}
       </div>
 
-      {/* ── verse overlay ── */}
+      {/* ══ verse overlay ══ */}
       {showVerse && scene?.verse && (
         <div
-          onClick={() => setShowVerse(false)}
+          onClick={() => setVerse(null)}
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'rgba(18,14,32,0.965)',
+            background: 'rgba(4,4,5,0.985)',
             zIndex: 60,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '0 30px',
+            padding: '0 28px',
             cursor: 'pointer',
-            animation: 'fadeUp 700ms ease both',
+            animation: 'fadeIn 1200ms ease both',
           }}
         >
-          <div style={{ fontFamily: font.arabic, fontSize: 34, lineHeight: 1.9, color: '#F6E7C9', textAlign: 'center', direction: 'rtl' }}>
+          <div
+            style={{
+              fontFamily: font.arabic,
+              fontSize: 27,
+              lineHeight: 2.1,
+              color: t.bone,
+              textAlign: 'center',
+              direction: 'rtl',
+            }}
+          >
             {scene.verse.arabic}
           </div>
-          <div style={{ height: 26 }} />
-          <div style={{ fontFamily: font.body, fontSize: 16.5, lineHeight: 1.7, color: 'rgba(246,231,201,0.82)', textAlign: 'center', fontWeight: 500, maxWidth: 330 }}>
+          <div style={{ width: 26, height: 1, background: `${t.ember}60`, margin: '28px 0' }} />
+          <div
+            style={{
+              fontFamily: font.body,
+              fontSize: 15,
+              lineHeight: 1.95,
+              color: t.ash,
+              textAlign: 'center',
+              fontWeight: 300,
+              maxWidth: 320,
+            }}
+          >
             {scene.verse.english}
           </div>
-          <div style={{ marginTop: 26, fontSize: 11.5, letterSpacing: 1.6, textTransform: 'uppercase', color: 'rgba(246,231,201,0.45)', fontWeight: 800 }}>
+          <div style={{ marginTop: 30, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
             {scene.verse.ref}
-          </div>
-          <div style={{ marginTop: 34, fontSize: 11.5, letterSpacing: 1.2, textTransform: 'uppercase', color: 'rgba(246,231,201,0.3)', fontWeight: 800 }}>
-            tap to continue
           </div>
         </div>
       )}
 
-      {/* ── controls ── */}
-      <div
-        style={{
-          flex: '0 0 auto',
-          padding: '10px 24px 22px',
-          background: `linear-gradient(to top, ${t.cream} 60%, rgba(255,247,236,0))`,
-        }}
-      >
-        {/* scrubber */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-          <span style={{ fontSize: 11.5, fontWeight: 800, color: t.inkSoft, fontVariantNumeric: 'tabular-nums' }}>
-            {pad(player.elapsed)}
-          </span>
+      {/* ══ transport ══ */}
+      <div style={{ flex: '0 0 auto', padding: '8px 24px 24px', background: t.ink }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span style={timeStyle}>{pad(player.elapsed)}</span>
           <div
             onClick={(e) => {
               const r = e.currentTarget.getBoundingClientRect()
               player.seek((e.clientX - r.left) / r.width)
             }}
-            style={{ flex: 1, height: 26, display: 'flex', alignItems: 'center', cursor: 'pointer' }}
+            style={{ flex: 1, height: 30, display: 'flex', alignItems: 'center', cursor: 'pointer' }}
           >
-            <div style={{ position: 'relative', height: 6, width: '100%', background: t.sandDeep, borderRadius: 999 }}>
+            <div style={{ position: 'relative', height: 2, width: '100%', background: '#211F1B' }}>
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  width: `${Math.max(1.5, player.progress * 100)}%`,
-                  background: `linear-gradient(90deg, ${t.gold}, ${t.coral})`,
-                  borderRadius: 999,
-                  transition: 'width 240ms linear',
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: `${Math.max(1.5, player.progress * 100)}%`,
-                  width: 15,
-                  height: 15,
-                  borderRadius: '50%',
-                  background: '#fff',
-                  boxShadow: '0 2px 8px rgba(44,36,64,0.35)',
-                  transform: 'translate(-50%, -50%)',
+                  width: `${Math.max(0.5, player.progress * 100)}%`,
+                  background: t.ember,
+                  transition: 'width 300ms linear',
                 }}
               />
             </div>
           </div>
-          <span style={{ fontSize: 11.5, fontWeight: 800, color: t.inkSoft, fontVariantNumeric: 'tabular-nums' }}>
-            {pad(player.duration)}
-          </span>
+          <span style={timeStyle}>{pad(player.duration)}</span>
         </div>
 
-        {/* scene dots — the cute "where am I" */}
-        <div style={{ display: 'flex', gap: 5, justifyContent: 'center', marginBottom: 14 }}>
-          {chapter.scenes.map((s, i) => (
-            <div
-              key={i}
-              onClick={() => player.jumpToScene(i)}
-              style={{
-                width: i === player.sceneIndex ? 20 : 6,
-                height: 6,
-                borderRadius: 999,
-                background: i === player.sceneIndex ? t.coral : i < player.sceneIndex ? t.sandDeep : '#EDE3D4',
-                transition: 'all 320ms ease',
-                cursor: 'pointer',
-              }}
-            />
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22 }}>
-          <button
-            onClick={() => player.jumpToScene(Math.max(0, player.sceneIndex - 1))}
-            style={ctrlBtn}
-            aria-label="Previous scene"
-          >
-            <PrevIcon size={22} color={t.ink} />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30, marginTop: 12 }}>
+          <button onClick={() => player.jumpToScene(Math.max(0, player.sceneIndex - 1))} style={plain} aria-label="Previous scene">
+            <PrevIcon size={19} color={t.ash} />
           </button>
-
           <button
             onClick={player.toggle}
-            aria-label={playing ? 'Pause' : 'Play'}
+            aria-label={player.playing ? 'Pause' : 'Play'}
             style={{
-              width: 74,
-              height: 74,
+              width: 62,
+              height: 62,
               borderRadius: '50%',
-              border: 'none',
-              background: `linear-gradient(145deg, ${t.coral}, #E8613F)`,
-              boxShadow: '0 12px 30px -10px rgba(242,121,94,0.85)',
+              border: `1px solid ${t.ember}60`,
+              background: 'transparent',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              transition: 'transform 140ms ease',
             }}
           >
-            {playing ? <PauseIcon size={30} color="#fff" /> : <PlayIcon size={30} color="#fff" />}
+            {player.playing ? <PauseIcon size={24} color={t.ember} /> : <PlayIcon size={24} color={t.ember} />}
           </button>
-
-          <button
-            onClick={() => player.jumpToScene(Math.min(chapter.scenes.length - 1, player.sceneIndex + 1))}
-            style={ctrlBtn}
-            aria-label="Next scene"
-          >
-            <NextIcon size={22} color={t.ink} />
+          <button onClick={() => player.jumpToScene(Math.min(chapter.scenes.length - 1, player.sceneIndex + 1))} style={plain} aria-label="Next scene">
+            <NextIcon size={19} color={t.ash} />
           </button>
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 10, fontSize: 11.5, fontWeight: 700, color: '#B3AABF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
-          <ClockIcon size={13} color="#B3AABF" /> Scene {player.sceneIndex + 1} of {chapter.scenes.length}
-          {!player.ready && ' · preparing'}
+        <div style={{ textAlign: 'center', marginTop: 14, fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.2, color: '#3F3D38', textTransform: 'uppercase' }}>
+          Scene {player.sceneIndex + 1} / {chapter.scenes.length}
         </div>
       </div>
     </div>
   )
 }
 
-const roundBtn: React.CSSProperties = {
-  position: 'absolute',
-  top: 16,
-  left: 16,
-  width: 38,
-  height: 38,
-  borderRadius: '50%',
-  border: 'none',
-  background: 'rgba(255,247,236,0.92)',
+const iconBtn: React.CSSProperties = {
+  height: 34,
+  minWidth: 34,
+  padding: '0 8px',
+  border: `1px solid rgba(232,226,214,0.16)`,
+  borderRadius: 2,
+  background: 'rgba(7,8,10,0.4)',
+  backdropFilter: 'blur(6px)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   cursor: 'pointer',
-  backdropFilter: 'blur(8px)',
-  boxShadow: '0 4px 14px rgba(20,12,40,0.22)',
 }
 
-const ctrlBtn: React.CSSProperties = {
-  width: 50,
-  height: 50,
-  borderRadius: '50%',
-  border: 'none',
-  background: t.sand,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  cursor: 'pointer',
+const plain: React.CSSProperties = { border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' }
+
+const timeStyle: React.CSSProperties = {
+  fontFamily: font.mono,
+  fontSize: 9.5,
+  letterSpacing: 0.8,
+  color: '#57554F',
+  fontVariantNumeric: 'tabular-nums',
 }

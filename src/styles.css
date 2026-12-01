@@ -1,17 +1,12 @@
 :root {
-  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  font-family: 'Nunito Sans Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color-scheme: light;
+  color-scheme: dark;
+  background: #07080A;
 }
 
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-  background: #ede4d6;
-}
+html, body, #root { height: 100%; margin: 0; background: #07080A; }
 
 body {
   overscroll-behavior: none;
@@ -19,25 +14,13 @@ body {
   user-select: none;
 }
 
-* {
-  -webkit-tap-highlight-color: transparent;
-  box-sizing: border-box;
-}
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
 
-button {
-  font-family: inherit;
-  transition: transform 140ms ease;
-}
+button { font-family: inherit; transition: opacity 160ms ease; }
 
-button:active {
-  transform: scale(0.97);
-}
+::-webkit-scrollbar { width: 0; height: 0; }
 
-::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
+input { font-family: inherit; }
 
-input {
-  font-family: inherit;
-}
+/* Urdu reads right-to-left and needs a touch more leading. */
+[dir='rtl'] { direction: rtl; }
