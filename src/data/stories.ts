@@ -766,6 +766,118 @@ const adam3: Chapter = {
 }
 
 
+const adam4: Chapter = {
+  id: 'adam-4',
+  title: 'The Refusal',
+  kicker: 'Night IV',
+  tint: ['#0A0708', '#1D1210'],
+  scenes: [
+    scene(
+      'adam-refusal',
+      'adam-refusal.png',
+      'A level field of pale light, and one tall column of dark smoke standing upright at its edge',
+      'What are you',
+      'The question comes three ways in the Qur’an, and each way closes a different door. What prevented you from bowing? Were you proud, or were you one of the high ones? And in another place: what made you refuse to bow to what I made with My own two hands? None of them invite an excuse. They only invite an answer, and an answer is what he gives.',
+      "قرآن میں یہ سوال تین طرح سے آیا ہے، اور ہر طرح ایک الگ دروازہ بند کرتی ہے۔ کس چیز نے تمہیں سجدے سے روکا؟ کیا تم نے تکبر کیا، یا تم بلند مرتبہ لوگوں میں سے تھے؟ اور دوسری جگہ: تجھے کس چیز نے اس کے آگے جھکنے سے روکا جسے میں نے اپنے دونوں ہاتھوں سے بنایا؟ ان میں سے کوئی سوال بہانہ نہیں مانگتا۔ وہ صرف جواب مانگتے ہیں، اور وہ جواب دیتا ہے۔",
+      [Q('7:12'), Q('38:75'), Q('15:32')],
+      {
+        ref: 'Qur’an 38:75',
+        arabic: 'قَالَ يَٰٓإِبۡلِيسُ مَا مَنَعَكَ أَن تَسۡجُدَ لِمَا خَلَقۡتُ بِيَدَىَّۖ أَسۡتَكۡبَرۡتَ أَمۡ كُنتَ مِنَ ٱلۡعَالِينَ',
+        english: '“Iblīs, what prevented you from bowing to what I created with My own two hands? Were you proud, or were you of the high ones?”',
+      },
+    ),
+    scene(
+      'adam-ink',
+      'adam-ink.png',
+      'A wall of black cloud pressing down over a thin strip of lit horizon',
+      'The comparison',
+      'His answer is the first argument in the story, and it is an argument by comparison. You made me of fire, and him of clay. Fire is finer than clay. Therefore I am better. He answers a command with a syllabus. And he is not asked what the two are made of; the two are made by the same hands. Every error in the nights that follow starts here, in the small step from what a thing is made of to what it is worth.',
+      "اس کا جواب کہانی کی پہلی دلیل ہے، اور یہ موازنے کی دلیل ہے۔ تو نے مجھے آگ سے بنایا، اور اسے مٹی سے۔ آگ مٹی سے اعلیٰ ہے۔ پس میں بہتر ہوں۔ وہ حکم کا جواب نصاب سے دیتا ہے۔ اور اس سے یہ نہیں پوچھا گیا کہ وہ دونوں کس چیز سے بنے ہیں؛ وہ دونوں ایک ہی ہاتھوں سے بنے ہیں۔ آنے والی راتوں کی ہر غلطی یہیں سے شروع ہوتی ہے، اس چھوٹے قدم سے جہاں یہ دیکھا جاتا ہے کہ چیز کس سے بنی ہے، نہ کہ وہ کیا ہے۔",
+      [Q('7:12'), Q('38:76'), Q('15:33'), Q('17:61')],
+      {
+        ref: 'Qur’an 7:12',
+        arabic: 'قَالَ أَنَا۠ خَيۡرٞ مِّنۡهُ خَلَقۡتَنِي مِن نَّارٖ وَخَلَقۡتَهُۥ مِن طِينٖ',
+        english: '“I am better than him. You created me from fire, and You created him from clay.”',
+      },
+    ),
+    scene(
+      'adam-departure',
+      'adam-departure.png',
+      'One thin streak of ember falling away across a vast black plain, a seam of pale light high above',
+      'Get out',
+      'The answer to that is not a debate. It is a dismissal, three times over, in words that get shorter and heavier. Get down from here, for it is not for you to be proud in it. Then: get out, disgraced and driven away. And in a third place: get out from here, for you are outcast. The sentence pronounced over him is the same word the angels were told earlier, and in his mouth it is the opposite of what it means: a going down, not a being lifted.',
+      "اس کا جواب کوئی بحث نہیں۔ یہ ایک جلاوطنی ہے، تین بار، الفاظ میں جو چھوٹے اور بھاری ہوتے جاتے ہیں۔ یہاں سے اتر، کیونکہ یہاں تیرا تکبر کرنا نہیں ہے۔ پھر: نکل، ذلیل اور ٹھکرائے ہوئے۔ اور تیسری جگہ: یہاں سے نکل، کیونکہ تو راندہ ہوا ہے۔ اس پر جو فیصلہ ہوا وہ وہی لفظ ہے جو اس سے پہلے فرشتوں کو کہا گیا تھا، اور اس کے منہ میں وہ اس کے برعکس ہے: نیچے جانا، نہ کہ اٹھایا جانا۔",
+      [Q('7:13'), Q('15:34'), Q('38:77'), Q('7:18')],
+      {
+        ref: 'Qur’an 7:13',
+        arabic: 'قَالَ فَٱهۡبِطۡ مِنۡهَا فَمَا يَكُونُ لَكَ أَن تَتَكَبَّرَ فِيهَا فَٱخۡرُجۡ إِنَّكَ مِنَ ٱلصَّٰغِرِينَ',
+        english: '“Get down from here. It is not for you to be proud in it. So get out: you are among the humiliated.”',
+      },
+    ),
+    scene(
+      'adam-road',
+      'adam-road.png',
+      'A single straight pale road running to a dark vanishing point across a black plain',
+      'Respite',
+      'Then the creature does the thing that makes him dangerous rather than merely wrong. He does not curse, and he does not sulk. He asks for time. Let me live until the day they are raised. And it is granted, down to a fixed term that is not revealed to him: until the Day of the Appointed Time. He was not forgiven. He was permitted. The difference between those two is the whole of the middle of this season.',
+      "پھر وہ مخلوق وہ کام کرتی ہے جو اسے محض غلط سے زیادہ خطرناک بناتا ہے۔ وہ گالی نہیں دیتا، اور وہ منہ نہیں لٹکاتا۔ وہ وقت مانگتا ہے۔ مجھے اس دن تک مہلت دے جب وہ اٹھائے جائیں گے۔ اور اسے دے دی جاتی ہے، ایک مقررہ مدت تک جو اسے بتائی نہیں جاتی: جس دن کا وقت مقرر ہے۔ اسے معاف نہیں کیا گیا۔ اسے اجازت دی گئی۔ ان دونوں کے درمیان فرق اس سیزن کا پورا درمیان ہے۔",
+      [Q('7:14'), Q('7:15'), Q('15:36'), Q('15:37'), Q('15:38'), Q('38:79'), Q('38:80')],
+      {
+        ref: 'Qur’an 15:36',
+        arabic: 'قَالَ رَبِّ فَأَنظِرۡنِيٓ إِلَىٰ يَوۡمِ يُبۡعَثُونَ',
+        english: '“My Lord, give me respite until the day they are raised.”',
+      },
+    ),
+    scene(
+      'adam-dunes',
+      'dunes.png',
+      'Dark dunes receding into haze at night',
+      'The straight path, watched',
+      'And then he says what he intends to do with the time, and it is the most chilling speech in the Qur’an because of how honest it is. Because You have led me astray, I will sit in wait for them, on Your straight path. From before them, behind them, on their right and on their left. He names the four approaches because he does not intend to attack the road. He intends to stand beside it, at every side, and make it look less certain than it is. And then he admits the exception in the same breath: all of them, except Your sincere servants.',
+      "اور پھر وہ بتاتا ہے کہ اس وقت کے ساتھ وہ کیا کرنا چاہتا ہے، اور یہ قرآن کی سب سے ہولناک تقریر ہے، اس کے صاف ہونے کی وجہ سے۔ چونکہ تو نے مجھے گمراہ کیا، میں تیرے سیدھے راستے پر بیٹھ کر ان کی تاک میں رہوں گا۔ ان کے آگے سے، پیچھے سے، دائیں سے اور بائیں سے۔ وہ چاروں طرف نام لے کر بتاتا ہے کیونکہ وہ راستے پر حملہ نہیں کرنا چاہتا۔ وہ راستے کے ہر کنارے پر کھڑا ہو کر اسے اس سے کم یقینی دکھانا چاہتا ہے۔ اور پھر وہ اسی سانس میں اپنا استثنا بھی کہہ دیتا ہے: سب کو، سوائے تیرے خالص بندوں کے۔",
+      [Q('7:16'), Q('7:17'), Q('15:39'), Q('15:40'), Q('38:82'), Q('38:83')],
+      {
+        ref: 'Qur’an 7:16',
+        arabic: 'قَالَ فَبِمَآ أَغۡوَيۡتَنِي لَأَقۡعُدَنَّ لَهُمۡ صِرَٰطَكَ ٱلۡمُسۡتَقِيمَ',
+        english: '“Because You have led me astray, I will sit in wait for them on Your straight path.”',
+      },
+    ),
+    scene(
+      'adam-barren',
+      'adam-barren.png',
+      'Dark wet earth stretching to a low horizon, with one shallow hollow prepared in it',
+      'No authority',
+      'And the answer to that speech is not a threat. It is a limit, and it is the most important sentence in the season. You have no authority over My servants, except those who follow you of their own choosing. He was given time, not power. Every whisper he will ever make has to be accepted by someone before it can act. The road stays straight. What he can do is stand beside it and talk.',
+      "اور اس تقریر کا جواب کوئی دھمکی نہیں۔ یہ ایک حد ہے، اور یہ سیزن کا سب سے اہم جملہ ہے۔ میرے بندوں پر تیرا کوئی اختیار نہیں، سوائے ان کے جو اپنی مرضی سے تیری پیروی کریں۔ اسے وقت دیا گیا، طاقت نہیں۔ اس کی ہر وسوسہ کسی نہ کسی نے قبول کرنا ہے تب ہی وہ کام کر سکتا ہے۔ راستہ سیدھا ہی رہتا ہے۔ وہ صرف اتنا کر سکتا ہے کہ کنارے پر کھڑا ہو کر بات کرے۔",
+      [Q('15:42'), Q('17:65'), Q('7:27')],
+      {
+        ref: 'Qur’an 15:42',
+        arabic: 'إِنَّ عِبَادِي لَيۡسَ لَكَ عَلَيۡهِمۡ سُلۡطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلۡغَاوِينَ',
+        english: '“Over My servants you have no authority, except those who follow you, of the astray.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That Iblīs was the chief of the angels, or that he had served for thousands of years and had been called by another name.',
+      reason: 'Not in the Qur’an or the Two Ṣaḥīḥs, and 18:50 states he was of the jinn. We narrate the refusal and the respite, not the career invented for him before it.',
+    },
+    {
+      claim: 'That his request for respite was a bargain, a deal offered or an argument won.',
+      reason: 'The verses have him ask and the request be granted to a fixed term. No exchange is described. Reading a bargain into it is the storytellers’ addition, and it makes him a rival rather than a permitted creature.',
+    },
+    {
+      claim: 'That he entered Adam and Hawwa in the form of a serpent, or spoke through an animal.',
+      reason: 'The serpent is not in the Qur’an and not in the Two Ṣaḥīḥs. The Qur’an says he whispered, and that is all it says.',
+    },
+    {
+      claim: 'The precise location he was cast down to, or the hill, or the sea.',
+      reason: 'Given in later narratives and in no ṣaḥīḥ report. The verses say he was sent down and say nothing about where.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -789,7 +901,7 @@ export const stories: Story[] = [
     cover: 'stars.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [adam1, adam2, adam3],
+    chapters: [adam1, adam2, adam3, adam4],
   },
   {
     id: 'nuh',
