@@ -976,6 +976,104 @@ const adam5: Chapter = {
 }
 
 
+const adam6: Chapter = {
+  id: 'adam-6',
+  title: 'The Fall',
+  kicker: 'Night VI',
+  tint: ['#0A0809', '#1C1210'],
+  scenes: [
+    scene(
+      'adam-threshold',
+      'adam-threshold.png',
+      'A bare dark tree trunk at the edge of the frame, with empty dark ground opening beside it',
+      'He swore',
+      'The whisper arrives in two sentences and both of them are false, and the second is worse than the first. Eat from this tree and you become angels, or you live forever. Then comes the part that makes the story land: he swore to them. He did not merely suggest. He took an oath. And the Qur’an records what they saw when they looked at him, which was not a monster. A well-wisher. That is the whole method, and it has not changed since.',
+      "وسوسہ دو جملوں میں آتا ہے اور دونوں جھوٹے ہیں، اور دوسرا پہلے سے بدتر ہے۔ اس درخت سے کھاؤ تو تم فرشتے بن جاؤ گے، یا ہمیشہ رہو گے۔ پھر وہ حصہ آتا ہے جو کہانی کو جما دیتا ہے: اس نے ان کے سامنے قسم کھائی۔ اس نے محض مشورہ نہیں دیا۔ اس نے حلف لیا۔ اور قرآن لکھ دیتا ہے کہ جب انہوں نے اسے دیکھا تو کیا سمجھا، اور وہ کوئی بھوت نہیں تھا۔ ایک خیر خواہ۔ طریقہ یہی ہے، اور آج تک یہی ہے۔",
+      [Q('7:20'), Q('7:21'), Q('20:120')],
+      {
+        ref: 'Qur’an 7:21',
+        arabic: 'وَقَاسَمَهُمَآ إِنِّي لَكُمَا لَمِنَ ٱلنَّٰصِحِينَ',
+        english: '“And he swore to them both: I am, to you, among the sincere advisers.”',
+      },
+    ),
+    scene(
+      'adam-garden',
+      'adam-garden.png',
+      'A dark garden before dawn, trees layered from shadow into warm light',
+      'The promise was the oldest one',
+      'Look closely at what he offered, because it was not a fruit. It was immortality and it was sovereignty, two things the first man had never been asked to want. And that is the same offer put to him again in every generation, and it is the reason the story is told as the origin of the human situation rather than as an anecdote about a garden. The first temptation was not to be wicked. It was to be more than he had been made to be.',
+      "غور کریں کہ اس نے کیا پیش کیا، کیونکہ یہ کوئی پھل نہیں تھا۔ یہ لافانیت تھی اور یہ بادشاہی تھی، دو چیزیں جنہیں پہلے انسان سے کبھی نہیں کہا گیا تھا کہ وہ چاہے۔ اور یہی وہ پیشکش ہے جو اسے ہر نسل میں دوبارہ کی جاتی ہے، اور یہی وجہ ہے کہ یہ کہانی کسی باغی واقعے کی طرح نہیں بلکہ انسانی حالت کی ابتدا کی طرح سنائی جاتی ہے۔ پہلا وسوسہ بدکار ہونے کا نہیں تھا۔ یہ اس سے زیادہ ہونے کا تھا جس کے لیے اسے بنایا گیا تھا۔",
+      [Q('7:20'), Q('20:120'), Q('7:27')],
+      {
+        ref: 'Qur’an 20:120',
+        arabic: 'فَوَسۡوَسَ إِلَيۡهِ ٱلشَّيۡطَٰنُ قَالَ يَٰٓـَٔادَمُ هَلۡ أَدُلُّكَ عَلَىٰ شَجَرَةِ ٱلۡخُلۡدِ وَمُلۡكٖ لَّا يَبۡلَىٰ',
+        english: '“Then Shayṭān whispered to him: Adam, shall I show you the tree of immortality, and a kingdom that does not decay?”',
+      },
+    ),
+    scene(
+      'adam-hollow',
+      'adam-hollow.png',
+      'A dark hollow opened in the earth, its rim lit, the inside unseen',
+      'One slip, not a campaign',
+      'And then the verse that refuses to make a drama of it. He caused them to slip. Not conquered, not seduced, not dragged. Slipped. A single event, on ground they were already standing on, in a place they were already safe. And the verse does not linger there, because the Qur’an is not interested in the mechanics of the failure. It is interested in what happens next, and the next word is the one that matters: when they tasted it.',
+      "اور پھر وہ آیت جو اسے ڈرامہ بنانے سے انکار کرتی ہے۔ اس نے ان دونوں کو پھسلا دیا۔ فتح نہیں، مسحور نہیں، گھسیٹا نہیں۔ پھسلایا۔ ایک واقعہ، اسی زمین پر جہاں وہ پہلے سے کھڑے تھے، اسی جگہ جہاں وہ پہلے سے محفوظ تھے۔ اور آیت وہیں نہیں رکتی، کیونکہ قرآن کو ناکامی کی تفصیل سے دلچسپی نہیں۔ اسے اس سے دلچسپی ہے کہ آگے کیا ہوتا ہے، اور اگلا لفظ وہی ہے جو اہم ہے: جب انہوں نے اس کا ذائقہ چکھا۔",
+      [Q('2:36'), Q('7:22'), Q('20:121')],
+      {
+        ref: 'Qur’an 2:36',
+        arabic: 'فَأَزَلَّهُمَا ٱلشَّيۡطَٰنُ عَنۡهَا فَأَخۡرَجَهُمَا مِمَّا كَانَا فِيهِ',
+        english: '“So Shayṭān caused them both to slip from it, and brought them out of what they had been in.”',
+      },
+    ),
+    scene(
+      'adam-leaf',
+      'adam-leaf.png',
+      'Broad leaves fallen and overlapping on dark ground, lit from one side',
+      'They covered themselves',
+      'And the thing that happened in the first moment after was not defiance. It was shame, and then it was work. Their covering was gone and they began to put leaves over themselves, one over another, in the garden. The Qur’an says they had been clothed, and the clothing was taken, and their response was to cover rather than to hide from each other. That is the first human act recorded after the fall, and it is not a sin. It is decency arriving in the wreckage.',
+      "اور پہلے لمحے کے بعد جو ہوا وہ سرکشی نہیں تھی۔ یہ شرم تھی، اور پھر یہ محنت تھی۔ ان کا لباس جاتا رہا اور وہ اپنے اوپر پتے رکھنے لگے، ایک کے بعد دوسرا، جنت میں۔ قرآن کہتا ہے کہ وہ لباس پہنے ہوئے تھے، اور لباس لے لیا گیا، اور ان کا جواب یہ تھا کہ ایک دوسرے سے چھپنے کے بجائے ڈھانپ لیں۔ یہ زوال کے بعد پہلا انسانی فعل ہے، اور یہ گناہ نہیں۔ یہ ملبے میں آئی ہوئی شرم ہے۔",
+      [Q('7:22'), Q('20:121'), Q('7:27')],
+      {
+        ref: 'Qur’an 7:22',
+        arabic: 'فَلَمَّا ذَاقَا ٱلشَّجَرَةَ بَدَتۡ لَهُمَا سَوۡءَٰتُهُمَا وَطَفِقَا يَخۡصِفَانِ عَلَيۡهِمَا مِن وَرَقِ ٱلۡجَنَّةِ',
+        english: '“When they tasted the tree, their shame became visible to them, and they began to cover themselves with leaves of the garden.”',
+      },
+    ),
+    scene(
+      'adam-barren',
+      'adam-barren.png',
+      'Dark wet earth stretching to a low horizon, with one shallow hollow prepared in it',
+      'And He called to them',
+      'Then the sentence the whole night was arranged to reach. Their Lord called to them. Not after a silence, not after a formal judgement was drawn up, not from a distance. Called. And what He called was a question that already contained the answer: did I not forbid you that tree, and did I not tell you this one is your clear enemy? He is asking them to say it themselves. And the Qur’an, having recorded the failure in full, records what comes next in three words that are not about them at all: then his Lord chose him.',
+      "پھر وہ جملہ جس تک پوری رات ترتیب دی گئی تھی۔ ان کے رب نے انہیں پکارا۔ کسی خاموشی کے بعد نہیں، کوئی باقاعدہ فیصلہ لکھے جانے کے بعد نہیں، دور سے نہیں۔ پکارا۔ اور جو پکارا وہ ایک سوال تھا جس میں جواب پہلے سے موجود تھا: کیا میں نے تمہیں اس درخت سے منع نہیں کیا، اور کیا میں نے تمہیں نہیں کہا کہ یہ تمہارا کھلا دشمن ہے؟ وہ انہی سے کہلوایا جا رہا ہے۔ اور قرآن نے ناکامی پوری طرح لکھ کر جو اگلا لکھا وہ تین لفظ ہیں جو ان کے بارے میں ہی نہیں: پھر اس کے رب نے اسے چن لیا۔",
+      [Q('7:22'), Q('2:37'), Q('20:122')],
+      {
+        ref: 'Qur’an 7:22',
+        arabic: 'وَنَادَىٰهُمَا رَبُّهُمَآ أَلَمۡ أَنۡهَكُمَا عَن تِلۡكُمَا ٱلشَّجَرَةِ وَأَقُل لَّكُمَآ إِنَّ ٱلشَّيۡطَٰنَ لَكُمَا عَدُوّٞ مُّبِينٞ',
+        english: '“And their Lord called to them: did I not forbid you that tree, and did I not say to you that Shayṭān is a clear enemy to you?”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the eating was sexual, and the tree was desire, and the fall was the discovery of the body.',
+      reason: 'Not in the Qur’an. The text says they tasted the tree, that their shame became visible, and that they covered. Reading the fruit as sexual knowledge is later material from outside this tradition, and it changes the story from a failure of restraint into a doctrine about the body.',
+    },
+    {
+      claim: 'That Adam was driven out in anger, or that the expulsion was final and without a way back.',
+      reason: 'The verses say he was chosen, his repentance was accepted, and he was guided, before the descent is even narrated. The leaving is real and the mercy precedes it. Night VII carries that.',
+    },
+    {
+      claim: 'That Shayṭān was present in the garden, or that the whisper was heard with the ears.',
+      reason: 'The Qur’an says he whispered. It describes no entrance, no form, no audience. The verses, and the warning of 20:117 that he is an enemy, are the whole of what is given.',
+    },
+    {
+      claim: 'The exact sequence of the covering, the exact number of leaves, or the tree the leaves came from.',
+      reason: 'Detail invented to fill a silence. The text says leaves of the garden, and stops.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -999,7 +1097,7 @@ export const stories: Story[] = [
     cover: 'stars.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [adam1, adam2, adam3, adam4, adam5],
+    chapters: [adam1, adam2, adam3, adam4, adam5, adam6],
   },
   {
     id: 'nuh',
