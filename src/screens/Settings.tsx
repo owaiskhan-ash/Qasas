@@ -8,7 +8,7 @@ import { loadProgress, clearProgress } from '../lib/store'
 import { tick, press } from '../lib/haptics'
 
 /** Kept in step with package.json when a release is cut. */
-const APP_VERSION = '1.2.0'
+const APP_VERSION = '1.2.1'
 
 /**
  * Settings.
