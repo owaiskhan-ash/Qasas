@@ -44,6 +44,8 @@ class AudioEngine {
   private manifestLoaded: Promise<void> | null = null
   private chapterMeta: { id: string; title: string; album: string } | null = null
   private loadedLang: 'en' | 'ur' = 'en'
+  /** Set by a language switch so load() can hold the reader's scene. */
+  private resumeAfterLoad: { scene: number; playing: boolean } | null = null
   private scenesCache: { id: string; text: string; image?: string }[] = []
   private sessionBound = false
   private gapTimer: number | null = null
@@ -156,7 +158,21 @@ class AudioEngine {
       acc += c.duration
     }
 
-    this.set({ duration: acc, ready: true, sceneIndex: 0, elapsed: 0, offsets: [...this.offsets] })
+    // A language switch must not jump the reader back to scene one. usePlayer
+    // fires two effects on a language change: one calls load() with `lang` in
+    // its deps, the other calls reloadForLanguage() which remembers the scene.
+    // Without this, the first of those reset the index to 0 before the second
+    // could restore it, so switching language mid-night restarted the night.
+    const resume = this.resumeAfterLoad
+    this.resumeAfterLoad = null
+    const startScene = resume ? Math.max(0, Math.min(resume.scene, this.clips.length - 1)) : 0
+    this.set({
+      duration: acc,
+      ready: true,
+      sceneIndex: startScene,
+      elapsed: this.offsets[startScene] ?? 0,
+      offsets: [...this.offsets],
+    })
 
     // Hand control to the platform media session so audio survives a locked
     // screen (Android suspends the WebView otherwise).
@@ -308,6 +324,7 @@ class AudioEngine {
     if (!this.snap.chapterId || !this.scenesCache.length) return
     const wasPlaying = this.snap.playing
     const scene = this.snap.sceneIndex
+    this.resumeAfterLoad = { scene, playing: wasPlaying }
     void this.load(this.snap.chapterId, this.scenesCache, this.chapterMeta ?? undefined).then(() => {
       // keep the reader's place by scene, which is stable across languages
       this.jumpToScene(scene)

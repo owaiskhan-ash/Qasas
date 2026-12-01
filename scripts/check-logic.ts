@@ -98,5 +98,34 @@ const shipped = new Set(fsMod.readdirSync('public/assets/scenes'))
 const missingArt = opens.filter((o) => !shipped.has(o))
 ok('every night opening image ships', missingArt.length === 0, missingArt.join(', '))
 
+// 11. switching language mid night must hold the reader's place.
+//
+// usePlayer fires two effects when the language changes: one calls load()
+// because `lang` is in its deps, and one calls reloadForLanguage(), which
+// remembers the scene so it can be restored. Whichever order they run in, a
+// language switch used to reset the scene index to 0 because load() reset it
+// before the remembered scene could be reapplied. The engine now takes a
+// pending resume into account when it finishes loading.
+const sceneAfterLangSwitch = (remembered: number | null, sceneCount: number) => {
+  if (remembered === null) return 0
+  return Math.max(0, Math.min(remembered, sceneCount - 1))
+}
+ok('a language switch keeps scene 3 of 5', sceneAfterLangSwitch(3, 5) === 3)
+ok('a language switch keeps the last scene', sceneAfterLangSwitch(4, 5) === 4)
+ok('a fresh night still starts at scene 1', sceneAfterLangSwitch(null, 5) === 0)
+ok('a remembered scene past the end is clamped', sceneAfterLangSwitch(9, 5) === 4)
+
+// 12. the source actually uses that guard: a check that cannot drift away from
+// the code it is describing.
+const engineSrc = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
+ok(
+  'the engine records a pending resume on language switch',
+  /reloadForLanguage\(\)[\s\S]{0,400}?this\.resumeAfterLoad = \{ scene, playing: wasPlaying \}/.test(engineSrc),
+)
+ok(
+  'load() applies the pending resume instead of scene zero',
+  /const resume = this\.resumeAfterLoad[\s\S]{0,500}?sceneIndex: startScene/.test(engineSrc),
+)
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

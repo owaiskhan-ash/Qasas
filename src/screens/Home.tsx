@@ -18,7 +18,7 @@ export function Home({
 }) {
   const progress = loadProgress()
   const featured = readyStories[0]
-  // The six night openings, then the season poster, so the reel tells the
+  // The featured story's night openings, then its poster, so the reel tells the
   // shape of the season rather than cycling one image forever.
   const reel = useMemo(
     () => [...(featured?.chapters ?? []).map((c) => c.scenes[0].image), 'cover.png'],
@@ -69,7 +69,7 @@ export function Home({
               letterSpacing: -1.5,
             }}
           >
-            Yūsuf
+            {featured.prophet}
           </h1>
           <div
             className="rise rise-3"
