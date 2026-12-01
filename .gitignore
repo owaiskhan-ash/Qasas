@@ -28,3 +28,10 @@ keys/
 
 # Working scratch
 art/style-candidates/
+
+# Installed agent skills: local tooling, not part of the site or the app. The
+# skill kits carry tens of megabytes of assets, so they stay out of the repo.
+.agents/
+agent/skills/
+skills-lock.json
+.claude/skills/
