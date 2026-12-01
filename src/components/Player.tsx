@@ -159,17 +159,20 @@ export function Player({
               }}
             >
               <p
+                key={active ? 'a' : 'i'}
+                dir={lang === 'ur' && s.textUr ? 'rtl' : 'ltr'}
                 style={{
-                  fontFamily: font.body,
-                  fontSize: active ? 16.5 : 15,
-                  lineHeight: 1.92,
+                  fontFamily: lang === 'ur' && s.textUr ? font.urdu : font.body,
+                  fontSize: lang === 'ur' && s.textUr ? (active ? 19 : 17) : active ? 16.5 : 15,
+                  lineHeight: lang === 'ur' && s.textUr ? 2.35 : 1.92,
                   fontWeight: active ? 400 : 300,
                   color: active ? t.bone : past ? '#4A4844' : '#332F2A',
                   margin: 0,
                   transition: 'color 700ms ease',
+                  textAlign: lang === 'ur' && s.textUr ? 'right' : 'left',
                 }}
               >
-                {s.text}
+                {lang === 'ur' && s.textUr ? s.textUr : s.text}
               </p>
               {active && s.refs.length > 0 && <RefRow refs={s.refs} />}
               {active && s.verse && (
@@ -347,6 +350,9 @@ export function Player({
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
+              boxShadow: player.playing ? `0 0 22px -6px ${t.ember}70` : 'none',
+              animation: player.playing ? 'emberPulse 3.2s ease-in-out infinite' : 'none',
+              transition: 'box-shadow 700ms ease',
             }}
           >
             {player.playing ? <PauseIcon size={24} color={t.ember} /> : <PlayIcon size={24} color={t.ember} />}

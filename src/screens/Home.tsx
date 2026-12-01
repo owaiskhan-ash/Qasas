@@ -27,6 +27,7 @@ export function Home({
       {/* ── hero: the season poster ── */}
       <div style={{ position: 'relative', height: 430, overflow: 'hidden' }}>
         <img
+          className="drift"
           src={asset('cover.png')}
           alt="A monumental desert at night"
           style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.85) contrast(1.05)' }}
@@ -41,6 +42,7 @@ export function Home({
         />
         <div style={{ position: 'absolute', left: 24, right: 24, bottom: 26 }}>
           <div
+            className="rise rise-1"
             style={{
               fontFamily: font.mono,
               fontSize: 9.5,
@@ -53,6 +55,7 @@ export function Home({
             Season One · {featured.chapters.length} Nights
           </div>
           <h1
+            className="rise rise-2"
             style={{
               fontFamily: font.display,
               fontSize: 62,
@@ -66,6 +69,7 @@ export function Home({
             Yūsuf
           </h1>
           <div
+            className="rise rise-3"
             style={{
               fontFamily: font.arabic,
               fontSize: 30,
@@ -78,6 +82,7 @@ export function Home({
             يوسف
           </div>
           <p
+            className="rise rise-4"
             style={{
               fontFamily: font.body,
               fontSize: 14,
@@ -91,6 +96,7 @@ export function Home({
             A boy, a dream, a well, and forty years of what it cost.
           </p>
           <button
+            className="rise rise-5"
             onClick={() => {
               const c = featured.chapters[0]
               onOpenChapter({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: 0 })

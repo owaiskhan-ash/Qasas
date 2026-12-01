@@ -72,6 +72,7 @@ export default function App() {
           display: 'flex',
           flexDirection: 'column',
         }}
+        className="grain"
       >
         {/* ── masthead ── */}
         {!onPlayerScreen && (
@@ -274,6 +275,54 @@ function GlobalStyle() {
     <style>{`
       @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
       @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+      /* slow, cinematic entries. Nothing bounces. */
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes driftIn {
+        from { opacity: 0; transform: scale(1.06); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes hairlineIn {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+      }
+      @keyframes emberPulse {
+        0%, 100% { opacity: 0.55; }
+        50%      { opacity: 1; }
+      }
+      @keyframes grainShift {
+        0%   { transform: translate(0, 0); }
+        25%  { transform: translate(-1.5%, 1%); }
+        50%  { transform: translate(1%, -1.5%); }
+        75%  { transform: translate(-1%, -1%); }
+        100% { transform: translate(0, 0); }
+      }
+
+      .rise   { animation: riseIn 900ms cubic-bezier(.2,.7,.2,1) both; }
+      .drift  { animation: driftIn 1400ms cubic-bezier(.2,.7,.2,1) both; }
+      .rise-1 { animation-delay: 60ms; }
+      .rise-2 { animation-delay: 140ms; }
+      .rise-3 { animation-delay: 230ms; }
+      .rise-4 { animation-delay: 330ms; }
+      .rise-5 { animation-delay: 440ms; }
+
+      /* film grain: an almost-invisible texture that makes flat colour feel filmic */
+      .grain::after {
+        content: '';
+        position: absolute;
+        inset: -50%;
+        pointer-events: none;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: grainShift 8s steps(4) infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rise, .drift, .grain::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+      }
       * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
       body { margin: 0; overscroll-behavior: none; background: #000; }
       ::-webkit-scrollbar { display: none; }

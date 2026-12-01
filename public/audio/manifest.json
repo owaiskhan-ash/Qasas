@@ -3,54 +3,54 @@
     {
       "file": "yusuf-1-0.mp3",
       "scene": 0,
-      "duration": 7.549
+      "duration": 15.935
     },
     {
       "file": "yusuf-1-1.mp3",
       "scene": 1,
-      "duration": 11.624
+      "duration": 16.536
     },
     {
       "file": "yusuf-1-2.mp3",
       "scene": 2,
-      "duration": 8.777
+      "duration": 18.599
     },
     {
       "file": "yusuf-1-3.mp3",
       "scene": 3,
-      "duration": 20.402
+      "duration": 14.759
     },
     {
       "file": "yusuf-1-4.mp3",
       "scene": 4,
-      "duration": 19.775
+      "duration": 18.547
     }
   ],
   "en/yusuf-2": [
     {
       "file": "yusuf-2-0.mp3",
       "scene": 0,
-      "duration": 11.624
+      "duration": 15.047
     },
     {
       "file": "yusuf-2-1.mp3",
       "scene": 1,
-      "duration": 5.198
+      "duration": 11.259
     },
     {
       "file": "yusuf-2-2.mp3",
       "scene": 2,
-      "duration": 13.087
+      "duration": 19.304
     },
     {
       "file": "yusuf-2-3.mp3",
       "scene": 3,
-      "duration": 20.297
+      "duration": 17.476
     },
     {
       "file": "yusuf-2-4.mp3",
       "scene": 4,
-      "duration": 17.424
+      "duration": 14.08
     }
   ],
   "en/yusuf-3": [
