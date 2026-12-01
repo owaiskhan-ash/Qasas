@@ -1172,6 +1172,650 @@ const adam7: Chapter = {
 }
 
 
+const nuh1: Chapter = {
+  id: 'nuh-1',
+  title: 'The Long Call',
+  kicker: 'Night I',
+  tint: ['#08090A', '#191512'],
+  scenes: [
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, small standing stones on the horizon',
+      'Nine hundred and fifty',
+      'The Qur’an gives the number plainly, and it is the only figure of its kind in the book. He stayed among them a thousand years, less fifty. Not a lifetime. Not a generation. Fifty years short of a millennium, in a place where the ground was already hard and the stones were already standing. And the verse does not present this as a marvel. It gives it as a duration, the way a record states a fact.',
+      "قرآن یہ عدد صاف بتا دیتا ہے، اور یہ کتاب میں اپنی نوعیت کا واحد عدد ہے۔ وہ ان کے درمیان ہزار سال رہے، پچاس کم۔ ایک عمر نہیں۔ ایک نسل نہیں۔ ہزار سال سے پچاس کم، ایسی جگہ جہاں زمین پہلے ہی سخت تھی اور پتھر پہلے ہی کھڑے تھے۔ اور آیت اسے کوئی معجزہ بنا کر پیش نہیں کرتی۔ وہ اسے ایک مدت بتاتی ہے، جیسے کوئی ریکارڈ حقیقت بتاتا ہے۔",
+      [Q('29:14')],
+      {
+        ref: 'Qur’an 29:14',
+        arabic: 'وَلَقَدۡ أَرۡسَلۡنَا نُوحًا إِلَىٰ قَوۡمِهِۦ فَلَبِثَ فِيهِمۡ أَلۡفَ سَنَةٍ إِلَّا خَمۡسِينَ عَامٗا',
+        english: '“And We sent Nūḥ to his people, and he stayed among them a thousand years less fifty.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto already flooded ground',
+      'Warn them',
+      'Every form of the call opens the same way, and the mission is stated without ceremony: warn your people before a painful punishment comes to them. Not convince, not reason until they agree. Warn. And the Qur’an reports this same opening in five different surahs, which is its own kind of emphasis: this message was delivered, it was delivered plainly, and no one will be able to say at the end that they were not told.',
+      "دعوت کی ہر شکل اسی طرح کھلتی ہے، اور مشن بغیر کسی تکلف کے بتا دیا جاتا ہے: اپنی قوم کو ڈرا اس سے پہلے کہ ان پر دردناک عذاب آ جائے۔ قائل کرنا نہیں، راضی کرنا نہیں۔ ڈرانا۔ اور قرآن یہی آغاز پانچ مختلف سورتوں میں بیان کرتا ہے، جو اپنے آپ میں ایک تاکید ہے: یہ پیغام پہنچا، صاف پہنچا، اور آخر میں کسی کو یہ کہنے کا موقع نہیں ملے گا کہ انہیں بتایا نہیں گیا تھا۔",
+      [Q('71:1'), Q('71:2'), Q('11:25'), Q('7:59')],
+      {
+        ref: 'Qur’an 71:1',
+        arabic: 'إِنَّآ أَرۡسَلۡنَا نُوحًا إِلَىٰ قَوۡمِهِۦٓ أَنۡ أَنذِرۡ قَوۡمَكَ مِن قَبۡلِ أَن يَأۡتِيَهُمۡ عَذَابٌ أَلِيمٞ',
+        english: '“We sent Nūḥ to his people: warn your people before a painful punishment comes to them.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'Three things, and a promise',
+      'And what the warning asks is not heroic. Worship God, be mindful of Him, and obey me. Then the promise: He will forgive you some of your sins, and give you respite to a named term. That is the offer, and it is almost modest. Not paradise first, not victory first. Forgiveness, and time. He is asking a people who have nothing to lose and everything to gain, and it is worth holding that in view for the rest of the night.',
+      "اور یہ تنبیہ کوئی بہادری نہیں مانگتی۔ اللہ کی عبادت کرو، اس کا تقویٰ رکھو، اور میری اطاعت کرو۔ پھر وعدہ: وہ تمہارے کچھ گناہ معاف کر دے گا، اور تمہیں ایک مقررہ وقت تک مہلت دے گا۔ یہ ہے پیشکش، اور یہ تقریباً معمولی ہے۔ جنت پہلے نہیں، فتح پہلے نہیں۔ معافی، اور وقت۔ وہ ایسی قوم سے مانگ رہا ہے جس کے پاس کھونے کو کچھ نہیں اور پانے کو سب کچھ ہے، اور اسے پوری رات یاد رکھنے کے قابل ہے۔",
+      [Q('71:3'), Q('71:4'), Q('11:26')],
+      {
+        ref: 'Qur’an 71:4',
+        arabic: 'يَغۡفِرۡ لَكُم مِّن ذُنُوبِكُمۡ وَيُؤَخِّرۡكُمۡ إِلَىٰٓ أَجَلٖ مُّسَمًّى',
+        english: '“He will forgive you some of your sins, and give you respite to a named term.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, small standing stones on the horizon',
+      'They said the same three things',
+      'And the answer is the answer every warner receives, because it is not really an answer to an argument. You are only a man like us. Only the lowest of us follow you. You have no superiority over us. We think you are lying. Three objections, and not one of them is about God. It is about the messenger’s standing and the followers’ worth, which means the case was never being tried on its merits.',
+      "اور جواب وہی ہے جو ہر ڈرانے والے کو ملتا ہے، کیونکہ یہ دراصل کسی دلیل کا جواب نہیں۔ تم ہماری طرح ایک انسان ہو۔ صرف ہمارے پست لوگ تمہاری پیروی کرتے ہیں۔ تمہیں ہم پر کوئی برتری نہیں۔ ہمارے خیال میں تم جھوٹے ہو۔ تین اعتراضات، اور ایک بھی اللہ کے بارے میں نہیں۔ یہ پیغام لانے والے کی حیثیت اور پیروی کرنے والوں کی قدر کے بارے میں ہے، یعنی معاملہ کبھی اپنی حقیقت پر نہیں سنا گیا۔",
+      [Q('11:27')],
+      {
+        ref: 'Qur’an 11:27',
+        arabic: 'مَا نَرَىٰكَ إِلَّا بَشَرٗا مِّثۡلَنَا وَمَا نَرَىٰكَ ٱتَّبَعَكَ إِلَّا ٱلَّذِينَ هُمۡ أَرَاذِلُنَا بَادِيَ ٱلرَّأۡي',
+        english: '“We see you as only a man like us, and only the lowest of us, acting on impulse, have followed you.”',
+      },
+    ),
+    scene(
+      'nuh-surge',
+      'nuh-surge.png',
+      'Vast dark swells rising toward the frame, one far swell taller than the rest',
+      'I will not drive them away',
+      'And this is where the night turns, because the wazir of a people is offered a bargain and refuses it on the one point that cannot be conceded. He does not ask for a wage. He does not claim to hold the treasures of God, or to know the unseen, or to be an angel. And the people you want me to drive away, he says, the ones your eyes despise: I will not drive them out. Their Lord knows what is in them. If I did that, I would be among the wrongdoers.',
+      "اور یہیں رات کا رخ بدلتا ہے، کیونکہ قوم کا یہ داعی ایک سودا پیش کیا جاتا ہے اور اسے اس ایک نکتے پر ٹھکرا دیتا ہے جہاں جھکنا ممکن نہیں۔ وہ اجر نہیں مانگتا۔ وہ نہ یہ کہتا ہے کہ اللہ کے خزانے اس کے پاس ہیں، نہ غیب کا علم، نہ یہ کہ وہ فرشتہ ہے۔ اور جنہیں تم نکلوا دینا چاہتے ہو، کہتا ہے، جنہیں تمہاری آنکھیں حقیر سمجھتی ہیں: میں انہیں نکالوں گا نہیں۔ ان کے رب کو معلوم ہے جو ان کے اندر ہے۔ اگر میں ایسا کرتا تو ظالموں میں سے ہوتا۔",
+      [Q('11:29'), Q('11:30'), Q('11:31')],
+      {
+        ref: 'Qur’an 11:29',
+        arabic: 'وَمَآ أَنَا۠ بِطَارِدِ ٱلَّذِينَ ءَامَنُوٓاْۚ إِنَّهُم مُّلَٰقُواْ رَبِّهِم',
+        english: '“And I will not drive away those who believe. They are going to meet their Lord.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto already flooded ground',
+      'Bring it, then',
+      'And the end of the argument is not a refutation. It is a challenge thrown at a man who has just told them he holds nothing: we have argued enough, so bring on what you threaten, if you are truthful. And he answers it by stepping aside from it entirely. The knowledge is with God. I am only a clear warner. He will not pretend to a power he was never given, which is the difference between a prophet and every man who has ever claimed one.',
+      "اور بحث کا انجام کوئی تردید نہیں۔ یہ ایک چیلنج ہے جو ایسے شخص پر پھینکا جاتا ہے جس نے ابھی کہا تھا کہ اس کے پاس کچھ نہیں: ہم نے بحث بہت کر لی، اب لے آؤ جو تم ڈراتے ہو، اگر تم سچے ہو۔ اور وہ اس کا جواب اس سے کنارہ کش ہو کر دیتا ہے۔ علم اللہ کے پاس ہے۔ میں صرف ایک صاف ڈرانے والا ہوں۔ وہ ایسی طاقت کا دعویٰ نہیں کرے گا جو اسے کبھی دی نہیں گئی، اور یہی فرق ہے ایک نبی اور دنیا کے ہر ایسے شخص کے درمیان جس نے نبی ہونے کا دعویٰ کیا۔",
+      [Q('11:32'), Q('11:33'), Q('11:35')],
+      {
+        ref: 'Qur’an 11:32',
+        arabic: 'قَالُواْ يَٰنُوحُ قَدۡ جَٰدَلۡتَنَا فَأَكۡثَرۡتَ جِدَٰلَنَا فَأۡتِنَا بِمَا تَعِدُنَآ إِن كُنتَ مِنَ ٱلصَّـٰدِقِين',
+        english: '“They said: Nūḥ, you have argued with us and argued at length, so bring us what you threaten us with, if you are truthful.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the people of Nūḥ were giants, or that they lived for centuries each, or that their buildings reached the sky.',
+      reason: 'Given in later narrative and in no ṣaḥīḥ report, and the Qur’an does not describe their stature or their lifespan. The verses give one figure only, and it is the length of his call, not of their lives.',
+    },
+    {
+      claim: 'That the names of the five idols in 71:23 were originally righteous men who were later venerated.',
+      reason: 'Bukhārī 4920 records that these were names of righteous men, then idols, which is why the surah names them. We cite what the verse names and what the hadith adds, and do not invent a biography for each.',
+    },
+    {
+      claim: 'That Nūḥ was the first man to plant a tree, or to make bread, or to weave.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. These belong to the wider legends, and narrating them would present cultural memory as revelation.',
+    },
+    {
+      claim: 'That the mud of the plain was the place where the ark was built, or that the people came out daily to mock its construction.',
+      reason: 'The Qur’an says he was mocked while building, which is in 11:38. It does not fix where, and it does not narrate a daily procession.',
+    },
+  ],
+}
+
+
+const nuh2: Chapter = {
+  id: 'nuh-2',
+  title: 'Patience',
+  kicker: 'Night II',
+  tint: ['#08090A', '#191512'],
+  scenes: [
+    scene(
+      'nuh-ears',
+      'nuh-ears.png',
+      'A dense stand of reeds bent hard to one side by wind, crossing into a barrier',
+      'Then he complained',
+      'After that answer, the Qur’an does something unusual and very human: it lets the prophet speak. And what he says is not a curse. It is a report, given to God, and it is almost a sigh. Lord, I have called my people night and day, and my calling has only made them flee further. That is the whole confession, and it is worth noticing how much of this story is Nūḥ talking rather than preaching.',
+      "اس جواب کے بعد قرآن ایک غیر معمولی اور بہت انسانی کام کرتا ہے: یہ نبی کو بولنے دیتا ہے۔ اور وہ جو کہتے ہیں وہ کوئی بددعا نہیں۔ یہ ایک رپورٹ ہے، اللہ کے سامنے دی گئی، اور تقریباً ایک آہ ہے۔ اے رب، میں نے اپنی قوم کو رات اور دن بلایا، اور میری دعوت نے انہیں صرف مزید بھڑکا کر بھگا دیا۔ پوری شکایت یہی ہے، اور غور طلب ہے کہ اس کہانی کا کتنا حصہ نبی سبق دے رہا ہے، اور کتنا اپنے رب سے کچھ کہہ رہا ہے۔",
+      [Q('71:5'), Q('71:6')],
+      {
+        ref: 'Qur’an 71:5',
+        arabic: 'قَالَ رَبِّ إِنِّي دَعَوۡتُ قَوۡمِي لَيۡلٗا وَنَهَارٗا',
+        english: '“He said: my Lord, I have called my people night and day.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto already flooded ground',
+      'Fingers in their ears',
+      'Then the sentence that makes the whole night. Every time I called them, that You might forgive them, they put their fingers in their ears, wrapped themselves in their clothes, persisted, and grew more arrogant. Picture it. Not a debate being lost. A man speaking to people who have physically blocked the sound of him. There is no answer to a closed ear, and he kept speaking anyway for nine hundred and fifty years.',
+      "پھر وہ جملہ جو پوری رات بنا دیتا ہے۔ جب بھی میں نے انہیں بلایا کہ تو انہیں معاف کر دے، انہوں نے اپنے کانوں میں انگلیاں ٹھونس لیں، اپنے کپڑوں میں لپٹ گئے، اپنی بات پر اڑے رہے، اور اور زیادہ تکبر کیا۔ اسے دیکھیں۔ کوئی بحث ہارتی ہوئی نہیں۔ ایک شخص کچھ کہہ رہا ہے اور سننے والوں نے اس کی آواز کو جسمانی طور پر بند کر لیا ہے۔ بند کان کا کوئی جواب نہیں ہوتا، اور اس نے پھر بھی نو سو پچاس سال تک کہتے رہے۔",
+      [Q('71:7')],
+      {
+        ref: 'Qur’an 71:7',
+        arabic: 'جَعَلُوٓاْ أَصَٰبِعَهُمۡ فِيٓ ءَاذَانِهِمۡ وَٱسۡتَغۡشَوۡاْ ثِيَابَهُمۡ وَأَصَرُّواْ وَٱسۡتَكۡبَرُواْ ٱسۡتِكۡبَارٗا',
+        english: '“They put their fingers in their ears, covered themselves with their clothes, persisted, and were arrogant with great arrogance.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'Then the argument changed',
+      'And here is the move that separates him from every angry preacher. He does not raise his voice. He changes his approach, five times over, and the Qur’an gives each door a name: openly, then in secret, then by night, then by day, then in a way that lets them reflect on what they were given. Not one method, repeated for a thousand years. Five, and he records the whole sequence as his own record of effort.',
+      "اور یہاں وہ بات ہے جو انہیں ہر غصے میں آکر وعظ کرنے والے سے الگ کرتی ہے۔ وہ آواز نہیں اٹھاتے۔ وہ اپنا طریقہ بدلتے ہیں، پانچ بار، اور قرآن ہر دروازے کو نام دیتا ہے: علی الاعلان، پھر چپکے سے، پھر رات، پھر دن، پھر ایک ایسے انداز میں کہ وہ غور کریں کہ انہیں کیا دیا گیا ہے۔ ایک طریقہ ہزار سال دہرانے کے بجائے پانچ۔ اور وہ پورا تسلسل اپنی محنت کے ریکارڈ کے طور پر بیان کرواتا ہے۔",
+      [Q('71:8'), Q('71:9'), Q('71:10')],
+      {
+        ref: 'Qur’an 71:9',
+        arabic: 'ثُمَّ إِنِّيٓ أَعۡلَنتُ لَهُمۡ وَأَسۡرَرۡتُ لَهُمۡ إِسۡرَارٗا',
+        english: '“Then I spoke to them openly, and I spoke to them in secret.”',
+      },
+    ),
+    scene(
+      'nuh-oven',
+      'nuh-oven.png',
+      'A low clay oven sunk into dark ground, its mouth glowing ember red, smoke rising',
+      'The most ordinary weapon',
+      'And this is where the season turns outward again, because the argument he makes is not about God’s power. It is about rain. Ask forgiveness of your Lord, He is ever forgiving, and He will send the sky on you in abundance, and increase you in wealth and children, and give you gardens and rivers. Grain, water, children, land. He offered them the small ordinary things they actually wanted, and said the door was still open. Heaven can wait; here is what you need tomorrow.',
+      "اور یہیں سیزن پھر باہر کی طرف مڑتا ہے، کیونکہ اس کی دلیل اللہ کی قدرت کے بارے میں نہیں۔ یہ بارش کے بارے میں ہے۔ اپنے رب سے معافی مانگو، وہ بہت بخشنے والا ہے، وہ آسمان سے تم پر خوب برسائے گا، اور مال اور اولاد میں تمہیں بڑھائے گا، اور تمہیں باغ اور نہریں دے گا۔ اناج، پانی، اولاد، زمین۔ اس نے انہیں وہی معمولی چیزیں پیش کیں جو وہ واقعی چاہتے تھے، اور کہا کہ دروازہ اب بھی کھلا ہے۔ جنت بعد میں، یہ ہے جو تمہیں کل چاہیے۔",
+      [Q('71:10'), Q('71:11'), Q('71:12')],
+      {
+        ref: 'Qur’an 71:11',
+        arabic: 'يُرۡسِلِ ٱلسَّمَآءَ عَلَيۡكُم مِّدۡرَارٗا',
+        english: '“He will send the sky on you in abundance.”',
+      },
+    ),
+    scene(
+      'nuh-surge',
+      'nuh-surge.png',
+      'Vast dark swells rising toward the frame, one far swell taller than the rest',
+      'What they were doing all along',
+      'But the Qur’an does not let the offer stand alone, because it shows what the refusal actually consisted of. They said to each other: do not abandon your gods. Wadd, Suwāʿ, Yaghūth, Yaʿūq, Nasr. Five names, and the surah holds them up so no one can pretend the objection was philosophy. And with it, a deeper thing: they made a great plan, and they used their money and their children to keep others away from the call.',
+      "لیکن قرآن اس پیشکش کو تنہا نہیں رہنے دیتا، کیونکہ وہ دکھاتا ہے کہ انکار حقیقت میں کیا تھا۔ وہ ایک دوسرے سے کہتے رہے: اپنے معبودوں کو نہ چھوڑو۔ ود، سواع، یغوث، یعوق، نسر۔ پانچ نام، اور سورت انہیں سامنے رکھتی ہے تاکہ کوئی یہ نہ کہہ سکے کہ اعتراض فلسفے کا تھا۔ اور اس کے ساتھ ایک گہری بات: انہوں نے بڑی چال چلی، اور اپنے مال اور اولاد سے دوسروں کو اس دعوت سے دور رکھا۔",
+      [Q('71:23'), Q('71:22'), Q('71:21')],
+      {
+        ref: 'Qur’an 71:23',
+        arabic: 'وَقَالُواْ لَا تَذَرُنَّ ءَالِهَتَكُمۡ وَلَا تَذَرُنَّ وَدّٗا وَلَا سُوَاعٗا وَلَا يَغُوثَ وَيَعُوقَ وَنَسۡرٗا',
+        english: '“And they said: do not abandon your gods, and do not abandon Wadd, nor Suwāʿ, nor Yaghūth, Yaʿūq and Nasr.”',
+      },
+    ),
+    scene(
+      'nuh-judiyy',
+      'nuh-judiyy.png',
+      'A dark mountain ridge across still black water, its summit lost in cloud',
+      'How much is left',
+      'And the answer to that prayer is not a rebuke, and it is not a consolation either. It is an instruction. Build the ark, under Our eyes and by Our revelation, and do not speak to Me about those who have done wrong, for they are to be drowned. That is what nine hundred and fifty years of refusal had come to, and the verse that carries it says something easy to miss: he was told this because no one else was going to believe.',
+      "اور اس دعا کا جواب کوئی ڈانٹ نہیں، اور کوئی تسلی بھی نہیں۔ یہ ایک ہدایت ہے۔ کشتی بنا، ہماری آنکھوں کے سامنے اور ہمارے وحی سے، اور ظلم کرنے والوں کے بارے میں مجھ سے بات نہ کر، کیونکہ وہ ڈوبنے والے ہیں۔ نو سو پچاس سال کے انکار کا انجام یہی نکلا، اور آیت نے جو بات اتنی آسان لگتی ہے وہ یہ کہی گئی، ساتھ ایک ایسی وجہ سے جو چھوٹ جانے کے قابل ہے: اب تمہاری قوم میں سے کوئی ایمان نہیں لائے گا، جو لے آئے ہیں وہی بس ہیں۔",
+      [Q('11:36'), Q('11:37')],
+      {
+        ref: 'Qur’an 11:37',
+        arabic: 'وَٱصۡنَعِ ٱلۡفُلۡكَ بِأَعۡيُنِنَا وَوَحۡيِنَا',
+        english: '“And build the ark under Our eyes and Our revelation.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the ark was built in a place chosen by a sign, or that a bird, or a cat, showed him where to build it.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. The verses say he was told to build and that he was mocked while he built. The rest is later storytelling.',
+    },
+    {
+      claim: 'The measurements of the ark, its number of stories, and the animals it carried.',
+      reason: 'The Qur’an says pairs, two of each kind, and does not give dimensions or a manifest. Giving measurements would present the particular numbers of later narratives as revelation.',
+    },
+    {
+      claim: 'That everyone in the ark, including Nūḥ’s wife, was saved because of his kinship.',
+      reason: 'The Qur’an says otherwise about both his son in 11:46 and his wife in 66:10. Kinship was not the criterion, and stating it clearly is part of the story rather than an omission.',
+    },
+    {
+      claim: 'That the call lasted the full nine hundred and fifty years before the ark was built.',
+      reason: 'The verse in 29:14 states the duration of his stay among them. It does not divide that time into calling and building, so we do not divide it either.',
+    },
+  ],
+}
+
+
+const nuh3: Chapter = {
+  id: 'nuh-3',
+  title: 'The Ark',
+  kicker: 'Night III',
+  tint: ['#08090A', '#191512'],
+  scenes: [
+    scene(
+      'nuh-ark',
+      'nuh-ark.png',
+      'The dark flank of a wooden hull seen close, heavy planks and wet seams between them',
+      'Under Our eyes',
+      'The instruction is short and it is the strangest commission in the Qur’an: build a ship. Not on water, not beside water, on dry ground, in front of a people who have spent centuries telling him he is a liar. And the phrase that governs it is worth holding on to: under Our eyes, and by Our revelation. He is not building a boat against a flood he can see coming. He is building an argument out of timber, and he is being watched while he does it.',
+      "ہدایت مختصر ہے اور یہ قرآن کا سب سے عجیب فرمان ہے: کشتی بناؤ۔ پانی پر نہیں، پانی کے کنارے نہیں، خشک زمین پر، ان لوگوں کے سامنے جنہوں نے صدیوں تک اسے جھوٹا کہا۔ اور جو جملہ اس کام پر حاکم ہے وہ تھامنے کے قابل ہے: ہماری آنکھوں کے سامنے، اور ہماری وحی سے۔ وہ کسی نظر آنے والے سیلاب کے خلاف کشتی نہیں بنا رہا۔ وہ لکڑی سے ایک دلیل بنا رہا ہے، اور اسے بناتے ہوئے دیکھا جا رہا ہے۔",
+      [Q('11:37'), Q('23:27')],
+      {
+        ref: 'Qur’an 23:27',
+        arabic: 'فَأَوۡحَيۡنَآ إِلَيۡهِ أَنِ ٱصۡنَعِ ٱلۡفُلۡكَ بِأَعۡيُنِنَا وَوَحۡيِنَا',
+        english: '“So We revealed to him: build the ark under Our eyes and by Our revelation.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, small standing stones on the horizon',
+      'And they laughed',
+      'And this is the detail that makes the scene real: every time a group of his people passed him, they mocked him. Not once, at the announcement. Every time, at the work. They watched a very old man measure and saw and haul timber across a plain, day after day, and they made him a joke. And his answer is the most patient sentence in the season. If you mock us now, we will mock you as you mock, and then you will know who it is that a humbling punishment comes to.',
+      "اور یہی وہ تفصیل ہے جو منظر کو حقیقی بناتی ہے: جب بھی ان کی قوم کا کوئی گروہ اس کے پاس سے گزرتا، وہ اس کا مذاق اڑاتا۔ ایک بار نہیں، اعلان کے وقت نہیں۔ ہر بار، کام کے وقت۔ وہ ایک بہت بوڑھے آدمی کو میدان میں ناپتے، چیرتے اور لکڑی ڈھوتے دیکھتے رہے، دن بہ دن، اور اسے مذاق بنا دیا۔ اور اس کا جواب سیزن کا سب سے صبر والا جملہ ہے۔ اگر تم اب ہم پر ہنستے ہو، تو ہم بھی تم پر ایسے ہنسیں گے جیسے تم ہنستے ہو، اور پھر تم جان لو گے کہ رسوا کرنے والا عذاب کس پر آتا ہے۔",
+      [Q('11:38'), Q('11:39')],
+      {
+        ref: 'Qur’an 11:38',
+        arabic: 'وَيَصۡنَعُ ٱلۡفُلۡكَ وَكُلَّمَا مَرَّ عَلَيۡهِ مَلَأٞ مِّن قَوۡمِهِۦ سَخِرُواْ مِنۡه',
+        english: '“And he built the ark, and every time a group of his people passed by they mocked him.”',
+      },
+    ),
+    scene(
+      'nuh-oven',
+      'nuh-oven.png',
+      'A low clay oven sunk into dark ground, its mouth glowing ember red, thin smoke rising',
+      'Until the oven',
+      'The sign is not thunder and it is not an angel. It is an oven. When Our command comes and the oven boils over, load it with two of every kind, and your family, except those against whom the word has already passed, and whoever believes. That is the whole signal, and it is deliberately ordinary: a domestic thing, in a house, in a village, boiling when it should not. And the verse closes with the number that carries the rest of the night: and none believed with him except a few.',
+      "نشانی گرج نہیں ہے اور فرشتہ نہیں۔ یہ ایک تنور ہے۔ جب ہمارا حکم آ جائے اور تنور ابلنے لگے، تو اس میں ہر قسم کے دو دو سوار کر لو، اور اپنے گھر والے، سوائے اس کے جس کے بارے میں بات پہلے ہو چکی ہے، اور جو ایمان لائے۔ پورا اشارہ یہی ہے، اور یہ جان بوجھ کر معمولی ہے: گھر کی ایک چیز، ایک گاؤں میں، جب ابلنا نہ چاہیے تب ابل رہی ہے۔ اور آیت اسی عدد پر ختم ہوتی ہے جو باقی رات اٹھائے ہوئے ہے: اور ان کے ساتھ کچھ ہی لوگ ایمان لائے تھے۔",
+      [Q('11:40'), Q('23:27')],
+      {
+        ref: 'Qur’an 11:40',
+        arabic: 'حَتَّىٰٓ إِذَا جَآءَ أَمۡرُنَا وَفَارَ ٱلتَّنُّورُ قُلۡنَا ٱحۡمِلۡ فِيهَا مِن كُلّٖ زَوۡجَيۡنِ ٱثۡنَيۡن',
+        english: '“Until, when Our command came and the oven boiled over, We said: load it with two of every kind.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'A few',
+      'Hold on that last clause, because it is the most surprising thing in a story remembered for a ship full of animals. And none believed with him except a few. Not a multitude rescued from a wicked world. A few. After nine hundred and fifty years of speaking, in the same tone, by day and by night, openly and in secret, with a promise of rain and forgiveness and children. The yield of the longest sermon in history, and the Qur’an states it without a word of complaint.',
+      "اس آخری جملے کو تھام لیں، کیونکہ یہ اس کہانی کی سب سے حیران کن بات ہے جسے جانوروں سے بھری کشتی کی کہانی کے طور پر یاد رکھا جاتا ہے۔ اور ان کے ساتھ کچھ ہی لوگ ایمان لائے۔ کسی ظالم دنیا سے بچائے گئے ہزاروں نہیں۔ چند ایک۔ نو سو پچاس سال تک اسی لہجے میں، دن اور رات، اعلانیہ اور چپکے سے، بارش اور معافی اور اولاد کے وعدے کے ساتھ بولنے کے بعد۔ تاریخ کے سب سے لمبے وعظ کی حاصل، اور قرآن اسے بغیر کسی شکایت کے بیان کر دیتا ہے۔",
+      [Q('11:40')],
+      {
+        ref: 'Qur’an 11:40',
+        arabic: 'وَمَآ ءَامَنَ مَعَهُۥٓ إِلَّا قَلِيلٞ',
+        english: '“And none believed with him except a few.”',
+      },
+    ),
+    scene(
+      'nuh-judiyy',
+      'nuh-judiyy.png',
+      'A dark mountain ridge across still black water, its summit lost in low cloud',
+      'Pairs',
+      'And the cargo is stated with the same spareness. Two of every kind, so that the thing being saved is not a household but a living world, and your family, and whoever believes. No measurements, no manifest, no list of species, no system for feeding them. The Qur’an gives the principle and refuses the inventory, which is the same discipline it keeps everywhere else in this season: say what was said, and let the silence stay silent.',
+      "اور سامان بھی اسی مختصر انداز میں بتایا گیا۔ ہر قسم کے دو دو، تاکہ جو بچایا جا رہا ہے وہ کوئی گھر نہ ہو بلکہ ایک زندہ دنیا ہو، اور اپنے گھر والے، اور جو ایمان لائے۔ کوئی پیمائش نہیں، کوئی فہرست نہیں، کسی نوع کے نام نہیں، انہیں کھلانے کا کوئی نظام نہیں۔ قرآن اصول دیتا ہے اور فہرست سے انکار کر دیتا ہے، اور یہی وہ نظم ہے جو وہ اس پورے سیزن میں ہر جگہ برتتا ہے: جو کہا گیا وہ کہو، اور خاموشی کو خاموش رہنے دو۔",
+      [Q('11:40'), Q('23:27'), Q('11:41')],
+      {
+        ref: 'Qur’an 11:41',
+        arabic: 'وَقَالَ ٱرۡكَبُواْ فِيهَا بِسۡمِ ٱللَّهِ مَجۡرٜىٰهَا وَمُرۡسَىٰهَا',
+        english: '“And he said: embark in it, in the name of God, in its course and its coming to rest.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the ark carried every species on earth, or a fixed number such as eighty people and their pairs of animals.',
+      reason: 'The Qur’an says two of every kind and gives no count of people or species. The traditional figures are later reports and differ from one another; presenting one as the number would be dressing a guess as revelation.',
+    },
+    {
+      claim: 'That the oven that boiled was in a particular house, or that it was a sign Adam had left, or that it was the oven of a specific woman.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. The verses say the oven boiled. Everything about whose oven and which town is later narrative.',
+    },
+    {
+      claim: 'That the unbelievers were invited aboard and refused, one by one, as the water rose.',
+      reason: 'Not in the Qur’an. The verses give an instruction to load and a statement that few believed. No scene of refusal at the ramp is narrated.',
+    },
+    {
+      claim: 'That the ship had three decks, or was built of a particular wood, or took a hundred years to build.',
+      reason: 'Absent from the Qur’an and from the Two Ṣaḥīḥs. Giving a build time would also contradict the plain sense of 29:14, which states how long he stayed among them and not how long he worked.',
+    },
+  ],
+}
+
+
+const nuh4: Chapter = {
+  id: 'nuh-4',
+  title: 'The Flood',
+  kicker: 'Night IV',
+  tint: ['#07090B', '#171717'],
+  scenes: [
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Sheets of heavy rain falling through near darkness onto already flooded ground',
+      'The gates',
+      'When it comes, it does not come as a wave. The Qur’an describes plumbing. We opened the gates of the sky with water pouring down, and We burst the earth with springs, so the water met, by a command already measured. Two sources, above and below, arriving together on purpose. Not a storm that happened to be large. An opening that was made, in both directions, and then the meeting of what came out of them.',
+      "جب وہ آتا ہے تو لہر کی طرح نہیں آتا۔ قرآن نلکاری بیان کرتا ہے۔ ہم نے آسمان کے دروازے کھول دیے ایسے پانی سے جو مسلسل برستا رہا، اور زمین کو ہم نے چشموں سے پھاڑ دیا، تو پانی آپس میں مل گیا، ایک ایسے حکم سے جو پہلے سے ناپا ہوا تھا۔ دو منبع، اوپر سے اور نیچے سے، جان بوجھ کر ایک وقت پر۔ کوئی طوفان جو اتفاق سے بڑا ہو گیا نہیں۔ ایک دروازہ جو دونوں طرف سے کھولا گیا، اور پھر ان دونوں سے نکلنے والے کا ملنا۔",
+      [Q('54:11'), Q('54:12')],
+      {
+        ref: 'Qur’an 54:11',
+        arabic: 'فَفَتَحۡنَآ أَبۡوَٰبَ ٱلسَّمَآءِ بِمَآءٖ مُّنۡهَمِر',
+        english: '“So We opened the gates of the sky with water pouring down.”',
+      },
+    ),
+    scene(
+      'nuh-ark',
+      'nuh-ark.png',
+      'The dark flank of a wooden hull seen close, heavy wet planks',
+      'Planks and pegs',
+      'And the vessel itself is described in four words, and they are all you get: boards and pegs. Dhuwāti alwāḥin wa dusur. No cabin, no rudder, no sail, no figurehead, no painted name. A thing nailed together out of planks, which is what a ship is before it becomes a symbol. And the Qur’an adds the line that turns it from an object into a claim: it sails under Our eyes, a recompense for the one who was denied.',
+      "اور خود کشتی چار لفظوں میں بیان ہوتی ہے، اور بس اتنا ہی ملتا ہے: تختے اور میخیں۔ ذَاتِ أَلْوَاحٍ وَدُسُرٍ۔ کوئی کیبن نہیں، کوئی پتوار نہیں، کوئی بادبان نہیں، کوئی مجسمہ نہیں، کوئی رنگا ہوا نام نہیں۔ تختوں سے جوڑی ہوئی ایک چیز، اور کشتی علامت بننے سے پہلے یہی ہوتی ہے۔ اور قرآن وہ جملہ جوڑتا ہے جو اسے چیز سے دعویٰ بنا دیتا ہے: وہ ہماری آنکھوں کے سامنے چلتی ہے، اس کا بدلہ جس کا انکار کیا گیا۔",
+      [Q('54:13'), Q('54:14')],
+      {
+        ref: 'Qur’an 54:13',
+        arabic: 'وَحَمَلۡنَٰهُ عَلَىٰ ذَاتِ أَلۡوَٰحٖ وَدُسُر',
+        english: '“And We carried him on a vessel of boards and pegs.”',
+      },
+    ),
+    scene(
+      'nuh-surge',
+      'nuh-surge.png',
+      'Vast dark water rising in long swells toward the frame',
+      'As mountains',
+      'And then the water is given a scale that makes the ship small, which is the point: and it sailed with them among waves like mountains. Mountains. The same word the Qur’an uses for the things he had told them to look at as proof of a stable earth. Now the mountains are moving and the water has taken their shape. And the ark is described not as safe but as moving through that, under an eye.',
+      "اور پھر پانی کو ایسا حجم دے دیا جاتا کہ کشتی چھوٹی لگے، اور یہی مقصد ہے: اور وہ انہیں لے کر موجوں میں چلی، موجیں پہاڑوں کی طرح۔ پہاڑوں کی طرح۔ وہی لفظ جو قرآن ان چیزوں کے لیے استعمال کرتا ہے جنہیں دیکھ کر اس نے زمین کے قائم رہنے کی دلیل دی تھی۔ اب پہاڑ چل رہے ہیں اور پانی نے ان کی شکل لے لی ہے۔ اور کشتی کو محفوظ نہیں کہا گیا، اس کے اندر چلتی ہوئی کہا گیا، ایک آنکھ کے نیچے۔",
+      [Q('11:42'), Q('54:14')],
+      {
+        ref: 'Qur’an 11:42',
+        arabic: 'وَهِيَ تَجۡرِي بِهِمۡ فِي مَوۡجٖ كَٱلۡجِبَال',
+        english: '“And it sailed with them among waves like mountains.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto flooded ground',
+      'So We carried you',
+      'And the Qur’an keeps one more thing in view, and it is not the drowned but the reader. In Surah al-Ḥāqqah it says: when the water overflowed, We carried you in the running ship, so that We might make it a reminder for you, and a remembering ear might remember it. You. The people hearing the recitation, centuries later, are told that they were in the boat. The flood is not an event you observe. It is an event you survived, and the only question it asks is whether you remember.',
+      "اور قرآن ایک اور بات کو سامنے رکھتا ہے، اور وہ ڈوبنے والے نہیں بلکہ سننے والا ہے۔ سورۃ الحاقہ میں ہے: جب پانی حد سے بڑھ گیا، ہم نے تمہیں چلتی ہوئی کشتی میں سوار کیا، تاکہ ہم اسے تمہارے لیے یاد دہانی بنائیں، اور یاد رکھنے والا کان اسے یاد رکھے۔ تمہیں۔ صدیاں بعد تلاوت سننے والوں سے کہا جا رہا ہے کہ تم اس کشتی میں تھے۔ سیلاب کوئی ایسا واقعہ نہیں جسے تم دیکھتے ہو۔ یہ ایسا واقعہ ہے جسے تم بچ کر گزرے ہو، اور وہ صرف یہ پوچھتا ہے کہ تمہیں یاد ہے یا نہیں۔",
+      [Q('69:11'), Q('69:12')],
+      {
+        ref: 'Qur’an 69:11',
+        arabic: 'إِنَّا لَمَّا طَغَا ٱلۡمَآءُ حَمَلۡنَٰكُمۡ فِي ٱلۡجَارِيَة',
+        english: '“When the water overflowed, We carried you in the running ship.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, standing stones on the horizon',
+      'A sign left standing',
+      'And the last word of the flood in the Qur’an is not a body count. It is a monument. And We left it as a sign, so is there any who will take heed? The sign is not the water, which is gone. It is the thing that survived it and can still be looked at. The whole point of the flood, as the Qur’an tells it, is that it left something behind that will not stop asking a question, and that the question survives every generation that walks past it.',
+      "اور قرآن میں سیلاب کا آخری لفظ لاشوں کی گنتی نہیں۔ یہ ایک نشان ہے۔ اور ہم نے اسے ایک نشانی کے طور پر باقی رکھا، تو کیا کوئی ہے جو نصیحت لے؟ نشانی پانی نہیں، وہ تو جا چکا۔ نشانی وہ چیز ہے جو اس سے بچ گئی اور اب بھی دیکھی جا سکتی ہے۔ سیلاب کا پورا مقصد، جیسے قرآن بیان کرتا ہے، یہ ہے کہ اس نے پیچھے ایسی چیز چھوڑی جو سوال کرنا بند نہیں کرے گی، اور وہ سوال ہر اس نسل سے آگے بڑھتا ہے جو اس کے پاس سے گزرتی ہے۔",
+      [Q('54:15'), Q('69:12')],
+      {
+        ref: 'Qur’an 54:15',
+        arabic: 'وَلَقَد تَّرَكۡنَٰهَآ ءَايَةٗ فَهَلۡ مِن مُّدَّكِر',
+        english: '“And We left it as a sign, so is there any who will take heed?”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the flood covered the entire earth, or that it reached the height of the highest mountain by a stated number of cubits.',
+      reason: 'The Qur’an says the water rose and the ark floated on waves like mountains, and that it came to rest on al-Jūdī. It does not state a global extent or a depth. Both are read into the text from other traditions.',
+    },
+    {
+      claim: 'That the water was boiling hot, or that it came from the oven, or that it came out of the earth as fire.',
+      reason: 'The oven boiling is the sign that the command had come, in 11:40 and 23:27. The verses do not describe the water itself as boiling, and making it so is a later elaboration.',
+    },
+    {
+      claim: 'That the ark rose in the month of Rajab and rested in Muḥarram, or that it circled the Kaʿbah seven times.',
+      reason: 'Dates and circuits of this kind come from later narrative and contradict one another. The Qur’an gives no calendar.',
+    },
+    {
+      claim: 'That the drowned called out to Nūḥ to be saved and he refused them.',
+      reason: 'Not in the Qur’an. The only voice from the water in the Qur’an is his son’s, and it is answered by God, not by Nūḥ. That belongs to Night V.',
+    },
+  ],
+}
+
+
+const nuh5: Chapter = {
+  id: 'nuh-5',
+  title: 'The Son',
+  kicker: 'Night V',
+  tint: ['#08090A', '#1A1413'],
+  scenes: [
+    scene(
+      'nuh-surge',
+      'nuh-surge.png',
+      'Vast dark water rising, one far swell taller than the rest',
+      'He called across the water',
+      'In the middle of everything, with the ark moving on waves like mountains, Nūḥ calls out to his son, and the Qur’an records exactly what he says, which is not a sermon and not a rebuke. My son, come aboard with us, and do not be with the disbelievers. That is all. No argument, no reminder of what he had been told for decades, no appeal to the years. A father shouting one plain instruction across water, at the last possible moment.',
+      "سب کچھ چلتے ہوئے، کشتی پہاڑوں جیسی موجوں پر چل رہی ہے، نوح اپنے بیٹے کو پکارتے ہیں، اور قرآن بالکل وہی الفاظ لکھتا ہے، جو نہ کوئی وعظ ہے نہ کوئی طعنہ۔ اے میرے بیٹے، ہمارے ساتھ سوار ہو جاؤ، اور کافروں کے ساتھ نہ رہو۔ بس۔ کوئی دلیل نہیں، کسی ایسی بات کی یاد نہیں جو عشرے تک اسے بتائی گئی، سالوں کی کوئی اپیل نہیں۔ ایک باپ آخری لمحے میں پانی کے پار ایک سادہ ہدایت پکار رہا ہے۔",
+      [Q('11:42')],
+      {
+        ref: 'Qur’an 11:42',
+        arabic: 'وَنَادَىٰ نُوحٌ ٱبۡنَهُۥ وَكَانَ فِي مَعۡزِلٖ يَٰبُنَيَّ ٱرۡكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلۡكَٰفِرِين',
+        english: '“And Nūḥ called to his son, who was standing apart: my son, embark with us, and do not be with the disbelievers.”',
+      },
+    ),
+    scene(
+      'nuh-judiyy',
+      'nuh-judiyy.png',
+      'A dark mountain ridge across still black water, its summit lost in cloud',
+      'The mountain',
+      'And the answer is the most human sentence in the season, because it is not defiance and it is not argument. It is a plan. I will take refuge on a mountain, it will protect me from the water. He is not saying the flood is not real. He is looking at the same water his father is looking at and reaching for the one thing that has always held. A hill. A height. Something above the line. And his father answers with the only fact that was ever going to matter: there is no protector today from the command of God, except one upon whom He has mercy.',
+      "اور جواب سیزن کا سب سے انسانی جملہ ہے، کیونکہ وہ کوئی سرکشی نہیں اور کوئی بحث نہیں۔ یہ ایک منصوبہ ہے۔ میں پہاڑ پر پناہ لے لوں گا، وہ مجھے پانی سے بچا لے گا۔ وہ یہ نہیں کہہ رہا کہ سیلاب حقیقی نہیں۔ وہ وہی پانی دیکھ رہا ہے جو اس کا باپ دیکھ رہا ہے اور اسی چیز کی طرف ہاتھ بڑھا رہا ہے جو ہمیشہ سے تھامتی آئی ہے۔ ایک پہاڑی۔ ایک اونچائی۔ سطح سے اوپر کوئی چیز۔ اور باپ وہی ایک حقیقت کہتا ہے جو کبھی اہم ہونے والی تھی: آج اللہ کے حکم سے کوئی بچانے والا نہیں، سوائے اس کے جس پر وہ رحم کرے۔",
+      [Q('11:43')],
+      {
+        ref: 'Qur’an 11:43',
+        arabic: 'قَالَ سَـَٔاوِيٓ إِلَىٰ جَبَلٖ يَعۡصِمُنِي مِنَ ٱلۡمَآءِۚ قَالَ لَا عَاصِمَ ٱلۡيَوۡمَ مِنۡ أَمۡرِ ٱللَّهِ إِلَّا مَن رَّحِم',
+        english: '“He said: I will take refuge on a mountain that will protect me from the water. He said: there is no protector today from the command of God, except one upon whom He has mercy.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto flooded ground',
+      'And the wave came between them',
+      'The verse does not describe a struggle, a hand reached out, a hesitation, or a last word. It gives four words and they are horrible in their economy: and the wave came between them, and he was among the drowned. Between them. The water is not described as cruel, only as between. That is what the whole season has been building toward, and the Qur’an states it and moves on, without a single sentence of commentary.',
+      "آیت کسی کشمکش، کسی بڑھے ہوئے ہاتھ، کسی تردد یا کسی آخری لفظ کا ذکر نہیں کرتی۔ وہ چار لفظ دیتی ہے اور وہ اپنی کمی میں ہولناک ہیں: اور دونوں کے درمیان موج آ گئی، اور وہ ڈوبنے والوں میں سے ہو گیا۔ دونوں کے درمیان۔ پانی کو ظالم نہیں کہا گیا، صرف درمیان کہا گیا۔ پورا سیزن اسی طرف بڑھ رہا تھا، اور قرآن اسے بیان کر کے آگے بڑھ جاتا ہے، بغیر ایک جملہ تبصرہ کے۔",
+      [Q('11:43')],
+      {
+        ref: 'Qur’an 11:43',
+        arabic: 'وَحَالَ بَيۡنَهُمَا ٱلۡمَوۡجُ فَكَانَ مِنَ ٱلۡمُغۡرَقِين',
+        english: '“And the wave came between them, and he was among the drowned.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, standing stones on the horizon',
+      'Not of your family',
+      'And then Nūḥ does the thing that should make any reader uncomfortable, because he was a prophet and he still did it. He calls on his Lord and reminds Him of a promise. My Lord, my son is of my family, and Your promise is true. And the answer is a correction: he is not of your family, it is an act that was not righteous, so do not ask about what you do not know. The tie that mattered was never blood. And the Qur’an lets its prophet be wrong about this, out loud, in the middle of the story.',
+      "اور پھر نوح وہ کام کرتے ہیں جو ہر پڑھنے والے کو بے چین کر دینا چاہیے، کیونکہ وہ نبی تھے اور پھر بھی انہوں نے یہ کیا۔ وہ اپنے رب کو پکارتے ہیں اور اسے ایک وعدہ یاد دلاتے ہیں۔ اے میرے رب، میرا بیٹا میرے گھر والوں میں سے ہے، اور تیرا وعدہ سچا ہے۔ اور جواب ایک اصلاح ہے: وہ تیرے گھر والوں میں سے نہیں، وہ ایسا عمل ہے جو صالح نہ تھا، پس مجھ سے وہ نہ پوچھو جس کا تمہیں علم نہیں۔ جو رشتہ اہم تھا وہ کبھی خون کا نہیں تھا۔ اور قرآن اپنے نبی کو اس بارے میں غلط ہونے دیتا ہے، کھلے طور پر، کہانی کے بیچ میں۔",
+      [Q('11:45'), Q('11:46')],
+      {
+        ref: 'Qur’an 11:46',
+        arabic: 'قَالَ يَٰنُوحُ إِنَّهُۥ لَيۡسَ مِنۡ أَهۡلِكَۖ إِنَّهُۥ عَمَلٌ غَيۡرُ صَٰلِح',
+        english: '“He said: Nūḥ, he is not of your family. It is an act that was not righteous.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'I seek refuge with You',
+      'And what he says next is the reason this night is not only a tragedy. He does not argue, and he does not defend the request. He says: my Lord, I seek refuge with You from asking You about what I have no knowledge of, and unless You forgive me and have mercy on me, I will be among the losers. The same words his father Adam was taught on the way down, in a different key. A prophet, at the worst moment of his life, asking for forgiveness for a question he should not have asked.',
+      "اور جو وہ اس کے بعد کہتے ہیں وہی وجہ ہے کہ یہ رات صرف ایک المیہ نہیں۔ وہ بحث نہیں کرتے، اور درخواست کا دفاع نہیں کرتے۔ وہ کہتے ہیں: اے میرے رب، میں تیری پناہ مانگتا ہوں اس سے کہ تجھ سے ایسی چیز پوچھوں جس کا مجھے علم نہیں، اور اگر تو نے مجھے معاف نہ کیا اور رحم نہ کیا، تو میں نقصان اٹھانے والوں میں سے ہو جاؤں گا۔ وہی الفاظ جو ان کے باپ آدم کو اترتے وقت سکھائے گئے تھے، دوسری آواز میں۔ ایک نبی، اپنی زندگی کے بدترین لمحے میں، ایسے سوال کی معافی مانگ رہا ہے جو اسے نہیں پوچھنا چاہیے تھا۔",
+      [Q('11:47')],
+      {
+        ref: 'Qur’an 11:47',
+        arabic: 'قَالَ رَبِّ إِنِّيٓ أَعُوذُ بِكَ أَنۡ أَسۡـَٔلَكَ مَا لَيۡسَ لِي بِهِۦ عِلۡمٞ',
+        english: '“He said: my Lord, I seek refuge with You from asking You about what I have no knowledge of.”',
+      },
+    ),
+    scene(
+      'nuh-ark',
+      'nuh-ark.png',
+      'The dark flank of a wooden hull seen close, heavy wet planks',
+      'And his wife',
+      'And there is one more sentence in the season, in a different surah, that has to be said here because it belongs to this night. God gives the example of two women who disbelieved: the wife of Nūḥ and the wife of Lūṭ. They were under two righteous servants, and they betrayed them, and that did not help them at all. It is the other half of the same correction. Kinship saved no one who did not believe, and it condemned no one who did. And the Qur’an makes its prophet say so, twice.',
+      "اور سیزن میں ایک اور جملہ ہے، دوسری سورت میں، جو یہیں کہنا ضروری ہے کیونکہ وہ اسی رات کا ہے۔ اللہ دو ایسی عورتوں کی مثال دیتا ہے جنہوں نے انکار کیا: نوح کی بیوی اور لوط کی بیوی۔ وہ دو صالح بندوں کے نکاح میں تھیں، اور انہوں نے خیانت کی، اور اس سے ان کے کچھ کام نہ آیا۔ یہ اسی اصلاح کا دوسرا نصف ہے۔ خون کے رشتے نے کسی کو نہ بچایا جو ایمان نہ لایا، اور کسی کو اس سے ہلاک نہیں کیا جو ایمان لایا۔ اور قرآن اپنے نبی سے یہ دونوں بار کہلواتا ہے۔",
+      [Q('66:10'), Q('11:46')],
+      {
+        ref: 'Qur’an 66:10',
+        arabic: 'ضَرَبَ ٱللَّهُ مَثَلٗا لِّلَّذِينَ كَفَرُواْ ٱمۡرَأَتَ نُوحٖ وَٱمۡرَأَتَ لُوط',
+        english: '“God gives an example for those who disbelieve: the wife of Nūḥ and the wife of Lūṭ.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the son was called Kanʿān, or Yām, and that his mother was a different woman from the wife mentioned in 66:10.',
+      reason: 'The Qur’an does not name him, and the names come from later narrative, where they differ. We say the son, because that is what the text says.',
+    },
+    {
+      claim: 'That Nūḥ saw his son drowning and called out to him a second time, or that his son answered with a final taunt.',
+      reason: 'Not in the Qur’an. There is one exchange and then the wave. Adding a second exchange is storytelling, and it is not needed.',
+    },
+    {
+      claim: 'That the mountain he named was al-Jūdī, so that he was reaching for the very hill the ark would rest on.',
+      reason: 'The verses do not identify the mountain he mentioned. al-Jūdī is named as where the ark came to rest in 11:44, and joining the two is an inference, not a report.',
+    },
+    {
+      claim: 'That his son was a hypocrite who had been pretending until then, or that he had never heard the message.',
+      reason: 'Neither is stated. The Qur’an gives his words at the water, and God’s verdict that the act was not righteous. It does not narrate his history.',
+    },
+  ],
+}
+
+
+const nuh6: Chapter = {
+  id: 'nuh-6',
+  title: 'The Mountain of Rest',
+  kicker: 'Night VI',
+  tint: ['#080A0A', '#171412'],
+  scenes: [
+    scene(
+      'nuh-judiyy',
+      'nuh-judiyy.png',
+      'A dark mountain ridge across still black water, its summit lost in low cloud',
+      'Earth, swallow',
+      'The end of the flood is not a gradual thing. It is an address, and the Qur’an gives it in the imperative, spoken to the world itself. Earth, swallow your water. Sky, hold back. And the water receded, and the matter was decided, and the ark came to rest on al-Jūdī. Four clauses, and the whole catastrophe is put away like a task finished. There is no account of the dying, no inventory of what was lost. Only the command, the falling water, and the hull settling onto a mountain.',
+      "سیلاب کا خاتمہ کوئی آہستہ آہستہ ہونے والی چیز نہیں۔ یہ ایک خطاب ہے، اور قرآن اسے حکم کے صیغے میں دیتا ہے، خود دنیا سے کہا ہوا۔ اے زمین، اپنا پانی نگل جا۔ اے آسمان، رک جا۔ اور پانی اتر گیا، اور معاملہ طے ہو گیا، اور کشتی جودی پر جا ٹھہری۔ چار جملے، اور پوری تباہی ایسے رکھ دی گئی جیسے کوئی کام مکمل ہو گیا ہو۔ مرنے والوں کا کوئی بیان نہیں، کیا کھویا اس کی کوئی فہرست نہیں۔ صرف حکم، اترتا پانی، اور پہاڑ پر ٹھہرتی ہوئی کشتی۔",
+      [Q('11:44')],
+      {
+        ref: 'Qur’an 11:44',
+        arabic: 'وَقِيلَ يَـٰٓأَرۡضُ ٱبۡلَعِي مَآءَكِ وَيَٰسَمَآءُ أَقۡلِعِي وَغِيضَ ٱلۡمَآءُ وَقُضِيَ ٱلۡأَمۡرُ وَٱسۡتَوَتۡ عَلَى ٱلۡجُودِي',
+        english: '“And it was said: earth, swallow your water; sky, hold back. And the water receded, and the matter was decided, and it came to rest on al-Jūdī.”',
+      },
+    ),
+    scene(
+      'nuh-rain',
+      'nuh-rain.png',
+      'Heavy rain falling through darkness onto flooded ground',
+      'Away with the wrongdoers',
+      'And the verse does not stop there, because the last clause is not about the ship. And it was said: away with the wrongdoing people. That is the ending the Qur’an gives the flood, and it is not a description of a punishment so much as a verdict on a project. A people who had been warned for nine hundred and fifty years, by a man standing in front of them, are dismissed in five words. No triumph, no gloating, and no letter of explanation. Just the sentence, and then the stillness.',
+      "اور آیت وہیں نہیں رکتی، کیونکہ آخری جملہ کشتی کے بارے میں نہیں۔ اور کہا گیا: ظالم لوگوں پر لعنت ہو۔ یہی انجام قرآن سیلاب کو دیتا ہے، اور یہ کسی سزا کی تصویر سے زیادہ ایک منصوبے پر فیصلہ ہے۔ نو سو پچاس سال تک ڈرائے گئے لوگ، ایک آدمی کے سامنے کھڑے ہو کر، پانچ لفظوں میں رخصت کر دیے جاتے ہیں۔ کوئی فتح نہیں، کوئی غرور نہیں، کوئی وضاحتی خط نہیں۔ صرف جملہ، اور پھر خاموشی۔",
+      [Q('11:44')],
+      {
+        ref: 'Qur’an 11:44',
+        arabic: 'وَقِيلَ بُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِين',
+        english: '“And it was said: away with the wrongdoing people.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'Go down, in peace',
+      'And then a word is spoken that no one in the boat could have expected. Go down, in peace from Us, and blessings upon you and upon the communities that will come from those with you. Peace, from the one who had just ended the world, and blessings, and a future plural: nations, more than one, coming out of a handful of survivors on a mountainside. And the same sentence, without a pause, says there are other nations who will be given their time and then a painful punishment. Both halves, in one breath.',
+      "اور پھر ایسا لفظ کہا گیا جس کی کشتی میں کسی کو امید نہیں تھی۔ اتر جاؤ، ہماری طرف سے سلامتی کے ساتھ، اور برکتیں تم پر اور ان امتوں پر جو تمہارے ساتھ والوں سے ہوں گی۔ سلامتی، اس ذات کی طرف سے جس نے ابھی دنیا ختم کی تھی، اور برکتیں، اور ایک جمع کا مستقبل: امتیں، ایک سے زیادہ، پہاڑ کے دامن میں مٹھی بھر بچ جانے والوں سے۔ اور وہی جملہ بغیر کسی وقفے کے کہتا ہے کہ اور بھی امتیں ہیں جنہیں کچھ وقت دیا جائے گا اور پھر دردناک عذاب چھوئے گا۔ دونوں حصے، ایک ہی سانس میں۔",
+      [Q('11:48')],
+      {
+        ref: 'Qur’an 11:48',
+        arabic: 'قِيلَ يَٰنُوحُ ٱهۡبِطۡ بِسَلَٰمٖ مِّنَّا وَبَرَكَٰتٍ عَلَيۡكَ وَعَلَىٰٓ أُمَمٖ مِّمَّن مَّعَك',
+        english: '“It was said: Nūḥ, go down in peace from Us, and blessings upon you and upon communities from those with you.”',
+      },
+    ),
+    scene(
+      'nuh-plain',
+      'nuh-plain.png',
+      'A vast dark plain under heavy cloud, standing stones on the horizon',
+      'And he prayed against them',
+      'And then the Qur’an records the last thing Nūḥ says, and it is not gentle. My Lord, do not leave on the earth a single dweller of the disbelievers. If You leave them they will mislead Your servants, and they will beget only the wicked and the ungrateful. This is the same man who refused to drive away the poor believers in Night I. He is not contradicting himself: he is asking that a machine for producing harm be stopped, and the next verse shows what he wants instead, and it is not revenge.',
+      "اور پھر قرآن نوح کا آخری قول لکھتا ہے، اور وہ نرم نہیں۔ اے میرے رب، زمین پر کافروں میں سے کوئی رہنے والا نہ چھوڑ۔ اگر تو نے انہیں چھوڑا تو وہ تیرے بندوں کو گمراہ کریں گے، اور وہ صرف بدکار اور ناشکر ہی جنیں گے۔ یہ وہی شخص ہے جس نے پہلی رات میں غریب مومنوں کو نکالنے سے انکار کیا تھا۔ وہ اپنے خلاف نہیں جا رہا: وہ یہ مانگ رہا ہے کہ نقصان پیدا کرنے والی ایک مشین بند ہو، اور اگلی آیت دکھاتی ہے کہ وہ اس کے بدلے کیا چاہتا ہے، اور وہ بدلہ نہیں ہے۔",
+      [Q('71:26'), Q('71:27')],
+      {
+        ref: 'Qur’an 71:26',
+        arabic: 'وَقَالَ نُوحٞ رَّبِّ لَا تَذَرۡ عَلَى ٱلۡأَرۡضِ مِنَ ٱلۡكَٰفِرِينَ دَيَّارًا',
+        english: '“And Nūḥ said: my Lord, do not leave on the earth a single dweller of the disbelievers.”',
+      },
+    ),
+    scene(
+      'nuh-oven',
+      'nuh-oven.png',
+      'A low clay oven sunk into dark ground, its mouth still faintly ember red',
+      'Forgive me, my parents',
+      'And the season ends on the prayer that answers it, and it is the widest prayer in the Qur’an. My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women. After the flood, after his son, after a millennium of refusal, his last recorded words are a request for forgiveness, for himself first, then the two who raised him, then everyone who would ever shelter in his house, then every believing man and woman, everywhere, in every generation.',
+      "اور سیزن اس دعا پر ختم ہوتا ہے جو اس کا جواب ہے، اور یہ قرآن کی سب سے فراخ دعا ہے۔ اے میرے رب، مجھے معاف کر، اور میرے والدین کو، اور جو بھی مومن ہو کر میرے گھر میں داخل ہو، اور مومن مردوں اور مومن عورتوں کو۔ سیلاب کے بعد، اپنے بیٹے کے بعد، ہزار سال کے انکار کے بعد، ان کے آخری محفوظ الفاظ معافی کی درخواست ہیں، پہلے اپنے لیے، پھر ان کے لیے جنہوں نے انہیں پالا، پھر ہر ایک کے لیے جو کبھی ان کے گھر میں پناہ لے، پھر ہر مومن مرد اور عورت کے لیے، ہر جگہ، ہر نسل میں۔",
+      [Q('71:28')],
+      {
+        ref: 'Qur’an 71:28',
+        arabic: 'رَّبِّ ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِمَن دَخَلَ بَيۡتِيَ مُؤۡمِنٗا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰت',
+        english: '“My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women.”',
+      },
+    ),
+    scene(
+      'nuh-surge',
+      'nuh-surge.png',
+      'Vast dark water settling over a dark plain',
+      'Not a story',
+      'And the last thing the Qur’an says about this story is not about Nūḥ at all. These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient: the outcome belongs to the mindful. It is a reminder that the whole season has been a report, delivered to a man who was not there, about a man he never met, so that the patience of both could be the point. The flood ends. The instruction does not.',
+      "اور اس کہانی کے بارے میں قرآن آخری بات نوح کے بارے میں نہیں کہتا۔ یہ غیب کی خبریں ہیں جو ہم تیری طرف وحی کرتے ہیں۔ نہ تو انہیں جانتا تھا، نہ تیری قوم، اس سے پہلے۔ پس صبر کر: انجام متقین کا ہے۔ یہ یاد دہانی ہے کہ پورا سیزن ایک رپورٹ رہا ہے، ایسے شخص کو پہنچایا گیا جو وہاں موجود نہ تھا، ایسے شخص کے بارے میں جس سے وہ کبھی نہ ملا، تاکہ دونوں کا صبر ہی اصل مقصد ٹھہرے۔ سیلاب ختم ہوتا ہے۔ ہدایت نہیں۔",
+      [Q('11:49')],
+      {
+        ref: 'Qur’an 11:49',
+        arabic: 'تِلۡكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهَآ إِلَيۡكَۖ مَا كُنتَ تَعۡلَمُهَآ أَنتَ وَلَا قَوۡمُكَ مِن قَبۡلِ هَٰذَاۖ فَٱصۡبِر',
+        english: '“These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the ark came to rest on al-Jūdī in the month of Muḥarram, or on a specific day of a specific month.',
+      reason: 'The Qur’an names al-Jūdī and gives no calendar. Dates for the resting come from later narrative and are not consistent with one another.',
+    },
+    {
+      claim: 'That Nūḥ was told to make the land fertile again, or to plant the first vineyard after the flood, or that he was given a covenant with a rainbow.',
+      reason: 'The rainbow and the vineyard belong to other traditions. The Qur’an gives peace, blessings, and communities, and says nothing about a sign in the sky or a first crop.',
+    },
+    {
+      claim: 'That al-Jūdī is a particular mountain in a particular modern country, identified by travellers.',
+      reason: 'The name is in the Qur’an; the location is a matter of later geography and dispute. We name the mountain and leave the map alone.',
+    },
+    {
+      claim: 'That Nūḥ lived three hundred and fifty years after the flood, or that his grave is in a named town.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. Lifespans and burial places for him are given in later sources, in figures that do not agree.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -1202,12 +1846,12 @@ export const stories: Story[] = [
     title: 'The Long Rain',
     prophet: 'Nūḥ',
     arabic: 'نوح',
-    categories: ['endurance'],
-    blurb: 'He called them back for nine hundred and fifty years.',
-    cover: 'dunes.png',
+    categories: ['endurance', 'warning', 'mercy'],
+    blurb: 'Nine hundred and fifty years of calling, and a ship built on dry ground.',
+    cover: 'nuh-plain.png',
     accent: '#5E6B72',
-    status: 'soon',
-    chapters: [],
+    status: 'ready',
+    chapters: [nuh1, nuh2, nuh3, nuh4, nuh5, nuh6],
   },
   {
     id: 'musa',

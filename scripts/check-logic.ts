@@ -1,5 +1,5 @@
 // Exercise the pure logic that has no DOM dependency.
-import { verseText } from '../src/data/verses'
+import { verseText, NUH_VERSES } from '../src/data/verses'
 import { allChapters } from '../src/data/stories'
 
 let fail = 0
@@ -126,6 +126,40 @@ ok(
   'load() applies the pending resume instead of scene zero',
   /const resume = this\.resumeAfterLoad[\s\S]{0,500}?sceneIndex: startScene/.test(engineSrc),
 )
+
+
+// 13. Nuh is the first season that is not contained in one surah. His flood is
+// told in 71, 11, 7, 29, 54, 23, 69 and 66, so a lookup keyed by bare verse
+// number would collide. The pair must stay a pair.
+const nuhSurahs = new Set(Object.keys(NUH_VERSES).map((k) => k.split(':')[0]))
+ok('the Nuh verses span more than one surah', nuhSurahs.size >= 8, [...nuhSurahs].join(' '))
+ok('Nuh verse keys are all surah:verse pairs', Object.keys(NUH_VERSES).every((k) => /^\d+:\d+$/.test(k)))
+ok('the same verse number in two surahs stays distinct',
+  verseText('11:44') !== verseText('54:11') && !!verseText('11:44') && !!verseText('54:11'))
+
+// 14. Arabic in the reader is quoted, never typed. Every quoted span in the Nuh
+// nights must be a literal run of its own verse, so a copy that drifted by a
+// diacritic cannot ship as scripture.
+const nuhSrc = fsMod.readFileSync('src/data/stories.ts', 'utf8')
+const nuhBlock = nuhSrc.slice(nuhSrc.indexOf('const nuh1: Chapter'), nuhSrc.indexOf('export const stories: Story[]'))
+const quoteRe = /ref: 'Qur.u2019an (\d+:\d+)',\s*\n\s*arabic: '([^']*)'/g
+const drift: string[] = []
+let quoted = 0
+for (const m of nuhBlock.matchAll(/ref: 'Qur’an (\d+:\d+)',\s*\n\s*arabic: '([^']*)'/g)) {
+  quoted++
+  const full = verseText(m[1])
+  if (!full || !full.includes(m[2])) drift.push(m[1])
+}
+ok('every Nuh quote is an exact run of its verse', drift.length === 0, `${quoted} quotes ${drift.join(' ')}`)
+
+// 15. the season was asked for all six nights, and a short arc is the failure
+// mode to catch, so the count is pinned rather than described.
+const nuhChapters = allChapters.filter((c) => c.id.startsWith('nuh-'))
+ok('the Nuh season has six nights', nuhChapters.length === 6, `${nuhChapters.length} nights`)
+ok('every Nuh night carries at least five scenes', nuhChapters.every((c) => c.scenes.length >= 5),
+  nuhChapters.map((c) => c.scenes.length).join(' '))
+ok('every Nuh night left something out', nuhChapters.every((c) => (c.leftOut?.length ?? 0) >= 3),
+  nuhChapters.map((c) => c.leftOut?.length ?? 0).join(' '))
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
