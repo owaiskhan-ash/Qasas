@@ -25,6 +25,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
       {
         title: `${chapter.kicker}: ${chapter.title}`,
         album: `${(chapter as ChapterRef).storyTitle ?? 'Qasas'} · Qasas`,
+        // assets live at public/assets/scenes; audio lives at public/audio
         cover: chapter.scenes[0]?.image ? `assets/scenes/${chapter.scenes[0].image}` : undefined,
       },
     )
@@ -43,12 +44,21 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
 
   // Pick up where the reader stopped. Runs once per chapter, a beat after the
   // chapter is ready so the engine has its clip durations.
+  //
+  // Opening a night you have never touched should begin, not sit silent. A
+  // night left half heard should resume silently, at the scene, so you get
+  // your bearings before the voice starts.
   useEffect(() => {
     if (!chapter || !snap.ready || snap.chapterId !== chapter.id) return
     if (resumed.current === chapter.id) return
     resumed.current = chapter.id
     const saved = loadProgress()[chapter.id]
-    if (saved && !saved.done && saved.scene > 0) audio.cueScene(saved.scene)
+    const midway = !!saved && !saved.done && saved.scene > 0
+    if (midway) {
+      audio.cueScene(saved.scene)
+    } else {
+      void audio.play()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapter, snap.ready, snap.chapterId])
 
@@ -60,8 +70,12 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
     const started = snap.playing || snap.sceneIndex > 0 || snap.elapsed > 0.5
     if (!started) return
     const last = chapter.scenes.length - 1
-    saveProgress(chapter.id, snap.sceneIndex, snap.sceneIndex >= last && !snap.playing)
-  }, [chapter, snap.sceneIndex, snap.ready, snap.playing, snap.elapsed])
+    // Only the end of the LAST clip counts as finished. The old test was
+    // "on the last scene and not playing", which is also true the moment you
+    // pause on that scene, so half a clip marked the night done.
+    const ended = snap.sceneIndex >= last && snap.progress >= 0.999
+    saveProgress(chapter.id, snap.sceneIndex, ended)
+  }, [chapter, snap.sceneIndex, snap.ready, snap.playing, snap.elapsed, snap.progress])
 
   // Sleep timer: fade the last stretch out, then stop. A 'night' timer stops
   // when the last scene of the current night has finished.

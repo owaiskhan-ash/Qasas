@@ -84,5 +84,19 @@ ok('every scene has Urdu script', noUrdu.length === 0, noUrdu.join(', '))
 // 8. the reader must never be handed a night that answers to nothing
 ok('every chapter id is unique', new Set(allChapters.map((c) => c.id)).size === allChapters.length)
 
+// 9. completion must require reaching the end, not merely standing on the last
+// scene. This mirrors the test in usePlayer, which used to mark a night done
+// the moment you paused on its final scene.
+const isDone = (sceneIndex: number, sceneCount: number, progress: number) =>
+  sceneIndex >= sceneCount - 1 && progress >= 0.999
+ok('paused mid final scene is not finished', isDone(4, 5, 0.4) === false)
+ok('final scene at the end is finished', isDone(4, 5, 1) === true)
+
+// 10. every night opening is a file that actually ships
+const fsMod = require('node:fs') as typeof import('node:fs')
+const shipped = new Set(fsMod.readdirSync('public/assets/scenes'))
+const missingArt = opens.filter((o) => !shipped.has(o))
+ok('every night opening image ships', missingArt.length === 0, missingArt.join(', '))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
