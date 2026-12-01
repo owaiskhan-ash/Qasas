@@ -878,6 +878,104 @@ const adam4: Chapter = {
 }
 
 
+const adam5: Chapter = {
+  id: 'adam-5',
+  title: 'The Garden and the Tree',
+  kicker: 'Night V',
+  tint: ['#080A09', '#181710'],
+  scenes: [
+    scene(
+      'adam-garden',
+      'adam-garden.png',
+      'A dark garden before dawn, trees layered from shadow into warm light, a pale path running between them',
+      'Dwell',
+      'The command that begins this night is not a warning. It is a gift, and it is generous: dwell, you and your wife, in the garden, and eat from it freely, wherever you wish, as much as you wish. Two verses give it, one to him alone and one to the two of them together. Neither of them is told to earn it. Before the first prohibition in this story there is an abundance, and the order matters.',
+      "اس رات کا آغاز کرنے والا حکم کوئی تنبیہ نہیں۔ یہ ایک عطیہ ہے، اور وہ فراخ ہے: تم اور تمہاری بیوی جنت میں رہو، اور اس میں سے جہاں سے چاہو، جتنا چاہو کھاؤ۔ دو آیتیں یہ دیتی ہیں، ایک اکیلا اس کے لیے اور ایک دونوں کے لیے۔ ان میں سے کسی کو یہ نہیں کہا گیا کہ اسے کمایا جائے۔ اس کہانی کی پہلی ممانعت سے پہلے ایک فراخی ہے، اور ترتیب اہم ہے۔",
+      [Q('2:35'), Q('7:19')],
+      {
+        ref: 'Qur’an 2:35',
+        arabic: 'وَقُلۡنَا يَٰٓـَٔادَمُ ٱسۡكُنۡ أَنتَ وَزَوۡجُكَ ٱلۡجَنَّةَ وَكُلَا مِنۡهَا رَغَدًا حَيۡثُ شِئۡتُمَا وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ',
+        english: '“Dwell, you and your wife, in the garden, and eat from it freely wherever you wish. But do not come near this tree, or you will be of the wrongdoers.”',
+      },
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A wide field of soft light falling across dark ground',
+      'One tree, and the word near',
+      'Then the one prohibition, and it is not a fence around a fruit. Do not come near this tree. Not do not eat: do not come near. A boundary is drawn wider than the thing itself, and every later command in the Qur’an that keeps people from ruin is drawn the same way, with a margin between the person and the edge. And the sentence ends on a word that is not about punishment: you would be of the wrongdoers, those who have wronged themselves.',
+      "پھر ایک ممانعت، اور یہ کسی پھل کے گرد باڑ نہیں۔ اس درخت کے قریب نہ جاؤ۔ کھاؤ نہیں نہیں، قریب نہ جاؤ۔ حد خود اس چیز سے زیادہ وسیع کھینچی گئی ہے، اور قرآن میں بعد میں آنے والا ہر حکم جو لوگوں کو تباہی سے بچاتا ہے اسی طرح کھینچا گیا ہے، شخص اور کنارے کے درمیان ایک فاصلہ رکھ کر۔ اور جملہ ایک ایسے لفظ پر ختم ہوتا ہے جو سزا کا نہیں: تم ظالموں میں سے ہو جاؤ گے، یعنی اپنے آپ پر ظلم کرنے والوں میں سے۔",
+      [Q('2:35'), Q('7:19')],
+      {
+        ref: 'Qur’an 7:19',
+        arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ',
+        english: '“And do not come near this tree, or you will be of the wrongdoers.”',
+      },
+    ),
+    scene(
+      'adam-threshold',
+      'adam-threshold.png',
+      'A bare dark tree trunk at the edge of the frame, no leaves and no fruit, with empty ground beside it',
+      'The tree is not named',
+      'Notice what the Qur an refuses to tell us. The most consequential object in this story is never identified. Not wheat, not a vine, not a fig. This tree, and no more. And the refusal is not an oversight, because the command is drawn around a margin rather than around a fruit. What matters is not what was on it but what was said about it, and the text keeps our eyes there by leaving everything else out.',
+      "غور کریں کہ قرآن ہمیں کیا بتانے سے انکار کرتا ہے۔ اس کہانی کی سب سے اہم چیز کا نام کبھی نہیں بتایا جاتا۔ نہ گندم، نہ انگور، نہ انجیر۔ یہ درخت، بس۔ اور یہ انکار کوئی کوتاہی نہیں، کیونکہ حکم کسی پھل کے گرد نہیں بلکہ ایک فاصلے کے گرد کھینچا گیا ہے۔ اہم یہ نہیں کہ اس پر کیا تھا، اہم یہ ہے کہ اس کے بارے میں کیا کہا گیا، اور متن باقی سب چھوڑ کر ہماری نظریں وہیں رکھتا ہے۔",
+      [Q('2:35'), Q('7:19'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:35', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 7:19',
+        arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ',
+        english: '“And do not come near this tree, or you will be of the wrongdoers.”',
+      },
+    ),
+    scene(
+      'adam-refusal',
+      'adam-refusal.png',
+      'A level field of pale light with one tall column of dark smoke standing at its edge',
+      'The enemy, named',
+      'Before any whisper is described, the Qur’an names the position. And We said: Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable. That is the whole sentence. Not a monster, not a serpent, not a shape in the dark. An enemy, announced in advance, with his tactic named in the same breath: he wants the two of them outside. The warning is given before there is anything to be warned against.',
+      "کوئی بھی وسوسہ بیان کرنے سے پہلے، قرآن حیثیت واضح کرتا ہے۔ اور ہم نے کہا: اے آدم، یہ تیرا اور تیری بیوی کا دشمن ہے، اس لیے وہ تم دونوں کو جنت سے نہ نکال دے، ورنہ تم مشقت میں پڑ جاؤ گے۔ پورا جملہ یہی ہے۔ کوئی بھوت نہیں، کوئی سانپ نہیں، اندھیرے میں کوئی شکل نہیں۔ ایک دشمن، پہلے سے بتا دیا گیا، اور اسی سانس میں اس کا حربہ بھی بتا دیا گیا: وہ دونوں کو باہر دیکھنا چاہتا ہے۔ جس چیز سے ڈرایا جا رہا ہے اس کے وجود میں آنے سے پہلے ڈرایا جا چکا ہے۔",
+      [Q('20:117'), Q('7:22'), Q('2:36')],
+      {
+        ref: 'Qur’an 20:117',
+        arabic: 'فَقُلۡنَا يَٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوّٞ لَّكَ وَلِزَوۡجِكَ فَلَا يُخۡرِجَنَّكُمَا مِنَ ٱلۡجَنَّةِ فَتَشۡقَىٰٓ',
+        english: '“So We said: Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable.”',
+      },
+    ),
+    scene(
+      'adam-earth',
+      'adam-earth.png',
+      'Dark earth broken open, rich and layered, lit by a low pale light',
+      'Nothing to want',
+      'And then the verses do something quietly devastating. They list what he has: no hunger, no nakedness, no thirst, no sun. Four needs, all met, all guaranteed in advance. So when the whisper comes offering something better, there is nothing missing to fill. That is the first fact of the fall, and it is easy to miss behind the drama of the tree: the offer was made to a man who already had enough, which is why it had to be a lie about what he lacked rather than a truth about what he wanted.',
+      "اور پھر آیتیں ایک خاموشی سے تباہ کن کام کرتی ہیں۔ وہ گنتی ہیں جو اس کے پاس ہے: نہ بھوک، نہ برہنگی، نہ پیاس، نہ دھوپ۔ چار ضرورتیں، سب پوری، سب پہلے سے ضمانت شدہ۔ تو جب وسوسہ کچھ بہتر دینے کی پیشکش کرتا ہے، تو بھرنے کے لیے کچھ کمی نہیں۔ یہ زوال کی پہلی حقیقت ہے، اور درخت کے ڈرامے کے پیچھے اسے کھو دینا آسان ہے: پیشکش ایک ایسے شخص سے کی گئی جس کے پاس پہلے ہی کافی تھا، اسی لیے اسے جھوٹ بننا پڑا کہ اس کے پاس کیا نہیں ہے، نہ کہ سچ کہ وہ کیا چاہتا ہے۔",
+      [Q('20:118'), Q('20:119'), Q('15:40')],
+      {
+        ref: 'Qur’an 20:118',
+        arabic: 'إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعۡرَىٰ',
+        english: '“You have in it that you neither hunger nor become naked.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'What the tree was: wheat, or the grape, or figs, or the tree of knowledge.',
+      reason: 'The Qur’an calls it "this tree" and gives no species. The identification is later narrative, and Ibn Kathīr treats the attempts as speculation. Naming it would add detail the text deliberately withholds.',
+    },
+    {
+      claim: 'That Iblīs entered the garden disguised, or came in the form of a serpent, or spoke through an animal.',
+      reason: 'Not in the Qur’an and not in the Two Ṣaḥīḥs. The verses describe whispering and nothing about the manner of entry.',
+    },
+    {
+      claim: 'That Hawwa was the one who ate first, and then gave to Adam.',
+      reason: 'This is not what the Qur’an says. It says the two of them were addressed together, and the two of them ate, and it never assigns the greater blame to her. The narrative that does is not Qur’anic and produced centuries of harm.',
+    },
+    {
+      claim: 'That the garden was on earth, in a particular region, or that its rivers correspond to known rivers.',
+      reason: 'Given in later geography and in no ṣaḥīḥ report. The verses place it where it is placed and say nothing of a location.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -901,7 +999,7 @@ export const stories: Story[] = [
     cover: 'stars.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [adam1, adam2, adam3, adam4],
+    chapters: [adam1, adam2, adam3, adam4, adam5],
   },
   {
     id: 'nuh',
