@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qasas-reader.vercel.app/sitemap.xml
