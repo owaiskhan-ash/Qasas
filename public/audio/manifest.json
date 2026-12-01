@@ -430,108 +430,108 @@
     {
       "file": "adam-1-0.mp3",
       "scene": 0,
-      "duration": 18.528
+      "duration": 17.784
     },
     {
       "file": "adam-1-1.mp3",
       "scene": 1,
-      "duration": 19.392
+      "duration": 17.328
     },
     {
       "file": "adam-1-2.mp3",
       "scene": 2,
-      "duration": 25.656
+      "duration": 18.888
     },
     {
       "file": "adam-1-3.mp3",
       "scene": 3,
-      "duration": 19.776
+      "duration": 15.936
     },
     {
       "file": "adam-1-4.mp3",
       "scene": 4,
-      "duration": 18.84
+      "duration": 18.144
     }
   ],
   "ur/adam-2": [
     {
       "file": "adam-2-0.mp3",
       "scene": 0,
-      "duration": 25.08
+      "duration": 22.368
     },
     {
       "file": "adam-2-1.mp3",
       "scene": 1,
-      "duration": 27.816
+      "duration": 27.984
     },
     {
       "file": "adam-2-2.mp3",
       "scene": 2,
-      "duration": 33.384
+      "duration": 26.448
     },
     {
       "file": "adam-2-3.mp3",
       "scene": 3,
-      "duration": 25.368
+      "duration": 24.408
     },
     {
       "file": "adam-2-4.mp3",
       "scene": 4,
-      "duration": 42.672
+      "duration": 28.728
     }
   ],
   "ur/adam-3": [
     {
       "file": "adam-3-0.mp3",
       "scene": 0,
-      "duration": 24.816
+      "duration": 20.304
     },
     {
       "file": "adam-3-1.mp3",
       "scene": 1,
-      "duration": 28.536
+      "duration": 22.584
     },
     {
       "file": "adam-3-2.mp3",
       "scene": 2,
-      "duration": 32.112
+      "duration": 26.136
     },
     {
       "file": "adam-3-3.mp3",
       "scene": 3,
-      "duration": 32.616
+      "duration": 29.136
     },
     {
       "file": "adam-3-4.mp3",
       "scene": 4,
-      "duration": 34.704
+      "duration": 31.848
     }
   ],
   "ur/adam-4": [
     {
       "file": "adam-4-0.mp3",
       "scene": 0,
-      "duration": 30.528
+      "duration": 25.584
     },
     {
       "file": "adam-4-1.mp3",
       "scene": 1,
-      "duration": 29.568
+      "duration": 28.008
     },
     {
       "file": "adam-4-2.mp3",
       "scene": 2,
-      "duration": 33.36
+      "duration": 26.904
     },
     {
       "file": "adam-4-3.mp3",
       "scene": 3,
-      "duration": 31.848
+      "duration": 26.928
     },
     {
       "file": "adam-4-4.mp3",
       "scene": 4,
-      "duration": 37.08
+      "duration": 36.096
     },
     {
       "file": "adam-4-5.mp3",
