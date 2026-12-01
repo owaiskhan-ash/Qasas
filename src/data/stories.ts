@@ -585,6 +585,94 @@ const adam1: Chapter = {
   ],
 }
 
+const adam2: Chapter = {
+  id: 'adam-2',
+  title: 'The Handful of Dust',
+  kicker: 'Night II',
+  tint: ['#0A0907', '#1C1710'],
+  scenes: [
+    scene(
+      'adam-earth',
+      'adam-earth.png',
+      'Damp raw soil in low light, clods and grit and small stones, fading to black above',
+      'What He took',
+      'The Qur’an never says only one thing about what he was made from. It says dust, and it says clay, and it says a clay that has been changed and left to stand, and it says a clay that rings when it is struck. Four words, and a process underneath them. It began with a handful taken from the earth itself.',
+      "قرآن اس کے بارے میں صرف ایک بات نہیں کہتا کہ وہ کس چیز سے بنایا گیا۔ یہ کہتا ہے مٹی، اور کہتا ہے چکنی مٹی، اور کہتا ہے ایسی مٹی جو بدلی جائے اور پڑی رہے، اور کہتا ہے ایسی مٹی جو ٹھوکر لگنے پر آواز دے۔ چار لفظ، اور ان کے نیچے ایک عمل۔ آغاز ایک مٹھی سے ہوا جو خود زمین سے لی گئی۔",
+      [{ work: 'Ṣaḥīḥ Muslim', loc: '2789, on the handful', degree: 'sahih' }, Q('32:7')],
+      {
+        ref: 'Qur’an 32:7',
+        arabic: 'ٱلَّذِيٓ أَحۡسَنَ كُلَّ شَيۡءٍ خَلَقَهُۥۖ وَبَدَأَ خَلۡقَ ٱلۡإِنسَٰنِ مِن طِينٖ',
+        english: '“He who made everything He created good, and began the creation of man from clay.”',
+      },
+    ),
+    scene(
+      'adam-dust',
+      'adam-dust.png',
+      'The cut face of a bank of raw wet clay, lit along its upper ridge',
+      'The clay that rings',
+      'Then the clay was left. It stood, and dried, and changed, until it was not wet earth any more but a hollow form of it, and when it was struck it rang like a fired pot. That is the Qur’an’s own image, and it is a strange one to give a man: that he began as something that made a sound because there was nothing inside him yet.',
+      "پھر وہ مٹی چھوڑ دی گئی۔ وہ پڑی رہی، سوکھی، بدلی، یہاں تک کہ وہ گیلی زمین نہ رہی بلکہ اس کی کھوکھلی صورت بن گئی، اور جب اس پر ہاتھ لگا تو وہ پکی ہوئی ہانڈی جیسی آواز دی۔ یہ قرآن کی اپنی تشبیہ ہے، اور انسان کے لیے عجیب ہے: کہ اس کا آغاز ایک ایسی چیز سے ہوا جو صرف اس لیے آواز دیتی تھی کہ اندر ابھی کچھ نہ تھا۔",
+      [Q('55:14'), Q('15:26')],
+      {
+        ref: 'Qur’an 55:14',
+        arabic: 'خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ',
+        english: '“He created man from a clay that rings, like pottery.”',
+      },
+    ),
+    scene(
+      'adam-vessel',
+      'adam-vessel.png',
+      'A tall rough mass of wet clay standing in dim light, hollowed at the top, untouched and unshaped',
+      'Hollow',
+      'And it stood there for a while. The Prophet, peace be upon him, described what happened in that interval: the form was left as long as God willed it left, and Iblīs walked around it, looking, working out what it was. Then he found that it was hollow, and he understood something about what was being made. He had found the one thing in creation that could be entered and could be emptied.',
+      "اور وہ وہاں کچھ عرصہ کھڑی رہی۔ نبی کریم صلی اللہ علیہ وسلم نے اس درمیانی مدت کا حال بتایا: وہ صورت اتنی دیر تک ویسی ہی چھوڑی گئی جتنی اللہ نے چاہا، اور ابلیس اس کے گرد پھرتا رہا، دیکھتا رہا، اندازہ لگاتا رہا کہ یہ کیا ہے۔ پھر اس نے پایا کہ یہ کھوکھلی ہے، اور اس نے سمجھ لیا کہ کیا بنایا جا رہا ہے۔ اسے وہ چیز مل گئی جس میں داخل ہوا جا سکتا ہے اور جسے خالی کیا جا سکتا ہے۔",
+      [{ work: 'Ṣaḥīḥ Muslim', loc: '2611a', degree: 'sahih' }],
+    ),
+    scene(
+      'adam-light',
+      'adam-light.png',
+      'A blade of amber light falling on one bare patch of dark earth',
+      'Then We shaped him',
+      'Then the command was given, and it was given in a fixed order. First the shaping, then the breathing, and only then the bowing. Man was not made and then given a spirit as an afterthought. He was a form, and the spirit was put into him, and everything that makes him worth bowing to came in with the second of those, not the first.',
+      "پھر حکم دیا گیا، اور ایک مقرر ترتیب کے ساتھ دیا گیا۔ پہلے صورت بنانا، پھر روح پھونکنا، اور پھر سجدہ۔ انسان بنا اور پھر روح دی گئی، یہ بعد کی بات نہ تھی۔ وہ ایک صورت تھا، اور اس میں روح ڈالی گئی، اور جس چیز کی وجہ سے اسے سجدہ کرنا ہے وہ دوسری چیز کے ساتھ آئی، پہلی کے ساتھ نہیں۔",
+      [Q('15:29'), Q('38:72'), Q('17:61')],
+      {
+        ref: 'Qur’an 15:29',
+        arabic: 'فَإِذَا سَوَّيۡتُهُۥ وَنَفَخۡتُ فِيهِ مِن رُّوحِي فَقَعُواْ لَهُۥ سَٰجِدِينَ',
+        english: '“So when I have shaped him and breathed into him of My spirit, fall down before him prostrate.”',
+      },
+    ),
+    scene(
+      'adam-hollow',
+      'adam-hollow.png',
+      'One small clay vessel on a dark floor in a pool of low light, casting a long shadow',
+      'Why the children differ',
+      'And this is why the evening had to say all four words. Dust, because he came from the surface of the earth. Clay, because it was bound with water. Clay changed and left standing, because it was not used at once. Clay that rings, because it was dried until it held a shape. And a handful from all of it, taken from every kind of ground: which is why his children came out red and white and black and between, soft and hard, good and bad, as the earth they were taken from was varied. Nobody is a copy. Everyone is a different part of the same ground.',
+      "اور یہی وجہ ہے کہ اس شام کو چاروں لفظ کہنے لازم تھے۔ خاک، کیونکہ وہ زمین کی سطح سے آیا۔ چکنی مٹی، کیونکہ وہ پانی سے ملی۔ بدلی ہوئی اور پڑی رہی، کیونکہ وہ فوراً استعمال نہیں ہوئی۔ آواز دینے والی، کیونکہ وہ سوکھی یہاں تک کہ شکل سمیٹ کر رکھ سکی۔ اور ایک مٹھی، زمین کے ہر حصے سے لی گئی: اسی لیے اس کی اولاد سرخ، سفید، سیاہ اور درمیان کے، نرم اور سخت، اچھے اور برے بن کر آئی، جیسے وہ زمین جہاں سے لی گئی تھی الگ الگ تھی۔ کوئی نقل نہیں ہے۔ ہر شخص اسی زمین کا ایک الگ حصہ ہے۔",
+      [{ work: 'Ṣaḥīḥ Muslim', loc: '2789', degree: 'sahih' }, { work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }],
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That Iblīs struck the body and it rang, and that he entered by the mouth and left by the back.',
+      reason: 'Ibn Kathīr reports the ringing from Ibn ʿAbbās and it is not in the Two Ṣaḥīḥs. The entering by the mouth is not in the ḥadīth at all. Muslim 2611a says only that he walked around it and found it hollow, and that is all we narrate.',
+    },
+    {
+      claim: 'That the form stood forty years before the spirit was breathed.',
+      reason: 'Widely repeated, including in the printed Qaṣaṣ al-Anbiyāʾ, but I could not find it in the Two Ṣaḥīḥs. We say "as long as God willed it left", which is the wording of the ḥadīth, rather than name a number we cannot stand behind.',
+    },
+    {
+      claim: 'That Adam sneezed on waking and said al-ḥamdu lillāh.',
+      reason: 'In Tirmidhī 3368, graded ḥasan ṣaḥīḥ by al-Albānī but ḥasan gharīb by Tirmidhī himself, and in no Ṣaḥīḥ. It is a lovely scene and it belongs to the next night, if we can carry it as ḥasan.',
+    },
+    {
+      claim: 'Which day, or which part of the earth, or that the clay was gathered by the angel of death.',
+      reason: 'Friday is in Muslim, but the angel of death, and the specific grounds, are later narrative. Not narrated further.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -608,7 +696,7 @@ export const stories: Story[] = [
     cover: 'stars.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [adam1],
+    chapters: [adam1, adam2],
   },
   {
     id: 'nuh',
