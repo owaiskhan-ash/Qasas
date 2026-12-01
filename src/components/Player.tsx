@@ -843,32 +843,76 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
   )
 }
 
+/**
+ * Circular skip arrows.
+ *
+ * Both are built from the same two angles so they are exact mirrors of each
+ * other: the arc always covers 300 degrees, leaving a gap where the arrowhead
+ * sits. Forward runs clockwise and ends pointing down-right; back runs
+ * counterclockwise and ends pointing down-left. The figure sits in the middle
+ * of the ring at a size you can actually read.
+ */
 function SkipIcon({ seconds, dir }: { seconds: number; dir: 'back' | 'forward' }) {
-  const flip = dir === 'back'
+  const R = 11.6
+  const C = 17
+  const rad = (deg: number) => (deg * Math.PI) / 180
+  const at = (deg: number) => [C + R * Math.cos(rad(deg)), C + R * Math.sin(rad(deg))] as const
+
+  // Forward: 300 degrees clockwise, ending at -60 (upper right).
+  // Back: the mirror of that, counterclockwise, ending at 240 (upper left).
+  const forward = dir === 'forward'
+  const from = forward ? 0 : 180
+  const to = forward ? 300 : 240
+  const sweep = forward ? 1 : 0
+
+  const [ax, ay] = at(from)
+  const [bx, by] = at(to)
+  const arc = `M${ax.toFixed(2)} ${ay.toFixed(2)} A${R} ${R} 0 1 ${sweep} ${bx.toFixed(2)} ${by.toFixed(2)}`
+
+  // Arrowhead at the end of the arc, tangent to the direction of travel.
+  const ang = rad(to)
+  const tx = forward ? -Math.sin(ang) : Math.sin(ang)
+  const ty = forward ? Math.cos(ang) : -Math.cos(ang)
+  const nx = Math.cos(ang)
+  const ny = Math.sin(ang)
+  const tipX = bx + tx * 4
+  const tipY = by + ty * 4
+  const head = `${tipX.toFixed(2)},${tipY.toFixed(2)} ${(bx + nx * 2.7).toFixed(2)},${(by + ny * 2.7).toFixed(2)} ${(bx - nx * 2.7).toFixed(2)},${(by - ny * 2.7).toFixed(2)}`
+
   return (
-    <span style={{ position: 'relative', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 34 34"
-        fill="none"
-        style={{ transform: flip ? 'scaleX(-1)' : 'none' }}
-        aria-hidden="true"
-      >
-        <path
-          d="M17 6.5a10.5 10.5 0 1 1-8.6 4.5"
-          stroke="#8C8A85"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-        />
-        <path d="M17 2.6 20.6 6.5 17 10.4" stroke="#8C8A85" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <span
+      style={{
+        position: 'relative',
+        width: 38,
+        height: 38,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: '0 0 auto',
+      }}
+    >
+      <svg width="38" height="38" viewBox="0 0 34 34" fill="none" style={{ display: 'block' }} aria-hidden="true">
+        <path d={arc} stroke="#8C8A85" strokeWidth="1.7" strokeLinecap="round" />
+        <polygon points={head} fill="#8C8A85" />
       </svg>
-      <span style={{ position: 'absolute', fontFamily: font.mono, fontSize: 7.5, letterSpacing: 0, color: t.ash, top: 14 }}>
+      <span
+        style={{
+          position: 'absolute',
+          fontFamily: font.mono,
+          fontSize: 8.5,
+          lineHeight: 1,
+          letterSpacing: 0,
+          color: t.ash,
+          fontVariantNumeric: 'tabular-nums',
+          marginTop: 1,
+        }}
+      >
         {seconds}
       </span>
     </span>
   )
 }
+
 
 const iconBtn: React.CSSProperties = {
   height: 34,
