@@ -1,0 +1,4 @@
+art/screenshots/in/*
+art/screenshots/out/*
+!art/screenshots/in/.gitkeep
+!art/screenshots/out/.gitkeep
