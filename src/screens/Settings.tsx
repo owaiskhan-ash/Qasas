@@ -7,6 +7,9 @@ import { keptStore, useKept } from '../lib/kept'
 import { loadProgress, clearProgress } from '../lib/store'
 import { tick, press } from '../lib/haptics'
 
+/** Kept in step with package.json when a release is cut. */
+const APP_VERSION = '1.2.0'
+
 /**
  * Settings.
  *
@@ -211,28 +214,124 @@ export function Settings({ onClose }: { onClose: () => void }) {
 
         {/* ── about ── */}
         <Group label="About">
-          <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, lineHeight: 1.85, fontWeight: 300 }}>
-            <strong style={{ color: t.bone, fontWeight: 400 }}>Qasas</strong> · six nights of Yūsuf, 29 scenes, in
-            English and Urdu.
-            <br />
-            Every line is sourced. Qur’an first, then the Two Ṣaḥīḥs, then Tafsīr Ibn Kathīr. Where the sources
-            are silent, the app says so.
-            <br />
-            Qur’an recitation is always a human reciter. Story prose is synthesised.
+          <div style={{ fontFamily: font.display, fontSize: 26, color: t.bone, lineHeight: 1.15, letterSpacing: -0.4 }}>
+            Qasas
           </div>
           <div
             style={{
-              marginTop: 14,
-              fontFamily: font.mono,
-              fontSize: 8.5,
-              letterSpacing: 2,
-              color: '#3F3D38',
-              textTransform: 'uppercase',
+              fontFamily: font.arabic,
+              fontSize: 19,
+              color: `${t.ember}CC`,
+              direction: 'rtl',
+              marginTop: 6,
+              marginBottom: 14,
             }}
           >
-            Version 1.1.0
+            قصص الأنبياء
+          </div>
+
+          <div style={{ fontFamily: font.body, fontSize: 13, color: t.ash, lineHeight: 1.8, fontWeight: 300 }}>
+            Stories of the prophets, told slowly. Six nights of Yūsuf, the Qur’an’s own tale of the best of
+            stories: the dream, the well, the long years, the cup, what it cost, and the return of the dream at
+            the end of a life.
+          </div>
+
+          <div
+            style={{
+              fontFamily: font.body,
+              fontSize: 13,
+              color: t.ash,
+              lineHeight: 1.8,
+              fontWeight: 300,
+              marginTop: 12,
+            }}
+          >
+            Every night is narrated in English or Urdu, and the script follows the voice, so nothing drifts out of
+            step. Each image changes at the sample where its narration ends, not on a guess.
+          </div>
+
+          <div
+            style={{
+              fontFamily: font.body,
+              fontSize: 13,
+              color: t.ash,
+              lineHeight: 1.8,
+              fontWeight: 300,
+              marginTop: 12,
+            }}
+          >
+            Nothing is invented. Every line is sourced from the Qur’an first, then the Two Ṣaḥīḥs, then Tafsīr Ibn
+            Kathīr. Where the sources are silent, the app says so rather than filling the gap. Qur’anic recitation
+            is always a human reciter; the story prose is a synthesised voice.
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              gap: 24,
+              marginTop: 20,
+              paddingTop: 16,
+              borderTop: `1px solid ${t.smoke}`,
+            }}
+          >
+            <Stat value="6" label="Nights" />
+            <Stat value="29" label="Scenes" />
+            <Stat value="16" label="Minutes" />
+            <Stat value="56" label="Citations" />
+          </div>
+
+          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: '#3F3D38', textTransform: 'uppercase', marginTop: 18 }}>
+            Version {APP_VERSION}
           </div>
         </Group>
+
+        {/* ── the mark ── */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            paddingTop: 8,
+            paddingBottom: 10,
+          }}
+        >
+          <img
+            src="assets/scenes/app-icon.png"
+            alt="Qasas"
+            style={{
+              width: 84,
+              height: 84,
+              borderRadius: 18,
+              filter: 'saturate(0.95) contrast(1.04)',
+              boxShadow: '0 16px 40px -18px rgba(0,0,0,0.95)',
+            }}
+          />
+          <div
+            style={{
+              fontFamily: font.mono,
+              fontSize: 8,
+              letterSpacing: 3.4,
+              color: '#3F3D38',
+              textTransform: 'uppercase',
+              marginTop: 14,
+            }}
+          >
+            Qasas · قصص
+          </div>
+          <div
+            style={{
+              fontFamily: font.body,
+              fontSize: 10.5,
+              color: '#33302C',
+              fontWeight: 300,
+              marginTop: 6,
+              textAlign: 'center',
+              lineHeight: 1.6,
+            }}
+          >
+            A lamp on a page, lit for reading.
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -409,6 +508,26 @@ function Danger({
         {detail}
       </div>
     </button>
+  )
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div>
+      <div style={{ fontFamily: font.display, fontSize: 24, color: t.bone, lineHeight: 1 }}>{value}</div>
+      <div
+        style={{
+          fontFamily: font.mono,
+          fontSize: 7.5,
+          letterSpacing: 1.6,
+          color: '#4A4844',
+          textTransform: 'uppercase',
+          marginTop: 5,
+        }}
+      >
+        {label}
+      </div>
+    </div>
   )
 }
 

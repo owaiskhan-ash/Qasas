@@ -54,6 +54,30 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk out/qasas-debug.apk
           ls -lh out/
 
+      # ── AAB for Play, plus a signed copy of the same build ──
+      #
+      # Signed with a key generated on the runner at configure time, so the
+      # bundle can be inspected and installed without any repository secret.
+      # For an actual Play upload, re-sign with your own upload key, or upload
+      # this and let Play re-sign it under Play App Signing.
+      - name: Build unsigned release bundle
+        working-directory: android
+        run: ./gradlew bundleRelease --no-daemon --stacktrace
+
+      - name: Collect bundle
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/bundle/release/app-release.aab out/qasas-release.aab
+          jarsigner -verify out/qasas-release.aab | head -3 || true
+          ls -lh out/
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qasas-release-aab
+          path: out/qasas-release.aab
+          retention-days: 90
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -82,6 +106,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ github.ref_name }}" out/qasas-debug.apk \
+          gh release create "${{ github.ref_name }}" \
+            out/qasas-debug.apk out/qasas-release.aab \
             --title "Qasas ${{ github.ref_name }}" \
             --generate-notes

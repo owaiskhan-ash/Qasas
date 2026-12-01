@@ -7,8 +7,8 @@ android {
         applicationId "app.qasas.reader"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,10 +16,33 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release builds are signed with a locally generated key so assembleRelease
+    // and bundleRelease work on a clean checkout with no secrets. This is a
+    // locally signed build, not a Play-ready one: Play requires the
+    // developer's own upload key, which is never in this repository.
+    signingConfigs {
+        local {
+            def ks = rootProject.file('app/local.keystore')
+            if (!ks.exists()) {
+                def kt = System.getenv('JAVA_HOME') ? "${System.getenv('JAVA_HOME')}/bin/keytool" : 'keytool'
+                exec {
+                    commandLine kt, '-genkeypair', '-keystore', ks, '-storepass', 'qasaslocal',
+                        '-keypass', 'qasaslocal', '-alias', 'local', '-keyalg', 'RSA',
+                        '-keysize', '2048', '-validity', '10000',
+                        '-dname', 'CN=Qasas, OU=Qasas, O=Qasas, L=Mumbai, S=Maharashtra, C=IN'
+                }
+            }
+            storeFile ks
+            storePassword 'qasaslocal'
+            keyAlias 'local'
+            keyPassword 'qasaslocal'
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.local
         }
     }
 }
