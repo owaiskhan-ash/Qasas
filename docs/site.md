@@ -81,6 +81,50 @@ Play's rules for the feature graphic, all respected here: no device frames,
 no screenshots of the app interface, no "download now" or ranking claims, and
 no more text than necessary.
 
+## Play Console assets
+
+```
+node scripts/build-play-assets.mjs
+```
+
+| Output | Size | Field in Play Console | Limit |
+|---|---|---|---|
+| `art/play-icon-512.png` | 512x512 | App icon | 1 MB, PNG or JPEG |
+| `art/play-feature-graphic.png` | 1024x500 | Feature graphic | 15 MB |
+| `art/play-video-still.jpg` | 1280x720 | a still, if a video is ever made | not uploaded |
+
+The script writes the icon and the still, verifies both required assets
+against the limits Play actually enforces, and fails rather than leaving a
+file that would be rejected at upload.
+
+**The icon is a crop, not a new image.** The lamp sits in the upper right of
+`art/app-icon.png`. Used whole at 512 it read as a small flame over a large
+pale page, and at 48px on a home screen it was a white blob. The crop is
+centred on the lamp, measured from the flame's centroid, and the edge is
+vignetted onto the app's own `#07080A` so the square has no seam.
+
+If you ever change `art/app-icon.png`, re-measure `CROP` in the script before
+regenerating, or the crop will land somewhere else.
+
+### Screenshots
+
+Play needs 2 to 8 phone screenshots, at least 1080px on the short side, and
+they must show the real app. They cannot be generated here: there is no
+Android runtime in this sandbox, and a mock would be both a policy problem
+and a misrepresentation of the app.
+
+Take them off a phone running `qasas-debug.apk`, then:
+
+```
+# copy them into art/screenshots/in/
+node scripts/frame-screenshots.mjs
+```
+
+That cuts each to 1080x1920 on the ink ground, with a caption bar using the
+same type as the site, into `art/screenshots/out/`. Raw and framed files are
+gitignored; only the script and the folders are tracked. Captions live in the
+`CAPTIONS` array in the script and apply in filename order.
+
 ## House rules the site shares with the app
 
 - **No em dashes.** Not in copy, markup, comments or JSON.
