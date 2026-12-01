@@ -10,11 +10,15 @@ Stories of the prophets, told slowly — a cute 2D audio reader for Android.
 
 Three illustrated, narrated nights of **Yūsuf** — the Qur'an's own *aḥsan al-qaṣaṣ*, "the best of stories":
 
-| Night | Title | Scenes | ~Length |
-|---|---|---|---|
-| 1 | The Dream | 5 | 68s |
-| 2 | The Well | 5 | 68s |
-| 3 | The Shirt, Again | 4 | — |
+| Night | Title | Scenes |
+|---|---|---|
+| 1 | The Dream | 5 |
+| 2 | The Well | 5 |
+| 3 | The Shirt, Again | 5 |
+| 4 | The Cup | 4 |
+| 5 | The Dream Comes True | 3 |
+
+**22 scenes · ~5.5 minutes of narration · 15 illustrations.**
 
 Screens: **Home · Categories · Story · Player · Mini-player · Saved · Search**
 
@@ -41,10 +45,20 @@ Nothing is invented. Every chapter is built from the hierarchy in `docs/source-r
 
 Where a common detail comes *only* from tier 4, it is not narrated. It goes into that chapter's **"What we left out"** card, with the reason. That card is part of the product, not a disclaimer.
 
+## Screen-locked playback
+
+Android suspends the WebView when the screen turns off, which would cut a story
+off mid-sentence. The app hands control to the platform's MediaSession via
+`capacitor-music-controls-plugin`, so playback continues in a foreground media
+notification with **play / pause / next / previous** on both the notification and
+the lock screen. `src/lib/mediaSession.ts` is the only place that touches native
+code, and it no-ops on the web.
+
 ## Stack
 
 - **React 19 + Vite** web app — the same code runs in the browser and in the APK
-- **Capacitor 7** wraps it as a native Android app (no WebView hacks, proper hardware back)
+- **Capacitor 8** wraps it as a native Android app (proper hardware back, and a real
+  MediaSession so playback survives a locked screen)
 - **GitHub Actions** builds the signed debug APK on every push (`android/` is committed, so CI needs no SDK setup step beyond the standard runner image)
 
 ```
@@ -76,10 +90,11 @@ workflow do it. **Note:** `npx cap sync android` must run before a native build,
 
 ## Roadmap
 
-- [ ] Nights 4–7 of Yūsuf (the grand vizier, the brothers, the shirt again)
+- [x] All five nights of Yūsuf
+- [x] Background audio + lock-screen controls (`capacitor-music-controls-plugin`)
+- [ ] Two remaining Narration clips (Night 3, scenes 3 & 5)
 - [ ] Nūḥ · Mūsā · Maryam seasons
 - [ ] Urdu narration from the same performance (voice is locked per season)
-- [ ] Background audio + lock-screen controls (`@capacitor-community/audio`)
 - [ ] Ambient bed per season (wind, water, fire)
 
 ## Credits
