@@ -42,7 +42,7 @@ Both are deep, masculine, and read at the slow end the player expects.
 | Track | Voice | Chosen |
 |---|---|---|
 | English | `voice-09` | 2026-12-01 |
-| Urdu | `voice-12` | 2026-12-01 |
+| Urdu | `voice-16` | 2026-12-01 |
 
 The Yusuf season was cut with a different English voice per scene across
 five takes, which is why its scenes are 15 to 19 seconds rather than a
