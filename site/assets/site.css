@@ -87,6 +87,11 @@
   --ember-dim: #8a6f1c;
   --blood: #6b2a24;
 
+  /* --smoke is the page's ground colour, so borders drawn in it vanish. This is
+     the same grey one step up, still cool, now warm enough to read as an edge.
+     Every hairline uses it, so the page's divisions change together. */
+  --hair: #262a30;
+
   --display: 'Amiri', Georgia, serif;
   --body: 'Nunito Sans', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -226,6 +231,10 @@ a:hover {
 
 /* ── type ──────────────────────────────────────────────────────────────── */
 .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
   font-family: var(--mono);
   font-size: 9.5px;
   font-weight: 400;
@@ -235,8 +244,32 @@ a:hover {
   margin: 0 0 18px;
 }
 
+/* a short ember rule before the label, fading back toward the text */
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--ember-dim));
+  opacity: 0.9;
+}
+
 .eyebrow.dim {
   color: var(--ash);
+}
+
+/* the download block and the 404 are centred: the rule sits after the label,
+   mirrored, so the mark stays inside the centred column */
+.download .eyebrow,
+.notfound .eyebrow {
+  flex-direction: row-reverse;
+  justify-content: center;
+  line-height: 1;
+}
+
+.download .eyebrow::before,
+.notfound .eyebrow::before {
+  background: linear-gradient(to left, transparent, var(--ember-dim));
 }
 
 .display {
@@ -250,12 +283,14 @@ a:hover {
 
 h1.display {
   font-size: clamp(52px, 9vw, 116px);
-  letter-spacing: -2.6px;
-  line-height: 0.92;
+  letter-spacing: -2.2px;
+  line-height: 1;
+  text-wrap: balance;
 }
 
 h2.display {
   font-size: clamp(34px, 5vw, 54px);
+  text-wrap: balance;
 }
 
 h3.display {
@@ -458,6 +493,12 @@ section {
   transform: translateY(-1px);
 }
 
+/* the press is the other half of the hover: down 1px, 90ms, no bounce */
+.btn:active {
+  transform: translateY(1px);
+  transition-duration: 90ms;
+}
+
 .btn.solid {
   background: rgba(201, 162, 39, 0.1);
   border-color: rgba(201, 162, 39, 0.6);
@@ -562,7 +603,7 @@ section {
   gap: 8px 26px;
   margin-top: 38px;
   padding-top: 22px;
-  border-top: 1px solid rgba(23, 26, 30, 0.9);
+  border-top: 1px solid var(--hair);
   max-width: 620px;
 }
 
@@ -752,7 +793,7 @@ section {
   gap: 10px;
   margin-top: 16px;
   padding-top: 13px;
-  border-top: 1px solid var(--smoke);
+  border-top: 1px solid var(--hair);
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 1.7px;
@@ -1881,6 +1922,50 @@ td b {
   place-items: center;
   text-align: center;
   padding: 120px var(--gut);
+}
+
+/* the 404 has no page of its own to show, so it offers the three that exist,
+   set as a quiet index rather than three more buttons beside the real ones */
+.nf-list {
+  display: grid;
+  max-width: 420px;
+  margin: 0 auto 34px;
+  border-top: 1px solid var(--smoke);
+  text-align: left;
+}
+
+.nf-list a {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 13.5px;
+  color: var(--bone);
+}
+
+.nf-list a:hover .t {
+  color: var(--ember);
+}
+
+.nf-list .k {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.6px;
+  color: #5c5a56;
+}
+
+.nf-list .t {
+  transition: color 260ms ease;
+}
+
+.nf-list .u {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.4px;
+  color: var(--ash);
 }
 
 /* ── reduced motion: everything still, everything visible ──────────────── */
