@@ -69,11 +69,20 @@
     );
   }
 
+  /*
+   * On a phone the hero reel is three full bleed images crossfading behind
+   * text. If the connection is metered or the user has asked to save data,
+   * the first frame is enough: still the art, just not animated.
+   */
+  var conn =
+    navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var savingData = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
+
   /* ── the hero reel: 6.4s hold, 1.8s crossfade ────────────────────────── */
   function reel(container, hold) {
     if (!container) return;
     var frames = Array.prototype.slice.call(container.querySelectorAll('img'));
-    if (frames.length < 2 || reduced) return;
+    if (frames.length < 2 || reduced || savingData) return;
     var i = 0;
     window.setInterval(function () {
       frames[i].classList.remove('on');
@@ -133,7 +142,7 @@
 
   var tagsRow = document.querySelector('.tags');
 
-  if (screenArt && sceneTitle && sceneLine && !reduced) {
+  if (screenArt && sceneTitle && sceneLine && !reduced && !savingData) {
     var frames = Array.prototype.slice.call(screenArt.querySelectorAll('img'));
     var k = 0;
 
