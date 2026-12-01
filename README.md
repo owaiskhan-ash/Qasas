@@ -21,7 +21,7 @@ Six narrated nights of **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ*, "the
 
 **29 scenes · ~16 minutes of narration in each language.**
 
-Screens: **Home · Categories · Story · Player · Mini-player · Kept · Search**
+Screens: **Home · Categories · Story · Player · Mini-player · Kept · Search · Settings**
 
 ## The idea: images that follow the voice
 
@@ -43,6 +43,9 @@ Real durations are read from the MP3s with `music-metadata` at build time and wr
 - **Resume** · a night picks up at the scene you stopped on, and Home names that scene.
 - **Season map** · six bars on Home showing how far into the arc you are.
 - **Autoplay** · the next night follows automatically, unless a timer is set to end the night.
+- **Settings** · language, speed, script size, follow the voice, crossfade, autoplay, sleep fade,
+  haptics, the timer itself, and controls to clear progress or kept verses. Every switch changes
+  behaviour; nothing on that page is decoration.
 
 ## The script
 
@@ -93,6 +96,7 @@ src/
   screens/Home.tsx       Home + season map
   screens/Library.tsx    Themes + Story detail
   screens/Search.tsx     season-wide search
+  screens/Settings.tsx   preferences, data controls, about
 scripts/
   build-audio.mjs        MP3 durations -> manifest.json
   check-logic.ts         pure logic checks (verse coverage, search, fade)
