@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { chapterById, asset, type ChapterRef } from './data/stories'
 import { Home } from './screens/Home'
 import { Categories, StoryDetail } from './screens/Library'
@@ -24,27 +24,34 @@ type Route =
 
 export default function App() {
   const [route, setRoute] = useState<Route>({ name: 'tabs', tab: 'home' })
-  const [history, setHistory] = useState<Route[]>([])
   const { chapterId } = usePlayback()
   const { lang, setLang } = useLang()
 
+  // Navigation history lives in the browser's own history stack, so the Android
+  // hardware back button and the gesture both work for free.
+  //
+  // The previous build kept a private array and listened for popstate, but
+  // nothing ever pushed a history entry, so popstate could never fire: the back
+  // button was inert. Every forward move now pushes a real entry; every back
+  // move rewinds one.
+  const depth = useRef(0)
+
   const push = useCallback(
     (r: Route) => {
-      setHistory((h) => [...h, route])
+      depth.current += 1
+      window.history.pushState({ qasas: depth.current }, '')
       setRoute(r)
     },
-    [route],
+    [],
   )
 
   const back = useCallback(() => {
-    setHistory((h) => {
-      if (!h.length) {
-        setRoute({ name: 'tabs', tab: 'home' })
-        return h
-      }
-      setRoute(h[h.length - 1])
-      return h.slice(0, -1)
-    })
+    if (depth.current > 0) {
+      // This triggers popstate, which does the actual routing.
+      window.history.back()
+    } else {
+      setRoute({ name: 'tabs', tab: 'home' })
+    }
   }, [])
 
   // Opening a night must never wipe where the reader stopped. That single
@@ -64,14 +71,16 @@ export default function App() {
     sleepStore.hydrate()
   }, [])
 
+  // One popstate listener, reading only stable setters, so it never needs to be
+  // torn down and re-added (which could drop an event in flight).
   useEffect(() => {
-    const onPop = (e: PopStateEvent) => {
-      e.preventDefault()
-      back()
+    const onPop = () => {
+      depth.current = Math.max(0, depth.current - 1)
+      setRoute({ name: 'tabs', tab: 'home' })
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
-  }, [back])
+  }, [])
 
   return (
     <div style={{ position: 'fixed', inset: 0, display: 'flex', justifyContent: 'center', background: '#000' }}>

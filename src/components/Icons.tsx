@@ -49,15 +49,17 @@ export const BackIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }:
   </svg>
 )
 
-export const PrevIcon = ({ size = 24, color = 'currentColor' }: P) => (
+export const PrevIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
   <svg {...base(size)}>
-    <path d="M18 6.2v11.6a.8.8 0 0 1-1.24.67L9 13.3v4.5a1 1 0 0 1-2 0V6.2a1 1 0 0 1 2 0v4.5l7.76-5.17A.8.8 0 0 1 18 6.2Z" fill={color} />
+    <path d="M16 5.5 9.5 12l6.5 6.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M6.5 5.5v13" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 )
 
-export const NextIcon = ({ size = 24, color = 'currentColor' }: P) => (
+export const NextIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
   <svg {...base(size)}>
-    <path d="M6 6.2v11.6a.8.8 0 0 0 1.24.67L15 13.3v4.5a1 1 0 0 0 2 0V6.2a1 1 0 0 0-2 0v4.5L7.24 5.53A.8.8 0 0 0 6 6.2Z" fill={color} />
+    <path d="M8 5.5 14.5 12 8 18.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M17.5 5.5v13" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 )
 
@@ -101,14 +103,33 @@ export const CloseIcon = ({ size = 20, color = 'currentColor', strokeWidth = 1.9
   </svg>
 )
 
-export const SettingsIcon = ({ size = 20, color = 'currentColor', strokeWidth = 1.7 }: P) => (
-  <svg {...base(size)}>
-    <circle cx="12" cy="12" r="3.1" stroke={color} strokeWidth={strokeWidth} />
-    <path
-      d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"
-      stroke={color}
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-    />
-  </svg>
-)
+/**
+ * A real cog. Eight teeth cut into a ring with a hub, drawn on a 24 grid.
+ * The previous version was spokes with no teeth, which read as a sun rather
+ * than a setting.
+ */
+export const SettingsIcon = ({ size = 20, color = 'currentColor', strokeWidth = 1.7 }: P) => {
+  const teeth = 8
+  const outer = 10.1
+  const root = 8.0
+  const half = Math.PI / teeth
+  const pts: string[] = []
+  for (let i = 0; i < teeth; i++) {
+    const a = (i * 2 * Math.PI) / teeth - Math.PI / 2
+    // A tooth is a trapezoid: narrow at the tip, wide at the root.
+    const wide = half * 0.62
+    const narrow = half * 0.3
+    pts.push(
+      `${(12 + root * Math.cos(a - wide)).toFixed(2)},${(12 + root * Math.sin(a - wide)).toFixed(2)}`,
+      `${(12 + outer * Math.cos(a - narrow)).toFixed(2)},${(12 + outer * Math.sin(a - narrow)).toFixed(2)}`,
+      `${(12 + outer * Math.cos(a + narrow)).toFixed(2)},${(12 + outer * Math.sin(a + narrow)).toFixed(2)}`,
+      `${(12 + root * Math.cos(a + wide)).toFixed(2)},${(12 + root * Math.sin(a + wide)).toFixed(2)}`,
+    )
+  }
+  return (
+    <svg {...base(size)}>
+      <polygon points={pts.join(' ')} stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="3.2" stroke={color} strokeWidth={strokeWidth} />
+    </svg>
+  )
+}
