@@ -11,7 +11,7 @@ import { keptStore, useKept } from '../lib/kept'
 import { tick, press } from '../lib/haptics'
 import { shareVerseCard } from '../lib/verseCard'
 import { RefRow } from './RefTag'
-import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ChevronRight, CloseIcon } from './Icons'
+import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon } from './Icons'
 
 const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`
 
