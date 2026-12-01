@@ -161,5 +161,26 @@ ok('every Nuh night carries at least five scenes', nuhChapters.every((c) => c.sc
 ok('every Nuh night left something out', nuhChapters.every((c) => (c.leftOut?.length ?? 0) >= 3),
   nuhChapters.map((c) => c.leftOut?.length ?? 0).join(' '))
 
+
+// 16. a season that ships with silent scenes is the failure this pass can most
+// easily produce, because narration is generated outside the code. Read the
+// manifest the player actually loads and require a clip for every scene, in
+// both scripts, for every night the shelf marks ready.
+const manifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as
+  Record<string, { file: string; scene: number; duration: number }[]>
+const silent: string[] = []
+for (const c of allChapters) {
+  for (const lang of ['en', 'ur']) {
+    const list = manifest[`${lang}/${c.id}`]
+    for (let i = 0; i < c.scenes.length; i++) {
+      const clip = list?.find((x) => x.scene === i)
+      if (!clip || !clip.file || clip.duration <= 0) silent.push(`${lang}/${c.id}/${i}`)
+    }
+  }
+}
+ok('every shipped scene has narration in both languages', silent.length === 0,
+  silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
+ok('the manifest covers every night', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`ur/${c.id}`]))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

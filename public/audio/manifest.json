@@ -350,6 +350,188 @@
       "duration": 33.019
     }
   ],
+  "en/nuh-1": [
+    {
+      "file": "nuh-1-0.mp3",
+      "scene": 0,
+      "duration": 25.287
+    },
+    {
+      "file": "nuh-1-1.mp3",
+      "scene": 1,
+      "duration": 27.507
+    },
+    {
+      "file": "nuh-1-2.mp3",
+      "scene": 2,
+      "duration": 28.473
+    },
+    {
+      "file": "nuh-1-3.mp3",
+      "scene": 3,
+      "duration": 25.313
+    },
+    {
+      "file": "nuh-1-4.mp3",
+      "scene": 4,
+      "duration": 29.597
+    },
+    {
+      "file": "nuh-1-5.mp3",
+      "scene": 5,
+      "duration": 27.664
+    }
+  ],
+  "en/nuh-2": [
+    {
+      "file": "nuh-2-0.mp3",
+      "scene": 0,
+      "duration": 27.246
+    },
+    {
+      "file": "nuh-2-1.mp3",
+      "scene": 1,
+      "duration": 25.156
+    },
+    {
+      "file": "nuh-2-2.mp3",
+      "scene": 2,
+      "duration": 28.813
+    },
+    {
+      "file": "nuh-2-3.mp3",
+      "scene": 3,
+      "duration": 30.824
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
+    }
+  ],
+  "en/nuh-3": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    }
+  ],
+  "en/nuh-4": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    }
+  ],
+  "en/nuh-5": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
+    }
+  ],
+  "en/nuh-6": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
+    }
+  ],
   "ur/yusuf-1": [
     {
       "file": "yusuf-1-0.mp3",
@@ -699,6 +881,188 @@
       "file": "adam-7-4.mp3",
       "scene": 4,
       "duration": 29.184
+    }
+  ],
+  "ur/nuh-1": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
+    }
+  ],
+  "ur/nuh-2": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
+    }
+  ],
+  "ur/nuh-3": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    }
+  ],
+  "ur/nuh-4": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    }
+  ],
+  "ur/nuh-5": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
+    }
+  ],
+  "ur/nuh-6": [
+    {
+      "file": "",
+      "scene": 0,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 1,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 2,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 3,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 4,
+      "duration": 0
+    },
+    {
+      "file": "",
+      "scene": 5,
+      "duration": 0
     }
   ]
 }
