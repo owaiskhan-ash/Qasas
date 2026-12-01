@@ -1,0 +1,24 @@
+// Qasas: cinematic, heavy, restrained.
+// Five values. No bright fills. One light source: a low ember.
+
+export const t = {
+  ink: '#07080A', // the ground; nearly all of the surface
+  coal: '#0E1013', // raised panel
+  smoke: '#171A1E', // hairline / divider
+  ash: '#8C8A85', // secondary text
+  bone: '#E8E2D6', // primary text
+  ember: '#C9A227', // the single accent, a light source, never decoration
+  emberDim: '#8A6F1C',
+  blood: '#6B2A24', // reserved for the heaviest beats
+  white: '#FFFFFF',
+} as const
+
+export const font = {
+  display: "'Amiri', Georgia, serif",
+  body: "'Nunito Sans', system-ui, sans-serif",
+  mono: "'JetBrains Mono', ui-monospace, monospace",
+  arabic: "'Amiri Quran', 'Amiri', serif",
+  urdu: "'Noto Nastaliq Urdu', 'Amiri', serif",
+} as const
+
+export const space = (n: number) => n * 4

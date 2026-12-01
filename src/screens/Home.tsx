@@ -1,0 +1,440 @@
+import { asset, categories, readyStories, stories, type ChapterRef } from '../data/stories'
+import { font, t } from '../lib/theme'
+import { ChevronRight, ClockIcon } from '../components/Icons'
+import { loadProgress } from '../lib/store'
+
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+
+export function Home({
+  onOpenStory,
+  onOpenChapter,
+  onOpenCategories,
+}: {
+  onOpenStory: (id: string) => void
+  onOpenChapter: (c: ChapterRef) => void
+  onOpenCategories: () => void
+}) {
+  const progress = loadProgress()
+  const featured = readyStories[0]
+
+  const resume = featured?.chapters
+    .map((c, i) => ({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }))
+    .filter((c) => progress[c.id] && !progress[c.id].done)
+    .pop()
+
+  return (
+    <div style={{ paddingBottom: 150 }}>
+      {/* ── hero: the season poster ── */}
+      <div style={{ position: 'relative', height: 430, overflow: 'hidden' }}>
+        <img
+          className="drift"
+          src={asset('cover.png')}
+          alt="A monumental desert at night"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.85) contrast(1.05)' }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(to top, #07080A 6%, rgba(7,8,10,0.86) 34%, rgba(7,8,10,0.25) 68%, rgba(7,8,10,0.55) 100%)',
+          }}
+        />
+        <div style={{ position: 'absolute', left: 24, right: 24, bottom: 26 }}>
+          <div
+            className="rise rise-1"
+            style={{
+              fontFamily: font.mono,
+              fontSize: 9.5,
+              letterSpacing: 3.4,
+              color: t.ember,
+              textTransform: 'uppercase',
+              marginBottom: 14,
+            }}
+          >
+            Season One · {featured.chapters.length} Nights
+          </div>
+          <h1
+            className="rise rise-2"
+            style={{
+              fontFamily: font.display,
+              fontSize: 62,
+              lineHeight: 0.94,
+              fontWeight: 400,
+              color: t.bone,
+              margin: 0,
+              letterSpacing: -1.5,
+            }}
+          >
+            Yūsuf
+          </h1>
+          <div
+            className="rise rise-3"
+            style={{
+              fontFamily: font.arabic,
+              fontSize: 30,
+              color: t.ember,
+              opacity: 0.72,
+              marginTop: 6,
+              direction: 'rtl',
+            }}
+          >
+            يوسف
+          </div>
+          <p
+            className="rise rise-4"
+            style={{
+              fontFamily: font.body,
+              fontSize: 14,
+              lineHeight: 1.68,
+              color: t.ash,
+              margin: '16px 0 20px',
+              maxWidth: 320,
+              fontWeight: 400,
+            }}
+          >
+            A boy, a dream, a well, and forty years of what it cost.
+          </p>
+          <button
+            className="rise rise-5"
+            onClick={() => {
+              const c = featured.chapters[0]
+              onOpenChapter({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: 0 })
+            }}
+            style={{
+              border: `1px solid ${t.ember}70`,
+              background: 'transparent',
+              color: t.ember,
+              padding: '12px 22px',
+              borderRadius: 2,
+              fontFamily: font.mono,
+              fontSize: 10.5,
+              letterSpacing: 2.6,
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10,
+            }}
+          >
+            {resume ? 'Continue the thread' : 'Begin with Night I'}
+            <ChevronRight size={13} color={t.ember} />
+          </button>
+        </div>
+      </div>
+
+      <div style={{ padding: '0 24px' }}>
+        {/* ── resume ── */}
+        {resume && (
+          <button
+            onClick={() => onOpenChapter(resume)}
+            style={{
+              width: '100%',
+              textAlign: 'left',
+              border: `1px solid ${t.smoke}`,
+              background: t.coal,
+              borderRadius: 3,
+              padding: 14,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 14,
+              cursor: 'pointer',
+              marginBottom: 34,
+            }}
+          >
+            <img
+              src={asset(resume.scenes[0].image)}
+              alt=""
+              style={{ width: 52, height: 52, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
+            />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div
+                style={{
+                  fontFamily: font.mono,
+                  fontSize: 9,
+                  letterSpacing: 2,
+                  color: t.ember,
+                  textTransform: 'uppercase',
+                }}
+              >
+                Left unfinished
+              </div>
+              <div style={{ fontFamily: font.display, fontSize: 20, color: t.bone, marginTop: 3 }}>
+                {resume.kicker} · {resume.title}
+              </div>
+            </div>
+            <ChevronRight size={16} color={t.ash} />
+          </button>
+        )}
+
+        {/* ── the nights ── */}
+        <SectionLabel>The Nights</SectionLabel>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {featured.chapters.map((c, i) => {
+            const ref: ChapterRef = { ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }
+            const done = progress[c.id]?.done
+            const started = progress[c.id] && !done
+            return (
+              <button
+                key={c.id}
+                onClick={() => onOpenChapter(ref)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: 16,
+                  textAlign: 'left',
+                  background: 'none',
+                  border: 'none',
+                  borderTop: `1px solid ${t.smoke}`,
+                  padding: '19px 0',
+                  cursor: 'pointer',
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: font.mono,
+                    fontSize: 10,
+                    letterSpacing: 1.6,
+                    color: done ? t.ash : t.ember,
+                    paddingTop: 4,
+                    width: 30,
+                    flex: '0 0 auto',
+                    opacity: done ? 0.5 : 1,
+                  }}
+                >
+                  {roman[i]}
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontFamily: font.display,
+                      fontSize: 21,
+                      color: done ? t.ash : t.bone,
+                      letterSpacing: -0.2,
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {c.title}
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      marginTop: 5,
+                      fontFamily: font.mono,
+                      fontSize: 9,
+                      letterSpacing: 1.3,
+                      color: t.ash,
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    <ClockIcon size={10} color={t.ash} />
+                    {c.scenes.length} scenes
+                    {started && <span style={{ color: t.ember }}>· in progress</span>}
+                    {done && <span>· finished</span>}
+                  </div>
+                </div>
+                <img
+                  src={asset(c.scenes[0].image)}
+                  alt=""
+                  style={{
+                    width: 58,
+                    height: 44,
+                    objectFit: 'cover',
+                    borderRadius: 2,
+                    filter: `saturate(0.7) ${done ? 'brightness(0.55)' : 'brightness(0.9)'}`,
+                    flex: '0 0 auto',
+                  }}
+                />
+              </button>
+            )
+          })}
+          <div style={{ borderTop: `1px solid ${t.smoke}` }} />
+        </div>
+
+        {/* ── themes ── */}
+        <div style={{ height: 40 }} />
+        <SectionLabel action="All themes" onAction={onOpenCategories}>
+          Themes
+        </SectionLabel>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          {categories.map((c) => (
+            <button
+              key={c.id}
+              onClick={onOpenCategories}
+              style={{
+                position: 'relative',
+                height: 104,
+                borderRadius: 3,
+                overflow: 'hidden',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                background: t.coal,
+              }}
+            >
+              <img
+                src={asset(c.image)}
+                alt=""
+                style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.55) brightness(0.62)' }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(to top, rgba(7,8,10,0.92), rgba(7,8,10,0.1))',
+                }}
+              />
+              <div style={{ position: 'absolute', left: 13, bottom: 12, right: 12, textAlign: 'left' }}>
+                <div
+                  style={{
+                    fontFamily: font.display,
+                    fontSize: 19,
+                    color: t.bone,
+                    letterSpacing: -0.2,
+                  }}
+                >
+                  {c.label}
+                </div>
+                <div
+                  style={{
+                    fontFamily: font.body,
+                    fontSize: 10.5,
+                    color: t.ash,
+                    marginTop: 2,
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {c.blurb}
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* ── upcoming ── */}
+        <div style={{ height: 40 }} />
+        <SectionLabel>Still to come</SectionLabel>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {stories
+            .filter((s) => s.status === 'soon')
+            .map((s) => (
+              <div
+                key={s.id}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                  borderTop: `1px solid ${t.smoke}`,
+                  padding: '16px 0',
+                }}
+              >
+                <div style={{ fontFamily: font.display, fontSize: 19, color: t.ash, width: 62, flex: '0 0 auto' }}>
+                  {s.prophet}
+                </div>
+                <div
+                  style={{
+                    flex: 1,
+                    fontFamily: font.body,
+                    fontSize: 12,
+                    color: '#5C5A56',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {s.blurb}
+                </div>
+                <div
+                  style={{
+                    fontFamily: font.mono,
+                    fontSize: 8.5,
+                    letterSpacing: 1.6,
+                    color: t.ash,
+                    border: `1px solid ${t.smoke}`,
+                    padding: '3px 7px',
+                    borderRadius: 2,
+                    textTransform: 'uppercase',
+                    flex: '0 0 auto',
+                  }}
+                >
+                  Later
+                </div>
+              </div>
+            ))}
+          <div style={{ borderTop: `1px solid ${t.smoke}` }} />
+        </div>
+
+        {/* ── provenance note ── */}
+        <div
+          style={{
+            marginTop: 38,
+            paddingTop: 20,
+            borderTop: `1px solid ${t.smoke}`,
+            fontFamily: font.mono,
+            fontSize: 9.5,
+            lineHeight: 2,
+            letterSpacing: 1.1,
+            color: '#57554F',
+            textTransform: 'uppercase',
+          }}
+        >
+          Every line is sourced. Qur’an first, then the Two Ṣaḥīḥs, then Tafsīr Ibn Kathīr.
+          <br />
+          Where the sources are silent, we say so.
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function SectionLabel({
+  children,
+  action,
+  onAction,
+}: {
+  children: React.ReactNode
+  action?: string
+  onAction?: () => void
+}) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        marginBottom: 4,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: font.mono,
+          fontSize: 9.5,
+          letterSpacing: 3,
+          textTransform: 'uppercase',
+          color: t.ash,
+        }}
+      >
+        {children}
+      </div>
+      {action && (
+        <button
+          onClick={onAction}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: t.ember,
+            fontFamily: font.mono,
+            fontSize: 9,
+            letterSpacing: 1.6,
+            textTransform: 'uppercase',
+            cursor: 'pointer',
+            padding: 0,
+            opacity: 0.8,
+          }}
+        >
+          {action}
+        </button>
+      )}
+    </div>
+  )
+}

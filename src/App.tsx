@@ -1,0 +1,332 @@
+import { useCallback, useEffect, useState } from 'react'
+import { chapterById, asset, type ChapterRef } from './data/stories'
+import { Home } from './screens/Home'
+import { Categories, StoryDetail } from './screens/Library'
+import { Player } from './components/Player'
+import { MiniPlayer } from './components/MiniPlayer'
+import { font, t } from './lib/theme'
+import { HomeIcon, GridIcon, BookmarkIcon } from './components/Icons'
+import { playback, usePlayback, loadProgress, saveProgress } from './lib/store'
+import { useLang } from './lib/lang'
+
+type Tab = 'home' | 'themes' | 'library'
+type Route = { name: 'tabs'; tab: Tab } | { name: 'story'; id: string } | { name: 'player'; chapterId: string }
+
+export default function App() {
+  const [route, setRoute] = useState<Route>({ name: 'tabs', tab: 'home' })
+  const [history, setHistory] = useState<Route[]>([])
+  const { chapterId } = usePlayback()
+  const { lang, setLang } = useLang()
+
+  const push = useCallback(
+    (r: Route) => {
+      setHistory((h) => [...h, route])
+      setRoute(r)
+    },
+    [route],
+  )
+
+  const back = useCallback(() => {
+    setHistory((h) => {
+      if (!h.length) {
+        setRoute({ name: 'tabs', tab: 'home' })
+        return h
+      }
+      setRoute(h[h.length - 1])
+      return h.slice(0, -1)
+    })
+  }, [])
+
+  const openChapter = useCallback(
+    (c: ChapterRef) => {
+      saveProgress(c.id, 0)
+      playback.set({ chapterId: c.id })
+      push({ name: 'player', chapterId: c.id })
+    },
+    [push],
+  )
+
+  const onPlayerScreen = route.name === 'player'
+  const activeChapter = chapterId ? chapterById(chapterId) : undefined
+
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => {
+      e.preventDefault()
+      back()
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [back])
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, display: 'flex', justifyContent: 'center', background: '#000' }}>
+      <GlobalStyle />
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: 480,
+          height: '100%',
+          background: t.ink,
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+        className="grain"
+      >
+        {/* ── masthead ── */}
+        {!onPlayerScreen && (
+          <div
+            style={{
+              flex: '0 0 auto',
+              paddingTop: 'max(env(safe-area-inset-top), 18px)',
+              paddingBottom: 12,
+              paddingLeft: 24,
+              paddingRight: 24,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              borderBottom: `1px solid ${t.smoke}`,
+              background: t.ink,
+              zIndex: 5,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
+              <span
+                style={{
+                  fontFamily: font.mono,
+                  fontSize: 10,
+                  letterSpacing: 4.5,
+                  color: t.bone,
+                  textTransform: 'uppercase',
+                }}
+              >
+                Qasas
+              </span>
+              <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.6, color: '#3F3D38' }}>قصص</span>
+            </div>
+            <button
+              onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
+              style={{
+                border: `1px solid ${t.smoke}`,
+                background: 'transparent',
+                borderRadius: 2,
+                padding: '4px 9px',
+                fontFamily: lang === 'ur' ? font.urdu : font.mono,
+                fontSize: lang === 'ur' ? 11 : 9,
+                letterSpacing: lang === 'ur' ? 0 : 1.8,
+                color: t.ash,
+                cursor: 'pointer',
+              }}
+            >
+              {lang === 'ur' ? 'اردو' : 'EN'}
+            </button>
+          </div>
+        )}
+
+        {/* ── content ── */}
+        <div
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            scrollbarWidth: 'none',
+            opacity: onPlayerScreen ? 0 : 1,
+            pointerEvents: onPlayerScreen ? 'none' : 'auto',
+            paddingTop: onPlayerScreen ? 0 : 0,
+          }}
+        >
+          {route.name === 'tabs' && route.tab === 'home' && (
+            <Home
+              onOpenStory={(id) => push({ name: 'story', id })}
+              onOpenChapter={openChapter}
+              onOpenCategories={() => setRoute({ name: 'tabs', tab: 'themes' })}
+            />
+          )}
+          {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push({ name: 'story', id })} />}
+          {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
+          {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
+        </div>
+
+        {/* ── mini player ── */}
+        {!onPlayerScreen && activeChapter && (
+          <MiniPlayer chapter={activeChapter} onOpen={() => setRoute({ name: 'player', chapterId: activeChapter.id })} />
+        )}
+
+        {/* ── tab bar ── */}
+        {route.name === 'tabs' && (
+          <div
+            style={{
+              flex: '0 0 auto',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-around',
+              padding: '12px 14px calc(14px + env(safe-area-inset-bottom))',
+              background: t.ink,
+              borderTop: `1px solid ${t.smoke}`,
+            }}
+          >
+            <TabBtn icon={<HomeIcon size={19} />} label="Season" active={route.tab === 'home'} onClick={() => setRoute({ name: 'tabs', tab: 'home' })} />
+            <TabBtn icon={<GridIcon size={19} />} label="Themes" active={route.tab === 'themes'} onClick={() => setRoute({ name: 'tabs', tab: 'themes' })} />
+            <TabBtn icon={<BookmarkIcon size={19} />} label="Kept" active={route.tab === 'library'} onClick={() => setRoute({ name: 'tabs', tab: 'library' })} />
+          </div>
+        )}
+
+        {/* ── full player ── */}
+        {onPlayerScreen && chapterId && chapterById(chapterId) && (
+          <Player
+            chapter={chapterById(chapterId)!}
+            onClose={back}
+            onOpenChapter={(id) => {
+              const c = chapterById(id)
+              if (c) {
+                saveProgress(c.id, 0)
+                playback.set({ chapterId: c.id })
+                setRoute({ name: 'player', chapterId: id })
+              }
+            }}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+function TabBtn({ icon, label, active, onClick }: { icon: React.ReactNode; label: string; active: boolean; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      style={{
+        border: 'none',
+        background: 'none',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 6,
+        cursor: 'pointer',
+        padding: '2px 22px',
+        color: active ? t.ember : '#3F3D38',
+      }}
+    >
+      <div style={{ display: 'flex', color: 'currentColor' }}>{icon}</div>
+      <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 2, textTransform: 'uppercase' }}>{label}</span>
+    </button>
+  )
+}
+
+/* ─────────────── Kept (progress) ─────────────── */
+
+function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
+  const progress = loadProgress()
+  const entries = Object.entries(progress)
+    .map(([id, v]) => ({ chapter: chapterById(id), v }))
+    .filter((e) => e.chapter)
+    .sort((a, b) => b.v.at - a.v.at)
+
+  return (
+    <div style={{ padding: '4px 24px 150px' }}>
+      <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: '0 0 6px', letterSpacing: -0.8 }}>Kept</h1>
+      <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, fontWeight: 300, marginBottom: 26 }}>
+        Nights you have opened, and where you stopped.
+      </div>
+
+      {entries.length === 0 && (
+        <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 40, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+          Nothing yet.
+          <br />
+          <span style={{ color: t.ash }}>The thread is still being spun.</span>
+        </div>
+      )}
+
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        {entries.map(({ chapter, v }) => (
+          <button
+            key={chapter!.id}
+            onClick={() => onOpen(chapter!)}
+            style={{
+              display: 'flex',
+              gap: 15,
+              alignItems: 'center',
+              textAlign: 'left',
+              background: 'none',
+              border: 'none',
+              borderTop: `1px solid ${t.smoke}`,
+              padding: '18px 0',
+              cursor: 'pointer',
+            }}
+          >
+            <img src={asset(chapter!.scenes[0].image)} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.85)' }} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>{chapter!.kicker}</div>
+              <div style={{ fontFamily: font.display, fontSize: 19, color: t.bone, marginTop: 2 }}>{chapter!.title}</div>
+              <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+                {v.done ? 'Finished' : `Stopped at scene ${v.scene + 1} of ${chapter!.scenes.length}`}
+              </div>
+            </div>
+          </button>
+        ))}
+        {entries.length > 0 && <div style={{ borderTop: `1px solid ${t.smoke}` }} />}
+      </div>
+    </div>
+  )
+}
+
+function GlobalStyle() {
+  return (
+    <style>{`
+      @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+      /* slow, cinematic entries. Nothing bounces. */
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes driftIn {
+        from { opacity: 0; transform: scale(1.06); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes hairlineIn {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+      }
+      @keyframes emberPulse {
+        0%, 100% { opacity: 0.55; }
+        50%      { opacity: 1; }
+      }
+      @keyframes grainShift {
+        0%   { transform: translate(0, 0); }
+        25%  { transform: translate(-1.5%, 1%); }
+        50%  { transform: translate(1%, -1.5%); }
+        75%  { transform: translate(-1%, -1%); }
+        100% { transform: translate(0, 0); }
+      }
+
+      .rise   { animation: riseIn 900ms cubic-bezier(.2,.7,.2,1) both; }
+      .drift  { animation: driftIn 1400ms cubic-bezier(.2,.7,.2,1) both; }
+      .rise-1 { animation-delay: 60ms; }
+      .rise-2 { animation-delay: 140ms; }
+      .rise-3 { animation-delay: 230ms; }
+      .rise-4 { animation-delay: 330ms; }
+      .rise-5 { animation-delay: 440ms; }
+
+      /* film grain: an almost-invisible texture that makes flat colour feel filmic */
+      .grain::after {
+        content: '';
+        position: absolute;
+        inset: -50%;
+        pointer-events: none;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: grainShift 8s steps(4) infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rise, .drift, .grain::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+      }
+      * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+      body { margin: 0; overscroll-behavior: none; background: #000; }
+      ::-webkit-scrollbar { display: none; }
+      button:active { opacity: 0.72; }
+    `}</style>
+  )
+}
