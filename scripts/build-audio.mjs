@@ -10,8 +10,30 @@ import { parseFile } from 'music-metadata'
  */
 
 const LANGS = ['en', 'ur']
-const chapters = ['yusuf-1', 'yusuf-2', 'yusuf-3', 'yusuf-4', 'yusuf-5', 'yusuf-6']
-const SCENE_COUNTS = { 'yusuf-1': 5, 'yusuf-2': 5, 'yusuf-3': 5, 'yusuf-4': 5, 'yusuf-5': 4, 'yusuf-6': 5 }
+
+/**
+ * The chapter list and each chapter's scene count are read from the script
+ * itself rather than kept here by hand. A hardcoded copy silently goes stale
+ * the moment a season is added, and a stale count shows the wrong clip for
+ * every scene after it.
+ */
+const source = readFileSync('src/data/stories.ts', 'utf8')
+const chapters = []
+const SCENE_COUNTS = {}
+
+for (const block of source.split(/const \w+\d*: Chapter = \{/).slice(1)) {
+  const id = block.match(/^\s*id: '([^']+)'/)?.[1]
+  if (!id) continue
+  // the chapter ends at its closing brace; count the scene() calls inside it
+  const end = block.indexOf('\n  leftOut:') >= 0 ? block.indexOf('\n  leftOut:') : block.length
+  const body = block.slice(0, end)
+  const count = (body.match(/^    scene\(/gm) ?? []).length
+  if (count === 0) continue
+  chapters.push(id)
+  SCENE_COUNTS[id] = count
+}
+
+console.log(`${chapters.length} chapters, ${chapters.reduce((n, c) => n + SCENE_COUNTS[c], 0)} scenes\n`)
 
 const manifest = {}
 let total = 0

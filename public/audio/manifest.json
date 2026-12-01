@@ -156,6 +156,33 @@
       "duration": 14.341
     }
   ],
+  "en/adam-1": [
+    {
+      "file": "adam-1-0.mp3",
+      "scene": 0,
+      "duration": 15.726
+    },
+    {
+      "file": "adam-1-1.mp3",
+      "scene": 1,
+      "duration": 16.744
+    },
+    {
+      "file": "adam-1-2.mp3",
+      "scene": 2,
+      "duration": 17.476
+    },
+    {
+      "file": "adam-1-3.mp3",
+      "scene": 3,
+      "duration": 15.229
+    },
+    {
+      "file": "adam-1-4.mp3",
+      "scene": 4,
+      "duration": 16.248
+    }
+  ],
   "ur/yusuf-1": [
     {
       "file": "yusuf-1-0.mp3",
@@ -311,6 +338,33 @@
       "file": "yusuf-6-4.mp3",
       "scene": 4,
       "duration": 19.464
+    }
+  ],
+  "ur/adam-1": [
+    {
+      "file": "adam-1-0.mp3",
+      "scene": 0,
+      "duration": 18.528
+    },
+    {
+      "file": "adam-1-1.mp3",
+      "scene": 1,
+      "duration": 19.392
+    },
+    {
+      "file": "adam-1-2.mp3",
+      "scene": 2,
+      "duration": 25.656
+    },
+    {
+      "file": "adam-1-3.mp3",
+      "scene": 3,
+      "duration": 19.776
+    },
+    {
+      "file": "adam-1-4.mp3",
+      "scene": 4,
+      "duration": 18.84
     }
   ]
 }
