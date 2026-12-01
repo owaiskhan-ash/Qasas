@@ -59,8 +59,27 @@ export const YUSUF_VERSES: Record<number, string> = {
   111: "لَقَدۡ كَانَ فِي قَصَصِهِمۡ عِبۡرَةٞ لِّأُوْلِي ٱلۡأَلۡبَٰبِۗ مَا كَانَ حَدِيثٗا يُفۡتَرَىٰ وَلَٰكِن تَصۡدِيقَ ٱلَّذِي بَيۡنَ يَدَيۡهِ وَتَفۡصِيلَ كُلِّ شَيۡءٖ وَهُدٗى وَرَحۡمَةٗ لِّقَوۡمٖ يُؤۡمِنُونَ",
 }
 
-/** Look up a verse cited as "12:10" or "12:8". */
+export const ADAM_VERSES: Record<string, string> = {
+  '2:30':
+    "وَإِذۡ قَالَ رَبُّكَ لِلۡمَلَٰٓئِكَةِ إِنِّي جَاعِلٞ فِي ٱلۡأَرۡضِ خَلِيفَةٗۖ قَالُوٓاْ أَتَجۡعَلُ فِيهَا مَن يُفۡسِدُ فِيهَا وَيَسۡفِكُ ٱلدِّمَآءَ وَنَحۡنُ نُسَبِّحُ بِحَمۡدِكَ وَنُقَدِّسُ لَكَۖ قَالَ إِنِّيٓ أَعۡلَمُ مَا لَا تَعۡلَمُونَ",
+  '3:59':
+    "إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَۖ خَلَقَهُۥ مِن تُرَابٖ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ",
+};
+
+function adamVerse(loc: string): string | undefined {
+  const m = loc.match(/^([23]):(\d+)$/)
+  return m ? ADAM_VERSES[`${m[1]}:${m[2]}`] : undefined
+}
+
+/**
+ * Look up a verse by its citation.
+ *
+ * Yusuf is matched first, on its own, so the season that already shipped is
+ * untouched. Anything else falls through to the Adam set, which is keyed on the
+ * full "surah:verse" pair, so "2:30" and "30:2" cannot be confused.
+ */
 export function verseText(loc: string): string | undefined {
-  const m = loc.match(/12:(\d+)/)
-  return m ? YUSUF_VERSES[Number(m[1])] : undefined
+  const y = loc.match(/12:(\d+)/)
+  if (y) return YUSUF_VERSES[Number(y[1])]
+  return adamVerse(loc)
 }
