@@ -260,12 +260,11 @@ class AudioEngine {
   reloadForLanguage() {
     if (!this.snap.chapterId || !this.scenesCache.length) return
     const wasPlaying = this.snap.playing
-    const at = this.snap.elapsed
+    const scene = this.snap.sceneIndex
     void this.load(this.snap.chapterId, this.scenesCache, this.chapterMeta ?? undefined).then(() => {
-      if (wasPlaying) {
-        this.seek(this.snap.duration ? at / this.snap.duration : 0)
-        void this.play()
-      }
+      // keep the reader's place by scene, which is stable across languages
+      this.jumpToScene(scene)
+      if (wasPlaying) void this.play()
     })
   }
 

@@ -20,7 +20,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
         cover: chapter.scenes[0]?.image ? `assets/scenes/${chapter.scenes[0].image}` : undefined,
       },
     )
-  }, [chapter])
+  }, [chapter, lang])
 
   // Switching language re-points the same chapter at the other narration track.
   useEffect(() => {

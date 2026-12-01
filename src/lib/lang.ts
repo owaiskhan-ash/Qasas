@@ -5,14 +5,7 @@ export type Lang = 'en' | 'ur'
 
 const KEY = 'qasas.lang.v1'
 
-let current: Lang = (() => {
-  try {
-    const v = localStorage.getItem(KEY)
-    return v === 'ur' ? 'ur' : 'en'
-  } catch {
-    return 'en'
-  }
-})()
+let current: Lang = 'en'
 
 const listeners = new Set<() => void>()
 
