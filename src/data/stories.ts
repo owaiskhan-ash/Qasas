@@ -507,7 +507,7 @@ const adam1: Chapter = {
     scene(
       'adam-barren',
       'adam-barren.png',
-      'A wide plain of bare earth under a low, unfinished sky',
+      'Dark wet earth stretching to a low horizon, with one shallow hollow prepared in it',
       'Before there was anyone to watch',
       'Before there was a house to come back to, or a name to be called by, there was ground. Bare, and wide, and not yet asked to carry anything. And above it, a question was about to be answered that had not been asked out loud.',
       "اس سے پہلے کہ کوئی گھر ہو جسے لوٹ کر آنا ہو، یا کوئی نام ہو جس سے پکارا جائے، زمین تھی۔ خالی، وسیع، اور ابھی کچھ اٹھانے کو نہ کہی گئی۔ اور اس کے اوپر ایک ایسا سوال حل ہونے والا تھا جو ابھی بولا نہیں گیا تھا۔",
@@ -516,7 +516,7 @@ const adam1: Chapter = {
     scene(
       'adam-light',
       'adam-light.png',
-      'A single band of pale light breaking along a dark horizon',
+      'A blade of amber light falling on one bare patch of dark earth',
       'I am placing',
       'God did not describe what He was about to make. He described what it would be in relation to the earth. Not a king over it, not a guest on it: a successor. Something that would come after, and stand in place, and be answerable for what it did with the ground beneath it.',
       "اللہ نے یہ نہیں بتایا کہ وہ کیا بنانے والا ہے۔ اس نے یہ بتایا کہ وہ زمین کے ساتھ کیا ہوگا۔ اس پر بادشاہ نہیں، اس پر مہمان نہیں: جانشین۔ کوئی ایسا جو بعد میں آئے، اور جگہ لے، اور زمین کے نیچے جو ہے اس پر جواب دہ ہو۔",
@@ -530,7 +530,7 @@ const adam1: Chapter = {
     scene(
       'adam-choir',
       'adam-choir.png',
-      'Soft folds of pale cloud lit from behind, arranged like a still choir',
+      'Ranks of pale luminous columns rising from a dark plain toward a black sky',
       'The ones who were already there',
       'The angels were not being asked for advice and they did not think they were. But they had been on the earth before this, and they had seen what a creature with a choice does when the choice is given to it. So they said the thing that a careful witness says. They raised it plainly, and then they said what they themselves were doing.',
       "فرشتوں سے مشورہ نہیں مانگا جا رہا تھا اور انہوں نے بھی یہ نہیں سمجھا۔ لیکن وہ اس زمین پر اس سے پہلے رہ چکے تھے، اور انہوں نے دیکھا تھا کہ جب کسی مخلوق کو چننے کا اختیار ملے تو وہ کیا کرتی ہے۔ تو انہوں نے وہی کہا جو ایک چوکس گواہ کہتا ہے۔ صاف کہا، اور پھر بتایا کہ وہ خود کیا کر رہے ہیں۔",
@@ -544,7 +544,7 @@ const adam1: Chapter = {
     scene(
       'adam-ink',
       'adam-ink.png',
-      'Slow ripples spreading outward on a black surface of water',
+      'A wall of black cloud pressing down over a thin strip of lit horizon',
       'Six words',
       'The answer is a single sentence, and it does not correct them. It does not say that the successor will not shed blood. It says that there is knowledge they have not been given. That is the whole reply, and the rest of this night is what it meant.',
       "جواب ایک ہی جملہ ہے، اور وہ ان کی بات کی تردید نہیں کرتا۔ یہ نہیں کہتا کہ جانشین خون نہیں بہائے گا۔ یہ کہتا ہے کہ ایسا علم ہے جو انہیں نہیں دیا گیا۔ بس یہی جواب ہے، اور اس رات کا باقی حصہ یہی ہے کہ اس کا مطلب کیا تھا۔",
@@ -558,7 +558,7 @@ const adam1: Chapter = {
     scene(
       'adam-dust',
       'adam-dust.png',
-      'Light falling through high darkness onto a low drift of dust',
+      'The cut face of a bank of raw wet clay, lit along its upper ridge',
       'The shape of the answer',
       'What came next was not another argument. It was a making. Clay, water, and a length of time the Qur’an does not number. Before any of it, the successor existed only as a sentence spoken to angels. The next night begins with the dust.',
       "اس کے بعد کوئی اور بحث نہیں آئی۔ ایک تخلیق آئی۔ مٹی، پانی، اور ایک مدت جسے قرآن گن کر نہیں بتاتا۔ اس سب سے پہلے، جانشین صرف ایک جملے کی صورت میں موجود تھا جو فرشتوں سے کہا گیا۔ اگلی رات خاک سے شروع ہوتی ہے۔",
