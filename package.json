@@ -9,11 +9,13 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "sync:android": "npm run build && npx cap sync android",
-    "apk": "npm run sync:android && cd android && ./gradlew assembleDebug"
+    "apk": "npm run sync:android && cd android && ./gradlew assembleDebug",
+    "check": "vite-node scripts/check-logic.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
     "@fontsource-variable/nunito-sans": "^5.3.0",
     "@fontsource/amiri": "^5.3.0",
     "@fontsource/amiri-quran": "^5.3.0",

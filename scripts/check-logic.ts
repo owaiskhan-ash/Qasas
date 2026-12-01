@@ -1,0 +1,75 @@
+// Exercise the pure logic that has no DOM dependency.
+import { verseText } from '../src/data/verses'
+import { allChapters } from '../src/data/stories'
+
+let fail = 0
+const ok = (name: string, cond: boolean, extra = '') => {
+  if (!cond) { fail++; console.log('FAIL', name, extra) } else console.log('ok  ', name, extra)
+}
+
+// 1. every quran citation in the season resolves to verse text
+let cites = 0, missing = 0
+for (const c of allChapters) for (const s of c.scenes)
+  for (const r of s.refs) if (r.degree === 'quran') {
+    cites++
+    if (!verseText(r.loc)) { missing++; console.log('   missing verse', r.loc, c.id) }
+  }
+ok('every Qur an citation resolves', missing === 0, `${cites} citations`)
+
+// 2. sentence split + proportional walk used by the highlight
+const readingIndex = (text: string, elapsed: number, duration: number) => {
+  if (duration <= 0) return 0
+  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  if (parts.length < 2) return 0
+  const total = parts.reduce((n, p) => n + p.length, 0)
+  const target = Math.max(0, Math.min(1, elapsed / duration)) * total
+  let acc = 0
+  for (let i = 0; i < parts.length; i++) {
+    acc += parts[i].length
+    if (target < acc) return i
+  }
+  return parts.length - 1
+}
+// sentences are 4, 8 and 18 characters, so they occupy 0-13%, 13-40% and 40-100%
+const probe = 'One. Two two. Three three three.'
+ok('start lands on sentence 1', readingIndex(probe, 0, 10) === 0)
+ok('one fifth in lands on sentence 2', readingIndex(probe, 2, 10) === 1, `got ${readingIndex(probe, 2, 10)}`)
+ok('halfway lands on sentence 3', readingIndex(probe, 5, 10) === 2, `got ${readingIndex(probe, 5, 10)}`)
+ok('end lands on last sentence', readingIndex(probe, 10, 10) === 2)
+ok('single sentence never splits', readingIndex('Just one line here', 1, 4) === 0)
+
+// 3. search normalisation folds the diacritics the script uses
+const normalise = (s: string) => s.toLowerCase()
+  .replace(/[’‘]/g, "'").replace(/[ūú]/g, 'u').replace(/[āá]/g, 'a')
+  .replace(/[īí]/g, 'i').replace(/[ṣš]/g, 's').replace(/[ḥ]/g, 'h')
+  .replace(/[ḍ]/g, 'd').replace(/[ṭ]/g, 't').replace(/[ẓ]/g, 'z')
+  .replace(/[ʿʾ']/g, '')
+ok('Yusuf folds to yusuf', normalise('Yūsuf') === 'yusuf', normalise('Yūsuf'))
+ok('Sahih folds to sahih', normalise('Ṣaḥīḥ') === 'sahih', normalise('Ṣaḥīḥ'))
+ok('Qur an apostrophe folds', normalise("Qur’an") === 'quran', normalise("Qur’an"))
+
+// 4. a real search actually finds the shirt and the stars
+const norm = normalise
+const find = (q: string) => {
+  const out: string[] = []
+  for (const c of allChapters) for (const s of c.scenes) {
+    if (norm(s.text).includes(norm(q))) out.push(`${c.id}/${s.id}`)
+  }
+  return out
+}
+for (const q of ['shirt', 'well', 'prison', 'stars', 'dream', 'patience']) {
+  const hits = find(q)
+  ok(`search "${q}" finds something`, hits.length > 0, `${hits.length} scenes`)
+}
+ok('search for nonsense finds nothing', find('zzzzqqq').length === 0)
+
+// 5. sleep gain curve: full until the fade window, then linear to zero
+const FADE = 20
+const gain = (left: number) => left <= 0 ? 0 : left >= FADE ? 1 : left / FADE
+ok('gain full before fade', gain(60) === 1)
+ok('gain at fade edge', gain(20) === 1)
+ok('gain halfway through fade', Math.abs(gain(10) - 0.5) < 1e-9)
+ok('gain zero at the mark', gain(0) === 0)
+
+console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
+process.exit(fail === 0 ? 0 : 1)

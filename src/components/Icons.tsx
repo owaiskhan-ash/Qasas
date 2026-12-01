@@ -94,3 +94,9 @@ export const SparkleIcon = ({ size = 20, color = 'currentColor' }: P) => (
     <path d="M18 15.4c.26 1.85.98 2.6 2.9 2.86-1.92.26-2.64 1.01-2.9 2.86-.26-1.85-.98-2.6-2.9-2.86 1.92-.26 2.64-1.01 2.9-2.86Z" fill={color} opacity=".7" />
   </svg>
 )
+
+export const CloseIcon = ({ size = 20, color = 'currentColor', strokeWidth = 1.9 }: P) => (
+  <svg {...base(size)}>
+    <path d="M6 6l12 12M18 6L6 18" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+)

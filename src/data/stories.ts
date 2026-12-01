@@ -554,6 +554,9 @@ export const readyStories = stories.filter((s) => s.chapters.length > 0)
 
 export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index: number }
 
+/** Night numerals, in one place. */
+export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const
+
 export const allChapters: ChapterRef[] = stories.flatMap((s) =>
   s.chapters.map((c, i) => ({ ...c, storyId: s.id, storyTitle: s.prophet, index: i })),
 )

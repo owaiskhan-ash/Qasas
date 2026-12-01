@@ -19,6 +19,8 @@ export type Snapshot = {
   duration: number
   ready: boolean
   progress: number
+  /** Start time of every scene in the current chapter, in seconds. */
+  offsets: number[]
 }
 
 type Listener = () => void
@@ -31,6 +33,7 @@ const initial: Snapshot = {
   duration: 0,
   ready: false,
   progress: 0,
+  offsets: [],
 }
 
 class AudioEngine {
@@ -46,6 +49,8 @@ class AudioEngine {
   private gapTimer: number | null = null
   private snap: Snapshot = initial
   private listeners = new Set<Listener>()
+  private rate = 1
+  private gain = 1
 
   /* ── store plumbing ── */
 
@@ -85,6 +90,7 @@ class AudioEngine {
     })
     el.addEventListener('ended', () => this.advance())
 
+    el.playbackRate = this.rate
     this.el = el
     return el
   }
@@ -150,7 +156,7 @@ class AudioEngine {
       acc += c.duration
     }
 
-    this.set({ duration: acc, ready: true, sceneIndex: 0, elapsed: 0 })
+    this.set({ duration: acc, ready: true, sceneIndex: 0, elapsed: 0, offsets: [...this.offsets] })
 
     // Hand control to the platform media session so audio survives a locked
     // screen (Android suspends the WebView otherwise).
@@ -163,6 +169,18 @@ class AudioEngine {
     }
   }
 
+  /** Reading speed. Applies to the current clip and every clip after it. */
+  setRate(rate: number) {
+    this.rate = rate
+    if (this.el) this.el.playbackRate = rate
+  }
+
+  /** 0 to 1. Used by the sleep timer's fade, not by a volume slider. */
+  setGain(gain: number) {
+    this.gain = Math.max(0, Math.min(1, gain))
+    if (this.el) this.el.volume = this.gain
+  }
+
   async play() {
     if (!this.clips.length || !this.snap.ready) return
     this.stopGap()
@@ -172,9 +190,10 @@ class AudioEngine {
     if (!el.src || el.paused) {
       const clip = this.clips[this.snap.sceneIndex]
       if (clip?.file) {
-        if (!el.src.endsWith(this.fileFor(clip))) {
-          el.src = this.fileFor(clip)
-          el.currentTime = 0
+        if (!el.src.endsWith(this.fileFor(clip))) this.cue(clip, 0)
+        else {
+          el.playbackRate = this.rate
+          el.volume = this.gain
         }
         try {
           await el.play()
@@ -216,15 +235,33 @@ class AudioEngine {
     this.stopGap()
     this.set({ sceneIndex: i, elapsed: target })
 
-    const el = this.ensureElement()
     const clip = this.clips[i]
     if (clip?.file) {
-      el.src = this.fileFor(clip)
-      el.currentTime = Math.max(0, target - this.offsets[i])
+      const el = this.cue(clip, target - this.offsets[i])
       if (wasPlaying) void el.play().catch(() => {})
     } else if (wasPlaying) {
       this.startGap(i, clip?.duration ?? 4)
     }
+  }
+
+  /** Move by seconds, crossing scene boundaries if needed. */
+  skip(seconds: number) {
+    if (!this.snap.duration) return
+    const target = Math.max(0, Math.min(this.snap.duration - 0.25, this.snap.elapsed + seconds))
+    this.seek(target / this.snap.duration)
+  }
+
+  /** Jump to an absolute position. Used to resume a night where it was left. */
+  seekTo(seconds: number) {
+    if (!this.snap.duration) return
+    this.seek(Math.max(0, Math.min(this.snap.duration, seconds)) / this.snap.duration)
+  }
+
+  /** Start at a scene without starting playback. */
+  cueScene(index: number) {
+    if (!this.clips.length || this.snap.playing) return
+    const i = Math.max(0, Math.min(this.clips.length - 1, index))
+    this.seek((this.offsets[i] ?? 0) / (this.snap.duration || 1))
   }
 
   jumpToScene(index: number) {
@@ -256,6 +293,16 @@ class AudioEngine {
     return `audio/${this.loadedLang}/${clip.file}`
   }
 
+  /** Point the element at a clip and carry the listener's speed and gain over. */
+  private cue(clip: Clip, offset: number) {
+    const el = this.ensureElement()
+    el.src = this.fileFor(clip)
+    el.currentTime = Math.max(0, offset)
+    el.playbackRate = this.rate
+    el.volume = this.gain
+    return el
+  }
+
   /** Re-load the current chapter in a new narration language. */
   reloadForLanguage() {
     if (!this.snap.chapterId || !this.scenesCache.length) return
@@ -276,10 +323,8 @@ class AudioEngine {
       this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
       if (this.snap.playing) {
         const clip = this.clips[next]
-        const el = this.ensureElement()
         if (clip?.file) {
-          el.src = this.fileFor(clip)
-          el.currentTime = 0
+          const el = this.cue(clip, 0)
           void el.play().catch(() => this.set({ playing: false }))
         } else {
           this.startGap(next, clip?.duration ?? 4)
@@ -299,9 +344,7 @@ class AudioEngine {
         this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
         const clip = this.clips[next]
         if (clip?.file) {
-          const el = this.ensureElement()
-          el.src = this.fileFor(clip)
-          el.currentTime = 0
+          const el = this.cue(clip, 0)
           void el.play().catch(() => this.set({ playing: false }))
         } else {
           this.startGap(next, clip?.duration ?? 4)

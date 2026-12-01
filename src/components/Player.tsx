@@ -1,15 +1,40 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ChapterRef } from '../data/stories'
-import { asset, nextChapter } from '../data/stories'
+import type { ChapterRef, Scene } from '../data/stories'
+import { asset, nextChapter, roman } from '../data/stories'
 import { verseText } from '../data/verses'
 import { usePlayer } from '../lib/usePlayer'
 import { useLang } from '../lib/lang'
 import { font, t } from '../lib/theme'
+import { useSleep, sleepStore } from '../lib/sleep'
+import { usePrefs, prefsStore, SPEEDS, scaleFor, type Speed } from '../lib/prefs'
+import { keptStore, useKept } from '../lib/kept'
+import { tick, press } from '../lib/haptics'
 import { RefRow } from './RefTag'
-import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ChevronRight } from './Icons'
+import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ChevronRight, CloseIcon } from './Icons'
 
 const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+
+/**
+ * Which sentence of a scene is being spoken.
+ *
+ * The audio is one clip per scene and we never get word timings from it, so the
+ * best honest estimate is where the playhead sits proportionally through the
+ * clip, mapped onto the sentences by character share. It drifts a little but it
+ * follows the voice closely enough to read along with.
+ */
+function readingIndex(text: string, elapsed: number, duration: number) {
+  if (duration <= 0) return 0
+  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  if (parts.length < 2) return 0
+  const total = parts.reduce((n, p) => n + p.length, 0)
+  const target = Math.max(0, Math.min(1, elapsed / duration)) * total
+  let acc = 0
+  for (let i = 0; i < parts.length; i++) {
+    acc += parts[i].length
+    if (target < acc) return i
+  }
+  return parts.length - 1
+}
 
 export function Player({
   chapter,
@@ -22,7 +47,11 @@ export function Player({
 }) {
   const player = usePlayer(chapter)
   const { lang, setLang } = useLang()
+  const { speed, size } = usePrefs()
+  const sleep = useSleep()
+  const keptList = useKept()
   const [cast, setCast] = useState(false)
+  const [sheet, setSheet] = useState(false)
   const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string } | null>(null)
   const lastScene = useRef(-1)
   const textRef = useRef<HTMLDivElement>(null)
@@ -32,10 +61,12 @@ export function Player({
 
   useEffect(() => {
     if (lastScene.current === player.sceneIndex) return
+    const first = lastScene.current === -1
     lastScene.current = player.sceneIndex
     textRef.current
       ?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"]`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      ?.scrollIntoView({ behavior: first ? 'auto' : 'smooth', block: 'center' })
+    if (!first) void tick()
   }, [player.sceneIndex])
 
   const isLast = player.sceneIndex === chapter.scenes.length - 1
@@ -51,12 +82,16 @@ export function Player({
   const finished = player.ready && !player.playing && player.progress >= 0.999
   const advanced = useRef(false)
 
+  // A timer set to "end of night" must hold the reader here rather than
+  // letting autoplay carry them into the next one.
+  const sleepNight = sleep.mode.kind === 'night'
+
   useEffect(() => {
-    if (!finished || !next || !autoPlay || advanced.current) return
+    if (!finished || !next || !autoPlay || sleepNight || advanced.current) return
     advanced.current = true
     const timer = setTimeout(() => onOpenChapter(next.id), 2200)
     return () => clearTimeout(timer)
-  }, [finished, next, autoPlay, onOpenChapter])
+  }, [finished, next, autoPlay, sleepNight, onOpenChapter])
 
   const toggleAutoPlay = () => {
     setAutoPlay((v) => {
@@ -69,10 +104,18 @@ export function Player({
     })
   }
 
+  const revealVerse = (loc: string, arabic: string) => {
+    void press()
+    setOpenVerse({ loc, arabic })
+  }
+
+  const keptHere = openVerse ? keptList.some((k) => k.loc === openVerse.loc) : false
+  const scale = scaleFor(size)
+
   return (
     <div style={{ position: 'absolute', inset: 0, background: t.ink, display: 'flex', flexDirection: 'column', zIndex: 40 }}>
       {/* ══ the frame ══ */}
-      <div style={{ position: 'relative', flex: '0 0 auto', height: '48vh', background: '#000' }}>
+      <div style={{ position: 'relative', flex: '0 0 auto', height: '44vh', background: '#000' }}>
         {chapter.scenes.map((s, i) => (
           <img
             key={i}
@@ -92,7 +135,6 @@ export function Player({
           />
         ))}
 
-        {/* heavy cinematic grading */}
         <div
           style={{
             position: 'absolute',
@@ -102,7 +144,6 @@ export function Player({
             pointerEvents: 'none',
           }}
         />
-        {/* vignette */}
         <div
           style={{
             position: 'absolute',
@@ -158,11 +199,11 @@ export function Player({
         </div>
 
         {/* bottom meta */}
-        <div style={{ position: 'absolute', left: 22, right: 22, bottom: 18 }}>
-          <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 10 }}>
+        <div style={{ position: 'absolute', left: 22, right: 22, bottom: 16 }}>
+          <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 9 }}>
             Night {roman[chapter.index]} · {scene?.caption}
           </div>
-          <h1 style={{ fontFamily: font.display, fontSize: 40, lineHeight: 1, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
+          <h1 style={{ fontFamily: font.display, fontSize: 38, lineHeight: 1, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
             {chapter.title}
           </h1>
         </div>
@@ -199,6 +240,7 @@ export function Player({
         {chapter.scenes.map((s, i) => {
           const active = i === player.sceneIndex
           const past = i < player.sceneIndex
+          const spoken = active ? readingIndex(shownText(s, lang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter)) : -1
           return (
             <div
               key={i}
@@ -213,22 +255,14 @@ export function Player({
                 scrollMarginTop: 120,
               }}
             >
-              <p
-                key={active ? 'a' : 'i'}
-                dir={lang === 'ur' && s.textUr ? 'rtl' : 'ltr'}
-                style={{
-                  fontFamily: lang === 'ur' && s.textUr ? font.urdu : font.body,
-                  fontSize: lang === 'ur' && s.textUr ? (active ? 19 : 17) : active ? 16.5 : 15,
-                  lineHeight: lang === 'ur' && s.textUr ? 2.35 : 1.92,
-                  fontWeight: active ? 400 : 300,
-                  color: active ? t.bone : past ? '#4A4844' : '#332F2A',
-                  margin: 0,
-                  transition: 'color 700ms ease',
-                  textAlign: lang === 'ur' && s.textUr ? 'right' : 'left',
-                }}
-              >
-                {lang === 'ur' && s.textUr ? s.textUr : s.text}
-              </p>
+              <SceneText
+                scene={s}
+                lang={lang}
+                active={active}
+                past={past}
+                spoken={spoken}
+                scale={scale}
+              />
               {active && s.refs.length > 0 && <RefRow refs={s.refs} />}
               {active &&
                 s.refs
@@ -242,7 +276,7 @@ export function Player({
                         key={r.loc}
                         onClick={(e) => {
                           e.stopPropagation()
-                          setOpenVerse({ loc: r.loc, arabic })
+                          revealVerse(r.loc, arabic)
                         }}
                         style={{
                           marginTop: 10,
@@ -294,7 +328,7 @@ export function Player({
           </div>
         )}
 
-        {isLast && next && autoPlay && (
+        {isLast && next && autoPlay && !sleepNight && (
           <div
             style={{
               fontFamily: font.mono,
@@ -355,7 +389,7 @@ export function Player({
         )}
       </div>
 
-      {/* ══ verse overlay ══ */}
+      {/* ══ verse sheet ══ */}
       {openVerse && (
         <div
           onClick={() => setOpenVerse(null)}
@@ -370,7 +404,7 @@ export function Player({
             justifyContent: 'center',
             padding: '0 28px',
             cursor: 'pointer',
-            animation: 'fadeIn 1200ms ease both',
+            animation: 'fadeIn 900ms ease both',
           }}
         >
           <div
@@ -399,16 +433,140 @@ export function Player({
           >
             {scene?.verse && scene.verse.ref.replace('Qur’an ', '') === openVerse.loc
               ? scene.verse.english
-              : 'Tap and hold the verse number to read it in full.'}
+              : 'The verse as it stands in the Uthmanic text.'}
           </div>
-          <div style={{ marginTop: 30, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
+          <div style={{ marginTop: 26, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
             Qur’an {openVerse.loc}
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, marginTop: 26 }}>
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                keptStore.toggle(openVerse.loc, chapter.id)
+                void press()
+              }}
+              style={{
+                border: `1px solid ${keptHere ? t.ember : `${t.ash}40`}`,
+                background: keptHere ? `${t.ember}18` : 'transparent',
+                color: keptHere ? t.ember : t.ash,
+                borderRadius: 2,
+                padding: '11px 18px',
+                fontFamily: font.mono,
+                fontSize: 9,
+                letterSpacing: 2,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              {keptHere ? 'Kept' : 'Keep this verse'}
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                setOpenVerse(null)
+              }}
+              style={{
+                border: `1px solid ${t.smoke}`,
+                background: 'transparent',
+                color: t.ash,
+                borderRadius: 2,
+                padding: '11px 18px',
+                fontFamily: font.mono,
+                fontSize: 9,
+                letterSpacing: 2,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ══ the listening sheet ══ */}
+      {sheet && (
+        <div
+          onClick={() => setSheet(false)}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'rgba(4,4,5,0.6)',
+            zIndex: 55,
+            display: 'flex',
+            alignItems: 'flex-end',
+            animation: 'fadeIn 400ms ease both',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              background: t.coal,
+              borderTop: `1px solid ${t.smoke}`,
+              padding: '18px 22px calc(20px + env(safe-area-inset-bottom))',
+              animation: 'sheetUp 380ms cubic-bezier(.2,.7,.2,1) both',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ash, textTransform: 'uppercase' }}>
+                Listening
+              </span>
+              <button onClick={() => setSheet(false)} aria-label="Close" style={{ ...iconBtn, width: 30, height: 30 }}>
+                <CloseIcon size={13} color={t.ash} />
+              </button>
+            </div>
+
+            <Row label="Sleep">
+              {(['off', 5, 10, 20, 30, 'night'] as const).map((m) => {
+                const on =
+                  (m === 'off' && sleep.mode.kind === 'off') ||
+                  (m === 'night' && sleep.mode.kind === 'night') ||
+                  (typeof m === 'number' && sleep.mode.kind === 'minutes' && sleep.mode.total === m)
+                const label = m === 'off' ? 'Off' : m === 'night' ? 'End' : `${m}m`
+                return (
+                  <Chip
+                    key={String(m)}
+                    on={on}
+                    onClick={() => {
+                      sleepStore.set(m === 'off' ? 'off' : m === 'night' ? 'night' : m)
+                      void tick()
+                    }}
+                  >
+                    {label}
+                  </Chip>
+                )
+              })}
+            </Row>
+
+            <Row label="Speed">
+              {(SPEEDS as readonly Speed[]).map((s) => (
+                <Chip key={s} on={speed === s} onClick={() => prefsStore.setSpeed(s)}>
+                  {s === 1 ? 'Normal' : `${s}x`}
+                </Chip>
+              ))}
+            </Row>
+
+            <Row label="Script">
+              {[0, 1, 2].map((s) => (
+                <Chip key={s} on={size === s} onClick={() => prefsStore.setSize(s as 0 | 1 | 2)}>
+                  {['Small', 'Normal', 'Large'][s]}
+                </Chip>
+              ))}
+            </Row>
+
+            <div style={{ fontFamily: font.body, fontSize: 11.5, color: '#5C5A56', lineHeight: 1.7, marginTop: 14, fontWeight: 300 }}>
+              A sleep timer fades the last {player.fadeSeconds} seconds out rather than cutting.
+              {sleepNight ? ' Set to end with this night, so nothing follows you into the next.' : ''}
+            </div>
           </div>
         </div>
       )}
 
       {/* ══ transport ══ */}
-      <div style={{ flex: '0 0 auto', padding: '8px 24px 24px', background: t.ink }}>
+      <div style={{ flex: '0 0 auto', padding: '6px 22px calc(16px + env(safe-area-inset-bottom))', background: t.ink }}>
+        {/* scene ticks */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={timeStyle}>{pad(player.elapsed)}</span>
           <div
@@ -416,7 +574,7 @@ export function Player({
               const r = e.currentTarget.getBoundingClientRect()
               player.seek((e.clientX - r.left) / r.width)
             }}
-            style={{ flex: 1, height: 30, display: 'flex', alignItems: 'center', cursor: 'pointer' }}
+            style={{ flex: 1, height: 26, display: 'flex', alignItems: 'center', cursor: 'pointer', position: 'relative' }}
           >
             <div style={{ position: 'relative', height: 2, width: '100%', background: '#211F1B' }}>
               <div
@@ -428,21 +586,39 @@ export function Player({
                   transition: 'width 300ms linear',
                 }}
               />
+              {/* where each scene begins, so the night is legible at a glance */}
+              {chapter.scenes.map((_, i) => {
+                if (i === 0) return null
+                const frac = sceneFraction(player, i)
+                return (
+                  <span
+                    key={i}
+                    style={{
+                      position: 'absolute',
+                      left: `${frac * 100}%`,
+                      top: -3,
+                      width: 1,
+                      height: 8,
+                      background: '#3A3730',
+                    }}
+                  />
+                )
+              })}
             </div>
           </div>
           <span style={timeStyle}>{pad(player.duration)}</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30, marginTop: 12 }}>
-          <button onClick={() => player.jumpToScene(Math.max(0, player.sceneIndex - 1))} style={plain} aria-label="Previous scene">
-            <PrevIcon size={19} color={t.ash} />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 8 }}>
+          <button onClick={() => player.skip(-15)} style={plain} aria-label="Back 15 seconds">
+            <SkipIcon seconds={15} dir="back" />
           </button>
           <button
             onClick={player.toggle}
             aria-label={player.playing ? 'Pause' : 'Play'}
             style={{
-              width: 62,
-              height: 62,
+              width: 60,
+              height: 60,
               borderRadius: '50%',
               border: `1px solid ${t.ember}60`,
               background: 'transparent',
@@ -450,15 +626,28 @@ export function Player({
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
+              position: 'relative',
               boxShadow: player.playing ? `0 0 22px -6px ${t.ember}70` : 'none',
-              animation: player.playing ? 'emberPulse 3.2s ease-in-out infinite' : 'none',
               transition: 'box-shadow 700ms ease',
             }}
           >
-            {player.playing ? <PauseIcon size={24} color={t.ember} /> : <PlayIcon size={24} color={t.ember} />}
+            {player.playing ? <PauseIcon size={23} color={t.ember} /> : <PlayIcon size={23} color={t.ember} />}
+            {/* the sleep timer, as a cooling ring around play */}
+            {sleep.mode.kind === 'minutes' && (
+              <span
+                style={{
+                  position: 'absolute',
+                  inset: -5,
+                  borderRadius: '50%',
+                  border: `1px solid ${t.ember}`,
+                  opacity: Math.max(0.12, Math.min(0.85, sleep.remaining / (sleep.mode.total * 60))),
+                  pointerEvents: 'none',
+                }}
+              />
+            )}
           </button>
-          <button onClick={() => player.jumpToScene(Math.min(chapter.scenes.length - 1, player.sceneIndex + 1))} style={plain} aria-label="Next scene">
-            <NextIcon size={19} color={t.ash} />
+          <button onClick={() => player.skip(30)} style={plain} aria-label="Forward 30 seconds">
+            <SkipIcon seconds={30} dir="forward" />
           </button>
         </div>
 
@@ -467,8 +656,8 @@ export function Player({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginTop: 12,
-            paddingTop: 12,
+            marginTop: 10,
+            paddingTop: 10,
             borderTop: `1px solid ${t.smoke}`,
           }}
         >
@@ -487,7 +676,7 @@ export function Player({
             <img
               src={asset(scene?.image ?? 'stars.png')}
               alt=""
-              style={{ width: 34, height: 34, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
+              style={{ width: 30, height: 30, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
             />
             <span
               style={{
@@ -501,12 +690,181 @@ export function Player({
               Back to season
             </span>
           </button>
-          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.2, color: '#3F3D38', textTransform: 'uppercase' }}>
-            Scene {player.sceneIndex + 1} / {chapter.scenes.length}
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            {sleep.mode.kind === 'minutes' && (
+              <span style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.6, color: t.ember, fontVariantNumeric: 'tabular-nums' }}>
+                {pad(sleep.remaining)}
+              </span>
+            )}
+            <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: '#3F3D38', textTransform: 'uppercase' }}>
+              {player.sceneIndex + 1} / {chapter.scenes.length}
+            </div>
+            <button
+              onClick={() => setSheet(true)}
+              aria-label="Listening settings"
+              style={{
+                border: `1px solid ${t.smoke}`,
+                background: 'transparent',
+                borderRadius: 2,
+                padding: '5px 10px',
+                fontFamily: font.mono,
+                fontSize: 8.5,
+                letterSpacing: 1.6,
+                color: sleep.mode.kind !== 'off' || speed !== 1 || size !== 1 ? t.ember : t.ash,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              {speed === 1 ? 'Aa' : `${speed}x`}
+            </button>
           </div>
         </div>
       </div>
     </div>
+  )
+}
+
+/* ── the script, with the spoken sentences carrying the light ── */
+
+function shownText(scene: Scene, lang: 'en' | 'ur') {
+  return lang === 'ur' && scene.textUr ? scene.textUr : scene.text
+}
+
+/**
+ * Span of the scene that is playing, in seconds.
+ *
+ * The engine knows the true duration of every clip; this is the share of the
+ * night that the current clip occupies, which is what the sentence estimate
+ * needs. Falls back to an even split only when nothing is loaded yet.
+ */
+function playedLength(player: { duration: number; sceneShare?: number }, chapter: ChapterRef) {
+  if (player.sceneShare) return player.sceneShare
+  return player.duration > 0 ? player.duration / chapter.scenes.length : 0
+}
+
+/** Where a scene begins, as a fraction of the whole night. */
+function sceneFraction(player: { sceneOffsets?: number[]; duration: number }, index: number) {
+  const off = player.sceneOffsets
+  if (!off || !player.duration) return 0
+  return off[index] / player.duration
+}
+
+function SceneText({
+  scene,
+  lang,
+  active,
+  past,
+  spoken,
+  scale,
+}: {
+  scene: Scene
+  lang: 'en' | 'ur'
+  active: boolean
+  past: boolean
+  spoken: number
+  scale: number
+}) {
+  const urdu = lang === 'ur' && !!scene.textUr
+  const text = shownText(scene, lang)
+  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+
+  const base: React.CSSProperties = {
+    fontFamily: urdu ? font.urdu : font.body,
+    fontSize: (urdu ? (active ? 19 : 17) : active ? 16.5 : 15) * scale,
+    lineHeight: urdu ? 2.35 : 1.92,
+    fontWeight: active ? 400 : 300,
+    margin: 0,
+    transition: 'color 600ms ease',
+    textAlign: urdu ? 'right' : 'left',
+  }
+
+  // A single sentence is just a paragraph; no need to split it.
+  if (parts.length < 2) {
+    return (
+      <p dir={urdu ? 'rtl' : 'ltr'} style={{ ...base, color: active ? t.bone : past ? '#4A4844' : '#332F2A' }}>
+        {text}
+      </p>
+    )
+  }
+
+  return (
+    <p dir={urdu ? 'rtl' : 'ltr'} style={base}>
+      {parts.map((part, i) => (
+        <span
+          key={i}
+          style={{
+            color: !active ? (past ? '#4A4844' : '#332F2A') : i === spoken ? t.bone : i < spoken ? '#7A776F' : '#43403A',
+            transition: 'color 500ms ease',
+          }}
+        >
+          {part}
+          {i < parts.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </p>
+  )
+}
+
+/* ── small pieces ── */
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div style={{ marginBottom: 16 }}>
+      <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.4, color: '#57554F', textTransform: 'uppercase', marginBottom: 9 }}>
+        {label}
+      </div>
+      <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>{children}</div>
+    </div>
+  )
+}
+
+function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      style={{
+        border: `1px solid ${on ? `${t.ember}90` : t.smoke}`,
+        background: on ? `${t.ember}18` : 'transparent',
+        color: on ? t.ember : t.ash,
+        borderRadius: 2,
+        padding: '8px 13px',
+        fontFamily: font.mono,
+        fontSize: 9,
+        letterSpacing: 1.4,
+        textTransform: 'uppercase',
+        cursor: 'pointer',
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
+function SkipIcon({ seconds, dir }: { seconds: number; dir: 'back' | 'forward' }) {
+  const flip = dir === 'back'
+  return (
+    <span style={{ position: 'relative', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <svg
+        width="34"
+        height="34"
+        viewBox="0 0 34 34"
+        fill="none"
+        style={{ transform: flip ? 'scaleX(-1)' : 'none' }}
+        aria-hidden="true"
+      >
+        <path
+          d="M17 6.5a10.5 10.5 0 1 1-8.6 4.5"
+          stroke="#8C8A85"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+        <path d="M17 2.6 20.6 6.5 17 10.4" stroke="#8C8A85" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span style={{ position: 'absolute', fontFamily: font.mono, fontSize: 7.5, letterSpacing: 0, color: t.ash, top: 14 }}>
+        {seconds}
+      </span>
+    </span>
   )
 }
 
@@ -524,7 +882,7 @@ const iconBtn: React.CSSProperties = {
   cursor: 'pointer',
 }
 
-const plain: React.CSSProperties = { border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' }
+const plain: React.CSSProperties = { border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 0 }
 
 const timeStyle: React.CSSProperties = {
   fontFamily: font.mono,

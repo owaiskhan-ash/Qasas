@@ -1,9 +1,8 @@
-import { asset, categories, readyStories, stories, type ChapterRef } from '../data/stories'
+import { asset, categories, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { ChevronRight, ClockIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
 
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
 
 export function Home({
   onOpenStory,
@@ -157,15 +156,21 @@ export function Home({
                   textTransform: 'uppercase',
                 }}
               >
-                Left unfinished
+                Continue
               </div>
               <div style={{ fontFamily: font.display, fontSize: 20, color: t.bone, marginTop: 3 }}>
                 {resume.kicker} · {resume.title}
+              </div>
+              <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+                Scene {(progress[resume.id]?.scene ?? 0) + 1} of {resume.scenes.length}
               </div>
             </div>
             <ChevronRight size={16} color={t.ash} />
           </button>
         )}
+
+        {/* ── where the reader is in the whole arc ── */}
+        <SeasonMap chapters={featured.chapters} progress={progress} onOpen={onOpenChapter} featured={featured} />
 
         {/* ── the nights ── */}
         <SectionLabel>The Nights</SectionLabel>
@@ -382,6 +387,78 @@ export function Home({
           <br />
           Where the sources are silent, we say so.
         </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * The season as one object.
+ *
+ * Six nights is short enough to hold in your head as a shape, and long enough
+ * that people lose track of where they are in the arc. Each night is a bar;
+ * the fill is how much of it has been heard.
+ */
+function SeasonMap({
+  chapters,
+  progress,
+  onOpen,
+  featured,
+}: {
+  chapters: { id: string; title: string; kicker: string; scenes: unknown[] }[]
+  progress: Record<string, { scene: number; done?: boolean }>
+  onOpen: (c: ChapterRef) => void
+  featured: { id: string; prophet: string }
+}) {
+  const touched = chapters.filter((c) => progress[c.id]).length
+  return (
+    <div style={{ marginBottom: 32 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
+        <span style={{ fontFamily: font.mono, fontSize: 9.5, letterSpacing: 3, color: t.ash, textTransform: 'uppercase' }}>
+          The whole arc
+        </span>
+        <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.6, color: '#4A4844' }}>
+          {touched} of {chapters.length}
+        </span>
+      </div>
+      <div style={{ display: 'flex', gap: 5 }}>
+        {chapters.map((c, i) => {
+          const p = progress[c.id]
+          const done = p?.done
+          const frac = done ? 1 : p ? Math.min(1, (p.scene + 1) / c.scenes.length) : 0
+          return (
+            <button
+              key={c.id}
+              onClick={() =>
+                onOpen({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i } as ChapterRef)
+              }
+              aria-label={`Night ${i + 1}: ${c.title}`}
+              style={{
+                flex: 1,
+                height: 40,
+                border: 'none',
+                background: t.smoke,
+                borderRadius: 1,
+                padding: 0,
+                cursor: 'pointer',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <span
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: `${frac * 100}%`,
+                  background: done ? '#3F3D38' : `${t.ember}90`,
+                  transition: 'height 700ms ease',
+                }}
+              />
+            </button>
+          )
+        })}
       </div>
     </div>
   )
