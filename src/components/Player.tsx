@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef } from '../data/stories'
 import { asset, nextChapter } from '../data/stories'
 import { usePlayer } from '../lib/usePlayer'
-import { usePlayback } from '../lib/store'
 import { font, t } from '../lib/theme'
 import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, BookIcon, ClockIcon } from './Icons'
 
@@ -22,8 +21,9 @@ export function Player({
   onOpenChapter: (id: string) => void
 }) {
   const player = usePlayer(chapter)
-  const { playing } = usePlayback()
+  const playing = player.playing
   const [showVerse, setShowVerse] = useState(false)
+  const [seen, setSeen] = useState<number[]>([])
   const scrollRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
   const lastScene = useRef(-1)
@@ -31,18 +31,23 @@ export function Player({
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
 
-  // Auto-scroll the transcript so the current scene sits comfortably in view.
+  // Keep the current scene's paragraph in view.
   useEffect(() => {
     if (lastScene.current === player.sceneIndex) return
     lastScene.current = player.sceneIndex
-    const el = textRef.current?.querySelector<HTMLElement>(`[data-scene="${player.sceneIndex}"]`)
-    el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    textRef.current
+      ?.querySelector<HTMLElement>(`[data-scene="${player.sceneIndex}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }, [player.sceneIndex])
 
-  // Show the verse as an overlay when it belongs to the scene just reached.
+  // A verse fades in once per scene that has one.
   useEffect(() => {
-    if (scene?.verse && player.sceneIndex !== 0) setShowVerse(true)
-  }, [player.sceneIndex, scene])
+    const s = chapter.scenes[player.sceneIndex]
+    if (!s?.verse) return
+    if (seen.includes(player.sceneIndex)) return
+    setSeen((v) => [...v, player.sceneIndex])
+    setShowVerse(true)
+  }, [player.sceneIndex, chapter.scenes, seen])
 
   const isLast = player.sceneIndex === chapter.scenes.length - 1
 

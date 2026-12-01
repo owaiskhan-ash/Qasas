@@ -3,40 +3,21 @@ import { asset } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { PauseIcon, PlayIcon, ChevronRight } from './Icons'
 import { usePlayer } from '../lib/usePlayer'
-import { usePlayback } from '../lib/store'
 
-/**
- * Persistent mini-player. It owns its own audio engine instance, so it
- * keeps playing while the reader browses — tapping it opens the full player.
- */
-export function MiniPlayer({
-  chapter,
-  onOpen,
-  playing,
-}: {
-  chapter: ChapterRef
-  onOpen: () => void
-  playing: boolean
-}) {
+/** Persistent mini-player. Drives the same shared engine as the full player. */
+export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: () => void }) {
   const player = usePlayer(chapter)
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 12,
-        right: 12,
-        bottom: 84,
-        zIndex: 30,
-      }}
-    >
+    <div style={{ position: 'absolute', left: 12, right: 12, bottom: 84, zIndex: 30 }}>
       <div
         style={{
           background: '#fff',
           borderRadius: 22,
           boxShadow: '0 14px 34px -14px rgba(44,36,64,0.45)',
           overflow: 'hidden',
+          animation: 'fadeUp 320ms ease both',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '9px 10px' }}>
@@ -60,11 +41,13 @@ export function MiniPlayer({
             >
               {chapter.title}
             </div>
-            <div style={{ fontSize: 11, fontWeight: 700, color: t.inkSoft }}>{chapter.kicker} · {scene?.caption}</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: t.inkSoft }}>
+              {chapter.kicker} · {scene?.caption}
+            </div>
           </div>
           <button
             onClick={player.toggle}
-            aria-label={playing ? 'Pause' : 'Play'}
+            aria-label={player.playing ? 'Pause' : 'Play'}
             style={{
               width: 38,
               height: 38,
@@ -78,19 +61,12 @@ export function MiniPlayer({
               flex: '0 0 auto',
             }}
           >
-            {playing ? <PauseIcon size={16} color="#fff" /> : <PlayIcon size={16} color="#fff" />}
+            {player.playing ? <PauseIcon size={16} color="#fff" /> : <PlayIcon size={16} color="#fff" />}
           </button>
           <button
             onClick={onOpen}
             aria-label="Open player"
-            style={{
-              border: 'none',
-              background: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              cursor: 'pointer',
-              padding: '0 2px 0 0',
-            }}
+            style={{ border: 'none', background: 'none', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: '0 2px 0 0' }}
           >
             <ChevronRight size={17} color="#C9C2D6" />
           </button>

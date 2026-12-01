@@ -19,7 +19,7 @@ type Route =
 export default function App() {
   const [route, setRoute] = useState<Route>({ name: 'tabs', tab: 'home' })
   const [history, setHistory] = useState<Route[]>([])
-  const { chapterId, playing } = usePlayback()
+  const { chapterId } = usePlayback()
 
   const push = useCallback((r: Route) => {
     setHistory((h) => [...h, route])
@@ -119,7 +119,7 @@ export default function App() {
 
         {/* ── mini player ── */}
         {!onPlayerScreen && activeChapter && (
-          <MiniPlayer chapter={activeChapter} onOpen={() => setRoute({ name: 'player', chapterId: activeChapter.id })} playing={playing} />
+          <MiniPlayer chapter={activeChapter} onOpen={() => setRoute({ name: 'player', chapterId: activeChapter.id })} />
         )}
 
         {/* ── tab bar ── */}
