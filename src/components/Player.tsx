@@ -9,6 +9,7 @@ import { useSleep, sleepStore } from '../lib/sleep'
 import { usePrefs, prefsStore, scaleFor } from '../lib/prefs'
 import { keptStore, useKept } from '../lib/kept'
 import { tick, press } from '../lib/haptics'
+import { shareVerseCard } from '../lib/verseCard'
 import { RefRow } from './RefTag'
 import { BackIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ChevronRight, CloseIcon } from './Icons'
 
@@ -53,6 +54,7 @@ export function Player({
   const [cast, setCast] = useState(false)
   const [sheet, setSheet] = useState(false)
   const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string } | null>(null)
+  const [share, setShare] = useState<'idle' | 'working' | 'shared' | 'downloaded' | 'failed'>('idle')
   const lastScene = useRef(-1)
   const textRef = useRef<HTMLDivElement>(null)
 
@@ -61,9 +63,17 @@ export function Player({
 
   // Keep the spoken scene in view by scrolling ONLY the script panel.
   //
-  // scrollIntoView() walks up and scrolls every scrollable ancestor, so it was
-  // dragging the whole page with it and fighting the reader's own position.
-  // Setting scrollTop on the panel does exactly one thing.
+  // Two earlier bugs live here:
+  //  1. scrollIntoView() scrolls every scrollable ancestor, so it dragged the
+  //     page with it.
+  //  2. offsetTop is measured against the nearest POSITIONED ancestor, and the
+  //     panel was not positioned, so the offset came back relative to the outer
+  //     fixed page and the scroll overshot, badly, every time.
+  //
+  // This measures with rects, which are always viewport relative, so it cannot
+  // depend on which ancestor happens to be positioned. It also aims for the
+  // top of the panel rather than the middle, so the sentence you are hearing
+  // sits where your eyes already are, not half a screen down.
   useEffect(() => {
     if (lastScene.current === player.sceneIndex) return
     const first = lastScene.current === -1
@@ -71,8 +81,12 @@ export function Player({
     const panel = textRef.current
     const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"]`)
     if (panel && node) {
-      const target = node.offsetTop - panel.clientHeight / 2 + node.offsetHeight / 2
-      panel.scrollTo({ top: Math.max(0, target), behavior: first ? 'auto' : 'smooth' })
+      const panelRect = panel.getBoundingClientRect()
+      const nodeRect = node.getBoundingClientRect()
+      // Distance from the top of the scroll content to this scene, then leave a
+      // little air above it so the first line is not flush with the edge.
+      const top = panel.scrollTop + (nodeRect.top - panelRect.top) - 12
+      panel.scrollTo({ top: Math.max(0, top), behavior: first ? 'auto' : 'smooth' })
     }
     if (!first) void tick()
   }, [player.sceneIndex])
@@ -80,15 +94,16 @@ export function Player({
   const isLast = player.sceneIndex === chapter.scenes.length - 1
 
   const finished = player.ready && !player.playing && player.progress >= 0.999
-  const advanced = useRef(false)
 
   // A timer set to "end of night" must hold the reader here rather than
   // letting autoplay carry them into the next one.
   const sleepNight = sleep.mode.kind === 'night'
 
+  // Rolling on. The guard used to be a ref that was set once and never
+  // cleared, so if you left and came back to the same night it would never
+  // roll again. Keying on the chapter re-arms it naturally.
   useEffect(() => {
-    if (!finished || !next || !autoPlay || sleepNight || advanced.current) return
-    advanced.current = true
+    if (!finished || !next || !autoPlay || sleepNight) return
     const timer = setTimeout(() => onOpenChapter(next.id), 2200)
     return () => clearTimeout(timer)
   }, [finished, next, autoPlay, sleepNight, onOpenChapter])
@@ -100,6 +115,7 @@ export function Player({
 
   const revealVerse = (loc: string, arabic: string) => {
     void press()
+    setShare('idle')
     setOpenVerse({ loc, arabic })
   }
 
@@ -211,6 +227,8 @@ export function Player({
         style={{
           flex: 1,
           overflowY: 'auto',
+          // a positioned box so any offsetTop inside it stays local
+          position: 'relative',
           // never hand a scroll gesture back to the page underneath
           overscrollBehavior: 'contain',
           WebkitOverflowScrolling: 'touch',
@@ -403,7 +421,10 @@ export function Player({
       {/* ══ verse sheet ══ */}
       {openVerse && (
         <div
-          onClick={() => setOpenVerse(null)}
+          onClick={() => {
+            setShare('idle')
+            setOpenVerse(null)
+          }}
           style={{
             position: 'absolute',
             inset: 0,
@@ -450,7 +471,7 @@ export function Player({
             Qur’an {openVerse.loc}
           </div>
 
-          <div style={{ display: 'flex', gap: 10, marginTop: 26 }}>
+          <div style={{ display: 'flex', gap: 10, marginTop: 26, flexWrap: 'wrap', justifyContent: 'center' }}>
             <button
               onClick={(e) => {
                 e.stopPropagation()
@@ -471,6 +492,41 @@ export function Player({
               }}
             >
               {keptHere ? 'Kept' : 'Keep this verse'}
+            </button>
+            <button
+              onClick={async (e) => {
+                e.stopPropagation()
+                setShare('working')
+                const english =
+                  scene?.verse && scene.verse.ref.replace('Qur’an ', '') === openVerse.loc
+                    ? scene.verse.english
+                    : undefined
+                const result = await shareVerseCard({ loc: openVerse.loc, arabic: openVerse.arabic, english })
+                // Dismissing the sheet is not a failure, so it just resets.
+                setShare(result === 'cancelled' ? 'idle' : result)
+              }}
+              style={{
+                border: `1px solid ${t.smoke}`,
+                background: 'transparent',
+                color: share === 'failed' ? '#C86A5E' : t.ash,
+                borderRadius: 2,
+                padding: '11px 18px',
+                fontFamily: font.mono,
+                fontSize: 9,
+                letterSpacing: 2,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              {share === 'working'
+                ? 'Rendering'
+                : share === 'shared'
+                  ? 'Shared'
+                  : share === 'downloaded'
+                    ? 'Saved'
+                    : share === 'failed'
+                      ? 'Could not share'
+                      : 'Share'}
             </button>
             <button
               onClick={(e) => {

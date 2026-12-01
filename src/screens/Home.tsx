@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from 'react'
 import { asset, categories, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { ChevronRight, ClockIcon, LockIcon } from '../components/Icons'
@@ -17,6 +18,12 @@ export function Home({
 }) {
   const progress = loadProgress()
   const featured = readyStories[0]
+  // The six night openings, then the season poster, so the reel tells the
+  // shape of the season rather than cycling one image forever.
+  const reel = useMemo(
+    () => [...(featured?.chapters ?? []).map((c) => c.scenes[0].image), 'cover.png'],
+    [featured],
+  )
 
   const resume = featured?.chapters
     .map((c, i) => ({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }))
@@ -27,12 +34,7 @@ export function Home({
     <div style={{ paddingBottom: 150 }}>
       {/* ── hero: the season poster ── */}
       <div style={{ position: 'relative', height: 430, overflow: 'hidden' }}>
-        <img
-          className="drift"
-          src={asset('cover.png')}
-          alt="A monumental desert at night"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.85) contrast(1.05)' }}
-        />
+        <HeroReel scenes={reel} />
         <div
           style={{
             position: 'absolute',
@@ -199,20 +201,26 @@ export function Home({
                   background: 'none',
                   border: 'none',
                   borderTop: `1px solid ${t.smoke}`,
-                  padding: '19px 0',
+                  padding: '17px 0',
                   cursor: 'pointer',
                 }}
               >
                 <div
+                  aria-hidden="true"
                   style={{
-                    fontFamily: font.mono,
-                    fontSize: 10,
-                    letterSpacing: 1.6,
-                    color: done ? t.ash : t.ember,
-                    paddingTop: 4,
-                    width: 30,
+                    fontFamily: font.display,
+                    fontSize: 34,
+                    lineHeight: 1,
+                    letterSpacing: -1,
+                    paddingTop: 1,
+                    width: 40,
                     flex: '0 0 auto',
-                    opacity: done ? 0.5 : 1,
+                    textAlign: 'right',
+                    // engraved rather than printed: the numeral sits a shade
+                    // darker than the page and catches a little light at its
+                    // lower edge, the way a struck letter would.
+                    color: done ? '#2E2B27' : '#3A352C',
+                    textShadow: done ? 'none' : '0 1px 0 rgba(201,162,39,0.16)',
                   }}
                 >
                   {roman[i]}
@@ -535,6 +543,50 @@ function SeasonMap({
           )
         })}
       </div>
+    </div>
+  )
+}
+
+/**
+ * The hero, as a slow reel.
+ *
+ * One painting held forever reads as a wallpaper. Six, cross dissolving every
+ * five and a half seconds, read as a title sequence: you see the whole season
+ * before you have tapped anything. Each frame also drifts and scales very
+ * slightly, so even a still frame breathes.
+ */
+function HeroReel({ scenes }: { scenes: string[] }) {
+  const [frame, setFrame] = useState(0)
+
+  useEffect(() => {
+    if (scenes.length < 2) return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
+    const id = window.setInterval(() => setFrame((f) => (f + 1) % scenes.length), 5500)
+    return () => clearInterval(id)
+  }, [scenes.length])
+
+  return (
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+      {scenes.map((src, i) => (
+        <img
+          key={src + i}
+          src={asset(src)}
+          alt={i === 0 ? 'A monumental desert at night' : ''}
+          aria-hidden={i !== 0}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: 'saturate(0.85) contrast(1.05)',
+            opacity: i === frame ? 1 : 0,
+            transform: i === frame ? 'scale(1.05)' : 'scale(1.01)',
+            transition: 'opacity 1600ms ease-in-out, transform 7000ms linear',
+          }}
+        />
+      ))}
     </div>
   )
 }
