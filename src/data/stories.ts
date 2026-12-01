@@ -420,6 +420,84 @@ const net5: Chapter = {
   ],
 }
 
+/* ═══════════════════════════ NIGHT 6: THE BEST OF STORIES ═══════════════════════════ */
+
+const net6: Chapter = {
+  id: 'yusuf-6',
+  title: 'The Best of Stories',
+  kicker: 'Night VI',
+  tint: ['#0A0909', '#1E1812'],
+  scenes: [
+    scene(
+      'stars',
+      'stars.png',
+      'Eleven faint stars over a black horizon',
+      'The story itself',
+      'It would be easy to remember only the ends and forget what lies between them. He began in a well and finished above a kingdom, yes. But there was a life in the middle, and the middle is where the patience was spent.',
+      "اس کہانی کو صرف دو سروں کی طرح یاد رکھنا آسان ہے۔ وہ کنویں سے نکلا اور سلطنت کے اوپر پہنچا، یہ سچ ہے۔ مگر درمیان میں ایک پوری زندگی تھی، اور صبر اسی درمیان میں خرچ ہوا تھا۔",
+      [Q('12:102')],
+      {
+        ref: 'Qur’an 12:102',
+        arabic: 'ذَٰلِكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهِ إِلَيۡكَ',
+        english: '“That is of the tidings of the unseen which We reveal to you.”',
+      },
+    ),
+    scene(
+      'dawn',
+      'dawn.png',
+      'Heavy cloud breaking to a thin band of light',
+      'The straight road',
+      'And He said of that story what no telling of it had said before: most people, however much you wish it, will not believe. So the telling was never a bargain to be struck. It was a road to be walked with clear sight, and then left in God’s hands.',
+      "اور اس کہانی کے بارے میں وہ بات کہی جو اس سے پہلے کسی نے نہ کہی تھی: لوگوں میں سے اکثر، تم کتنا ہی چاہو، ایمان نہیں لائیں گے۔ پس یہ کہانی کوئی سودا نہیں تھی۔ یہ ایک راستہ تھا، بصیرت کے ساتھ چلنے کے لیے، اور پھر اللہ کے سپرد۔",
+      [Q('12:103'), Q('12:104'), Q('12:108')],
+      {
+        ref: 'Qur’an 12:108',
+        arabic: 'قُلۡ هَٰذِهِۦ سَبِيلِيٓ أَدۡعُوٓاْ إِلَى ٱللَّهِۚ عَلَىٰ بَصِيرَةٍ',
+        english: '“Say: this is my way. I invite to God with clear insight.”',
+      },
+    ),
+    scene(
+      'ruins',
+      'ruins.png',
+      'Ruined walls half buried in sand at dusk',
+      'Passing the signs',
+      'Walk the earth, and look at the end of those who came before you. That is what the close of the surah asks of a reader: not to admire the story, but to read the ground. There are signs in the heavens and the earth, and people pass them by with their faces turned away.',
+      "زمین میں چلو اور دیکھو کہ تم سے پہلے والوں کا انجام کیا ہوا۔ سورت کا اختتام قاری سے یہی مانگتا ہے: کہانی کی تعریف نہیں، زمین کو پڑھنا۔ آسمانوں اور زمین میں نشانیاں ہیں، اور لوگ ان سے منہ پھیر کر گزر جاتے ہیں۔",
+      [Q('12:105'), Q('12:106'), Q('12:109')],
+    ),
+    scene(
+      'well',
+      'well.png',
+      'The black mouth of a stone well',
+      'Until it seemed lost',
+      'And then the verse that keeps every long thing honest. When the messengers had nearly given up, and thought that they themselves had been lied to, Our help came. Not earlier. When everything had run out first.',
+      "اور پھر وہ آیت جو ہر طویل انتظار کو سچا رکھتی ہے۔ جب قاصد گھبرا گئے اور سمجھ بیٹھے کہ انہیں جھٹلایا گیا، تو ان کے پاس ہماری مدد آئی۔ پہلے نہیں۔ جب سب کچھ پہلے ختم ہو چکا تھا۔",
+      [Q('12:110')],
+      {
+        ref: 'Qur’an 12:110',
+        arabic: 'حَتَّىٰٓ إِذَا ٱسۡتَيۡـَٔسَ ٱلرُّسُلُ جَآءَهُمۡ نَصۡرُنَا',
+        english: '“Until, when the messengers had despaired, Our help came to them.”',
+      },
+    ),
+    scene(
+      'stars',
+      'stars.png',
+      'Eleven stars burning unevenly above a dark horizon',
+      'A lesson for those who reason',
+      'In their stories there is a lesson for people of understanding. This was no invented tale. And so the season closes where it opened, on a boy under eleven stars, except that now we know what it cost him to stand beneath them again.',
+      "ان کے قصوں میں عقل والوں کے لیے عبرت ہے۔ یہ کوئی گھڑی ہوئی بات نہیں تھی۔ اور یوں یہ موسم وہیں ختم ہوتا ہے جہاں سے شروع ہوا تھا: گیارہ ستاروں کے نیچے ایک لڑکا، فرق صرف یہ ہے کہ اب ہم جانتے ہیں کہ ان کے نیچے کھڑے ہونے کی قیمت کیا تھی۔",
+      [Q('12:111')],
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'Where the closing verses of the surah were revealed, and whether in Makkah or Madinah.',
+      reason: 'The commentators differ, and it does not change the meaning, so we narrate the verses and not the disagreement.',
+    },
+  ],
+}
+
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -431,7 +509,7 @@ export const stories: Story[] = [
     cover: 'cover.png',
     accent: '#A8823F',
     status: 'ready',
-    chapters: [net1, net2, net3, net4, net5],
+    chapters: [net1, net2, net3, net4, net5, net6],
   },
   {
     id: 'nuh',
