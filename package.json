@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Qasas — stories of the prophets, read aloud.",
+  "description": "Qasas: stories of the prophets, read aloud.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",

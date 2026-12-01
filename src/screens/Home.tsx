@@ -88,7 +88,7 @@ export function Home({
               fontWeight: 400,
             }}
           >
-            A boy, a dream, a well — and forty years of what it cost.
+            A boy, a dream, a well, and forty years of what it cost.
           </p>
           <button
             onClick={() => {
@@ -154,7 +154,7 @@ export function Home({
                 Left unfinished
               </div>
               <div style={{ fontFamily: font.display, fontSize: 20, color: t.bone, marginTop: 3 }}>
-                {resume.kicker} — {resume.title}
+                {resume.kicker} · {resume.title}
               </div>
             </div>
             <ChevronRight size={16} color={t.ash} />

@@ -1,7 +1,7 @@
 /**
  * Lock-screen / notification bridge.
  *
- * Android suspends the WebView when the screen locks — which would stop
+ * Android suspends the WebView when the screen locks, which would stop
  * playback mid-story. The fix is the platform's own MediaSession: we hand
  * control to a foreground media notification and get play/pause/next/prev
  * callbacks back. On the web this module is a no-op.
@@ -92,7 +92,7 @@ export async function attachMediaSession(meta: MediaMeta, h: MediaHandlers) {
         }
       })
     } catch {
-      /* older Android — playback still works, just no notification buttons */
+      /* older Android: playback still works, just no notification buttons */
     }
   }
 
@@ -109,7 +109,7 @@ export async function attachMediaSession(meta: MediaMeta, h: MediaHandlers) {
       hasPrev: true,
       hasNext: true,
       hasClose: true,
-      ticker: `${meta.title} — ${meta.album}`,
+      ticker: `${meta.title} · ${meta.album}`,
     })
   } catch {
     /* no-op */

@@ -4,10 +4,10 @@ import { font, t } from '../lib/theme'
 
 /**
  * A small citation tag rendered inline beside the narration.
- * Degree is signalled by a hairline colour + a 1px dot, never by a bright chip:
- *   Qur'an  — ember
- *   Ṣaḥīḥ   — muted green
- *   Tafsīr  — ash
+ * Degree is signalled by a hairline colour and a 1px dot, never by a bright chip:
+ *   Qur'an : ember
+ *   Ṣaḥīḥ  : muted green
+ *   Tafsīr : ash
  */
 export function RefTag({ r }: { r: Ref }) {
   const d = r.degree ? degreeStyle[r.degree] : undefined

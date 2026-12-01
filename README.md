@@ -1,6 +1,6 @@
 # Qasas
 
-Stories of the prophets, told slowly — a cute 2D audio reader for Android.
+Stories of the prophets, told slowly: a cute 2D audio reader for Android.
 
 **[⬇ Download the APK](https://github.com/owaiskhan-ash/Qasas/releases/latest)** · open it on an Android phone and allow installs from your browser when prompted.
 
@@ -8,7 +8,7 @@ Stories of the prophets, told slowly — a cute 2D audio reader for Android.
 
 ## What's in it
 
-Three illustrated, narrated nights of **Yūsuf** — the Qur'an's own *aḥsan al-qaṣaṣ*, "the best of stories":
+Three illustrated, narrated nights of **Yūsuf**: the Qur'an's own *aḥsan al-qaṣaṣ*, "the best of stories":
 
 | Night | Title | Scenes |
 |---|---|---|
@@ -24,13 +24,13 @@ Screens: **Home · Categories · Story · Player · Mini-player · Saved · Sear
 
 ## The idea: images that follow the voice
 
-Most "audio with pictures" apps estimate when a picture should change. Qasas doesn't estimate — **each scene is its own audio clip**, played in sequence. The image changes at the exact sample where its clip ends.
+Most "audio with pictures" apps estimate when a picture should change. Qasas doesn't estimate: **each scene is its own audio clip**, played in sequence. The image changes at the exact sample where its clip ends.
 
 ```
 scene 1 ─▶ clip 1 ends ─▶ scene 2 ─▶ clip 2 ends ─▶ scene 3
 ```
 
-Because the text and the narration come from the same source, sync can't drift. If the audio is regenerated at a different length, the sync is still correct — there are no timestamps to update.
+Because the text and the narration come from the same source, sync can't drift. If the audio is regenerated at a different length, the sync is still correct: there are no timestamps to update.
 
 Real durations are read from the MP3s with `music-metadata` at build time and written to `audio/manifest.json`.
 
@@ -38,10 +38,10 @@ Real durations are read from the MP3s with `music-metadata` at build time and wr
 
 Nothing is invented. Every chapter is built from the hierarchy in `docs/source-reference.png`:
 
-1. **Qur'an** — primary; verses quoted in context
-2. **Ṣaḥīḥ al-Bukhārī / Muslim** — additional detail
-3. **Tafsīr Ibn Kathīr** — narrative continuity
-4. **Qisas al-Anbiyāʾ** — chronology scaffolding only, never the sole source
+1. **Qur'an**: primary; verses quoted in context
+2. **Ṣaḥīḥ al-Bukhārī / Muslim**: additional detail
+3. **Tafsīr Ibn Kathīr**: narrative continuity
+4. **Qisas al-Anbiyāʾ**: chronology scaffolding only, never the sole source
 
 Where a common detail comes *only* from tier 4, it is not narrated. It goes into that chapter's **"What we left out"** card, with the reason. That card is part of the product, not a disclaimer.
 
@@ -56,7 +56,7 @@ code, and it no-ops on the web.
 
 ## Stack
 
-- **React 19 + Vite** web app — the same code runs in the browser and in the APK
+- **React 19 + Vite** web app: the same code runs in the browser and in the APK
 - **Capacitor 8** wraps it as a native Android app (proper hardware back, and a real
   MediaSession so playback survives a locked screen)
 - **GitHub Actions** builds the signed debug APK on every push (`android/` is committed, so CI needs no SDK setup step beyond the standard runner image)

@@ -15,7 +15,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
       chapter.id,
       chapter.scenes.map((s) => ({ id: s.id, text: s.text, image: s.image })),
       {
-        title: `${chapter.kicker} — ${chapter.title}`,
+        title: `${chapter.kicker}: ${chapter.title}`,
         album: `${(chapter as ChapterRef).storyTitle ?? 'Qasas'} · Qasas`,
         cover: chapter.scenes[0]?.image ? `assets/scenes/${chapter.scenes[0].image}` : undefined,
       },

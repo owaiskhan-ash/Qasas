@@ -1,4 +1,4 @@
-// Qasas — cinematic, heavy, restrained.
+// Qasas: cinematic, heavy, restrained.
 // Five values. No bright fills. One light source: a low ember.
 
 export const t = {
@@ -7,7 +7,7 @@ export const t = {
   smoke: '#171A1E', // hairline / divider
   ash: '#8C8A85', // secondary text
   bone: '#E8E2D6', // primary text
-  ember: '#C9A227', // the single accent — light, never decoration
+  ember: '#C9A227', // the single accent, a light source, never decoration
   emberDim: '#8A6F1C',
   blood: '#6B2A24', // reserved for the heaviest beats
   white: '#FFFFFF',

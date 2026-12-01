@@ -1,5 +1,5 @@
 /**
- * Qasas — the script.
+ * Qasas: the script.
  *
  * Every scene is sourced. `refs` renders inline beside the narration as small
  * citation tags; `degree` is the grading of that report (Qur'anic / ṣaḥīḥ /
@@ -9,7 +9,7 @@
  *   Qur'an        quotation from the Qur'an, verse given exactly
  *   Ṣaḥīḥ         Bukhārī / Muslim, or explicitly graded ṣaḥīḥ
  *   Ḥasan         graded ḥasan by a recognised authority
- *   Tafsīr        classical commentary — cited as commentary, not as report
+ *   Tafsīr        classical commentary, cited as commentary, not as report
  *   weak          ONLY ever appears in `leftOut`, never in narration
  */
 
@@ -69,7 +69,7 @@ export const categories: Category[] = [
   { id: 'mercy', label: 'Mercy', blurb: 'What came after the suffering', image: 'dawn.png', color: '#A8823F' },
 ]
 
-/* ═══════════════════════════ NIGHT 1 — THE DREAM ═══════════════════════════ */
+/* ═══════════════════════════ NIGHT 1: THE DREAM ═══════════════════════════ */
 
 const net1: Chapter = {
   id: 'yusuf-1',
@@ -82,12 +82,12 @@ const net1: Chapter = {
       'stars.png',
       'Eleven faint stars burning unevenly in a heavy, oppressive night sky',
       'Canaan',
-      'In Canaan a boy dreamed. He woke with it still burning in him, and he could not keep it to himself — he went to his father and told him plainly what he had seen: eleven stars, and the sun, and the moon, all of them bowed low before him.',
+      'In Canaan a boy dreamed. He woke with it still burning in him, and he could not keep it to himself. He went to his father and told him plainly what he had seen: eleven stars, and the sun, and the moon, all of them bowed low before him. eleven stars, and the sun, and the moon, all of them bowed low before him.',
       [Q('12:4')],
       {
         ref: 'Qur’an 12:4',
         arabic: 'إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ رَأَيْتُهُمْ لِي سَاجِدِينَ',
-        english: '“I saw eleven stars, and the sun and the moon — I saw them bowing down to me.”',
+        english: '“I saw eleven stars, and the sun and the moon: I saw them bowing down to me.”',
       },
     ),
     scene(
@@ -95,7 +95,7 @@ const net1: Chapter = {
       'dunes.png',
       'Dark dunes receding into haze',
       'What the dream cost',
-      'Yaqub understood what his son did not. His first word was not joy — it was a warning. Say nothing of this to your brothers, or they will plot against you; Shayṭān is to man a clear enemy. A father knew his own house well enough to be afraid of it.',
+      'Yaqub understood what his son did not. His first word was not joy. It was a warning. Say nothing of this to your brothers, or they will plot against you; Shayṭān is to man a clear enemy. A father knew his own house well enough to be afraid of it.',
       [Q('12:5'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:5', degree: 'tafsir' }],
     ),
     scene(
@@ -119,12 +119,12 @@ const net1: Chapter = {
       'stars.png',
       'Stars above a black horizon',
       'Beautiful patience',
-      'They had stained it with false blood. Their father looked at it and would not believe them — even the shirt did not fit the story they told. But he could do nothing against what had already happened. He said only: beautiful patience. And in the dark, in a well, a boy looked up at a circle of sky.',
+      'They had stained it with false blood. Their father looked at it and would not believe them. Even the shirt did not fit the story they told. But he could do nothing against what had already happened. He said only: beautiful patience. And in the dark, in a well, a boy looked up at a circle of sky.',
       [Q('12:18')],
       {
         ref: 'Qur’an 12:18',
         arabic: 'فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ',
-        english: '“So — beautiful patience. And God is the one whose help is sought.”',
+        english: '“So: beautiful patience. And God is the one whose help is sought.”',
       },
     ),
   ],
@@ -135,12 +135,12 @@ const net1: Chapter = {
     },
     {
       claim: 'That the brothers beat him before casting him in.',
-      reason: 'Holding of the storytellers (isrāʾīliyyāt). The Qur’an says only that they cast him into the depths — so we narrate only that.',
+      reason: 'Holding of the storytellers (isrāʾīliyyāt). The Qur’an says only that they cast him into the depths, so we narrate only that.',
     },
   ],
 }
 
-/* ═══════════════════════════ NIGHT 2 — THE WELL ═══════════════════════════ */
+/* ═══════════════════════════ NIGHT 2: THE WELL ═══════════════════════════ */
 
 const net2: Chapter = {
   id: 'yusuf-2',
@@ -161,7 +161,7 @@ const net2: Chapter = {
       'well.png',
       'Looking straight down into a black well mouth',
       'A circle of sky',
-      'He sat below in the cool and the dark. What he had was a circle of sky and the few stars still burning in it — and the memory of a dream that now looked like a cruelty rather than a promise.',
+      'He sat below in the cool and the dark. What he had was a circle of sky and the few stars still burning in it, and the memory of a dream that now looked like a cruelty rather than a promise.',
       [Q('12:10'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:10', degree: 'tafsir' }],
     ),
     scene(
@@ -169,7 +169,7 @@ const net2: Chapter = {
       'shirt.png',
       'A tattered, bloodstained shirt',
       'The lie',
-      'Above, the brothers were already rehearsing it. They came to their father in the evening weeping, and they gave him the shirt. A wolf took him, they said. He looked at the tear and at the blood and knew the two did not agree — but grief is not always permitted to speak, so he kept it inside his chest.',
+      'Above, the brothers were already rehearsing it. They came to their father in the evening weeping, and they gave him the shirt. A wolf took him, they said. He looked at the tear and at the blood and knew the two did not agree. But grief is not always permitted to speak, so he kept it inside his chest.',
       [Q('12:16'), Q('12:17'), Q('12:18')],
     ),
     scene(
@@ -201,7 +201,7 @@ const net2: Chapter = {
   ],
 }
 
-/* ═══════════════════════════ NIGHT 3 — THE LONG YEARS ═══════════════════════════ */
+/* ═══════════════════════════ NIGHT 3: THE LONG YEARS ═══════════════════════════ */
 
 const net3: Chapter = {
   id: 'yusuf-3',
@@ -222,7 +222,7 @@ const net3: Chapter = {
       'prison.png',
       'The same cell, light fallen across flagstones',
       'The better of two roads',
-      'He was offered a way out that would have cost him his integrity, and he refused it. He said plainly that he would rather be imprisoned than do what was asked of him. So they imprisoned him — and in the dark he did not accuse God of anything.',
+      'He was offered a way out that would have cost him his integrity, and he refused it. He said plainly that he would rather be imprisoned than do what was asked of him. So they imprisoned him. And in the dark he did not accuse God of anything.',
       [Q('12:33'), Q('12:35')],
       {
         ref: 'Qur’an 12:33',
@@ -235,7 +235,7 @@ const net3: Chapter = {
       'hall.png',
       'A vast dark hall, one shaft of light, a silver cup',
       'Two dreams',
-      'Years, in a room. Then two prisoners came to him with dreams, and he read them truly. And he did not ask to be let out. He asked instead that his case be remembered — and the one who should have remembered forgot, and the years went on.',
+      'Years, in a room. Then two prisoners came to him with dreams, and he read them truly. And he did not ask to be let out. He asked instead that his case be remembered. The one who should have remembered forgot, and the years went on.',
       [Q('12:36'), Q('12:41'), Q('12:42')],
     ),
     scene(
@@ -243,7 +243,7 @@ const net3: Chapter = {
       'hall.png',
       'The hall, lit from above',
       'The king’s dream',
-      'At last a king dreamed seven thin cows devouring seven fat, and seven dry ears of corn, and no one in that kingdom could read it. The forgotten man was remembered. Seven years of plenty, then seven of want — store the grain. He gave the reading and asked for nothing.',
+      'At last a king dreamed seven thin cows devouring seven fat, and seven dry ears of corn, and no one in that kingdom could read it. The forgotten man was remembered. Seven years of plenty, then seven of want: store the grain. He gave the reading and asked for nothing.',
       [Q('12:43'), Q('12:46'), Q('12:47'), Q('12:49')],
     ),
     scene(
@@ -258,7 +258,7 @@ const net3: Chapter = {
   leftOut: [
     {
       claim: 'The number of years he was imprisoned, and how many in the well.',
-      reason: 'Given only in later reports, and they disagree. The Qur’an says “a number of years” and does not fix it — so we do not fix it.',
+      reason: 'Given only in later reports, and they disagree. The Qur’an says “a number of years” and does not fix it, so we do not fix it.',
     },
     {
       claim: 'That the women in the story’s second half acted exactly as later tellings add.',
@@ -267,7 +267,7 @@ const net3: Chapter = {
   ],
 }
 
-/* ═══════════════════════════ NIGHT 4 — THE CUP ═══════════════════════════ */
+/* ═══════════════════════════ NIGHT 4: THE CUP ═══════════════════════════ */
 
 const net4: Chapter = {
   id: 'yusuf-4',
@@ -288,7 +288,7 @@ const net4: Chapter = {
       'hall.png',
       'The dark hall, a single cold shaft of light',
       'What he did not say',
-      'He did not say: I am your brother, the one you left at the bottom of a well. He fed them and gave them their measure, and then he placed the cup in the bag of the youngest. There was a purpose in it — a way to keep the boy close without naming the wound.',
+      'He did not say: I am your brother, the one you left at the bottom of a well. He fed them and gave them their measure, and then he placed the cup in the bag of the youngest. There was a purpose in it: a way to keep the boy close without naming the wound.',
       [Q('12:70'), Q('12:76')],
     ),
     scene(
@@ -296,7 +296,7 @@ const net4: Chapter = {
       'prison.png',
       'Cold light in a stone cell',
       'You are thieves',
-      'The call went out before the caravan had gone far. They were brought back, and they protested, and then the cup was found — and their faces fell. One of them had lost a brother already and now had lost his place. None of them had been told the truth of what was happening to them.',
+      'The call went out before the caravan had gone far. They were brought back, and they protested, and then the cup was found, and their faces fell. One of them had lost a brother already and now had lost his place. None of them had been told the truth of what was happening to them.',
       [Q('12:70'), Q('12:77')],
     ),
     scene(
@@ -304,12 +304,12 @@ const net4: Chapter = {
       'dawn.png',
       'A thin band of first light under heavy cloud',
       'I am Yusuf',
-      'And then Yusuf spoke, and everything they had believed about that day in the desert was set on its head. He said it without triumph — do you know what you did to Yusuf and to his brother, when you were ignorant? They saw him. They said: are you truly Yusuf?',
+      'And then Yusuf spoke, and everything they had believed about that day in the desert was set on its head. He said it without triumph. Do you know what you did to Yusuf and to his brother, when you were ignorant? They saw him. They said: are you truly Yusuf?',
       [Q('12:89')],
       {
         ref: 'Qur’an 12:89',
         arabic: 'قَالَ أَنَا يُوسُفُ وَهَٰذَا أَخِي',
-        english: '“I am Yusuf — and this is my brother.”',
+        english: '“I am Yusuf, and this is my brother.”',
       },
     ),
     scene(
@@ -317,7 +317,7 @@ const net4: Chapter = {
       'ruins.png',
       'Ruined walls at dusk',
       'No blame upon you',
-      'He told them what had carried him through the dark: whoever is mindful of God and is patient — God does not waste the reward of those who do good. They said: God has preferred you over us. And he, with every right to be exact about what they owed him, said: no blame upon you today.',
+      'He told them what had carried him through the dark: whoever is mindful of God and is patient, God does not waste the reward of those who do good. They said: God has preferred you over us. And he, with every right to be exact about what they owed him, said: no blame upon you today.',
       [Q('12:90'), Q('12:92')],
       {
         ref: 'Qur’an 12:92',
@@ -329,12 +329,12 @@ const net4: Chapter = {
   leftOut: [
     {
       claim: 'That the cup was placed in the bag while the brothers watched.',
-      reason: 'The Qur’an describes the cup being placed in the brother’s saddlebag, and the discovery — but does not stage the scene the way later retellings do.',
+      reason: 'The Qur’an describes the cup being placed in the brother’s saddlebag, and the discovery, but does not stage the scene the way later retellings do.',
     },
   ],
 }
 
-/* ═══════════════════════════ NIGHT 5 — WHAT IT COST ═══════════════════════════ */
+/* ═══════════════════════════ NIGHT 5: WHAT IT COST ═══════════════════════════ */
 
 const net5: Chapter = {
   id: 'yusuf-5',
@@ -360,7 +360,7 @@ const net5: Chapter = {
       {
         ref: 'Qur’an 12:96',
         arabic: 'فَلَمَّا أَن جَاءَ الْبَشِيرُ أَلْقَاهُ عَلَىٰ وَجْهِهِ فَارْتَدَّ بَصِيرًا',
-        english: '“Then, when the bearer of good news arrived, he cast it over his face — and his sight returned.”',
+        english: '“Then, when the bearer of good news arrived, he cast it over his face, and his sight returned.”',
       },
     ),
     scene(
@@ -368,7 +368,7 @@ const net5: Chapter = {
       'cover.png',
       'A monumental dark desert under a heavy sky',
       'The interpretation',
-      'And they all came, and bowed, and the dream from the desert made sense at last — the sun and the moon and the eleven, forty years late. He said: my Lord has made it true. Not: I have arrived.',
+      'And they all came, and bowed, and the dream from the desert made sense at last. The sun and the moon and the eleven, forty years late. He said: my Lord has made it true. Not: I have arrived.',
       [Q('12:99'), Q('12:100')],
     ),
     scene(
@@ -376,12 +376,12 @@ const net5: Chapter = {
       'dawn.png',
       'A restrained band of light beneath cloud',
       'The prayer',
-      'At the height of it he did not speak about himself. He asked to die upon the surrendering road he had kept, and to be joined to the righteous. And the story closes there — with a man who had come out of a well into a palace, asking that his ending be no grander than his patience.',
+      'At the height of it he did not speak about himself. He asked to die upon the surrendering road he had kept, and to be joined to the righteous. And the story closes there, with a man who had come out of a well into a palace, asking that his ending be no grander than his patience.',
       [Q('12:101')],
       {
         ref: 'Qur’an 12:101',
         arabic: 'تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ',
-        english: '“Take my soul in the fold of those who surrendered — and join me with the righteous.”',
+        english: '“Take my soul in the fold of those who surrendered, and join me with the righteous.”',
       },
     ),
   ],
@@ -400,7 +400,7 @@ export const stories: Story[] = [
     prophet: 'Yūsuf',
     arabic: 'يوسف',
     categories: ['betrayal', 'exile', 'endurance', 'mercy'],
-    blurb: 'A boy, a dream, a well — and forty years of what it cost.',
+    blurb: 'A boy, a dream, a well, and forty years of what it cost.',
     cover: 'cover.png',
     accent: '#A8823F',
     status: 'ready',

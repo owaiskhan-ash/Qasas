@@ -248,7 +248,7 @@ export function Player({
               marginBottom: 26,
             }}
           >
-            <span>Night {roman[next.index]} — {next.title}</span>
+            <span>Night {roman[next.index]} · {next.title}</span>
             <NextIcon size={13} color={t.ember} />
           </button>
         )}

@@ -48,6 +48,6 @@ export function saveProgress(chapterId: string, scene: number, done = false) {
   try {
     localStorage.setItem(KEY, JSON.stringify(all))
   } catch {
-    /* storage may be unavailable — playback still works */
+    /* storage may be unavailable; playback still works */
   }
 }

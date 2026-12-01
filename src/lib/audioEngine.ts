@@ -182,7 +182,7 @@ class AudioEngine {
           this.set({ playing: false })
         }
       } else {
-        // No audio yet for this scene — hold it for its estimated length.
+        // No audio yet for this scene; hold it for its estimated length.
         this.startGap(this.snap.sceneIndex, clip?.duration ?? 4)
       }
     }
