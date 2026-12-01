@@ -1,38 +1,55 @@
 # Qasas
 
-Stories of the prophets, told slowly: a cute 2D audio reader for Android.
+Stories of the prophets, told slowly: a cinematic audio reader for Android.
 
-**[⬇ Download the APK](https://github.com/owaiskhan-ash/Qasas/releases/latest)** · open it on an Android phone and allow installs from your browser when prompted.
+**[Download the APK](https://github.com/owaiskhan-ash/Qasas/releases/latest)** · open it on an Android phone and allow installs from your browser when prompted.
 
 ---
 
 ## What's in it
 
-Three illustrated, narrated nights of **Yūsuf**: the Qur'an's own *aḥsan al-qaṣaṣ*, "the best of stories":
+Six narrated nights of **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ*, "the best of stories", told in English and Urdu:
 
 | Night | Title | Scenes |
 |---|---|---|
 | 1 | The Dream | 5 |
 | 2 | The Well | 5 |
-| 3 | The Shirt, Again | 5 |
-| 4 | The Cup | 4 |
-| 5 | The Dream Comes True | 3 |
+| 3 | The Long Years | 5 |
+| 4 | The Cup | 5 |
+| 5 | What It Cost | 4 |
+| 6 | The Best of Stories | 5 |
 
-**22 scenes · ~5.5 minutes of narration · 15 illustrations.**
+**29 scenes · ~16 minutes of narration in each language.**
 
-Screens: **Home · Categories · Story · Player · Mini-player · Saved · Search**
+Screens: **Home · Categories · Story · Player · Mini-player · Kept · Search**
 
 ## The idea: images that follow the voice
 
 Most "audio with pictures" apps estimate when a picture should change. Qasas doesn't estimate: **each scene is its own audio clip**, played in sequence. The image changes at the exact sample where its clip ends.
 
 ```
-scene 1 ─▶ clip 1 ends ─▶ scene 2 ─▶ clip 2 ends ─▶ scene 3
+scene 1 -> clip 1 ends -> scene 2 -> clip 2 ends -> scene 3
 ```
 
 Because the text and the narration come from the same source, sync can't drift. If the audio is regenerated at a different length, the sync is still correct: there are no timestamps to update.
 
-Real durations are read from the MP3s with `music-metadata` at build time and written to `audio/manifest.json`.
+Real durations are read from the MP3s with `music-metadata` at build time and written to `audio/manifest.json`. The player uses those same durations to light the sentence currently being spoken.
+
+## Listening
+
+- **Sleep timer** · 5, 10, 20 or 30 minutes, or end of night. The last 20 seconds fade out rather than cut, and the countdown shows as a cooling ring around the play button.
+- **Skip back 15 / forward 30** · crosses scene boundaries.
+- **Reading speed** · 0.75x to 1.15x, applied to the live clip and everything after it.
+- **Resume** · a night picks up at the scene you stopped on, and Home names that scene.
+- **Season map** · six bars on Home showing how far into the arc you are.
+- **Autoplay** · the next night follows automatically, unless a timer is set to end the night.
+
+## The script
+
+- The **sentence being spoken is lit** as the voice reaches it, estimated from the playhead against real per scene durations.
+- **Three script sizes**, because Nastaliq at a small size is genuinely hard to read.
+- Every Qur'anic citation has a **Reveal the verse** control showing the Uthmanic text.
+- Any revealed verse can be **kept**, and Kept collects them alongside your unfinished nights.
 
 ## Sourcing
 
@@ -44,6 +61,8 @@ Nothing is invented. Every chapter is built from the hierarchy in `docs/source-r
 4. **Qisas al-Anbiyāʾ**: chronology scaffolding only, never the sole source
 
 Where a common detail comes *only* from tier 4, it is not narrated. It goes into that chapter's **"What we left out"** card, with the reason. That card is part of the product, not a disclaimer.
+
+The Arabic text is extracted from the `quran-json` Uthmani dataset rather than typed by hand, and `npm run check` verifies that every citation in the season resolves.
 
 ## Screen-locked playback
 
@@ -57,20 +76,26 @@ code, and it no-ops on the web.
 ## Stack
 
 - **React 19 + Vite** web app: the same code runs in the browser and in the APK
-- **Capacitor 8** wraps it as a native Android app (proper hardware back, and a real
-  MediaSession so playback survives a locked screen)
+- **Capacitor 8** wraps it as a native Android app (proper hardware back, haptics, and a real MediaSession so playback survives a locked screen)
 - **GitHub Actions** builds the signed debug APK on every push (`android/` is committed, so CI needs no SDK setup step beyond the standard runner image)
 
 ```
 src/
   data/stories.ts        content + scene definitions
+  data/verses.ts         Uthmani text for every cited verse
   lib/audioEngine.ts     single shared engine, scene-by-scene playback
-  lib/usePlayer.ts       React binding + progress persistence
-  components/Player.tsx  full-screen player (hero image, transcript, scrubber)
+  lib/usePlayer.ts       React binding, resume, sleep timer
+  lib/sleep.ts           sleep timer state and the fade curve
+  lib/prefs.ts           reading speed and script size
+  lib/kept.ts            kept verses
+  components/Player.tsx  full-screen player
   components/MiniPlayer.tsx
-  screens/Home.tsx       Home + Categories + StoryDetail
+  screens/Home.tsx       Home + season map
+  screens/Library.tsx    Themes + Story detail
+  screens/Search.tsx     season-wide search
 scripts/
-  build-audio.mjs        MP3 durations → manifest.json
+  build-audio.mjs        MP3 durations -> manifest.json
+  check-logic.ts         pure logic checks (verse coverage, search, fade)
   prepare-assets.mjs     image optimisation + launcher icons
   crop-icon.mjs          icon crop/masking
 ```
@@ -80,7 +105,8 @@ scripts/
 ```bash
 npm install
 npm run dev            # http://localhost:5173
-npm run build          # → dist/
+npm run check          # logic checks
+npm run build          # -> dist/
 npm run sync:android   # build + copy into the Android project
 ```
 
@@ -90,14 +116,15 @@ workflow do it. **Note:** `npx cap sync android` must run before a native build,
 
 ## Roadmap
 
-- [x] All five nights of Yūsuf
-- [x] Background audio + lock-screen controls (`capacitor-music-controls-plugin`)
-- [ ] Two remaining Narration clips (Night 3, scenes 3 & 5)
+- [x] Six nights of Yūsuf, English and Urdu
+- [x] Background audio + lock-screen controls
+- [x] Sleep timer, skip, speed, resume, search, kept verses
+- [ ] A human narrator for one night to compare against the synthesised voice
 - [ ] Nūḥ · Mūsā · Maryam seasons
-- [ ] Urdu narration from the same performance (voice is locked per season)
 - [ ] Ambient bed per season (wind, water, fire)
 
 ## Credits
 
-Illustrations generated for this project in a consistent storybook style. Narration
-synthesised; **Qur'anic recitation is always a human reciter**, never synthesised.
+Illustrations generated for this project in a consistent chiaroscuro style. Fourteen
+paintings are shared across the twenty nine scenes, with Night VI carrying its own five.
+Narration synthesised; **Qur'anic recitation is always a human reciter**, never synthesised.

@@ -2,14 +2,19 @@ import { useCallback, useEffect, useState } from 'react'
 import { chapterById, asset, type ChapterRef } from './data/stories'
 import { Home } from './screens/Home'
 import { Categories, StoryDetail } from './screens/Library'
+import { Search } from './screens/Search'
 import { Player } from './components/Player'
 import { MiniPlayer } from './components/MiniPlayer'
 import { font, t } from './lib/theme'
-import { HomeIcon, GridIcon, BookmarkIcon } from './components/Icons'
-import { playback, usePlayback, loadProgress, saveProgress } from './lib/store'
+import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon } from './components/Icons'
+import { playback, usePlayback, loadProgress } from './lib/store'
 import { useLang } from './lib/lang'
+import { useKept } from './lib/kept'
+import { sleepStore } from './lib/sleep'
+import { verseText } from './data/verses'
+import { roman } from './data/stories'
 
-type Tab = 'home' | 'themes' | 'library'
+type Tab = 'home' | 'themes' | 'library' | 'search'
 type Route = { name: 'tabs'; tab: Tab } | { name: 'story'; id: string } | { name: 'player'; chapterId: string }
 
 export default function App() {
@@ -37,9 +42,10 @@ export default function App() {
     })
   }, [])
 
+  // Opening a night must never wipe where the reader stopped. That single
+  // line used to reset every night to scene one.
   const openChapter = useCallback(
     (c: ChapterRef) => {
-      saveProgress(c.id, 0)
       playback.set({ chapterId: c.id })
       push({ name: 'player', chapterId: c.id })
     },
@@ -48,6 +54,10 @@ export default function App() {
 
   const onPlayerScreen = route.name === 'player'
   const activeChapter = chapterId ? chapterById(chapterId) : undefined
+
+  useEffect(() => {
+    sleepStore.hydrate()
+  }, [])
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
@@ -144,6 +154,7 @@ export default function App() {
           )}
           {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push({ name: 'story', id })} />}
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
+          {route.name === 'tabs' && route.tab === 'search' && <Search onOpenChapter={openChapter} />}
           {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
         </div>
 
@@ -168,6 +179,7 @@ export default function App() {
             <TabBtn icon={<HomeIcon size={19} />} label="Season" active={route.tab === 'home'} onClick={() => setRoute({ name: 'tabs', tab: 'home' })} />
             <TabBtn icon={<GridIcon size={19} />} label="Themes" active={route.tab === 'themes'} onClick={() => setRoute({ name: 'tabs', tab: 'themes' })} />
             <TabBtn icon={<BookmarkIcon size={19} />} label="Kept" active={route.tab === 'library'} onClick={() => setRoute({ name: 'tabs', tab: 'library' })} />
+            <TabBtn icon={<SearchIcon size={19} />} label="Search" active={route.tab === 'search'} onClick={() => setRoute({ name: 'tabs', tab: 'search' })} />
           </div>
         )}
 
@@ -179,7 +191,6 @@ export default function App() {
             onOpenChapter={(id) => {
               const c = chapterById(id)
               if (c) {
-                saveProgress(c.id, 0)
                 playback.set({ chapterId: c.id })
                 setRoute({ name: 'player', chapterId: id })
               }
@@ -217,6 +228,9 @@ function TabBtn({ icon, label, active, onClick }: { icon: React.ReactNode; label
 
 function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
   const progress = loadProgress()
+  const kept = useKept()
+  const [mode, setMode] = useState<'nights' | 'verses'>('nights')
+
   const entries = Object.entries(progress)
     .map(([id, v]) => ({ chapter: chapterById(id), v }))
     .filter((e) => e.chapter)
@@ -225,47 +239,117 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
   return (
     <div style={{ padding: '4px 24px 150px' }}>
       <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: '0 0 6px', letterSpacing: -0.8 }}>Kept</h1>
-      <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, fontWeight: 300, marginBottom: 26 }}>
-        Nights you have opened, and where you stopped.
+      <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, fontWeight: 300, marginBottom: 18 }}>
+        Nights you have opened, and verses you have held on to.
       </div>
 
-      {entries.length === 0 && (
-        <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 40, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
-          Nothing yet.
-          <br />
-          <span style={{ color: t.ash }}>The thread is still being spun.</span>
+      <div style={{ display: 'flex', gap: 7, marginBottom: 24 }}>
+        {(['nights', 'verses'] as const).map((m) => {
+          const on = mode === m
+          const count = m === 'nights' ? entries.length : kept.length
+          return (
+            <button
+              key={m}
+              onClick={() => setMode(m)}
+              style={{
+                border: `1px solid ${on ? `${t.ember}90` : t.smoke}`,
+                background: on ? `${t.ember}18` : 'transparent',
+                color: on ? t.ember : t.ash,
+                borderRadius: 2,
+                padding: '8px 13px',
+                fontFamily: font.mono,
+                fontSize: 9,
+                letterSpacing: 1.6,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              {m === 'nights' ? `Nights ${count}` : `Verses ${count}`}
+            </button>
+          )
+        })}
+      </div>
+
+      {mode === 'verses' && (
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {kept.length === 0 && (
+            <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 34, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+              Nothing kept yet.
+              <br />
+              <span style={{ color: t.ash }}>Reveal a verse while listening, then keep it.</span>
+            </div>
+          )}
+          {kept.map((k) => {
+            const chapter = chapterById(k.chapterId)
+            const arabic = verseText(k.loc)
+            return (
+              <button
+                key={k.loc}
+                onClick={() => chapter && onOpen(chapter)}
+                style={{
+                  textAlign: 'left',
+                  background: 'none',
+                  border: 'none',
+                  borderTop: `1px solid ${t.smoke}`,
+                  padding: '18px 0',
+                  cursor: 'pointer',
+                }}
+              >
+                <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>
+                  Qur’an {k.loc}
+                  {chapter ? ` · Night ${roman[chapter.index]}` : ''}
+                </div>
+                <div dir="rtl" style={{ fontFamily: font.arabic, fontSize: 19, lineHeight: 2, color: t.bone, marginTop: 8 }}>
+                  {arabic}
+                </div>
+              </button>
+            )
+          })}
+          {kept.length > 0 && <div style={{ borderTop: `1px solid ${t.smoke}` }} />}
         </div>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        {entries.map(({ chapter, v }) => (
-          <button
-            key={chapter!.id}
-            onClick={() => onOpen(chapter!)}
-            style={{
-              display: 'flex',
-              gap: 15,
-              alignItems: 'center',
-              textAlign: 'left',
-              background: 'none',
-              border: 'none',
-              borderTop: `1px solid ${t.smoke}`,
-              padding: '18px 0',
-              cursor: 'pointer',
-            }}
-          >
-            <img src={asset(chapter!.scenes[0].image)} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.85)' }} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>{chapter!.kicker}</div>
-              <div style={{ fontFamily: font.display, fontSize: 19, color: t.bone, marginTop: 2 }}>{chapter!.title}</div>
-              <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
-                {v.done ? 'Finished' : `Stopped at scene ${v.scene + 1} of ${chapter!.scenes.length}`}
-              </div>
+      {mode === 'nights' && (
+        <>
+          {entries.length === 0 && (
+            <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 34, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+              Nothing yet.
+              <br />
+              <span style={{ color: t.ash }}>The thread is still being spun.</span>
             </div>
-          </button>
-        ))}
-        {entries.length > 0 && <div style={{ borderTop: `1px solid ${t.smoke}` }} />}
-      </div>
+          )}
+
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {entries.map(({ chapter, v }) => (
+              <button
+                key={chapter!.id}
+                onClick={() => onOpen(chapter!)}
+                style={{
+                  display: 'flex',
+                  gap: 15,
+                  alignItems: 'center',
+                  textAlign: 'left',
+                  background: 'none',
+                  border: 'none',
+                  borderTop: `1px solid ${t.smoke}`,
+                  padding: '18px 0',
+                  cursor: 'pointer',
+                }}
+              >
+                <img src={asset(chapter!.scenes[0].image)} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.85)' }} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>{chapter!.kicker}</div>
+                  <div style={{ fontFamily: font.display, fontSize: 19, color: t.bone, marginTop: 2 }}>{chapter!.title}</div>
+                  <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+                    {v.done ? 'Finished' : `Stopped at scene ${v.scene + 1} of ${chapter!.scenes.length}`}
+                  </div>
+                </div>
+              </button>
+            ))}
+            {entries.length > 0 && <div style={{ borderTop: `1px solid ${t.smoke}` }} />}
+          </div>
+        </>
+      )}
     </div>
   )
 }
@@ -275,6 +359,7 @@ function GlobalStyle() {
     <style>{`
       @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
       @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+      @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
       /* slow, cinematic entries. Nothing bounces. */
       @keyframes riseIn {

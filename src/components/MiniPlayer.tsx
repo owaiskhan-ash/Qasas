@@ -1,10 +1,9 @@
 import type { ChapterRef } from '../data/stories'
-import { asset } from '../data/stories'
+import { asset, roman } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { PauseIcon, PlayIcon, ChevronRight } from './Icons'
 import { usePlayer } from '../lib/usePlayer'
 
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
 
 export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: () => void }) {
   const player = usePlayer(chapter)
@@ -66,19 +65,52 @@ export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: (
           >
             {player.playing ? <PauseIcon size={15} color={t.ember} /> : <PlayIcon size={15} color={t.ember} />}
           </button>
+          <button
+            onClick={() => player.skip(-15)}
+            aria-label="Back 15 seconds"
+            style={{
+              border: 'none',
+              background: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              cursor: 'pointer',
+              padding: 0,
+              fontFamily: font.mono,
+              fontSize: 8.5,
+              letterSpacing: 1,
+              color: t.ash,
+            }}
+          >
+            15
+          </button>
           <button onClick={onOpen} aria-label="Open" style={{ border: 'none', background: 'none', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: 0 }}>
             <ChevronRight size={15} color="#3F3D38" />
           </button>
         </div>
-        <div style={{ height: 1, background: '#211F1B' }}>
-          <div
-            style={{
-              height: '100%',
-              width: `${player.progress * 100}%`,
-              background: t.ember,
-              transition: 'width 300ms linear',
-            }}
-          />
+        {/* the progress line is the scrubber: a 14px tall hit area on a 2px rule */}
+        <div
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect()
+            player.seek((e.clientX - r.left) / r.width)
+          }}
+          role="slider"
+          aria-label="Progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(player.progress * 100)}
+          style={{ height: 14, background: t.coal, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+        >
+          <div style={{ position: 'relative', height: 2, width: '100%', background: '#211F1B' }}>
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: `${player.progress * 100}%`,
+                background: t.ember,
+                transition: 'width 300ms linear',
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>

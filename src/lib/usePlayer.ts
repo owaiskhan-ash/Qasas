@@ -1,13 +1,21 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { audio } from './audioEngine'
-import { langStore, useLang } from './lang'
-import { saveProgress } from './store'
+import { useLang } from './lang'
+import { saveProgress, loadProgress } from './store'
+import { prefsStore, usePrefs } from './prefs'
+import { sleepStore, FADE_SECONDS } from './sleep'
 import type { Chapter, ChapterRef } from '../data/stories'
 
 /** Binds a chapter to the single shared audio engine. */
 export function usePlayer(chapter: Chapter | ChapterRef | null) {
   const snap = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
   const { lang } = useLang()
+  const { speed } = usePrefs()
+  // Where the reader left this night, read once per chapter so the resume
+  // position is not re-applied every time progress is written back.
+  const resumed = useRef<string | null>(null)
+  const live = useRef(snap)
+  live.current = snap
 
   useEffect(() => {
     if (!chapter) return
@@ -28,12 +36,60 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang])
 
+  // Reading speed follows the preference, including across clip changes.
+  useEffect(() => {
+    audio.setRate(speed)
+  }, [speed])
+
+  // Pick up where the reader stopped. Runs once per chapter, a beat after the
+  // chapter is ready so the engine has its clip durations.
+  useEffect(() => {
+    if (!chapter || !snap.ready || snap.chapterId !== chapter.id) return
+    if (resumed.current === chapter.id) return
+    resumed.current = chapter.id
+    const saved = loadProgress()[chapter.id]
+    if (saved && !saved.done && saved.scene > 0) audio.cueScene(saved.scene)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapter, snap.ready, snap.chapterId])
+
   // Persist the reader's place whenever the scene advances.
   useEffect(() => {
     if (!chapter || !snap.ready) return
+    // Opening a night and walking away is not progress. Only write once the
+    // reader has actually started: playing, moved off scene one, or a beat in.
+    const started = snap.playing || snap.sceneIndex > 0 || snap.elapsed > 0.5
+    if (!started) return
     const last = chapter.scenes.length - 1
     saveProgress(chapter.id, snap.sceneIndex, snap.sceneIndex >= last && !snap.playing)
-  }, [chapter, snap.sceneIndex, snap.ready, snap.playing])
+  }, [chapter, snap.sceneIndex, snap.ready, snap.playing, snap.elapsed])
+
+  // Sleep timer: fade the last stretch out, then stop. A 'night' timer stops
+  // when the last scene of the current night has finished.
+  useEffect(() => {
+    const apply = () => {
+      const s = sleepStore.get()
+      if (s.mode.kind === 'off') return
+      audio.setGain(sleepStore.gain())
+      if (s.mode.kind === 'minutes' && s.remaining <= 0) {
+        audio.pause()
+        audio.setGain(1)
+        sleepStore.clear()
+        return
+      }
+      if (s.mode.kind === 'night') {
+        const now = live.current
+        const last = (chapter?.scenes.length ?? 1) - 1
+        if (now.chapterId === chapter?.id && !now.playing && now.sceneIndex >= last && now.progress >= 0.999) {
+          sleepStore.clear()
+        }
+      }
+    }
+    apply()
+    const off = sleepStore.subscribe(apply)
+    return () => {
+      off()
+    }
+  }, [chapter])
 
   const mine = snap.chapterId === chapter?.id
 
@@ -50,5 +106,10 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
     toggle: () => audio.toggle(),
     seek: (f: number) => audio.seek(f),
     jumpToScene: (i: number) => audio.jumpToScene(i),
+    skip: (s: number) => audio.skip(s),
+    /** When each scene starts, and how long the current one runs. */
+    sceneOffsets: mine ? snap.offsets : [],
+    sceneShare: mine ? (snap.offsets[snap.sceneIndex + 1] ?? snap.duration) - (snap.offsets[snap.sceneIndex] ?? 0) : 0,
+    fadeSeconds: FADE_SECONDS,
   }
 }

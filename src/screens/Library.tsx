@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
-import { asset, categories, stories, type ChapterRef } from '../data/stories'
+import { asset, categories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { ChevronRight, ClockIcon } from '../components/Icons'
 import { SectionLabel } from './Home'
 
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
 
 export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void }) {
   const [active, setActive] = useState('all')
