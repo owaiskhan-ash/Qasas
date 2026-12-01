@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Build outputs
+*.apk
+*.aab
+
+# Keep the generated Android platform source in git (Capacitor regenerates
+# nothing on CI without node_modules), but not its build artifacts.
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/res/xml/config.xml
+
+# Working scratch
+art/style-candidates/

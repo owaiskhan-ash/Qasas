@@ -1,0 +1,53 @@
+import { useSyncExternalStore } from 'react'
+
+/** Tiny global store so playback survives navigation (mini-player needs this). */
+
+type Snapshot = { chapterId: string | null; playing: boolean }
+
+let snap: Snapshot = { chapterId: null, playing: false }
+const listeners = new Set<() => void>()
+
+function emit() {
+  listeners.forEach((l) => l())
+}
+
+export const playback = {
+  get: () => snap,
+  set(patch: Partial<Snapshot>) {
+    // Avoid needless re-renders when nothing actually changed.
+    const next = { ...snap, ...patch }
+    if (next.chapterId === snap.chapterId && next.playing === snap.playing) return
+    snap = next
+    emit()
+  },
+  subscribe(l: () => void) {
+    listeners.add(l)
+    return () => listeners.delete(l)
+  },
+}
+
+export function usePlayback() {
+  return useSyncExternalStore(playback.subscribe, playback.get, playback.get)
+}
+
+const KEY = 'qasas.progress.v1'
+
+export type Progress = Record<string, { scene: number; at: number; done?: boolean }>
+
+export function loadProgress(): Progress {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Progress
+  } catch {
+    return {}
+  }
+}
+
+export function saveProgress(chapterId: string, scene: number, done = false) {
+  const all = loadProgress()
+  all[chapterId] = { scene, at: Date.now(), done }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(all))
+  } catch {
+    /* storage may be unavailable — playback still works */
+  }
+}

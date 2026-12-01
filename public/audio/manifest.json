@@ -1,0 +1,56 @@
+{
+  "yusuf-1": [
+    {
+      "file": "yusuf-1-0.mp3",
+      "scene": "dream-stars",
+      "duration": 7.549387755102041
+    },
+    {
+      "file": "yusuf-1-1.mp3",
+      "scene": "moon-bow",
+      "duration": 11.624489795918368
+    },
+    {
+      "file": "yusuf-1-2.mp3",
+      "scene": "canaan",
+      "duration": 8.777142857142858
+    },
+    {
+      "file": "yusuf-1-3.mp3",
+      "scene": "dream-stars",
+      "duration": 20.401632653061224
+    },
+    {
+      "file": "yusuf-1-4.mp3",
+      "scene": "canaan",
+      "duration": 19.77469387755102
+    }
+  ],
+  "yusuf-2": [
+    {
+      "file": "yusuf-2-0.mp3",
+      "scene": "road",
+      "duration": 11.624489795918368
+    },
+    {
+      "file": "yusuf-2-1.mp3",
+      "scene": "well",
+      "duration": 5.198367346938776
+    },
+    {
+      "file": "yusuf-2-2.mp3",
+      "scene": "night",
+      "duration": 13.08734693877551
+    },
+    {
+      "file": "yusuf-2-3.mp3",
+      "scene": "road",
+      "duration": 20.297142857142855
+    },
+    {
+      "file": "yusuf-2-4.mp3",
+      "scene": "well",
+      "duration": 17.423673469387754
+    }
+  ]
+}
