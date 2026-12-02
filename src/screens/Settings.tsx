@@ -9,7 +9,7 @@ import { allChapters, readyStories } from '../data/stories'
 import { tick, press } from '../lib/haptics'
 
 /** Kept in step with package.json when a release is cut. */
-const APP_VERSION = '1.7.1'
+const APP_VERSION = '1.8.0'
 
 /**
  * Settings.

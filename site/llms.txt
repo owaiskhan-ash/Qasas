@@ -5,7 +5,7 @@
 ## Facts
 
 - Free. No subscription, no account, no sign-up, no advertising.
-- Android 7.0 and above. Version 1.7.1. Published at https://play.google.com/store/apps/details?id=app.qasas.reader.
+- Android 7.0 and above. Version 1.8.0. Published at https://play.google.com/store/apps/details?id=app.qasas.reader.
 - Narrated in English and Urdu, scene for scene, in the same order. Neither is a summary of the other.
 - 291 citations across 134 scenes, and 202 distinct Qur'anic verses. A citation is shown beside the line as it is read.
 - 84 statements that could not be traced to those sources are named, with the reason, instead of being narrated.
