@@ -86,7 +86,14 @@ export function Player({
       // Distance from the top of the scroll content to this scene, then leave a
       // little air above it so the first line is not flush with the edge.
       const top = panel.scrollTop + (nodeRect.top - panelRect.top) - 12
-      panel.scrollTo({ top: Math.max(0, top), behavior: first ? 'auto' : 'smooth' })
+      // Scroll as far as is useful and no further. Past this the browser would
+      // clamp anyway, but easing toward an impossible value made the tail of
+      // the last scene stop short of the bottom of the panel.
+      const max = Math.max(0, panel.scrollHeight - panel.clientHeight)
+      panel.scrollTo({
+        top: Math.min(Math.max(0, top), max),
+        behavior: first ? 'auto' : 'smooth',
+      })
     }
     if (!first) void tick()
   }, [player.sceneIndex])
@@ -232,7 +239,10 @@ export function Player({
           // never hand a scroll gesture back to the page underneath
           overscrollBehavior: 'contain',
           WebkitOverflowScrolling: 'touch',
-          padding: '26px 24px 10px',
+          // the tail matters: the last scene and the "what we left out" block
+          // were being clipped because the scroll was clamped to the panel
+          // height with no room left under them
+          padding: '26px 24px 96px',
           scrollbarWidth: 'none',
         }}
       >

@@ -210,5 +210,24 @@ for (const w of ['ArcWidget', 'VerseWidget', 'ShuffleWidget']) {
   ok(`home renders ${w}`, new RegExp(`function ${w}\\(`).test(homeSrc) && new RegExp(`<${w}\\b`).test(homeSrc))
 }
 
+
+// 19. audio must only stop when the reader asks it to.
+//
+// Two instances of usePlayer run at once (player and mini player), and
+// reopening a night remounted both, so an unguarded play() on mount restarted
+// narration the reader had paused. The media element's own pause event also
+// called pause(), which re-entered the engine. Neither may come back.
+const engineNow = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
+const usePlayerSrc = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
+ok('the media pause event does not re-enter pause()', !/onPause:\s*\(\)\s*=>\s*this\.pause\(\)/.test(engineNow))
+ok('mounting the player will not restart a paused night', /else if \(!live\.current\.playing\)/.test(usePlayerSrc) || !/void audio\.play\(\)/.test(usePlayerSrc))
+ok('opening a verse does not touch playback', !/openVerse[\s\S]{0,200}?(pause\(|audio\.pause)/.test(fsMod.readFileSync('src/components/Player.tsx', 'utf8')))
+
+// 20. the script scroller must leave room under the last block, or the tail of
+// a night is unreachable at the bottom of the panel.
+const playerSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
+ok('the script panel has a tail gutter', /padding: '26px 24px (9[0-9]|\d{3})px'/.test(playerSrc))
+ok('the auto scroll is clamped to real scrollable height', /Math\.min\(Math\.max\(0, top\), max\)/.test(playerSrc))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
