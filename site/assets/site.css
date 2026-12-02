@@ -702,6 +702,47 @@ section {
 }
 
 /* ── the season: six nights ────────────────────────────────────────────── */
+/*
+ * Season heading inside the combined seasons band.
+ *
+ * Three prophets now share one section, so each needs a divider that reads as
+ * a chapter break rather than a new page: a hairline above, generous air, and
+ * a size below the section's own h2.
+ */
+.season-head {
+  margin-top: clamp(64px, 9vw, 104px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--smoke);
+}
+
+.season-head:first-of-type {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+/* A season heading sits below the section's own h2, so it takes the h3 scale
+   rather than the full band-heading size. */
+.season-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.5px;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.season-lede {
+  font-size: clamp(14.5px, 1.7vw, 16.5px);
+  line-height: 1.78;
+  color: var(--ash);
+  font-weight: 300;
+  max-width: 62ch;
+  margin: 14px 0 0;
+}
+
+/* The night grid under a season head sits closer to it than to the next. */
+.season-head + .nights {
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
 .nights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
