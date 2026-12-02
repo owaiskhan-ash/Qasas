@@ -341,7 +341,11 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
     { id: 'c', text: 'three' },
   ]
   await engine.load('y', scenes, { title: 't', album: 'a' })
+  // load() is async; in the app the player renders first. Here we have to let
+  // it settle, or play() correctly refuses because nothing is ready yet.
+  await new Promise((r) => setTimeout(r, 10))
   await engine.play()
+  await new Promise((r) => setTimeout(r, 20))
   engine.seek(94 / engine.getSnapshot().duration) // 34s into the second of three 60s scenes
   const before = engine.getSnapshot()
 
@@ -368,10 +372,145 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
   ok('language switch keeps the scene', switched.sceneIndex === before.sceneIndex, `scene ${switched.sceneIndex}`)
   ok('language switch keeps the offset inside the scene', intoScene > 30, `${intoScene.toFixed(1)}s in`)
 
+  // Leave the shared stores as we found them. The engine and the language
+  // store are singletons: reload before restoring the language, so the engine
+  // is not left holding Urdu clips under an English label.
+  langStore.set('en')
+  engine.reloadForLanguage()
+  await new Promise((r) => setTimeout(r, 60))
   g.window = saved.window
   g.fetch = saved.fetch
   g.Audio = saved.Audio
 }
+
+
+// 27. a seek that lands mid-scene must land there, not at the top of the clip.
+//
+// cue() used to assign src and then currentTime in the same tick. An audio
+// element refuses a new currentTime until it has metadata, so the assignment
+// was silently dropped and every mid-scene seek played from 0:00 of that clip.
+// Scrubbing to 0:25 played 0:00, and so did resuming a saved offset.
+//
+// Its own engine instance and its own fake element, so nothing it does leaks
+// into the checks around it.
+{
+  const g = globalThis as unknown as Record<string, unknown>
+  const saved = { window: g.window, fetch: g.fetch, Audio: g.Audio }
+  g.window = { setTimeout: (f: () => void, t: number) => setTimeout(f, t), clearTimeout }
+  g.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      'en/seek-test': [0, 1, 2].map((i) => ({ scene: i, file: `c${i}.mp3`, duration: 60 })),
+    }),
+  })
+
+  // Browser-faithful: assigning src resets the clock and refuses a new
+  // currentTime until one loadedmetadata has fired for that src.
+  class SeekFake {
+    private source = ''
+    private clock = 0
+    private ready = false
+    private pendingMeta = false
+    paused = true
+    playbackRate = 1
+    volume = 1
+    duration = 60
+    private listeners: Record<string, (() => void)[]> = {}
+    addEventListener(k: string, f: () => void) {
+      ;(this.listeners[k] ||= []).push(f)
+    }
+    get src() {
+      return this.source
+    }
+    set src(v: string) {
+      this.source = v
+      this.clock = 0
+      this.ready = false
+      this.pendingMeta = true
+    }
+    get currentTime() {
+      return this.clock
+    }
+    set currentTime(v: number) {
+      if (this.ready) this.clock = v
+    }
+    play() {
+      this.paused = false
+      if (this.pendingMeta) {
+        this.pendingMeta = false
+        setTimeout(() => {
+          this.ready = true
+          ;(this.listeners['loadedmetadata'] || []).forEach((f) => f())
+        }, 5)
+      }
+      return Promise.resolve()
+    }
+    pause() {
+      this.paused = true
+    }
+  }
+  g.Audio = SeekFake
+
+  // A fresh engine: the exported one is a singleton that other checks drive.
+  const { audio: shared } = await import('../src/lib/audioEngine')
+  const Engine = shared.constructor as new () => typeof shared
+  const engine = new Engine()
+  const scenes = [
+    { id: 'a', text: 'one' },
+    { id: 'b', text: 'two' },
+    { id: 'c', text: 'three' },
+  ]
+  await engine.load('seek-test', scenes, { title: 't', album: 'a' })
+  await new Promise((r) => setTimeout(r, 10))
+  await engine.play()
+  await new Promise((r) => setTimeout(r, 20))
+  ok('the engine is playing before the seek', engine.getSnapshot().playing)
+
+  // 25s into the third of three 60s scenes, while playing.
+  engine.seek(145 / engine.getSnapshot().duration)
+  await new Promise((r) => setTimeout(r, 30))
+  const el = (engine as unknown as { el: { currentTime: number } }).el
+  ok(
+    'a mid-scene seek holds its offset',
+    Math.abs(el.currentTime - 25) < 1,
+    `at ${el.currentTime.toFixed(1)}s of the clip`,
+  )
+
+  // Pausing, tapping a later scene, then playing must use that scene's clip.
+  engine.pause()
+  engine.jumpToScene(2)
+  await engine.play()
+  await new Promise((r) => setTimeout(r, 20))
+  const el2 = (engine as unknown as { el: { src: string } }).el
+  ok('playing after a paused scene jump uses the tapped clip', el2.src.endsWith('c2.mp3'), el2.src.split('/').pop() || '(none)')
+
+  // A NaN seek (a zero-width scrub target) must not poison the playhead.
+  const before = engine.getSnapshot().elapsed
+  engine.seek(Number.NaN)
+  ok('a NaN seek is ignored', Number.isFinite(engine.getSnapshot().elapsed) && engine.getSnapshot().elapsed === before)
+
+  g.window = saved.window
+  g.fetch = saved.fetch
+  g.Audio = saved.Audio
+}
+
+// 28. going back must restore the screen you came from.
+//
+// The popstate handler always routed to the Season tab, so opening a night
+// from Search and pressing back quietly moved you to a different tab.
+const appSrc = fsMod.readFileSync('src/App.tsx', 'utf8')
+ok('history entries record the route you left', /pushState\(\{[^}]*from: previous/.test(appSrc))
+ok('back restores that route', /setRoute\(from \?\?/.test(appSrc))
+ok(
+  'nothing routes every back press to the home tab',
+  !/onPop[\s\S]{0,240}?setRoute\(\{ name: 'tabs', tab: 'home' \}\)/.test(appSrc),
+)
+
+// 29. two overlapping loads must not let the slower one win.
+ok(
+  'load() carries a ticket and bails when superseded',
+  /const ticket = \+\+this\.loadTicket/.test(engineSrc2) && /if \(ticket !== this\.loadTicket\) return/.test(engineSrc2),
+)
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

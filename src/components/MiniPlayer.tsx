@@ -91,7 +91,7 @@ export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: (
         <div
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect()
-            player.seek((e.clientX - r.left) / r.width)
+            if (r.width > 0) player.seek((e.clientX - r.left) / r.width)
           }}
           role="slider"
           aria-label="Progress"

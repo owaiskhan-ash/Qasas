@@ -37,9 +37,13 @@ export default function App() {
   const depth = useRef(0)
 
   const push = useCallback(
-    (r: Route) => {
+    (previous: Route, r: Route) => {
       depth.current += 1
-      window.history.pushState({ qasas: depth.current }, '')
+      // The route being left is stored with the entry, so going back can
+      // restore it. The old handler always routed to the Season tab, so
+      // opening a night from Search and pressing back silently moved you to a
+      // different tab.
+      window.history.pushState({ qasas: depth.current, from: previous }, '')
       setRoute(r)
     },
     [],
@@ -59,9 +63,9 @@ export default function App() {
   const openChapter = useCallback(
     (c: ChapterRef) => {
       playback.set({ chapterId: c.id })
-      push({ name: 'player', chapterId: c.id })
+      push(route, { name: 'player', chapterId: c.id })
     },
-    [push],
+    [push, route],
   )
 
   const onPlayerScreen = route.name === 'player'
@@ -74,9 +78,10 @@ export default function App() {
   // One popstate listener, reading only stable setters, so it never needs to be
   // torn down and re-added (which could drop an event in flight).
   useEffect(() => {
-    const onPop = () => {
+    const onPop = (e: PopStateEvent) => {
       depth.current = Math.max(0, depth.current - 1)
-      setRoute({ name: 'tabs', tab: 'home' })
+      const from = (e.state as { from?: Route } | null)?.from
+      setRoute(from ?? { name: 'tabs', tab: 'home' })
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -166,7 +171,7 @@ export default function App() {
                 {lang === 'ur' ? 'اردو' : 'EN'}
               </button>
               <button
-                onClick={() => push({ name: 'settings' })}
+                onClick={() => push(route, { name: 'settings' })}
                 aria-label="Settings"
                 style={{
                   border: 'none',
@@ -197,7 +202,7 @@ export default function App() {
           {route.name === 'tabs' && route.tab === 'home' && (
             <Home onOpenChapter={openChapter} />
           )}
-          {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push({ name: 'story', id })} />}
+          {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push(route, { name: 'story', id })} />}
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
           {route.name === 'tabs' && route.tab === 'search' && <Search onOpenChapter={openChapter} />}
           {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
