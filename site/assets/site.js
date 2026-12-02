@@ -31,7 +31,13 @@
           seen.unobserve(e.target);
         });
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+      // threshold 0, not 0.08.
+      //
+      // The three night grids are thousands of pixels tall. Eight percent of
+      // a grid that size is more than the viewport can ever show at once, so
+      // it never crossed the threshold, never got .in, and stayed at opacity
+      // 0. Scrolling past it looked like the page had ended.
+      { rootMargin: '0px 0px -12% 0px', threshold: 0 },
     );
     reveals.forEach(function (el) { seen.observe(el); });
   } else {

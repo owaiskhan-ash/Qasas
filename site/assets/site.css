@@ -216,17 +216,29 @@ a:hover {
 .rise-5 { animation-delay: 440ms; }
 .rise-6 { animation-delay: 560ms; }
 
-/* scroll reveals are staged by the small script; without it, everything shows */
+/*
+ * Scroll reveals, staged by the small script. Without it everything shows.
+ *
+ * No will-change here. It promoted all eighteen revealed elements to their own
+ * GPU layers, three of which are the night grids: thousands of pixels tall
+ * each, so the compositor was rasterising and holding tens of megabytes of
+ * texture. That is what made scrolling stutter and stick. The promotion is
+ * added only while an element is actually animating in, then dropped.
+ */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 1100ms var(--ease), transform 1100ms var(--ease);
-  will-change: opacity, transform;
 }
 
+/* Once shown, stop transitioning. A grid that keeps its transition property
+   alive is re-composited on every scroll tick for no reason. */
 .reveal.in {
   opacity: 1;
   transform: none;
+  /* Drop the transition once shown: keeping it alive makes the grid
+     re-composite on every scroll tick for no reason. */
+  transition: none;
 }
 
 /* ── type ──────────────────────────────────────────────────────────────── */
@@ -709,14 +721,21 @@ section {
  * a chapter break rather than a new page: a hairline above, generous air, and
  * a size below the section's own h2.
  */
+/*
+ * A prophet's heading within the combined band.
+ *
+ * These used to carry a hairline and a large top margin, which made each one
+ * read as the start of a NEW section and undid the point of gathering them
+ * together. Now they sit tight against their own grid, with the separation
+ * coming from space alone, so the three read as chapters of one section
+ * rather than three sections.
+ */
 .season-head {
-  margin-top: clamp(64px, 9vw, 104px);
-  padding-top: clamp(28px, 4vw, 40px);
-  border-top: 1px solid var(--smoke);
+  margin-top: clamp(40px, 5vw, 56px);
 }
 
 .season-head:first-of-type {
-  margin-top: clamp(40px, 6vw, 64px);
+  margin-top: clamp(32px, 4vw, 44px);
 }
 
 /* A season heading sits below the section's own h2, so it takes the h3 scale
@@ -740,7 +759,7 @@ section {
 
 /* The night grid under a season head sits closer to it than to the next. */
 .season-head + .nights {
-  margin-top: clamp(28px, 4vw, 40px);
+  margin-top: clamp(16px, 2vw, 22px);
 }
 
 .nights {
