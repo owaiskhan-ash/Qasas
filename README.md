@@ -8,7 +8,9 @@ Stories of the prophets, told slowly: a cinematic audio reader for Android.
 
 ## What's in it
 
-Six narrated nights of **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ*, "the best of stories", told in English and Urdu:
+Three seasons, nineteen narrated nights, in English and Urdu. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Ādam**, from the announcement to the words he was taught; and **Nūḥ**, from a call of nine hundred and fifty years to the mountain of rest.
+
+Yusuf, six nights:
 
 | Night | Title | Scenes |
 |---|---|---|
@@ -93,13 +95,13 @@ src/
   lib/kept.ts            kept verses
   components/Player.tsx  full-screen player
   components/MiniPlayer.tsx
-  screens/Home.tsx       Home + season map
-  screens/Library.tsx    Themes + Story detail
-  screens/Search.tsx     season-wide search
+  screens/Home.tsx       home: the shelf, resume, arc progress, verse of the day
+  screens/Library.tsx    themes and a season's own page
+  screens/Search.tsx     search across every season
   screens/Settings.tsx   preferences, data controls, about
 scripts/
   build-audio.mjs        MP3 durations -> manifest.json
-  check-logic.ts         pure logic checks (verse coverage, search, fade)
+  check-logic.ts         pure logic checks (verses, narration, search, fade, motion)
   prepare-assets.mjs     image optimisation + launcher icons
   crop-icon.mjs          icon crop/masking
 ```

@@ -56,7 +56,11 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
     const midway = !!saved && !saved.done && saved.scene > 0
     if (midway) {
       audio.cueScene(saved.scene)
-    } else {
+    } else if (!live.current.playing) {
+      // Never restart on a re-mount. The player and the mini player each hold
+      // their own instance of this hook, and reopening a night remounts both,
+      // so an unconditional play() here restarted narration the reader had
+      // deliberately paused, and fought itself when both mounted together.
       void audio.play()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

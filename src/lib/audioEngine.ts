@@ -297,7 +297,10 @@ class AudioEngine {
       },
       {
         onPlay: () => void this.play(),
-        onPause: () => this.pause(),
+        // Pausing the media element is a consequence of pause(), not a request
+        // for it. Calling pause() from here stopped gaps and re-entered the
+        // event, so a single pause or a track swap restarted the audio.
+        onPause: () => this.set({ playing: false }),
         onNext: () => this.jumpToScene(this.snap.sceneIndex + 1),
         onPrev: () => this.jumpToScene(this.snap.sceneIndex - 1),
         onSeek: (sec) => this.seek(this.snap.duration ? sec / this.snap.duration : 0),

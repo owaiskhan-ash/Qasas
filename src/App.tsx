@@ -440,6 +440,18 @@ function GlobalStyle() {
       .rise-4 { animation-delay: 330ms; }
       .rise-5 { animation-delay: 440ms; }
 
+      /* verse reveal: arabic, then the rule, then the translation, then the
+         citation, so a verse reads in the order it is recited */
+      .vrs { animation: riseIn 700ms cubic-bezier(.2,.7,.2,1) both; }
+      .vrs-1 { animation-delay: 40ms; }
+      .vrs-2 { animation-delay: 420ms; }
+      .vrs-3 { animation-delay: 520ms; }
+      .vrs-4 { animation-delay: 700ms; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .vrs { animation: fadeIn 240ms ease both; }
+      }
+
       /* film grain: an almost-invisible texture that makes flat colour feel filmic */
       .grain::after {
         content: '';
