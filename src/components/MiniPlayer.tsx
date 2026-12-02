@@ -84,7 +84,7 @@ export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: (
             15
           </button>
           <button onClick={onOpen} aria-label="Open" style={{ border: 'none', background: 'none', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: 0 }}>
-            <ChevronRight size={15} color="#3F3D38" />
+            <ChevronRight size={15} color={t.muted} />
           </button>
         </div>
         {/* the progress line is the scrubber: a 14px tall hit area on a 2px rule */}

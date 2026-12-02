@@ -24,3 +24,20 @@ input { font-family: inherit; }
 
 /* Urdu reads right-to-left and needs a touch more leading. */
 [dir='rtl'] { direction: rtl; }
+
+/* Keyboard and d-pad focus.
+ *
+ * Nothing in the app defined a focus style, so an Android user on a keyboard
+ * or a screen reader could not see where they were. This is one rule rather
+ * than a per-component one, and it uses the ember that the rest of the UI
+ * already treats as its only light source. */
+:where(button, a, [tabindex], input, [role='button']):focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The ring must be visible against both the panel and the artwork. */
+:where(button, a, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}

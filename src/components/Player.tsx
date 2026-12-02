@@ -359,7 +359,7 @@ export function Player({
                 <div style={{ fontFamily: font.body, fontSize: 13.5, color: t.bone, lineHeight: 1.6, fontWeight: 400 }}>
                   {l.claim}
                 </div>
-                <div style={{ fontFamily: font.body, fontSize: 12.5, color: '#5C5A56', lineHeight: 1.65, marginTop: 3, fontWeight: 300 }}>
+                <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.muted, lineHeight: 1.65, marginTop: 3, fontWeight: 300 }}>
                   {l.reason}
                 </div>
               </div>
@@ -373,7 +373,7 @@ export function Player({
               fontFamily: font.mono,
               fontSize: 8.5,
               letterSpacing: 2,
-              color: '#57554F',
+              color: t.muted,
               textTransform: 'uppercase',
               textAlign: 'center',
               marginBottom: 10,
@@ -389,7 +389,7 @@ export function Player({
               width: '100%',
               border: 'none',
               background: 'transparent',
-              color: autoPlay ? t.ember : '#57554F',
+              color: autoPlay ? t.ember : t.muted,
               padding: '4px 0 12px',
               fontFamily: font.mono,
               fontSize: 8.5,
@@ -619,7 +619,7 @@ export function Player({
               })}
             </Row>
 
-            <div style={{ fontFamily: font.body, fontSize: 11.5, color: '#5C5A56', lineHeight: 1.7, marginTop: 14, fontWeight: 300 }}>
+            <div style={{ fontFamily: font.body, fontSize: 11.5, color: t.muted, lineHeight: 1.7, marginTop: 14, fontWeight: 300 }}>
               {prefsStore.get().fade
                 ? `A sleep timer fades the last ${player.fadeSeconds} seconds out rather than cutting.`
                 : 'A sleep timer stops playback at the mark.'}
@@ -763,7 +763,7 @@ export function Player({
                 {pad(sleep.remaining)}
               </span>
             )}
-            <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: '#3F3D38', textTransform: 'uppercase' }}>
+            <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.muted, textTransform: 'uppercase' }}>
               {player.sceneIndex + 1} / {chapter.scenes.length}
             </div>
             <button
@@ -852,7 +852,7 @@ function SceneText({
   // scene reads as one plain block.
   if (parts.length < 2 || !live) {
     return (
-      <p dir={urdu ? 'rtl' : 'ltr'} style={{ ...base, color: active ? t.bone : past ? '#4A4844' : '#332F2A' }}>
+      <p dir={urdu ? 'rtl' : 'ltr'} style={{ ...base, color: active ? t.bone : past ? t.muted : '#332F2A' }}>
         {text}
       </p>
     )
@@ -864,7 +864,7 @@ function SceneText({
         <span
           key={i}
           style={{
-            color: !active ? (past ? '#4A4844' : '#332F2A') : i === spoken ? t.bone : i < spoken ? '#7A776F' : '#43403A',
+            color: !active ? (past ? t.muted : '#332F2A') : i === spoken ? t.bone : i < spoken ? '#7A776F' : '#43403A',
             transition: 'color 500ms ease',
           }}
         >
@@ -881,7 +881,7 @@ function SceneText({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 16 }}>
-      <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.4, color: '#57554F', textTransform: 'uppercase', marginBottom: 9 }}>
+      <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.4, color: t.muted, textTransform: 'uppercase', marginBottom: 9 }}>
         {label}
       </div>
       <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>{children}</div>
@@ -1002,7 +1002,7 @@ const timeStyle: React.CSSProperties = {
   fontFamily: font.mono,
   fontSize: 9.5,
   letterSpacing: 0.8,
-  color: '#57554F',
+  color: t.muted,
   fontVariantNumeric: 'tabular-nums',
 }
 

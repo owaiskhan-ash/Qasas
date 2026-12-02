@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { asset, categories, roman, stories, type ChapterRef } from '../data/stories'
+import { asset, categories, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { ChevronRight, ClockIcon, LockIcon } from '../components/Icons'
 import { SectionLabel } from './Home'
@@ -8,7 +8,12 @@ import { SectionLabel } from './Home'
 export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void }) {
   const [active, setActive] = useState('all')
   const list = useMemo(
-    () => (active === 'all' ? stories : stories.filter((s) => s.categories.includes(active))),
+    // Only seasons that exist. A theme that lists a locked volume is a dead
+    // end: tapping it opens a page with nothing on it.
+    () =>
+      active === 'all'
+        ? readyStories
+        : readyStories.filter((s) => s.categories.includes(active)),
     [active],
   )
 
@@ -127,11 +132,11 @@ export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void 
                   </span>
                 )}
               </div>
-              <div style={{ fontFamily: font.body, fontSize: 11.5, color: s.status === 'ready' ? '#5C5A56' : '#4E4B46', marginTop: 3, lineHeight: 1.5, fontWeight: 300 }}>
+              <div style={{ fontFamily: font.body, fontSize: 11.5, color: s.status === 'ready' ? t.muted : t.muted, marginTop: 3, lineHeight: 1.5, fontWeight: 300 }}>
                 {s.blurb}
               </div>
               {s.status !== 'ready' && (
-                <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.5, textTransform: 'uppercase', color: '#3F3D38', marginTop: 6 }}>
+                <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.5, textTransform: 'uppercase', color: t.muted, marginTop: 6 }}>
                   Not yet told
                 </div>
               )}
@@ -139,7 +144,7 @@ export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void 
             {s.status === 'ready' ? (
               <ChevronRight size={15} color={t.ember} />
             ) : (
-              <LockIcon size={14} color="#3F3D38" />
+              <LockIcon size={14} color={t.muted} />
             )}
           </button>
         ))}

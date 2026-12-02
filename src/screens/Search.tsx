@@ -120,13 +120,13 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => vo
       </div>
 
       {query.length < 2 && (
-        <div style={{ fontFamily: font.body, fontSize: 12.5, color: '#5C5A56', lineHeight: 1.8, fontWeight: 300 }}>
+        <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.muted, lineHeight: 1.8, fontWeight: 300 }}>
           Search the narration, the image captions and the citations. Two letters is enough.
         </div>
       )}
 
       {query.length >= 2 && hits.length === 0 && (
-        <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 26, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+        <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 26, fontFamily: font.body, fontSize: 13, color: t.muted, lineHeight: 1.8 }}>
           Nothing in the season matches that.
           <br />
           <span style={{ color: t.ash }}>Try a place, an object, or a verse number.</span>
@@ -160,7 +160,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => vo
                 <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.8, color: t.ember, textTransform: 'uppercase', flex: '0 0 auto' }}>
                   {roman[h.chapter.index]} · {h.where}
                 </span>
-                <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.4, color: '#4A4844', textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.4, color: t.muted, textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {h.chapter.title} · scene {h.sceneIndex + 1}
                 </span>
               </div>
@@ -168,7 +168,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => vo
                 {h.snippet}
               </div>
             </div>
-            <ChevronRight size={13} color="#3F3D38" />
+            <ChevronRight size={13} color={t.muted} />
           </button>
         ))}
         {hits.length > 0 && <div style={{ borderTop: `1px solid ${t.smoke}` }} />}

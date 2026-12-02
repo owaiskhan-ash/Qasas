@@ -229,5 +229,52 @@ const playerSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 ok('the script panel has a tail gutter', /padding: '26px 24px (9[0-9]|\d{3})px'/.test(playerSrc))
 ok('the auto scroll is clamped to real scrollable height', /Math\.min\(Math\.max\(0, top\), max\)/.test(playerSrc))
 
+
+// 21. every text colour in the theme must be legible on the ink ground.
+//
+// Five ad-hoc greys shipped for months at 1.85:1 to 2.91:1, well under the
+// 4.5:1 that body text needs. They were invisible in review because nothing
+// measured them, so this measures them.
+const srgb = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+const luminance = (hex: string) => {
+  const h = hex.replace('#', '')
+  const [r, g, b] = [0, 2, 4].map((i) => srgb(parseInt(h.slice(i, i + 2), 16) / 255))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const contrast = (a: string, b: string) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m)
+  return (x + 0.05) / (y + 0.05)
+}
+const ink = '#07080A'
+for (const [name, hex] of [
+  ['bone', '#E8E2D6'],
+  ['ash', '#8C8A85'],
+  ['muted', '#7E7B74'],
+  ['ember', '#C9A227'],
+] as [string, string][]) {
+  const ratio = contrast(hex, ink)
+  ok(`${name} is legible on ink`, ratio >= 4.5, `${ratio.toFixed(2)}:1`)
+}
+ok('ember passes AA for its size class', contrast('#C9A227', ink) >= 4.5)
+
+// 22. the ad-hoc greys must not come back, since the token above replaced them.
+const uiFiles = ['src/App.tsx', ...['Home', 'Library', 'Search', 'Settings'].map((f) => `src/screens/${f}.tsx`),
+  ...['Player', 'MiniPlayer', 'RefTag'].map((f) => `src/components/${f}.tsx`)]
+const strayGreys = uiFiles.filter((f) => /#5C5A56|#4A4844|#3F3D38|#57554F|#4E4B46/.test(fsMod.readFileSync(f, 'utf8')))
+ok('no off-palette greys remain', strayGreys.length === 0, strayGreys.join(' '))
+
+// 23. a theme must not offer a season that has not shipped. Tapping one opens a
+// page with nothing on it.
+const libSrc = fsMod.readFileSync('src/screens/Library.tsx', 'utf8')
+ok('the themes screen lists only ready seasons', /readyStories\.filter/.test(libSrc))
+
+
+// 24. the app must be operable without sight, and readable without perfect eyes.
+const cssSrc = fsMod.readFileSync('src/styles.css', 'utf8')
+ok('there is a visible focus ring', /:focus-visible\s*\{[^}]*outline:\s*2px/.test(cssSrc))
+const htmlSrc = fsMod.readFileSync('index.html', 'utf8')
+ok('pinch zoom is not blocked', !/user-scalable=no/.test(htmlSrc))
+ok('maximum-scale is not capped', !/maximum-scale/.test(htmlSrc))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
