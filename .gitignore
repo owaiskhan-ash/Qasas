@@ -1,5 +1,9 @@
 node_modules/
 dist/
+
+# Capacitor drop point. The real webDir is dist, set in capacitor.config.json,
+# so this directory only ever held a placeholder that misled a preview run.
+www/
 .DS_Store
 *.log
 
