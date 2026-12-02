@@ -655,6 +655,30 @@ ok(
     !/opacity: 0[^}]*IntersectionObserver/s.test(siteJs),
 )
 
+// 34. the hero art covers a 4K screen.
+//
+// The hero used to be a single 1376px painting, so a 4K display stretched it
+// across 3840 pixels and a phone downloaded a frame two and a half times wider
+// than it could show. It is now a ladder, one frame per screen width, and the
+// widest rung must reach 3840 or the top of the range is still being stretched.
+const heroLadder = (siteHtml.match(/hero-stars-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
+ok('the hero offers four frames, one per screen width', heroLadder.length === 4, heroLadder.join(', '))
+ok('the widest hero frame covers a 4K screen', Math.max(...heroLadder) >= 3840, `${Math.max(...heroLadder)}px`)
+
+// Every rung must be a file that actually ships, at the width it claims.
+const heroFiles = fsMod.readdirSync('site/assets/landing')
+ok('every hero frame ships', heroLadder.every((w) => heroFiles.includes(`hero-stars-${w}.jpg`)), heroFiles.filter((f) => f.startsWith('hero-stars')).join(', '))
+
+// The phone rung must be the smallest, or a phone pays for pixels it cannot
+// show: this is the whole point of the exercise.
+ok('the smallest hero frame is for phones', Math.min(...heroLadder) === 1080, `${Math.min(...heroLadder)}px`)
+
+// A srcset rung with no file, or a file with no s descriptor, is a broken
+// candidate the browser silently drops.
+for (const name of heroFiles.filter((f) => /^hero-stars-\d+\.jpg$/.test(f))) {
+  ok(`${name} is declared in the page`, siteHtml.includes(name))
+}
+
 // Nothing may take control of the page's own scrolling. `scroll-behavior:
 // smooth` on the root turns every wheel notch and thumb drag into an animation
 // that outlives the gesture; `overflow-x: hidden` on <html> makes the root a
