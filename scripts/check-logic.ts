@@ -276,5 +276,19 @@ const htmlSrc = fsMod.readFileSync('index.html', 'utf8')
 ok('pinch zoom is not blocked', !/user-scalable=no/.test(htmlSrc))
 ok('maximum-scale is not capped', !/maximum-scale/.test(htmlSrc))
 
+
+// 25. going back must not rewind the night.
+//
+// The resume effect lives in usePlayer, which is mounted by both the player and
+// the mini player and is remounted on every back press. It called cueScene()
+// with the last saved scene each time, so leaving the player and returning
+// rewound the audio to wherever progress was last written.
+const engineSrc2 = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
+const hookSrc = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
+ok('cueScene refuses to move a night that is under way', /cueScene\(index: number\)[\s\S]{0,120}?this\.snap\.started/.test(engineSrc2))
+ok('the engine tracks whether a night has started', /started: boolean/.test(engineSrc2) && /set\(\{ started: true \}\)/.test(engineSrc2))
+ok('the resume effect bails once a night is under way', /if \(snap\.started\) return/.test(hookSrc))
+ok('load() resets started only for a new night', /ready: false, playing: false, started: false/.test(engineSrc2))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
