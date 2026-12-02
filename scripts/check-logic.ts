@@ -594,5 +594,40 @@ ok(
 const pluginSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/QasasNativePlugin.java', 'utf8')
 ok('widget state is committed before the redraw', !/\.apply\(\)/.test(pluginSrc) && /\.commit\(\)/.test(pluginSrc))
 
+// 32. the landing page shows every prophet in one section.
+//
+// The seasons used to be three separate bands with three h2s, which read as
+// three different pages. They are now one band with a season heading for each
+// prophet, and the anchors moved with them.
+const siteHtml = fsMod.readFileSync('site/index.html', 'utf8')
+
+const seasonBands = (siteHtml.match(/<section class="band" id="season"/g) || []).length
+ok('the seasons share one section', seasonBands === 1, `${seasonBands} season bands`)
+
+const seasonHeadings = (siteHtml.match(/class="season-head reveal"/g) || []).length
+ok('each prophet has a heading inside it', seasonHeadings === 3, `${seasonHeadings} heads`)
+
+// All 19 nights, across all three seasons, must still be on the page.
+const cards = (siteHtml.match(/<article class="night">/g) || []).length
+ok('every night is still listed', cards === 19, `${cards} cards`)
+
+// The old separate anchors are gone, so nothing may still link to them.
+ok('no link points at a removed season anchor', !/href="#(adam|nuh)"/.test(siteHtml))
+const ids = new Set((siteHtml.match(/id="([^"]+)"/g) || []).map((m) => m.slice(4, -1)))
+const hrefs = (siteHtml.match(/href="#([^"]+)"/g) || []).map((m) => m.slice(7, -1))
+ok('every in-page link resolves', hrefs.every((h) => ids.has(h)), `${hrefs.filter((h) => !ids.has(h)).join(' ') || 'all resolve'}`)
+
+// The heading must agree with the app's own count, or the page lies.
+const totalNights = readyStories.reduce((n, st) => n + st.chapters.length, 0)
+const totalScenes = readyStories.reduce((n, st) => n + st.chapters.reduce((m, c) => m + c.scenes.length, 0), 0)
+ok('the section heading matches the app data', siteHtml.includes(`${totalNights} nights`), `${totalNights} nights`)
+ok('the closing note matches the app data', siteHtml.includes(`${totalScenes} scenes`), `${totalScenes} scenes`)
+
+
+// The outline must not flatten: a season heading has to outrank the nights
+// beneath it, or a screen reader reads 22 sibling h3s with no structure.
+const seasonTags = (siteHtml.match(/<(h[1-6]) class="display season-title"/g) || []).map((m) => m.slice(1, 3))
+ok('season headings outrank the night titles', seasonTags.length === 3 && seasonTags.every((t) => t === 'h2'), seasonTags.join(' '))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
