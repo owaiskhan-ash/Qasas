@@ -113,9 +113,22 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+
+/* No smooth scrolling, anywhere.
+ *
+ * This is the rule that made the page feel un-scrollable on a desktop. In
+ * Chromium it turns every wheel notch into an animated scroll on the main
+ * thread, and the next notch retargets it. On this page the main thread was
+ * also busy with four oversized animated grain layers, three tall transformed
+ * blocks and an eight second hero zoom, so those animations were starved and
+ * the wheel appeared to do nothing at all: the page showed a scrollbar and
+ * would not move, while the keyboard still worked.
+ *
+ * Those causes are gone, but the animated scroll buys nothing here. An anchor
+ * jump lands instantly, which is what a reader expects, and the wheel always
+ * tracks the hand exactly. */
 
 body {
   margin: 0;
@@ -127,7 +140,6 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 img {
@@ -164,7 +176,7 @@ a:hover {
 .grain::after {
   content: '';
   position: absolute;
-  inset: -50%;
+  inset: 0;
   z-index: 3;
   pointer-events: none;
   opacity: 0.035;
@@ -172,12 +184,16 @@ a:hover {
   animation: grainShift 8s steps(4) infinite;
 }
 
+/* The grain shifts by whole pixels on a background-position, not by a
+   transform: moving the overlay by a fraction of a viewport dragged a 200%
+   oversize layer around over the hero's parallax. Background-position stays
+   inside the element and costs no layer. */
 @keyframes grainShift {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-1.5%, 1%); }
-  50% { transform: translate(1%, -1.5%); }
-  75% { transform: translate(-1%, -1%); }
-  100% { transform: translate(0, 0); }
+  0% { background-position: 0 0; }
+  25% { background-position: -3px 2px; }
+  50% { background-position: 2px -3px; }
+  75% { background-position: -2px -2px; }
+  100% { background-position: 0 0; }
 }
 
 /* ── the app's entry grammar, reused ───────────────────────────────────── */
@@ -216,30 +232,19 @@ a:hover {
 .rise-5 { animation-delay: 440ms; }
 .rise-6 { animation-delay: 560ms; }
 
-/*
- * Scroll reveals, staged by the small script. Without it everything shows.
+/* Nothing on this page is hidden until it is scrolled to.
  *
- * No will-change here. It promoted all eighteen revealed elements to their own
- * GPU layers, three of which are the night grids: thousands of pixels tall
- * each, so the compositor was rasterising and holding tens of megabytes of
- * texture. That is what made scrolling stutter and stick. The promotion is
- * added only while an element is actually animating in, then dropped.
+ * There used to be a scroll reveal: opacity 0 plus a transform plus a 1.1s
+ * transition, cleared by an IntersectionObserver. It was the cause of the
+ * scroll faults, three ways at once. The transform made every revealed block a
+ * compositing layer and one of them was thousands of pixels tall. The
+ * transition outlived the class that triggered it. And any block the observer
+ * never reached stayed at opacity 0, which read as the end of the page.
+ *
+ * A landing page does not need an entrance animation more than it needs to
+ * always be there. The hero keeps its own staged rise, which is a CSS
+ * animation and finishes by itself.
  */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 1100ms var(--ease), transform 1100ms var(--ease);
-}
-
-/* Once shown, stop transitioning. A grid that keeps its transition property
-   alive is re-composited on every scroll tick for no reason. */
-.reveal.in {
-  opacity: 1;
-  transform: none;
-  /* Drop the transition once shown: keeping it alive makes the grid
-     re-composite on every scroll tick for no reason. */
-  transition: none;
-}
 
 /* ── type ──────────────────────────────────────────────────────────────── */
 .eyebrow {
@@ -346,13 +351,6 @@ h3.display {
   font-weight: 500;
 }
 
-.mono-note {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: var(--ash);
-}
 
 /* ── layout ────────────────────────────────────────────────────────────── */
 .rail {
@@ -415,15 +413,15 @@ section {
   gap: 20px;
   padding: 18px var(--gut);
   background: linear-gradient(to bottom, rgba(7, 8, 10, 0.92), rgba(7, 8, 10, 0));
-  transition: background 600ms ease, border-color 600ms ease, padding 600ms ease;
   border-bottom: 1px solid transparent;
 }
 
+/* Once the page scrolls the nav gets a solid ground and one hairline. It used
+   to blur the page behind it, which re-reads the backdrop on every scroll tick
+   and is the difference between smooth and sticky on a mid-range phone. The
+   padding does not change, so nothing reflows as you scroll. */
 .nav.settled {
-  padding: 12px var(--gut);
-  background: rgba(7, 8, 10, 0.88);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background: rgba(7, 8, 10, 0.92);
   border-bottom-color: var(--smoke);
 }
 
@@ -556,13 +554,13 @@ section {
   object-fit: cover;
   filter: saturate(0.85) contrast(1.05);
   opacity: 0;
-  transform: scale(1.02);
-  transition: opacity 1800ms ease-in-out, transform 8000ms linear;
+  /* crossfade only: the slow zoom kept a transform animating for eight
+     seconds at a time on a layer that the parallax was also moving */
+  transition: opacity 1800ms ease-in-out;
 }
 
 .hero-art img.on {
   opacity: 1;
-  transform: scale(1.08);
 }
 
 .hero-art::before {
@@ -711,154 +709,6 @@ section {
   text-transform: uppercase;
   color: var(--ember);
   font-style: normal;
-}
-
-/* ── the season: six nights ────────────────────────────────────────────── */
-/*
- * Season heading inside the combined seasons band.
- *
- * Three prophets now share one section, so each needs a divider that reads as
- * a chapter break rather than a new page: a hairline above, generous air, and
- * a size below the section's own h2.
- */
-/*
- * A prophet's heading within the combined band.
- *
- * These used to carry a hairline and a large top margin, which made each one
- * read as the start of a NEW section and undid the point of gathering them
- * together. Now they sit tight against their own grid, with the separation
- * coming from space alone, so the three read as chapters of one section
- * rather than three sections.
- */
-.season-head {
-  margin-top: clamp(40px, 5vw, 56px);
-}
-
-.season-head:first-of-type {
-  margin-top: clamp(32px, 4vw, 44px);
-}
-
-/* A season heading sits below the section's own h2, so it takes the h3 scale
-   rather than the full band-heading size. */
-.season-title {
-  margin: 0;
-  font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: -0.5px;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
-.season-lede {
-  font-size: clamp(14.5px, 1.7vw, 16.5px);
-  line-height: 1.78;
-  color: var(--ash);
-  font-weight: 300;
-  max-width: 62ch;
-  margin: 14px 0 0;
-}
-
-/* The night grid under a season head sits closer to it than to the next. */
-.season-head + .nights {
-  margin-top: clamp(16px, 2vw, 22px);
-}
-
-.nights {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
-  gap: 1px;
-  background: var(--smoke);
-  border: 1px solid var(--smoke);
-  margin-top: clamp(40px, 6vw, 64px);
-}
-
-.night {
-  position: relative;
-  display: block;
-  margin: 0;
-  background: var(--ink);
-  padding: 0;
-  overflow: hidden;
-  color: var(--bone);
-}
-
-.night:hover {
-  color: var(--bone);
-}
-
-.night .thumb {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--coal);
-}
-
-.night .thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.7) contrast(1.06) brightness(0.72);
-  transform: scale(1.02);
-  transition: transform 1600ms var(--ease), filter 900ms ease, opacity 900ms ease;
-}
-
-.night:hover .thumb img {
-  transform: scale(1.07);
-  filter: saturate(0.85) contrast(1.05) brightness(0.92);
-}
-
-.night .thumb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    var(--ink) 2%,
-    rgba(7, 8, 10, 0.72) 26%,
-    rgba(7, 8, 10, 0) 62%
-  );
-}
-
-.night .body {
-  padding: 20px 22px 24px;
-}
-
-.night .kicker {
-  font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 2.8px;
-  text-transform: uppercase;
-  color: var(--ember);
-}
-
-.night h3 {
-  margin: 8px 0 8px;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 25px;
-  letter-spacing: -0.3px;
-  color: var(--bone);
-}
-
-.night p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.72;
-  color: var(--ash);
-  font-weight: 300;
-}
-
-.night .meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 13px;
-  border-top: 1px solid var(--hair);
-  font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
-  color: #5c5a56;
 }
 
 /* ── the player: screen mock ───────────────────────────────────────────── */
@@ -1397,113 +1247,6 @@ section {
   font-weight: 300;
 }
 
-/* ── the shelf ─────────────────────────────────────────────────────────── */
-.shelf {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin-top: clamp(38px, 5vw, 56px);
-}
-
-.vol {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--smoke);
-  border-radius: 3px;
-  aspect-ratio: 4 / 5;
-  background: var(--coal);
-  display: flex;
-  align-items: flex-end;
-}
-
-.vol img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.42;
-  filter: saturate(0.6) contrast(1.04);
-  transition: opacity 800ms ease, transform 1600ms var(--ease);
-}
-
-.vol:hover img {
-  opacity: 0.56;
-  transform: scale(1.04);
-}
-
-.vol::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(7, 8, 10, 0.98) 8%,
-    rgba(7, 8, 10, 0.6) 46%,
-    rgba(7, 8, 10, 0.22) 100%
-  );
-}
-
-.vol .in {
-  position: relative;
-  z-index: 2;
-  padding: 20px;
-  width: 100%;
-}
-
-.vol .state {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--mono);
-  font-size: 7.5px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 3px 7px;
-  border-radius: 1px;
-  border: 1px solid var(--smoke);
-  background: rgba(7, 8, 10, 0.72);
-  color: #5c5a56;
-}
-
-.vol.locked {
-  cursor: default;
-}
-
-.vol.locked .state {
-  color: var(--ash);
-}
-
-.vol .ar {
-  font-family: var(--arabic);
-  font-size: 20px;
-  color: var(--ember);
-  opacity: 0.7;
-  direction: rtl;
-  line-height: 1.4;
-}
-
-.vol h3 {
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 400;
-  margin: 4px 0 4px;
-  color: var(--bone);
-  letter-spacing: -0.2px;
-}
-
-.vol p {
-  font-size: 12.5px;
-  line-height: 1.66;
-  color: var(--ash);
-  margin: 0;
-  font-weight: 300;
-}
-
 /* ── download ──────────────────────────────────────────────────────────── */
 .download {
   position: relative;
@@ -1614,7 +1357,7 @@ section {
   font-weight: 300;
 }
 
-.foot h4 {
+.foot h3 {
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 2.6px;
@@ -2030,10 +1773,6 @@ td b {
 
 /* ── reduced motion: everything still, everything visible ──────────────── */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
@@ -2042,18 +1781,13 @@ td b {
     transition-duration: 0.001ms !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
   .hero-art img {
     transition: opacity 200ms linear;
-    transform: none;
   }
 
-  .hero-art img.on {
-    transform: none;
+  /* no animated grain and no parallax when motion is not wanted */
+  .grain::after {
+    animation: none;
   }
 }
 
@@ -2088,10 +1822,6 @@ td b {
     color: #000;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2119,10 +1849,6 @@ td b {
   padding-left: calc(var(--gut) + var(--safe-l));
   padding-right: calc(var(--gut) + var(--safe-r));
   padding-top: calc(18px + env(safe-area-inset-top, 0px));
-}
-
-.nav.settled {
-  padding-top: calc(12px + env(safe-area-inset-top, 0px));
 }
 
 .foot {
@@ -2263,54 +1989,6 @@ td b {
     max-width: 100%;
   }
 
-  /* ── the six nights: one card per row, a real row not a squashed grid ── */
-  .nights {
-    grid-template-columns: 1fr;
-    margin-top: 30px;
-  }
-
-  /* On a phone a card is a row: image left, words right. Six full bleed
-     images stacked with their own captions is a very long scroll. */
-  .night {
-    display: grid;
-    grid-template-columns: 116px 1fr;
-    align-items: stretch;
-  }
-
-  .night .thumb {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 116px;
-  }
-
-  .night .thumb::after {
-    background: linear-gradient(
-      to right,
-      rgba(7, 8, 10, 0) 40%,
-      rgba(7, 8, 10, 0.9) 100%
-    );
-  }
-
-  .night .body {
-    padding: 16px 18px 18px;
-  }
-
-  .night h3 {
-    font-size: 21px;
-    margin: 6px 0 6px;
-  }
-
-  .night p {
-    font-size: 13px;
-    line-height: 1.62;
-  }
-
-  .night .meta {
-    margin-top: 12px;
-    padding-top: 10px;
-    font-size: 8px;
-  }
-
   /* ── the player mock: shrink the frame, keep it legible ──────────────── */
   .stage {
     gap: 36px;
@@ -2387,43 +2065,6 @@ td b {
   .lang-panel .en {
     font-size: 17px;
     line-height: 1.6;
-  }
-
-  /* ── the shelf: two up, not four down ────────────────────────────────── */
-  .shelf {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 30px;
-  }
-
-  .vol {
-    aspect-ratio: 3 / 4;
-  }
-
-  .vol .in {
-    padding: 14px;
-  }
-
-  .vol h3 {
-    font-size: 17px;
-    line-height: 1.2;
-  }
-
-  .vol p {
-    font-size: 11.5px;
-    line-height: 1.55;
-  }
-
-  .vol .ar {
-    font-size: 16px;
-  }
-
-  .vol .state {
-    top: 10px;
-    left: 10px;
-    font-size: 6.5px;
-    letter-spacing: 1.4px;
-    padding: 2px 5px;
   }
 
   /* ── download ────────────────────────────────────────────────────────── */
@@ -2663,15 +2304,6 @@ td b {
     border-color: rgba(201, 162, 39, 0.8);
   }
 
-  .night:active .thumb img {
-    filter: saturate(0.85) contrast(1.05) brightness(0.92);
-    transform: scale(1.05);
-  }
-
-  .vol:active img {
-    opacity: 1;
-  }
-
   .foot ul a:active,
   .toc a:active {
     color: var(--bone);
@@ -2687,12 +2319,18 @@ td b {
   }
 }
 
-/* Nothing on any page is wider than the screen. If a future element tries,
-   it scrolls inside itself rather than dragging the whole page sideways. */
+/* Nothing on any page is wider than the screen. If a future element tries, the
+   clip on <body> holds it: max-width alone lets a wide child push the page.
+   The clip stays on <body> and not on <html>, because `overflow-x: hidden` on
+   the root makes the root a scroll container, which is how a page ends up with
+   a scrollbar that cannot move. */
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+}
+
+body {
+  overflow-x: clip;
 }
 
 /* Long URLs and email addresses in the policies must wrap, not push. */
