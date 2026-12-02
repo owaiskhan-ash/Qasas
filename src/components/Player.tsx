@@ -638,7 +638,7 @@ export function Player({
           <div
             onClick={(e) => {
               const r = e.currentTarget.getBoundingClientRect()
-              player.seek((e.clientX - r.left) / r.width)
+              if (r.width > 0) player.seek((e.clientX - r.left) / r.width)
             }}
             style={{ flex: 1, height: 26, display: 'flex', alignItems: 'center', cursor: 'pointer', position: 'relative' }}
           >

@@ -51,8 +51,17 @@ class AudioEngine {
   private manifestLoaded: Promise<void> | null = null
   private chapterMeta: { id: string; title: string; album: string } | null = null
   private loadedLang: 'en' | 'ur' = 'en'
-  /** Set by a language switch so load() can hold the reader's scene. */
-  private resumeAfterLoad: { scene: number; playing: boolean } | null = null
+  /** Increments on every load(); a stale load compares and bails. */
+  private loadTicket = 0
+  /**
+   * Set by a language switch so load() can hold the reader's place.
+   *
+   * `offset` is seconds into the scene, not just the scene number. Keeping only
+   * the scene meant a switch (or anything else that reloaded the track) put the
+   * reader back at the start of the section they were in, losing however far
+   * into it they had got.
+   */
+  private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
   private scenesCache: { id: string; text: string; image?: string }[] = []
   private sessionBound = false
   private gapTimer: number | null = null
@@ -93,6 +102,16 @@ class AudioEngine {
       this.set({ elapsed: base + (el.currentTime || 0) })
     })
     el.addEventListener('loadedmetadata', () => {
+      // Apply a seek that arrived before the element could accept it.
+      if (this.pendingOffset > 0) {
+        const offset = Math.min(this.pendingOffset, Math.max(0, (el.duration || this.pendingOffset) - 0.25))
+        this.pendingOffset = 0
+        try {
+          el.currentTime = offset
+        } catch {
+          /* the element refused; it will simply start at the top */
+        }
+      }
       const i = this.snap.sceneIndex
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
@@ -134,9 +153,15 @@ class AudioEngine {
     if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
     this.ensureElement()
+    // Two loads can overlap: the player and the mini player both mount, and a
+    // language switch starts another. The one that started last must win, so
+    // an earlier load that finishes late can tell it has been superseded and
+    // not overwrite the state with the wrong chapter.
+    const ticket = ++this.loadTicket
     this.set({ chapterId, ready: false, playing: false, started: false, sceneIndex: 0, elapsed: 0, duration: 0 })
 
     await this.ensureManifest()
+    if (ticket !== this.loadTicket) return
 
     this.scenesCache = scenes
     this.loadedLang = langStore.get()
@@ -173,11 +198,15 @@ class AudioEngine {
     const resume = this.resumeAfterLoad
     this.resumeAfterLoad = null
     const startScene = resume ? Math.max(0, Math.min(resume.scene, this.clips.length - 1)) : 0
+    // Resume inside the scene, clamped to the new track: the other language's
+    // reading of the same scene can be a different length.
+    const sceneLen = this.clips[startScene]?.duration ?? 0
+    const offset = resume ? Math.max(0, Math.min(resume.offset, Math.max(0, sceneLen - 0.5))) : 0
     this.set({
       duration: acc,
       ready: true,
       sceneIndex: startScene,
-      elapsed: this.offsets[startScene] ?? 0,
+      elapsed: (this.offsets[startScene] ?? 0) + offset,
       offsets: [...this.offsets],
     })
 
@@ -213,8 +242,26 @@ class AudioEngine {
     if (!el.src || el.paused) {
       const clip = this.clips[this.snap.sceneIndex]
       if (clip?.file) {
-        if (!el.src.endsWith(this.fileFor(clip))) this.cue(clip, 0)
-        else {
+        // Where inside this clip the playhead should be. Without this the
+        // element kept whatever it was last pointed at: pausing, tapping a
+        // later scene, then pressing play resumed the OLD clip, so the picture
+        // and the section header disagreed with what was being narrated.
+        const offset = Math.max(0, this.snap.elapsed - (this.offsets[this.snap.sceneIndex] ?? 0))
+        if (!el.src.endsWith(this.fileFor(clip))) this.cue(clip, offset)
+        else if (offset > 0.25 || this.pendingOffset > 0) {
+          // Same clip, but the playhead may have moved since it was cued.
+          const drift = Math.abs((el.currentTime || 0) - offset)
+          if (drift > 0.75) {
+            this.pendingOffset = offset
+            try {
+              el.currentTime = offset
+            } catch {
+              /* applied on loadedmetadata instead */
+            }
+          }
+          el.playbackRate = this.rate
+          el.volume = this.gain
+        } else {
           el.playbackRate = this.rate
           el.volume = this.gain
         }
@@ -251,6 +298,9 @@ class AudioEngine {
 
   seek(fraction: number) {
     if (!this.clips.length) return
+    // A zero-width scrub target divides by zero and would put NaN into the
+    // playhead, which then propagates into elapsed and progress.
+    if (!Number.isFinite(fraction)) return
     const target = Math.max(0, Math.min(1, fraction)) * this.snap.duration
     let i = this.offsets.length - 1
     while (i > 0 && this.offsets[i] > target) i--
@@ -332,21 +382,44 @@ class AudioEngine {
   private cue(clip: Clip, offset: number) {
     const el = this.ensureElement()
     el.src = this.fileFor(clip)
-    el.currentTime = Math.max(0, offset)
+    // Seek after the metadata arrives, not before.
+    //
+    // Assigning src resets currentTime and the element will not accept a new
+    // one until it knows the duration, so setting it straight away was
+    // silently dropped and every mid-scene seek played from the top of the
+    // clip. Scrubbing to 0:25 of a scene played from 0:00 of it, and so did
+    // resuming, because both go through here.
+    // Overwrite any offset a previous cue was still holding. A seek that has
+    // not been applied yet belongs to the clip it was meant for; carrying it
+    // into the next clip put the playhead at the wrong place in the new one.
+    this.pendingOffset = Math.max(0, offset)
+    if (this.pendingOffset === 0) el.currentTime = 0
     el.playbackRate = this.rate
     el.volume = this.gain
     return el
   }
+
+  /** The offset cue() could not apply yet, held until the clip is ready. */
+  private pendingOffset = 0
 
   /** Re-load the current chapter in a new narration language. */
   reloadForLanguage() {
     if (!this.snap.chapterId || !this.scenesCache.length) return
     const wasPlaying = this.snap.playing
     const scene = this.snap.sceneIndex
-    this.resumeAfterLoad = { scene, playing: wasPlaying }
+    // Seconds into the current scene, so the switch resumes mid-sentence
+    // rather than at the top of the section.
+    const offset = this.snap.elapsed - (this.offsets[scene] ?? 0)
+    this.resumeAfterLoad = { scene, offset, playing: wasPlaying }
     void this.load(this.snap.chapterId, this.scenesCache, this.chapterMeta ?? undefined).then(() => {
-      // keep the reader's place by scene, which is stable across languages
-      this.jumpToScene(scene)
+      // load() already restored the scene and the offset within it; seeking to
+      // the scene here again would throw that offset away.
+      if (!this.snap.ready) return
+      const el = this.el
+      const clip = this.clips[this.snap.sceneIndex]
+      if (el && clip?.file) {
+        this.cue(clip, Math.max(0, this.snap.elapsed - (this.offsets[this.snap.sceneIndex] ?? 0)))
+      }
       if (wasPlaying) void this.play()
     })
   }
@@ -354,6 +427,7 @@ class AudioEngine {
   /* ── internals ── */
 
   private advance() {
+    this.pendingOffset = 0
     const next = this.snap.sceneIndex + 1
     if (next < this.clips.length) {
       this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })

@@ -14,6 +14,14 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
   // Where the reader left this night, read once per chapter so the resume
   // position is not re-applied every time progress is written back.
   const resumed = useRef<string | null>(null)
+  // The narration language this hook last saw. An effect keyed on [lang] also
+  // runs on mount, and this hook is mounted by both the player and the mini
+  // player, so maximising or minimising the player fired reloadForLanguage()
+  // on every mount. That re-pointed the engine at the same chapter and jumped
+  // it to the start of the current scene, which is heard as the section
+  // replaying from the beginning. Comparing against the previous value means
+  // only a real switch triggers a reload.
+  const langSeen = useRef(lang)
   const live = useRef(snap)
   live.current = snap
 
@@ -33,6 +41,8 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
 
   // Switching language re-points the same chapter at the other narration track.
   useEffect(() => {
+    if (langSeen.current === lang) return
+    langSeen.current = lang
     audio.reloadForLanguage()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang])
