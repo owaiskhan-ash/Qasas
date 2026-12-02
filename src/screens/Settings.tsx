@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { font, t } from '../lib/theme'
 import { useLang } from '../lib/lang'
 import { usePrefs, prefsStore, SPEEDS, type Speed } from '../lib/prefs'
 import { useSleep, sleepStore } from '../lib/sleep'
 import { keptStore, useKept } from '../lib/kept'
 import { loadProgress, clearProgress } from '../lib/store'
+import { allChapters, readyStories } from '../data/stories'
 import { tick, press } from '../lib/haptics'
 
 /** Kept in step with package.json when a release is cut. */
@@ -24,6 +25,12 @@ export function Settings({ onClose }: { onClose: () => void }) {
   const [confirm, setConfirm] = useState<null | 'progress' | 'kept'>(null)
 
   const started = Object.keys(loadProgress()).length
+  const stats = useMemo(() => {
+    const nights = allChapters.length
+    const scenes = allChapters.reduce((n, c) => n + c.scenes.length, 0)
+    const citations = allChapters.reduce((n, c) => n + c.scenes.reduce((m, s) => m + s.refs.length, 0), 0)
+    return { seasons: readyStories.length, nights, scenes, citations }
+  }, [])
 
   return (
     <div style={{ paddingBottom: 60 }}>
@@ -231,9 +238,9 @@ export function Settings({ onClose }: { onClose: () => void }) {
           </div>
 
           <div style={{ fontFamily: font.body, fontSize: 13, color: t.ash, lineHeight: 1.8, fontWeight: 300 }}>
-            Stories of the prophets, told slowly. Six nights of Yūsuf, the Qur’an’s own tale of the best of
-            stories: the dream, the well, the long years, the cup, what it cost, and the return of the dream at
-            the end of a life.
+            Stories of the prophets and the righteous, told slowly across {stats.seasons} seasons:{' '}
+            {readyStories.map((s) => s.prophet).join(', ')}. Each night is built to be listened to in the dark and
+            ends somewhere it is possible to stop.
           </div>
 
           <div
@@ -274,10 +281,10 @@ export function Settings({ onClose }: { onClose: () => void }) {
               borderTop: `1px solid ${t.smoke}`,
             }}
           >
-            <Stat value="6" label="Nights" />
-            <Stat value="29" label="Scenes" />
-            <Stat value="16" label="Minutes" />
-            <Stat value="56" label="Citations" />
+            <Stat value={String(stats.seasons)} label="Seasons" />
+            <Stat value={String(stats.nights)} label="Nights" />
+            <Stat value={String(stats.scenes)} label="Scenes" />
+            <Stat value={String(stats.citations)} label="Citations" />
           </div>
 
           <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.muted, textTransform: 'uppercase', marginTop: 18 }}>

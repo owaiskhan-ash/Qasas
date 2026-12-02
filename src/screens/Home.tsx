@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { asset, readyStories, roman, stories, type ChapterRef } from '../data/stories'
+import { allChapters, asset, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { ChevronRight, ClockIcon, LockIcon, ShuffleIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
@@ -628,7 +628,7 @@ function ShuffleWidget({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => vo
           Any night
         </span>
         <span style={{ display: 'block', fontFamily: font.body, fontSize: 10.5, color: t.muted, marginTop: 2, fontWeight: 300 }}>
-          Nineteen nights in three seasons. Let it choose.
+          {allChapters.length} nights in {readyStories.length} seasons. Let it choose.
         </span>
       </span>
       <ChevronRight size={14} color={t.ash} />

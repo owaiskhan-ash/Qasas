@@ -1815,6 +1815,673 @@ const nuh6: Chapter = {
   ],
 }
 
+/* ═════════════════════════ MARYAM · NIGHT 1: THE VOW ═════════════════════════ */
+
+const maryam1: Chapter = {
+  id: 'maryam-1',
+  title: 'The Vow',
+  kicker: 'Night I',
+  tint: ['#090A0D', '#191410'],
+  scenes: [
+    scene(
+      'm1-house',
+      'maryam-vow.png',
+      'Dark stone sanctuary doorway lit softly from within by an oil lamp, a veiled dark shadow standing quietly outside',
+      'The House of ʿImrān',
+      'Before Maryam ever drew breath, her story opened inside a chosen lineage. The Qur’an places the House of ʿImrān beside Ādam, Nūḥ, and the House of Ibrāhīm, descendants raised one from another in a single thread of devotion. Out of that house, a woman stood before God carrying an unseen child and pledged what no human eye could yet measure: My Lord, I have vowed to You what is in my womb, freed for Your sanctuary alone, so accept this from me; indeed, You are the Hearing, the Knowing. She did not ask what the child might inherit in this world. She gave the child away before birth.',
+      "مریم کے سانس لینے سے پہلے ہی ان کی کہانی ایک برگزیدہ گھرانے سے شروع ہوتی ہے۔ قرآن آلِ عمران کو آدم، نوح اور آلِ ابراہیم کے ساتھ رکھتا ہے، ایک ہی سلسلے کی نسلیں جو ایک دوسرے سے چلی آتی ہیں۔ اسی گھر میں ایک عورت نے اپنے پیٹ میں پلتی ہوئی ان دیکھی جان کے لیے نذر مانی: اے میرے رب، جو میرے پیٹ میں ہے میں نے اسے تیرے لیے آزاد کر کے وقف کر دیا، پس مجھ سے قبول فرما، بے شک تو سننے والا جاننے والا ہے۔ اس نے دنیا کا کوئی حصہ نہیں مانگا۔ اس نے پیدائش سے پہلے ہی اولاد رب کے سپرد کر دی۔",
+      [Q('3:33'), Q('3:34'), Q('3:35')],
+      {
+        ref: 'Qur’an 3:35',
+        arabic: 'إِذۡ قَالَتِ ٱمۡرَأَتُ عِمۡرَٰنَ رَبِّ إِنِّي نَذَرۡتُ لَكَ مَا فِي بَطۡنِي مُحَرَّرٗا فَتَقَبَّلۡ مِنِّيٓۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ',
+        english: '“When the wife of ʿImrān said: My Lord, I have pledged to You what is in my womb, consecrated to Your service, so accept this from me.”',
+      },
+    ),
+    scene(
+      'm1-birth',
+      'maryam-chosen.png',
+      'A dark vaulted sanctuary room, a diagonal shaft of light over a prayer mat with a veiled black shadow kneeling beside it',
+      'A female',
+      'When the child was born, it was not the son she had pictured serving the temple corridors. Her first words carried astonishment mixed with surrender: My Lord, I have delivered a female. The verse pauses immediately to correct the scale of human expectation: God knew best what she had delivered, and the male she had hoped for was not like the female He had just given. Then the mother did two things that anchored the child’s entire life. She named her Maryam, servant of the Lord, and she placed both her and her coming offspring in the protection of God against the outcast Shayṭān.',
+      "جب ولادت ہوئی تو وہ بیٹا نہ تھا جسے وہ بیت المقدس کی خدمت میں دیکھنا چاہتی تھی۔ اس کے پہلے لفظ حیرت اور تسلیم سے بھرے تھے: اے میرے رب، میں نے تو بیٹی جنی ہے۔ آیت فوراً انسانی اندازے کو درست کرتی ہے: اللہ خوب جانتا تھا جو اس نے جنا، اور وہ لڑکا اس لڑکی جیسا نہ تھا جو اب عطا ہوئی تھی۔ پھر ماں نے دو کام کیے جنہوں نے اس بچی کی پوری زندگی باندھ دی۔ اس نے اس کا نام مریم رکھا، اور اسے اور اس کی آنے والی نسل کو شیطان مردود سے اللہ کی پناہ میں دے دیا۔",
+      [Q('3:36')],
+      {
+        ref: 'Qur’an 3:36',
+        arabic: 'فَلَمَّا وَضَعَتۡهَا قَالَتۡ رَبِّ إِنِّي وَضَعۡتُهَآ أُنثَىٰ وَٱللَّهُ أَعۡلَمُ بِمَا وَضَعَتۡ وَلَيۡسَ ٱلذَّكَرُ كَٱلۡأُنثَىٰۖ',
+        english: '“When she delivered her, she said: My Lord, I have delivered a female, and God knew best what she delivered, and the male is not like the female.”',
+      },
+    ),
+    scene(
+      'm1-refuge',
+      'maryam-vow.png',
+      'Warm oil-lamp glow inside an arched stone threshold while a silent dark figure stands in stillness outside',
+      'Untouched',
+      'A mother whispers a prayer beside a newborn, expecting no one else in history to trace whether it worked. Centuries later, the Messenger of God told Abū Hurayrah what happened in the unseen world whenever a child entered the air of this earth: there is none born among the children of Ādam except that Shayṭān touches him at birth, so he cries out sharply from that touch, except Maryam and her son. And Abū Hurayrah added right after narrating it: recite, if you wish, I seek refuge for her in You and for her descendants from Shayṭān the outcast. That prayer was not rhetoric. It was answered at the threshold of breath.',
+      "ایک ماں نوزائیدہ بچی کے سرہانے دعا مانگتی ہے، یہ جانے بغیر کہ صدیوں بعد کوئی اس دعا کے اثر کی گواہی دے گا۔ برسوں بعد رسول اللہ صلی اللہ علیہ وسلم نے ابو ہریرہ رضی اللہ عنہ کو بتایا کہ جب بھی کوئی انسان دنیا میں آتا ہے تو شیطان اسے پیدائش کے وقت چھوتا ہے اور بچہ اس کے چھونے سے چیختا ہے، سوائے مریم اور ان کے بیٹے کے۔ اور ابو ہریرہ رضی اللہ عنہ نے یہ حدیث سنا کر فرمایا: چاہو تو یہ آیت پڑھ لو، میں اسے اور اس کی اولاد کو شیطان مردود سے تیری پناہ میں دیتی ہوں۔ وہ دعا صرف الفاظ نہ تھی۔ وہ سانس کی پہلی دہلیز پر قبول ہو چکی تھی۔",
+      [Q('3:36'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3431', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2366', degree: 'sahih' }],
+      {
+        ref: 'Qur’an 3:36',
+        arabic: 'وَإِنِّيٓ أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ',
+        english: '“And I seek refuge for her in You and for her descendants from Shayṭān the outcast.”',
+      },
+    ),
+    scene(
+      'm1-pens',
+      'maryam-reeds.png',
+      'Dark stone sanctuary steps beside still water where cut reed pens rest in dim candlelight',
+      'The reeds',
+      'Her Lord accepted her with a gracious acceptance and made her grow like a tender, wholesome plant. Yet when she was brought into the sanctuary, the scholars and worshippers disputed over who would be honoured with her guardianship. They turned to drawing lots by casting their reed pens into the water. The lot settled upon Zakariyyā, a carpenter by trade, as the Prophet told us in Ṣaḥīḥ Muslim, and even this scene is marked in revelation as an unseen witness: you were not beside them when they cast their pens to decide who should care for Maryam, nor were you there when they argued.',
+      "اس کے رب نے اسے خوبصورتی سے قبول کیا اور اسے عمدہ نشوونما دی۔ جب اسے عبادت گاہ میں لایا گیا تو اس کی کفالت پر اہلِ علم میں جھگڑا ہوا کہ یہ شرف کسے ملے گا۔ آخرکار انہوں نے قرعہ ڈالنے کے لیے اپنے قلم پانی میں ڈالے۔ کفالت زکریا علیہ السلام کے حصے میں آئی، جو پیشے سے بڑھئی تھے جیسا کہ صحیح مسلم کی روایت میں آیا ہے، اور وحی اس منظر کو غیب کی شہادت کے طور پر بیان کرتی ہے: آپ ان کے پاس نہ تھے جب وہ اپنے قلم ڈال رہے تھے کہ کون مریم کی کفالت کرے، اور نہ آپ اس وقت تھے جب وہ جھگڑ رہے تھے۔",
+      [Q('3:37'), Q('3:44'), { work: 'Ṣaḥīḥ Muslim', loc: '2379', degree: 'sahih' }],
+      {
+        ref: 'Qur’an 3:44',
+        arabic: 'وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ يُلۡقُونَ أَقۡلَٰمَهُمۡ أَيُّهُمۡ يَكۡفُلُ مَرۡيَمَ وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ يَخۡتَصِمُونَ',
+        english: '“You were not with them when they cast their pens as to which of them should take charge of Maryam, nor when they disputed.”',
+      },
+    ),
+    scene(
+      'm1-mihrab',
+      'maryam-mihrab.png',
+      'Inside a stone prayer chamber with an oil lamp beside a woven bowl of fresh fruit and a dark standing figure at the arch',
+      'In the chamber',
+      'She grew up inside the prayer chamber, the miḥrāb, withdrawn from noise. Yet every time Zakariyyā entered to look after her, he found fresh provision already set beside her. O Maryam, he asked, from where has this come to you? Her reply was bare of boast: It is from God; indeed, God provides for whom He wills without measure. Classical commentators note that seeing nourishment arrive without human hands shook something open in the aged prophet himself. Right there in that doorway, Zakariyyā turned to his Lord and asked for an heir of his own, trusting for the first time that impossibility only lived on the human side of a closed door.',
+      "وہ عبادت گاہ کے حجرے، محراب میں، دنیا کے شور سے الگ پلی بڑھیں۔ مگر جب بھی زکریا علیہ السلام ان کی خبر لینے اندر آتے، ان کے پاس نیا رزق رکھا ہوا پاتے۔ انہوں نے پوچھا: اے مریم، یہ تمہارے پاس کہاں سے آیا؟ ان کا جواب کسی فخر سے خالی تھا: یہ اللہ کی طرف سے ہے، بے شک اللہ جسے چاہتا ہے بے حساب رزق دیتا ہے۔ مفسرین لکھتے ہیں کہ انسانی وسیلے کے بغیر رزق آتا دیکھ کر بوڑھے نبی کے دل میں ایک دروازہ کھلا۔ وہیں اس چوکھٹ پر کھڑے ہو کر زکریا نے اپنے رب سے اولاد کی دعا مانگی، یہ جان کر کہ ناممکن صرف انسانی کنارے پر ہوتا ہے۔",
+      [Q('3:37'), Q('3:38'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:37', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 3:37',
+        arabic: 'كُلَّمَا دَخَلَ عَلَيۡهَا زَكَرِيَّا ٱلۡمِحۡرَابَ وَجَدَ عِندَهَا رِزۡقٗاۖ قَالَ يَٰمَرۡيَمُ أَنَّىٰ لَكِ هَٰذَاۖ قَالَتۡ هُوَ مِنۡ عِندِ ٱللَّهِۖ إِنَّ ٱللَّهَ يَرۡزُقُ مَن يَشَآءُ بِغَيۡرِ حِسَابٍ',
+        english: '“Every time Zakariyyā entered the prayer chamber to see her, he found provision with her. He said: Maryam, where is this from? She said: It is from God.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That Maryam’s mother was named Ḥannah, that she had been barren for years until she saw a bird feeding its chick, or that she was sister to Zakariyyā’s wife.',
+      reason: 'Present in historical and exegetical lore, not in the Qur’an or the Two Ṣaḥīḥs. Surah Āl ʿImrān 3:35 refers to her solely as the wife of ʿImrān.',
+    },
+    {
+      claim: 'That the provision Zakariyyā found in the chamber was specifically summer fruit in winter and winter fruit in summer.',
+      reason: 'Reported in commentary traditions from early scholars, not stated in Qur’an 3:37 or in the Two Ṣaḥīḥs. The verse says simply rizqan, provision.',
+    },
+    {
+      claim: 'That the reed pens were cast into a flowing river where all sank or drifted away except Zakariyyā’s, which stood upright against the current.',
+      reason: 'Commentary expansion around Qur’an 3:44, not verified in the Two Ṣaḥīḥs. The verse mentions only that they cast their pens and disputed.',
+    },
+    {
+      claim: 'That ʿImrān had died while Maryam was still in her mother’s womb.',
+      reason: 'Mentioned in biographical collections, absent from the Qur’an and the Two Ṣaḥīḥs.',
+    },
+  ],
+}
+
+/* ═══════════════════════ MARYAM · NIGHT 2: CHOSEN ═══════════════════════ */
+
+const maryam2: Chapter = {
+  id: 'maryam-2',
+  title: 'Chosen Above All Women',
+  kicker: 'Night II',
+  tint: ['#090A0D', '#16140E'],
+  scenes: [
+    scene(
+      'm2-chosen',
+      'maryam-chosen.png',
+      'A veiled dark shadow kneeling in stillness beside an illuminated prayer rug in an empty stone chamber',
+      'Chosen and purified',
+      'Years passed in stillness inside that stone wall until the silence broke. The angels addressed her directly, twice calling out the verb of selection: O Maryam, indeed God has chosen you, and purified you, and chosen you above the women of all worlds. Ibn Kathīr notes why the choosing is named twice: chosen first for devotion, truthfulness, and inner purity long before any trial came; and chosen again above every woman of her age to bear a sign without a father. Purity came first. The miracle followed years of hidden worship no crowd ever clapped for.',
+      "ان پتھر کی دیواروں کے اندر خاموشی میں برسوں گزرے، یہاں تک کہ ایک روز یہ سناٹا ٹوٹا۔ فرشتوں نے براہِ راست ان سے کلام کیا اور چنے جانے کی خبر دو بار سنائی: اے مریم، بے شک اللہ نے تمہیں چن لیا ہے، اور تمہیں پاک کر دیا ہے، اور تمہیں تمام جہانوں کی عورتوں پر برگزیدہ کر دیا ہے۔ ابن کثیر بیان کرتے ہیں کہ دو مرتبہ انتخاب کا ذکر اس لیے ہے کہ پہلے انہیں عبادت اور سچائی کے لیے چنا گیا، اور پھر اس عظیم نشانی کے لیے جس کی کوئی مثال نہ تھی۔ پاکیزگی پہلے آئی۔ معجزہ اس پوشیدہ عبادت کے بعد آیا جس پر کسی دنیا نے تالی نہیں بجائی تھی۔",
+      [Q('3:42'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:42', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 3:42',
+        arabic: 'وَإِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ ٱصۡطَفَىٰكِ وَطَهَّرَكِ وَٱصۡطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلۡعَٰلَمِينَ',
+        english: '“And when the angels said: O Maryam, indeed God has chosen you and purified you and chosen you above the women of the worlds.”',
+      },
+    ),
+    scene(
+      'm2-devotion',
+      'maryam-tidings.png',
+      'Starlight streaming through an arched stone window onto a folded linen prayer cloth and a clay lamp',
+      'Stand, prostrate, bow',
+      'Honour in the Qur’an never arrives to make someone idle; it arrives asking them to stand longer in prayer. Immediately after declaring her chosen above the women of the worlds, the angels gave her an instruction: O Maryam, remain devoutly obedient to your Lord, and prostrate, and bow with those who bow. Later in Surah al-Taḥrīm, the Book will describe her as one who stood so steadily in obedience that she is numbered among the qānitīn, the persistently devoted. What braced her for what lay ahead was not confidence in her own name. It was her knees upon cold stone.',
+      "قرآن میں بزرگی کبھی انسان کو سست نہیں کرتی، بلکہ عبادت میں اور کھڑا کرتی ہے۔ تمام جہانوں کی عورتوں پر برگزیدگی کی خبر کے فوراً بعد فرشتوں نے انہیں حکم دیا: اے مریم، اپنے رب کی فرمانبرداری میں کھڑی رہو، اور سجدہ کرو، اور رکوع کرنے والوں کے ساتھ رکوع کرو۔ بعد میں سورۃ التحریم میں اللہ نے ان کی اسی استقامت کو قانتین یعنی ہمیشہ خشوع کے ساتھ جھکے رہنے والوں میں گنا ہے۔ آنے والی آزمائش کے لیے انہیں کسی دنیاوی سہارے نے نہیں، ان کے سجدوں نے تیار کیا تھا۔",
+      [Q('3:43'), Q('66:12')],
+      {
+        ref: 'Qur’an 3:43',
+        arabic: 'يَٰمَرۡيَمُ ٱقۡنُتِي لِرَبِّكِ وَٱسۡجُدِي وَٱرۡكَعِي مَعَ ٱلرَّـٰكِعِينَ',
+        english: '“O Maryam, be devoutly obedient to your Lord, and prostrate, and bow with those who bow.”',
+      },
+    ),
+    scene(
+      'm2-word',
+      'maryam-tidings.png',
+      'A stone prayer room at night lit by one arched window opening to stars and a small oil flame',
+      'A Word from Him',
+      'Then came the announcement that split history around her room. The angels said: O Maryam, indeed God gives you good tidings of a Word from Him; his name will be the Messiah, ʿĪsā son of Maryam, honoured in this world and in the Hereafter, and among those brought near to God. They told her even before he existed that he would speak to people from the cradle and in full maturity, and be among the righteous, taught Scripture, wisdom, the Torah, and the Gospel. Notice how his name was already fixed to hers before a single breath was drawn: ʿĪsā, son of Maryam.',
+      "پھر وہ بشارت آئی جس نے ان کے حجرے میں تاریخ کا رخ موڑ دیا۔ فرشتوں نے کہا: اے مریم، بے شک اللہ تمہیں اپنی طرف سے ایک کلمے کی خوشخبری دیتا ہے، جس کا نام مسیح عیسیٰ ابنِ مریم ہو گا، دنیا اور آخرت میں عزت والا اور مقربین میں سے۔ انہوں نے پیدائش سے پہلے ہی بتا دیا کہ وہ پنگھوڑے میں بھی لوگوں سے بات کرے گا اور ادھیڑ عمر میں بھی، اور صالحین میں سے ہو گا، اور اسے کتاب، حکمت، تورات اور انجیل سکھائی جائے گی۔ دیکھیے کہ ان کا نام سانس لینے سے پہلے ہی ماں کے نام سے جوڑ دیا گیا: عیسیٰ، مریم کا بیٹا۔",
+      [Q('3:45'), Q('3:46'), Q('3:48')],
+      {
+        ref: 'Qur’an 3:45',
+        arabic: 'إِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ يُبَشِّرُكِ بِكَلِمَةٖ مِّنۡهُ ٱسۡمُهُ ٱلۡمَسِيحُ عِيسَى ٱبۡنُ مَرۡيَمَ وَجِيهٗا فِي ٱلدُّنۡيَا وَٱلۡأٓخِرَةِ وَمِنَ ٱلۡمُقَرَّبِينَ',
+        english: '“O Maryam, indeed God gives you good tidings of a Word from Him, whose name will be the Messiah, ʿĪsā son of Maryam, honoured in this world and the Hereafter.”',
+      },
+    ),
+    scene(
+      'm2-question',
+      'maryam-chosen.png',
+      'Dark stone arches and a veiled black silhouette seated beside a quiet shaft of light',
+      'No man has touched me',
+      'She listened to the entire honour, Messiah, brought near, speaking in the cradle, and then asked the one honest question any human being in a locked chamber would ask. My Lord, she said, how shall I have a child when no human being has ever touched me? She did not rebel, and she did not doubt God’s power; she simply stood inside the laws God Himself had written for human bodies and asked how this could come to pass. In the Qur’an, sincere bewilderment before God is never punished. It is answered.',
+      "انہوں نے پوری بشارت سنی، مسیح ہونے کی، مقرب ہونے کی، پنگھوڑے میں بولنے کی، اور پھر وہ ایک سچا سوال پوچھا جو بند حجرے میں کوئی بھی انسان پوچھتا: اے میرے رب، میرے ہاں بچہ کیسے ہو گا حالانکہ مجھے کسی بشر نے چھوا تک نہیں؟ انہوں نے سرکشی نہیں کی، اور نہ اللہ کی قدرت پر شک کیا، وہ بس ان اسباب کے اندر کھڑی تھیں جو اللہ نے خود انسانوں کے لیے بنائے ہیں، اور پوچھ رہی تھیں کہ یہ کیسے ہو گا۔ قرآن میں رب کے حضور سچی حیرت پر کبھی سزا نہیں ملتی، جواب ملتا ہے۔",
+      [Q('3:47')],
+      {
+        ref: 'Qur’an 3:47',
+        arabic: 'قَالَتۡ رَبِّ أَنَّىٰ يَكُونُ لِي وَلَدٞ وَلَمۡ يَمۡسَسۡنِي بَشَرٞۖ قَالَ كَذَٰلِكِ ٱللَّهُ يَخۡلُقُ مَا يَشَآءُۚ إِذَا قَضَىٰٓ أَمۡرٗا فَإِنَّمَا يَقُولُ لَهُۥ كُن فَيَكُونُ',
+        english: '“She said: My Lord, how can I have a child when no man has touched me? He said: Thus is God; He creates what He wills. When He decrees a matter, He only says to it: Be, and it is.”',
+      },
+    ),
+    scene(
+      'm2-decree',
+      'maryam-tidings.png',
+      'Moonlight cutting across an empty stone floor beside a quiet prayer cloth',
+      'Be, and it is',
+      'The reply did not offer a physical explanation. It pointed higher than cause and effect: Thus is God; He creates what He wills. When He decrees a matter, He only says to it: Be, and it is. Later in the same surah, God settles every debate around ʿĪsā’s origin in one sentence that links two prophets across all of human time: Indeed, the likeness of ʿĪsā before God is like the likeness of Ādam, He created him from dust, then said to him, Be, and he was. If creation could begin with neither father nor mother once, it could surely begin with a mother alone.',
+      "جواب میں کوئی مادی سبب نہیں بتایا گیا، بلکہ اسباب سے بلند حقیقت کی طرف اشارہ کیا گیا: اللہ اسی طرح جو چاہتا ہے پیدا کرتا ہے، جب وہ کسی بات کا فیصلہ کر لیتا ہے تو بس اسے کہتا ہے ہو جا، اور وہ ہو جاتی ہے۔ اسی سورہ میں آگے جا کر اللہ نے عیسیٰ کی پیدائش کی ہر بحث ایک جملے میں سمیٹ دی جو دو نبیوں کو جوڑتا ہے: بے شک اللہ کے نزدیک عیسیٰ کی مثال آدم کی سی ہے، جسے اس نے مٹی سے بنایا پھر اسے کہا ہو جا، تو وہ ہو گیا۔ جو رب ماں باپ دونوں کے بغیر پیدا کر سکتا ہے، وہ صرف ماں سے بھی پیدا کر سکتا ہے۔",
+      [Q('3:47'), Q('3:59')],
+      {
+        ref: 'Qur’an 3:59',
+        arabic: 'إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَۖ خَلَقَهُۥ مِن تُرَابٖ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ',
+        english: '“Indeed, the example of ʿĪsā before God is like that of Ādam: He created him from dust, then said to him: Be, and he was.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That Maryam was ten, thirteen, or fifteen years old when the angels spoke to her or when she entered the sanctuary.',
+      reason: 'Neither the Qur’an nor the Two Ṣaḥīḥs mention Maryam’s age at any stage of her life.',
+    },
+    {
+      claim: 'Whether the angels in 3:42 and 3:45 spoke as an unseen voice in the chamber or appeared in visible form.',
+      reason: 'The Qur’an states simply that the angels said these words to her, without describing how they appeared.',
+    },
+    {
+      claim: 'Detailed descriptions of her daily chores inside the temple or miraculous childhood acts beyond her provision.',
+      reason: 'Absent from the Qur’an and the Two Ṣaḥīḥs; only her devotion, guardianship, and provision in 3:37 and 3:43 are established.',
+    },
+  ],
+}
+
+/* ══════════════════ MARYAM · NIGHT 3: THE EASTERN PLACE ══════════════════ */
+
+const maryam3: Chapter = {
+  id: 'maryam-3',
+  title: 'The Eastern Place',
+  kicker: 'Night III',
+  tint: ['#080A0E', '#13161E'],
+  scenes: [
+    scene(
+      'm3-east',
+      'maryam-east.png',
+      'A vast dark Judean valley before sunrise with a tiny veiled dark shadow walking east toward a faint amber horizon',
+      'Toward the east',
+      'When Surah Maryam opens her story at verse sixteen, it does not open in a crowded hall. It opens with her stepping away from everyone she knew: And mention in the Book, Maryam, when she withdrew from her family to an eastern place. Distance comes before revelation here. Away from voices, away from familiar eyes, she sought solitude for worship and privacy in a direction facing the first light. Almost every turning point in this surah happens far from applause, on bare ground where no witness stands except God.',
+      "سورہ مریم جب سولہویں آیت میں ان کا ذکر شروع کرتی ہے تو کسی بھرے دربار سے نہیں، ان کے سب سے الگ ہو جانے سے کرتی ہے: اور کتاب میں مریم کا ذکر کرو، جب وہ اپنے گھر والوں سے ہٹ کر مشرق کی طرف ایک جگہ چلی گئیں۔ یہاں وحی سے پہلے خلوت ہے۔ آشنا آوازوں اور نظروں سے دور، عبادت اور تنہائی کی خاطر وہ پہلی روشنی کی سمت نکل گئیں۔ اس سورہ میں ان کی زندگی کا ہر بڑا موڑ ہجوم سے دور، خالی زمین پر آتا ہے جہاں اللہ کے سوا کوئی گواہ نہیں۔",
+      [Q('19:16')],
+      {
+        ref: 'Qur’an 19:16',
+        arabic: 'وَٱذۡكُرۡ فِي ٱلۡكِتَٰبِ مَرۡيَمَ إِذِ ٱنتَبَذَتۡ مِنۡ أَهۡلِهَا مَكَانٗا شَرۡقِيّٗا',
+        english: '“And mention in the Book, Maryam, when she withdrew from her people to an eastern place.”',
+      },
+    ),
+    scene(
+      'm3-screen',
+      'maryam-veil.png',
+      'A heavy linen curtain in a stone room with a veiled black shadow behind it and warm light crossing the floor',
+      'A screen',
+      'Even in solitude she drew a curtain between herself and the outside world: she took a screen, a ḥijāb, to veil herself from them. Then into that screened quietness God sent His Spirit, whom Ibn Kathīr identifies in commentary on this verse as the angel Jibrīl, taking the form before her eyes of a complete, well-proportioned human being. Imagine the terror of a young woman locked behind a cloth in deliberate modesty, looking up and finding an unknown man standing inside her sanctuary.',
+      "تنہائی میں بھی انہوں نے اپنے اور دنیا کے درمیان ایک پردہ، ایک حجاب ڈال لیا۔ پھر اس پردے کی خاموشی میں اللہ نے اپنی روح کو بھیجا، جنہیں ابن کثیر اس آیت کی تفسیر میں جبریل علیہ السلام بیان کرتے ہیں، اور وہ ان کے سامنے ایک مکمل انسان کی صورت میں آ کھڑے ہوئے۔ ذرا اس گھبراہٹ کو سوچیے: ایک باحیا جوان عورت جو لوگوں سے چھپ کر پردے کے پیچھے بیٹھی ہو، اور نظر اٹھائے تو ایک اجنبی انسان سامنے کھڑا ہو۔",
+      [Q('19:17'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:17', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 19:17',
+        arabic: 'فَٱتَّخَذَتۡ مِن دُونِهِمۡ حِجَابٗا فَأَرۡسَلۡنَآ إِلَيۡهَا رُوحَنَا فَتَمَثَّلَ لَهَا بَشَرٗا سَوِيّٗا',
+        english: '“And she took a screen between herself and them. Then We sent to her Our Spirit, and he took the likeness of a well-proportioned man.”',
+      },
+    ),
+    scene(
+      'm3-refuge',
+      'maryam-veil.png',
+      'Linen curtain shadowed in stone arches with a single golden shaft of light across bare floor',
+      'The Most Merciful',
+      'She had no weapon in her hands and no family within reach of a shout. Yet her very first reflex showed what lived deepest in her heart: Indeed, I seek refuge in the Most Merciful from you, if you are one who fears God. She spoke the name al-Raḥmān, placing God between herself and the stranger, and appealed to his conscience before anything else. The visitor did not prolong her fear for a single instant: I am only a messenger of your Lord, sent to bestow upon you a pure boy.',
+      "ان کے ہاتھ میں کوئی ہتھیار نہ تھا اور آواز کی حد میں کوئی رشتہ دار نہ تھا۔ مگر ان کے منہ سے نکلا پہلا جملہ بتاتا ہے کہ ان کے دل کی گہرائی میں کیا بسا تھا: میں تجھ سے رحمٰن کی پناہ مانگتی ہوں، اگر تو اللہ سے ڈرنے والا ہے۔ انہوں نے رحمٰن کا نام لے کر رب کو اپنے اور اجنبی کے بیچ کر دیا اور اس کے تقویٰ کو پکارا۔ آنے والے نے ایک لمحہ بھی ان کا خوف بڑھنے نہ دیا: میں تو محض تیرے رب کا بھیجا ہوا قاصد ہوں، تاکہ تجھے ایک پاکیزہ لڑکا عطا کروں۔",
+      [Q('19:18'), Q('19:19')],
+      {
+        ref: 'Qur’an 19:18',
+        arabic: 'قَالَتۡ إِنِّيٓ أَعُوذُ بِٱلرَّحۡمَٰنِ مِنكَ إِن كُنتَ تَقِيّٗا',
+        english: '“She said: Indeed, I seek refuge in the Most Merciful from you, if you fear God.”',
+      },
+    ),
+    scene(
+      'm3-chaste',
+      'maryam-chosen.png',
+      'Dark vaulted chamber, a single window beam touching a woven prayer mat beside a shadowed figure',
+      'Nor was I unchaste',
+      'Her words returned with the same stunned truthfulness, sharper now because she was looking at the messenger directly: How can I have a boy when no human has touched me, and I have never been unchaste? He answered cleanly: Thus it shall be; your Lord says, It is easy for Me, and We will make him a sign to humankind and a mercy from Us, and it is a matter already decreed. A child who would be both a sign to the world and a weight upon his mother until the world finally understood.',
+      "ان کے منہ سے پھر وہی سچی حیرت نکلی، اب اور واضح ہو کر کیونکہ قاصد سامنے کھڑا تھا: میرے ہاں بیٹا کیسے ہو سکتا ہے جب کہ مجھے کسی بشر نے چھوا نہیں اور میں کبھی بدکار نہیں رہی؟ فرشتے نے صاف جواب دیا: بات یہی ہے، تیرے رب نے فرمایا یہ مجھ پر آسان ہے، اور ہم اسے لوگوں کے لیے ایک نشانی اور اپنی طرف سے رحمت بنائیں گے، اور یہ فیصلہ ہو چکا ہے۔ ایک ایسا بچہ جو جہانوں کے لیے نشانی تھا، اور جب تک دنیا حقیقت نہ سمجھ لے، ماں کے لیے ایک بھاری امانت بھی۔",
+      [Q('19:20'), Q('19:21')],
+      {
+        ref: 'Qur’an 19:21',
+        arabic: 'قَالَ كَذَٰلِكِ قَالَ رَبُّكِ هُوَ عَلَيَّ هَيِّنٞۖ وَلِنَجۡعَلَهُۥٓ ءَايَةٗ لِّلنَّاسِ وَرَحۡمَةٗ مِّنَّاۚ وَكَانَ أَمۡرٗا مَّقۡضِيّٗا',
+        english: '“He said: Thus it will be; your Lord says, It is easy for Me, and We will make him a sign to the people and a mercy from Us. It is a matter decreed.”',
+      },
+    ),
+    scene(
+      'm3-conceive',
+      'maryam-east.png',
+      'Lonely dark rocky road winding east toward a dim amber streak on the horizon',
+      'A remote place',
+      'The Qur’an treats the moment of conception with brief, guarded reverence: elsewhere in the Book it says only that she guarded her chastity and We breathed into it of Our Spirit; and here in Surah Maryam, a single verse steps straight from the decree to her second departure: So she conceived him, and withdrew with him to a remote place. Not merely an eastern room now, near her kin, but a distant place far out where nobody could watch, whisper, or measure what God was building in silence.',
+      "قرآن حمل ٹھہرنے کے لمحے کو انتہائی حیا اور اختصار سے بیان کرتا ہے: دوسری سورتوں میں صرف اتنا آیا کہ انہوں نے اپنی عصمت کی حفاظت کی تو ہم نے اس میں اپنی روح پھونک دی، اور یہاں سورہ مریم میں ایک ہی آیت فیصلے سے سیدھا ان کی دوسری ہجرت پر لے آتی ہے: پس انہیں حمل ٹھہر گیا، اور وہ اسے لے کر ایک دور دراز جگہ چلی گئیں۔ اب وہ گھر والوں کے قریب مشرقی حجرہ نہ تھا، بلکہ ایک دور کا ویرانہ تھا جہاں کوئی نظر دیکھ کر سرگوشی نہ کر سکے۔",
+      [Q('19:22'), Q('21:91'), Q('66:12')],
+      {
+        ref: 'Qur’an 19:22',
+        arabic: 'فَحَمَلَتۡهُ فَٱنتَبَذَتۡ بِهِۦ مَكَانٗا قَصِيّٗا',
+        english: '“So she conceived him, and she withdrew with him to a remote place.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'The specific reason she went east, such as washing after menstruation or fetching water, and conversations with her cousin Joseph the carpenter.',
+      reason: 'Exegetical and historical accounts not mentioned in Qur’an 19:16 or the Two Ṣaḥīḥs. The Qur’an names only that she withdrew to an eastern place.',
+    },
+    {
+      claim: 'How Jibrīl blew into the opening of her sleeve or collar and how long that breath took to descend.',
+      reason: 'Qur’an 21:91 and 66:12 say only that We breathed of Our Spirit; graphic details come from later narrative reports not verified in the Two Ṣaḥīḥs.',
+    },
+    {
+      claim: 'Whether the pregnancy lasted nine months, eight months, or a single hour between conception and birth.',
+      reason: 'Ibn Kathīr records several conflicting reports from early scholars; neither the Qur’an nor the Two Ṣaḥīḥs fix the length of the pregnancy.',
+    },
+  ],
+}
+
+/* ════════════════════ MARYAM · NIGHT 4: THE PALM TREE ════════════════════ */
+
+const maryam4: Chapter = {
+  id: 'maryam-4',
+  title: 'The Palm Tree',
+  kicker: 'Night IV',
+  tint: ['#080A0C', '#181410'],
+  scenes: [
+    scene(
+      'm4-labour',
+      'maryam-palm.png',
+      'A lone dark palm trunk under moonlight with a bowed black silhouette resting against its base in a dark valley',
+      'The palm trunk',
+      'No woman in the Qur’an is quoted in a moment more bare than Maryam under the date palm. The pains of childbirth drove her against the rough trunk of a palm tree, utterly alone, carrying both physical agony and the terror of what awaited her when she walked back into town with an infant in her arms. She broke down and wished not for comfort, not for applause, not even for vindication, she wished for erasure: Oh, would that I had died before this and had become a thing forgotten, completely forgotten.',
+      "قرآن میں کسی عورت کی کوئی دعا اتنی بے ساختہ اور کھلی نہیں جتنی کھجور کے تنے کے نیچے مریم کی فریاد ہے۔ زچگی کا درد انہیں کھجور کے تنے تک لے آیا، بالکل تنہا، جسم کی تکلیف اور اس خوف کے ساتھ کہ گود میں بچہ لے کر قوم کے سامنے کیسے لوٹیں گی۔ اس لمحے انہوں نے راحت نہیں مانگی، تعریف نہیں مانگی، صفائی بھی نہیں مانگی، صرف مٹ جانے کی تمنا کی: کاش میں اس سے پہلے مر چکی ہوتی اور بھولی بسری ہو کر بالکل فراموش ہو جاتی۔",
+      [Q('19:23')],
+      {
+        ref: 'Qur’an 19:23',
+        arabic: 'فَأَجَآءَهَا ٱلۡمَخَاضُ إِلَىٰ جِذۡعِ ٱلنَّخۡلَةِ قَالَتۡ يَٰلَيۡتَنِي مِتُّ قَبۡلَ هَٰذَا وَكُنتُ نَسۡيٗا مَّنسِيّٗا',
+        english: '“And the pains of childbirth drove her to the trunk of a palm tree. She said: Oh, I wish I had died before this and was a thing forgotten, utterly forgotten.”',
+      },
+    ),
+    scene(
+      'm4-stream',
+      'maryam-stream.png',
+      'Thick dark brushstrokes hinting at a palm root where a narrow stream of water catches amber starlight',
+      'A stream beneath you',
+      'She wanted to vanish, and heaven answered her with ground water and kindness. A voice called to her from beneath her: Do not grieve; your Lord has already set beneath you a stream. Ibn Kathīr records two views among early commentators on who spoke those words, either Jibrīl calling up from lower down the slope, or the newborn ʿĪsā himself, while the verse leaves the speaker hidden so the focus stays on the care itself. Before a single defence is spoken to a crowd, God first tends to the mother’s thirst and grief.',
+      "وہ مٹ جانا چاہتی تھیں، اور آسمان نے انہیں زمین کے نیچے بہتے پانی اور تسلی سے جواب دیا۔ نیچے سے انہیں آواز دی گئی: غم نہ کرو، تمہارے رب نے تمہارے نیچے ایک چشمہ جاری کر دیا ہے۔ ابن کثیر لکھتے ہیں کہ مفسرین کے نزدیک یہ آواز یا تو نیچے ڈھلان سے جبریل علیہ السلام کی تھی یا خود نوزائیدہ عیسیٰ کی، مگر آیت کہنے والے کا نام پوشیدہ رکھتی ہے تاکہ ساری توجہ اس مہربانی پر رہے۔ قوم کے سامنے کوئی صفائی پیش کرنے سے پہلے اللہ نے ماں کی پیاس اور غم کا مداوا کیا۔",
+      [Q('19:24'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:24', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 19:24',
+        arabic: 'فَنَادَىٰهَا مِن تَحۡتِهَآ أَلَّا تَحۡزَنِي قَدۡ جَعَلَ رَبُّكِ تَحۡتَكِ سَرِيّٗا',
+        english: '“Then he called to her from beneath her: Do not grieve; your Lord has provided beneath you a stream.”',
+      },
+    ),
+    scene(
+      'm4-shake',
+      'maryam-palm.png',
+      'The tall rugged trunk of a palm at night in pale moonlight over dark sand',
+      'Shake the trunk',
+      'Then comes a quiet instruction that reveals how mercy works: And shake toward yourself the trunk of the palm tree; it will drop upon you ripe, fresh dates. Think of a palm trunk, thick, rooted, unmoving even in desert wind, and a woman who has just given birth alone on dark earth. She could never dislodge dates from that height by muscle. Yet she is still asked to reach out and pull. Effort belongs to the human hand; the harvest belongs to God.',
+      "پھر ایک خاموش حکم آتا ہے جو بتاتا ہے کہ رحمت کیسے کام کرتی ہے: اور کھجور کے تنے کو اپنی طرف ہلاؤ، وہ تم پر پکی تازہ کھجوریں گرا دے گی۔ ذرا کھجور کے تنے کو سوچیے، مضبوط، جڑوں میں گڑا ہوا، صحرا کی ہواؤں میں بھی نہ ہلنے والا، اور ایک عورت جس نے ابھی اکیلے زمین پر بچے کو جنم دیا ہو۔ وہ اپنے زور سے اوپر سے کھجوریں نہیں گرا سکتی تھیں۔ پھر بھی ان سے ہاتھ بڑھانے کو کہا گیا۔ کوشش انسان کے حصے کی تھی، اور پھل گرانا اللہ کے حصے کا۔",
+      [Q('19:25')],
+      {
+        ref: 'Qur’an 19:25',
+        arabic: 'وَهُزِّيٓ إِلَيۡكِ بِجِذۡعِ ٱلنَّخۡلَةِ تُسَٰقِطۡ عَلَيۡكِ رُطَبٗا جَنِيّٗا',
+        english: '“And shake toward you the trunk of the palm tree; it will drop upon you ripe, fresh dates.”',
+      },
+    ),
+    scene(
+      'm4-comfort',
+      'maryam-dates.png',
+      'Muted dark oil painting of ripe amber dates resting on coarse cloth beside an earthen cup under a palm trunk',
+      'Cool your eye',
+      'And look at the next three commands before she is asked to take a single step back toward her people: So eat, and drink, and cool your eye. In Arabic, cooling the eye means tears drying into deep, settled peace. There is no haste in God’s mercy. Before the slander begins, before a town stares at the child in her arms, she is told to sit beside the stream, taste fresh dates, drink clear water, and let her frightened heart grow still.',
+      "اور ذرا ان تین حکموں کو دیکھیے جو قوم کی طرف لوٹنے سے پہلے دیے گئے: پس کھاؤ، اور پیو، اور اپنی آنکھیں ٹھنڈی کرو۔ عربی میں آنکھ ٹھنڈی ہونے کا مطلب آنسوؤں کا تھم جانا اور دل کا گہرے سکون میں اتر جانا ہے۔ اللہ کی رحمت میں کوئی جلدی نہیں ہوتی۔ بہتان شروع ہونے سے پہلے، بستی کی نظروں کا سامنا کرنے سے پہلے، انہیں کہا گیا کہ چشمے کے کنارے بیٹھیں، تازہ کھجوریں کھائیں، صاف پانی پیئں، اور گھبرائے ہوئے دل کو قرار دیں۔",
+      [Q('19:26')],
+      {
+        ref: 'Qur’an 19:26',
+        arabic: 'فَكُلِي وَٱشۡرَبِي وَقَرِّي عَيۡنٗاۖ',
+        english: '“So eat, and drink, and cool your eye.”',
+      },
+    ),
+    scene(
+      'm4-vow',
+      'maryam-dates.png',
+      'Fresh fallen dates and a dark earthenware bowl half buried in nocturnal impasto shadow',
+      'A fast of silence',
+      'Only after she has eaten and rested does she receive the shield she will carry into town: If you see anyone of humankind, say: Indeed I have vowed to the Most Merciful a fast, so I will not speak today to any human being. Ibn Kathīr explains that ṣawm here meant fasting from speech, a practice known among earlier peoples. She was not sent back to debate men who had already made up their minds. She was commanded to fall silent, because a child in a cradle was about to speak where a mother’s voice would never have been heard.',
+      "کھانے اور سکھ پانے کے بعد ہی انہیں وہ ڈھال دی گئی جو وہ بستی میں لے کر جائیں گی: پھر اگر تم کسی انسان کو دیکھو تو کہہ دینا کہ میں نے رحمٰن کے لیے روزے کی نذر مانی ہے، اس لیے آج کسی انسان سے بات نہیں کروں گی۔ ابن کثیر بیان کرتے ہیں کہ یہاں صوم سے مراد بولنے سے روزہ رکھنا تھا، جو پچھلی امتوں میں معروف تھا۔ انہیں ان لوگوں سے بحث کرنے نہیں بھیجا گیا جو پہلے ہی فیصلہ کر چکے تھے۔ انہیں خاموشی کا حکم ہوا، کیونکہ جہاں ماں کی آواز نہ سنی جاتی، وہاں پنگھوڑے کا بچہ بولنے والا تھا۔",
+      [Q('19:26'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:26', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 19:26',
+        arabic: 'فَإِمَّا تَرَيِنَّ مِنَ ٱلۡبَشَرِ أَحَدٗا فَقُولِيٓ إِنِّي نَذَرۡتُ لِلرَّحۡمَٰنِ صَوۡمٗا فَلَنۡ أُكَلِّمَ ٱلۡيَوۡمَ إِنسِيّٗا',
+        english: '“And if you see anyone of humankind, say: I have vowed a fast to the Most Merciful, so I will not speak today to any human.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That the remote valley was Bayt Laḥm (Bethlehem), or the exact distance in miles she travelled from Jerusalem.',
+      reason: 'The Qur’an says only makānan qaṣiyyan, a remote place (19:22), and neither it nor the Two Ṣaḥīḥs name the town.',
+    },
+    {
+      claim: 'That the palm tree was dry, dead winter wood that instantly sprouted green leaves, blossoms, and ripe dates.',
+      reason: 'Reported in later narrative commentary, not stated in Qur’an 19:2 to 5 or in the Two Ṣaḥīḥs.',
+    },
+    {
+      claim: 'A definitive identification of whether the speaker in 19:24 (“from beneath her”) was Jibrīl or the infant ʿĪsā.',
+      reason: 'Ibn Kathīr records both explanations from early scholars; the verse itself leaves the speaker unnamed, so we preserve both possibilities without guessing.',
+    },
+    {
+      claim: 'Midwives, shepherds, a crowded inn, or a star guiding visitors from the east.',
+      reason: 'Extra-Qur’anic traditions not found in the Qur’an or the Two Ṣaḥīḥs.',
+    },
+  ],
+}
+
+/* ═════════════════════ MARYAM · NIGHT 5: THE RETURN ═════════════════════ */
+
+const maryam5: Chapter = {
+  id: 'maryam-5',
+  title: 'The Return',
+  kicker: 'Night V',
+  tint: ['#090A0D', '#161314'],
+  scenes: [
+    scene(
+      'm5-walk',
+      'maryam-return.png',
+      'Loose twilight painting of vague ancient stone arches in mist, a lone black cloaked silhouette holding a shadow bundle facing faint waiting shadows',
+      'Carrying him',
+      'She did not stay hidden in the valley until the years erased her name. She lifted the newborn into her arms and walked straight back to her own people, carrying him in open daylight. The verse uses four short Arabic words that carry the entire weight of her courage: fa-atat bihi qawmahā taḥmiluhu, then she brought him to her people, carrying him. Nobody had to drag her out of hiding. She walked into the gaze of a town with nothing in her arms except the truth and a vow of silence.',
+      "وہ برسوں تک ویرانے میں چھپی نہ رہیں کہ لوگ ان کا نام بھول جائیں۔ انہوں نے نوزائیدہ بچے کو گود میں اٹھایا اور کھلے دن میں سیدھی اپنی قوم کے پاس چل پڑیں۔ آیت کے چار مختصر عربی الفاظ ان کے پورے حوصلے کا بوجھ اٹھائے ہوئے ہیں: فأتت به قومها تحمله، پھر وہ اسے اٹھائے ہوئے اپنی قوم کے پاس آ گئیں۔ کسی کو انہیں چھپنے کی جگہ سے گھسیٹ کر نہیں لانا پڑا۔ وہ سچ اور خاموشی کی نذر لے کر خود بستی کی نظروں کے سامنے آ کھڑی ہوئیں۔",
+      [Q('19:27')],
+      {
+        ref: 'Qur’an 19:27',
+        arabic: 'فَأَتَتۡ بِهِۦ قَوۡمَهَا تَحۡمِلُهُۥۖ قَالُواْ يَٰمَرۡيَمُ لَقَدۡ جِئۡتِ شَيۡـٔٗا فَرِيّٗا',
+        english: '“Then she brought him to her people, carrying him. They said: O Maryam, you have certainly done an unprecedented thing.”',
+      },
+    ),
+    scene(
+      'm5-charge',
+      'maryam-return.png',
+      'Misty stone arches in dusk brushwork with a lone dark silhouette carrying a swaddled shadow bundle before dim figures',
+      'An unprecedented thing',
+      'The reaction broke before she could reach a doorway: O Maryam, you have brought a thing monstrous and unheard of. They knew her devotion in the chamber, they knew she lived behind a screen, and yet their eyes stopped at the bundle in her arms and convicted her in one breath. Elsewhere the Qur’an looks back on this hour and names the cruelty of what spread from it: for their disbelief and their speaking against Maryam a tremendous slander, buhtānan ʿaẓīman. Words spoken in haste outlived the people who uttered them.',
+      "ان کے کسی دروازے تک پہنچنے سے پہلے ہی شور اٹھ کھڑا ہوا: اے مریم، تو نے تو بڑا ہی انوکھا اور سنگین کام کر ڈالا۔ وہ محراب میں ان کی عبادت جانتے تھے، جانتے تھے کہ وہ پردے میں رہتی تھیں، مگر ان کی نظریں گود کے بچے پر رک گئیں اور ایک ہی سانس میں انہیں مجرم ٹھہرا دیا۔ قرآن دوسری جگہ اس گھڑی کے بعد پھیلنے والے زخم کا نام لیتا ہے: ان کے کفر اور مریم پر بہت بڑا بہتان باندھنے کی وجہ سے۔ جلد بازی میں کہے گئے لفظ بولنے والوں سے زیادہ دیر تک زندہ رہے۔",
+      [Q('19:27'), Q('4:156')],
+      {
+        ref: 'Qur’an 19:27',
+        arabic: 'فَأَتَتۡ بِهِۦ قَوۡمَهَا تَحۡمِلُهُۥۖ قَالُواْ يَٰمَرۡيَمُ لَقَدۡ جِئۡتِ شَيۡـٔٗا فَرِيّٗا',
+        english: '“They said: O Maryam, you have certainly brought a thing monstrous and unprecedented.”',
+      },
+    ),
+    scene(
+      'm5-harun',
+      'maryam-return.png',
+      'Distant featureless standing silhouettes emerging out of heavy dusk fog beneath half-suggested arches',
+      'O sister of Hārūn',
+      'Then they pressed closer with her family’s good name: O sister of Hārūn, your father was not a wicked man, nor was your mother unchaste. Centuries later in Najrān, people asked al-Mughīrah ibn Shuʿbah how Maryam could be called sister of Hārūn when Mūsā’s brother lived generations earlier. Al-Mughīrah brought the question back to the Prophet in Medina, as recorded in Ṣaḥīḥ Muslim, and the Prophet answered plainly: they used to name themselves after their prophets and the righteous before them. Her people were holding up a lineage of honour to shame her against it.',
+      "پھر انہوں نے خاندان کی عزت کا واسطہ دے کر انہیں گھیرا: اے ہارون کی بہن، نہ تیرا باپ برا آدمی تھا اور نہ تیری ماں بدکار تھی۔ صدیوں بعد نجران کے لوگوں نے مغیرہ بن شعبہ رضی اللہ عنہ سے یہی سوال کیا کہ موسیٰ علیہ السلام کے بھائی ہارون تو کئی نسلیں پہلے گزر چکے تھے، پھر مریم کو ہارون کی بہن کیوں کہا گیا؟ صحیح مسلم میں ہے کہ مغیرہ رضی اللہ عنہ نے یہ سوال مدینہ آ کر نبی کریم صلی اللہ علیہ وسلم سے پوچھا، تو آپ صلی اللہ علیہ وسلم نے صاف فرمایا: وہ لوگ اپنے نبیوں اور اپنے سے پہلے گزرے نیک لوگوں کے ناموں پر نام رکھا کرتے تھے۔ ان کی قوم عزت کی اسی تاریخ کو ان کے خلاف طعنہ بنا رہی تھی۔",
+      [Q('19:28'), { work: 'Ṣaḥīḥ Muslim', loc: '2135', degree: 'sahih' }],
+      {
+        ref: 'Qur’an 19:28',
+        arabic: 'يَـٰٓأُخۡتَ هَٰرُونَ مَا كَانَ أَبُوكِ ٱمۡرَأَ سَوۡءٖ وَمَا كَانَتۡ أُمُّكِ بَغِيّٗا',
+        english: '“O sister of Hārūn, your father was not a man of evil, nor was your mother unchaste.”',
+      },
+    ),
+    scene(
+      'm5-gesture',
+      'maryam-point.png',
+      'Dark stone courtyard oil painting where a flat black veiled silhouette stands silently pointing toward an empty woven cradle',
+      'She pointed',
+      'No word crossed her lips. She did not raise her voice to clear her father’s memory, and she did not argue theology with a courtyard shouting at her in twilight. Faithful to the fast of silence she had been taught beside the palm tree, she answered every accusation with one quiet motion of her hand: she pointed toward him. It was complete surrender of her own defence into the hands of God, letting a newborn child carry a witness that no adult speech could force them to accept.',
+      "ان کے لبوں سے ایک لفظ نہ نکلا۔ انہوں نے نہ اپنے باپ کی صفائی میں آواز بلند کی اور نہ جھٹپٹے میں شور مچاتے مجمع سے بحث کی۔ کھجور کے نیچے سکھائے گئے خاموشی کے روزے پر قائم رہتے ہوئے، انہوں نے ہر الزام کا جواب صرف ہاتھ کے ایک خاموش اشارے سے دیا: انہوں نے بچے کی طرف اشارہ کر دیا۔ یہ اپنی صفائی کو پوری طرح اللہ کے سپرد کر دینا تھا، کہ وہ گواہی اب ایک نوزائیدہ دے جسے کسی بڑے کی دلیل کبھی منوا نہ پاتی۔",
+      [Q('19:29')],
+      {
+        ref: 'Qur’an 19:29',
+        arabic: 'فَأَشَارَتۡ إِلَيۡهِۖ قَالُواْ كَيۡفَ نُكَلِّمُ مَن كَانَ فِي ٱلۡمَهۡدِ صَبِيّٗا',
+        english: '“So she pointed to him. They said: How can we speak to one who is in the cradle, a child?”',
+      },
+    ),
+    scene(
+      'm5-cradle',
+      'maryam-point.png',
+      'Warm lamp light illuminating woven cradle linen beside dark shadowed stone arches',
+      'In the cradle',
+      'The courtyard read her silence as mockery: How can we speak to one who is still an infant in the cradle? Ibn Kathīr notes that their anger reached its edge right at that question, they felt insulted being referred to a baby who could not yet form a syllable. Yet without knowing it, they had just asked the exact question that invited the miracle. Every ordinary defense was closed. Every human witness had turned away. Only then did the cradle move.',
+      "مجمع نے ان کی خاموشی کو مذاق سمجھا: ہم اس سے کیسے بات کریں جو ابھی پنگھوڑے میں پڑا بچہ ہے؟ ابن کثیر بیان کرتے ہیں کہ اسی سوال پر ان کا غصہ انتہا کو پہنچ گیا، انہیں لگا کہ ایک ایسے بچے کا حوالہ دے کر ان کی تضحیک کی جا رہی ہے جو ابھی ایک حرف نہیں بول سکتا۔ مگر بے خبری میں انہوں نے خود وہی سوال پوچھ لیا جس نے معجزے کو دعوت دی۔ ہر عام دلیل بند ہو چکی تھی۔ ہر انسانی گواہ منہ موڑ چکا تھا۔ تب جا کر پنگھوڑے سے آواز آئی۔",
+      [Q('19:29'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:29', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 19:29',
+        arabic: 'فَأَشَارَتۡ إِلَيۡهِۖ قَالُواْ كَيۡفَ نُكَلِّمُ مَن كَانَ فِي ٱلۡمَهۡدِ صَبِيّٗا',
+        english: '“They said: How can we speak to one who is in the cradle, a child?”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That forty days of seclusion passed after childbirth before Maryam carried ʿĪsā back to her people.',
+      reason: 'Neither Qur’an 19:27 nor the Two Ṣaḥīḥs state how many days passed between the birth and the return.',
+    },
+    {
+      claim: 'Accounts involving a righteous cousin named Yūsuf al-Najjār noticing her pregnancy, debating fleeing with her, or accompanying her home.',
+      reason: 'Mentioned in later narrative and Isrāʾīliyyāt collections, absent from the Qur’an and the Two Ṣaḥīḥs.',
+    },
+    {
+      claim: 'That the people lifted stones to stone her right before the infant spoke.',
+      reason: 'Found in storytellers’ collections; the Qur’an mentions only their words of shock and slander.',
+    },
+  ],
+}
+
+/* ══════════════════ MARYAM · NIGHT 6: THE CRADLE SPEAKS ══════════════════ */
+
+const maryam6: Chapter = {
+  id: 'maryam-6',
+  title: 'The Cradle Speaks',
+  kicker: 'Night VI',
+  tint: ['#08090C', '#14151B'],
+  scenes: [
+    scene(
+      'm6-servant',
+      'maryam-cradle.png',
+      'Minimal dark impasto still life of a woven reed cradle corner and warm cream linen under muted golden light',
+      'Servant of God',
+      'In both Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, the Prophet told his companions that none spoke in the cradle except three, and the first of them was ʿĪsā son of Maryam. Look at the very first word that crossed the infant’s lips when an angry crowd looked down at his mother. He did not open with anger, and he did not claim divinity. He said: Indeed, I am the servant of God, He has given me the Scripture and made me a prophet. Before defending Maryam’s honour to men, he settled who he himself belonged to before God.',
+      "صحیح بخاری اور صحیح مسلم دونوں میں نبی کریم صلی اللہ علیہ وسلم نے فرمایا کہ پنگھوڑے میں صرف تین بچوں نے کلام کیا، اور ان میں سب سے پہلے عیسیٰ ابنِ مریم تھے۔ دیکھیے کہ جب غصے سے بھرا مجمع ان کی ماں کو دیکھ رہا تھا تو اس شیر خوار کے لبوں پر سب سے پہلا جملہ کیا آیا۔ اس نے غصے سے بات شروع نہیں کی، اور نہ الوہیت کا دعویٰ کیا۔ اس نے کہا: بے شک میں اللہ کا بندہ ہوں، اس نے مجھے کتاب دی ہے اور مجھے نبی بنایا ہے۔ لوگوں کے سامنے ماں کی عزت بچانے سے پہلے اس نے اپنا مقام رب کے حضور طے کر دیا۔",
+      [Q('19:30'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3436', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2550', degree: 'sahih' }],
+      {
+        ref: 'Qur’an 19:30',
+        arabic: 'قَالَ إِنِّي عَبۡدُ ٱللَّهِ ءَاتَىٰنِيَ ٱلۡكِتَٰبَ وَجَعَلَنِي نَبِيّٗا',
+        english: '“He said: Indeed, I am the servant of God. He has given me the Scripture and made me a prophet.”',
+      },
+    ),
+    scene(
+      'm6-mother',
+      'maryam-cradle.png',
+      'Soft amber light falling onto coarse linen wraps inside a shadowed cradle in dark stone stillness',
+      'Dutiful to my mother',
+      'Then the infant unfolded his entire life in four quiet measures: He has made me blessed wherever I may be, and enjoined upon me prayer and charity as long as I remain alive, and dutiful to my mother, and He has not made me a wretched tyrant. Hear that phrase inside the courtyard where her name was just dragged through dust: barran bi-wālidatī, dutiful and tender toward my mother. He did not need to preach a sermon about her innocence. Naming her dignity as a divine duty placed upon a prophet cleared the air in one sentence.',
+      "پھر اس بچے نے چار پرسکون جملوں میں اپنی پوری زندگی کھول کر رکھ دی: اور اس نے مجھے بابرکت بنایا جہاں بھی میں رہوں، اور مجھے زندگی بھر نماز اور زکوٰۃ کی وصیت فرمائی، اور اپنی ماں کے ساتھ نیک سلوک کرنے والا بنایا، اور مجھے سرکش و بدبخت نہیں بنایا۔ اس صحن میں جہاں ابھی ماں کے نام پر کیچڑ اچھالا جا رہا تھا، یہ جملہ سنیے: اپنی ماں کے ساتھ حسنِ سلوک کرنے والا۔ اسے اپنی ماں کی برات پر طویل تقریر کرنے کی ضرورت نہ پڑی۔ ایک نبی پر ماں کی تعظیم فرض ہونا بیان کر دینا ہی کافی تھا۔",
+      [Q('19:31'), Q('19:32')],
+      {
+        ref: 'Qur’an 19:32',
+        arabic: 'وَبَرَّۢا بِوَٰلِدَتِي وَلَمۡ يَجۡعَلۡنِي جَبَّارٗا شَقِيّٗا',
+        english: '“And dutiful to my mother, and He has not made me a wretched tyrant.”',
+      },
+    ),
+    scene(
+      'm6-peace',
+      'maryam-sanctuary.png',
+      'Loose misty hills at early dawn with faint amber horizon and calm water shimmering below',
+      'Peace upon me',
+      'His speech from the cradle closes on three stations that belong to every human soul, spoken here without fear: And peace be upon me the day I was born, and the day I die, and the day I am raised alive. The very birth that had terrified Maryam beside a palm trunk, the death that closes every earthly road, and the rising on the Last Day, all three are wrapped inside peace from the beginning. And with that declaration, the mother who stayed silent in the courtyard was vindicated without ever breaking her vow.',
+      "پنگھوڑے سے اس کا کلام ہر انسان کی زندگی کے تین بڑے پڑاؤ پر ختم ہوتا ہے، بغیر کسی خوف کے: اور مجھ پر سلامتی ہے جس دن میں پیدا ہوا، اور جس دن میں مروں گا، اور جس دن میں دوبارہ زندہ اٹھایا جاؤں گا۔ وہی پیدائش جس نے کھجور کے تنے کے نیچے مریم کو گھبراہٹ میں ڈال دیا تھا، وہی موت جو ہر دنیاوی سفر ختم کرتی ہے، اور قیامت کے دن کا اٹھنا، تینوں آغاز ہی سے سلامتی میں لپیٹ دیے گئے۔ اور اس اعلان کے ساتھ، وہ ماں جو صحن میں چپ کھڑی رہی تھی، بغیر اپنی نذر توڑے بری ہو گئی۔",
+      [Q('19:33')],
+      {
+        ref: 'Qur’an 19:33',
+        arabic: 'وَٱلسَّلَٰمُ عَلَيَّ يَوۡمَ وُلِدتُّ وَيَوۡمَ أَمُوتُ وَيَوۡمَ أُبۡعَثُ حَيّٗا',
+        english: '“And peace is upon me the day I was born, and the day I die, and the day I am raised alive.”',
+      },
+    ),
+    scene(
+      'm6-truth',
+      'maryam-cradle.png',
+      'A corner of a wooden cradle and rolled parchment scrolls resting in deep nocturnal shadow',
+      'Word of truth',
+      'Immediately after recording the child’s voice, Surah Maryam steps back and draws a boundary against every distortion centuries later: That is ʿĪsā, the son of Maryam, the statement of truth about which they are in dispute. It is not befitting for God to take a son; exalted is He! When He decrees a matter, He only says to it: Be, and it is. Both slander against the mother and exaggeration around the son fall before the same straight line: God is my Lord and your Lord, so worship Him, that is a straight path.',
+      "بچے کا کلام نقل کرنے کے فوراً بعد سورہ مریم پیچھے ہٹ کر آنے والی صدیوں کے ہر غلو کے آگے حد کھینچ دیتی ہے: یہی ہیں عیسیٰ ابنِ مریم، وہ سچی بات جس میں یہ لوگ شک کر رہے ہیں۔ اللہ کے لائق نہیں کہ وہ کسی کو بیٹا بنائے، وہ پاک ہے، جب وہ کسی بات کا فیصلہ کر لیتا ہے تو بس اسے کہتا ہے ہو جا، اور وہ ہو جاتی ہے۔ ماں پر تہمت بھی اور بیٹے کے بارے میں حد سے گزرنا بھی، دونوں ایک ہی سیدھی بات کے سامنے گر جاتے ہیں: بے شک اللہ میرا بھی رب ہے اور تمہارا بھی رب ہے، پس اسی کی عبادت کرو، یہی سیدھا راستہ ہے۔",
+      [Q('19:34'), Q('19:35'), Q('19:36')],
+      {
+        ref: 'Qur’an 19:34',
+        arabic: 'ذَٰلِكَ عِيسَى ٱبۡنُ مَرۡيَمَۖ قَوۡلَ ٱلۡحَقِّ ٱلَّذِي فِيهِ يَمۡتَرُونَ',
+        english: '“That is ʿĪsā, the son of Maryam, the word of truth about which they dispute.”',
+      },
+    ),
+    scene(
+      'm6-shelter',
+      'maryam-sanctuary.png',
+      'Elevated misty hills catching early morning light above a still flowing stream',
+      'High ground',
+      'Neither Surah al-Nisāʾ nor Surah al-Muʾminūn leaves mother and son wandering in danger after that day. One verse clarifies that ʿĪsā was a messenger of God, His word cast to Maryam, and a spirit created by Him, warning people not to go beyond truth in religion. The other gives them a quiet refuge in a single line: And We made the son of Maryam and his mother a sign, and We sheltered them upon high ground, having settled shelter and flowing water. Ibn Kathīr notes commentators differed on which elevated land it was, Damascus, Ramla, Jerusalem, or Egypt, and the Qur’an leaves the city unnamed so only their safety stays in view.',
+      "سورہ النساء اور سورہ المؤمنون اس دن کے بعد ماں اور بیٹے کو خطرے میں بھٹکتا ہوا نہیں چھوڑتیں۔ ایک آیت واضح کرتی ہے کہ عیسیٰ اللہ کے رسول، اس کا کلمہ جو مریم کی طرف ڈالا گیا، اور اس کی طرف سے ایک روح تھے، اور دین میں غلو سے منع کرتی ہے۔ دوسری سورت ایک ہی سطر میں ان کی پناہ گاہ کا ذکر کرتی ہے: اور ہم نے مریم کے بیٹے اور اس کی ماں کو ایک نشانی بنایا، اور دونوں کو ایک ایسی بلند جگہ پر پناہ دی جہاں قرار تھا اور بہتا چشمہ تھا۔ ابن کثیر بیان کرتے ہیں کہ مفسرین نے اس بلند مقام کے بارے میں دمشق، رملہ، بیت المقدس یا مصر کا ذکر کیا، مگر قرآن نے شہر کا نام پوشیدہ رکھا تاکہ صرف ان کا تحفظ سامنے رہے۔",
+      [Q('23:50'), Q('4:171'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 23:50', degree: 'tafsir' }],
+      {
+        ref: 'Qur’an 23:50',
+        arabic: 'وَجَعَلۡنَا ٱبۡنَ مَرۡيَمَ وَأُمَّهُۥٓ ءَايَةٗ وَءَاوَيۡنَٰهُمَآ إِلَىٰ رَبۡوَةٖ ذَاتِ قَرَارٖ وَمَعِينٖ',
+        english: '“And We made the son of Maryam and his mother a sign, and sheltered them upon high ground with settled comfort and flowing water.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'Whether ʿĪsā returned to normal infant silence after speaking in the cradle until ordinary speech age.',
+      reason: 'Not stated in Qur’an 19:3 to 4 or the Two Ṣaḥīḥs.',
+    },
+    {
+      claim: 'Narratives of the flight to Egypt, how many years they stayed there, and childhood miracles outside his later prophetic ministry.',
+      reason: 'The Qur’an places the miracles of healing and shaping birds of clay within his prophethood (3:49, 5:110), and gives no timeline for a childhood stay in Egypt.',
+    },
+    {
+      claim: 'Fixing the exact city meant by “high ground with flowing water” in 23:50, Damascus, Ramla, Jerusalem, or Egypt.',
+      reason: 'Ibn Kathīr records all four views from early scholars; since the Qur’an leaves the place unnamed, we do not assign a specific city.',
+    },
+  ],
+}
+
+/* ══════════════════ MARYAM · NIGHT 7: WHAT REMAINED ══════════════════ */
+
+const maryam7: Chapter = {
+  id: 'maryam-7',
+  title: 'What Remained',
+  kicker: 'Night VII',
+  tint: ['#080A0D', '#18150E'],
+  scenes: [
+    scene(
+      'm7-human',
+      'maryam-dawn.png',
+      'Empty quiet stone prayer alcove at first dawn, warm light touching a folded dark veil and a fading oil lamp',
+      'Both ate food',
+      'Later surahs return to Maryam not to add more marvels, but to ground the marvels firmly inside human life. In Surah al-Māʾidah, God addresses every myth built around mother and son with one plain sentence of earth and bread: The Messiah, son of Maryam, was no more than a messenger, messengers had passed away before him, and his mother was a woman of steadfast truth, ṣiddīqah; they both used to eat food. Hunger, daily bread, mortality, and truthfulness: her greatness never removed her from human clay. It proved what human clay can carry when it remains true.',
+      "بعد کی سورتیں مریم کی طرف مزید عجائبات بڑھانے کے لیے نہیں، بلکہ ان عجائبات کو انسانی زمین پر جمانے کے لیے لوٹتی ہیں۔ سورہ المائدہ میں اللہ ماں اور بیٹے کے گرد بنے ہر افسانے کا جواب روٹی اور بشریت کے ایک سادہ جملے سے دیتا ہے: مسیح ابنِ مریم تو بس ایک رسول تھے، ان سے پہلے بھی رسول گزر چکے ہیں، اور ان کی ماں صدیقہ یعنی سچائی کی پیکر تھیں، وہ دونوں کھانا کھایا کرتے تھے۔ بھوک، روزمرہ کی روٹی، فانی ہونا اور سچائی: ان کی عظمت نے انہیں کبھی بشریت سے باہر نہیں نکالا، بلکہ ثابت کیا کہ سچا انسان کیا کچھ اٹھا سکتا ہے۔",
+      [Q('5:75'), Q('4:171')],
+      {
+        ref: 'Qur’an 5:75',
+        arabic: 'مَّا ٱلۡمَسِيحُ ٱبۡنُ مَرۡيَمَ إِلَّا رَسُولٞ قَدۡ خَلَتۡ مِن قَبۡلِهِ ٱلرُّسُلُ وَأُمُّهُۥ صِدِّيقَةٞۖ كَانَا يَأۡكُلَانِ ٱلطَّعَامَۗ',
+        english: '“The Messiah, son of Maryam, was not but a messenger; messengers passed on before him. And his mother was a woman of truth; they both used to eat food.”',
+      },
+    ),
+    scene(
+      'm7-example',
+      'maryam-dawn.png',
+      'Soft dawn amber across a stone ledge holding a folded veil, a dried palm frond, and a small oil lamp',
+      'A sign and example',
+      'At the close of Surah al-Taḥrīm, God holds up two women as living models for every believer in every century, men and women together. The second is Maryam daughter of ʿImrān, remembered across three acts of constancy: she guarded her chastity, she believed deeply in the words of her Lord and His scriptures, and she was among the devoutly obedient. In Surah al-Anbiyāʾ she is joined together with her son in one word: We made her and her son a sign for the worlds. Not a relic of the past, but an enduring measure.',
+      "سورہ التحریم کے آخر میں اللہ ہر زمانے کے مومنوں، مردوں اور عورتوں کے لیے دو خواتین کو مثال بنا کر پیش کرتا ہے۔ ان میں دوسری مریم بنتِ عمران ہیں، جنہیں استقامت کے تین اوصاف کے ساتھ یاد کیا گیا: انہوں نے اپنی عصمت کی حفاظت کی، اپنے رب کے کلمات اور اس کی کتابوں کی تصدیق کی، اور عبادت گزاروں میں شامل رہیں۔ سورہ الانبیاء میں ماں اور بیٹے دونوں کو ایک ساتھ بیان کیا گیا: اور ہم نے انہیں اور ان کے بیٹے کو تمام جہانوں کے لیے ایک نشانی بنا دیا۔ وہ ماضی کی محض ایک یاد نہیں، بلکہ ہمیشہ رہنے والا معیار ہیں۔",
+      [Q('66:12'), Q('21:91')],
+      {
+        ref: 'Qur’an 66:12',
+        arabic: 'وَمَرۡيَمَ ٱبۡنَتَ عِمۡرَٰنَ ٱلَّتِيٓ أَحۡصَنَتۡ فَرۡجَهَا فَنَفَخۡنَا فِيهِ مِن رُّوحِنَا وَصَدَّقَتۡ بِكَلِمَٰتِ رَبِّهَا وَكُتُبِهِۦ وَكَانَتۡ مِنَ ٱلۡقَٰنِتِينَ',
+        english: '“And Maryam, daughter of ʿImrān, who guarded her chastity, so We breathed into it of Our Spirit, and she believed in the words of her Lord and His scriptures, and was of the devoutly obedient.”',
+      },
+    ),
+    scene(
+      'm7-best',
+      'maryam-chosen.png',
+      'Dark vaulted chamber with a veiled black silhouette kneeling quietly in stillness beside sunlit woven prayer rug',
+      'Best of her world',
+      'And centuries after her chamber had returned to dust, her name was spoken with tears of honour in Arabia. In Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, ʿAlī ibn Abī Ṭālib narrated that he heard the Messenger of God say: The best of its women is Maryam daughter of ʿImrān, and the best of its women is Khadījah. Two women across two eras who stood beside revelation before anyone else understood what was being born, one carrying a child alone under a palm tree, the other wrapping a trembling prophet in Mecca.',
+      "صدیوں بعد جب ان کے حجرے کی مٹی بھی ہوا ہو چکی تھی، سرزمینِ عرب میں ان کا نام عزت کے ساتھ لیا گیا۔ صحیح بخاری اور صحیح مسلم میں علی بن ابی طالب رضی اللہ عنہ روایت کرتے ہیں کہ انہوں نے رسول اللہ صلی اللہ علیہ وسلم کو فرماتے سنا: اپنے زمانے کی عورتوں میں سب سے بہتر مریم بنتِ عمران ہیں، اور اس امت کی عورتوں میں سب سے بہتر خدیجہ رضی اللہ عنہا ہیں۔ دو مختلف زمانوں کی دو خواتین جو وحی کے ساتھ اس وقت کھڑی رہیں جب اردگرد کوئی حقیقت کو نہیں سمجھتا تھا، ایک کھجور کے نیچے تنہا بچے کو سنبھالے ہوئے، اور دوسری مکہ میں لرزتے ہوئے نبی کو چادر اوڑھاتے ہوئے۔",
+      [{ work: 'Ṣaḥīḥ al-Bukhārī', loc: '3432', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2430', degree: 'sahih' }],
+    ),
+    scene(
+      'm7-perfection',
+      'maryam-vow.png',
+      'Stone sanctuary doorway warmed by a single oil lamp while a pure black silhouette stands quietly in prayer',
+      'Perfection',
+      'In another sound report agreed upon by both al-Bukhārī and Muslim, Abū Mūsā al-Ashʿarī reported the Messenger of God saying: Many among men attained perfection, and none among women attained perfection except Āsiyah, the wife of Firʿawn, and Maryam, the daughter of ʿImrān. Yet even at that summit, Islam guards the boundary between love and worship. Do not exaggerate in praising me, the Prophet warned in Ṣaḥīḥ al-Bukhārī, as the Christians exaggerated regarding the son of Maryam; I am only a servant of God, so say: the servant of God and His messenger.',
+      "بخاری اور مسلم کی ایک اور متفق علیہ حدیث میں ابو موسیٰ اشعری رضی اللہ عنہ روایت کرتے ہیں کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: مردوں میں تو بہت سے لوگ کمال کو پہنچے، مگر عورتوں میں فرعون کی بیوی آسیہ اور مریم بنتِ عمران کے سوا کوئی کمال کو نہ پہنچا۔ مگر اس بلندی پر بھی اسلام محبت اور عبادت کی سرحد کی حفاظت کرتا ہے۔ صحیح بخاری میں آپ صلی اللہ علیہ وسلم نے خبردار فرمایا: میری تعریف میں اس طرح حد سے نہ بڑھ جانا جیسے عیسائیوں نے مریم کے بیٹے کے بارے میں غلو کیا، میں تو محض اللہ کا بندہ ہوں، پس یہی کہو کہ اللہ کا بندہ اور اس کا رسول۔",
+      [
+        { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3411', degree: 'sahih' },
+        { work: 'Ṣaḥīḥ Muslim', loc: '2431', degree: 'sahih' },
+        { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3445', degree: 'sahih' },
+      ],
+    ),
+    scene(
+      'm7-silence',
+      'maryam-dawn.png',
+      'A folded linen veil, a palm frond, and a dying oil flame on a stone prayer threshold at first light',
+      'What stayed',
+      'Where she spent her final years, how old she was when she died, and where her grave lies, the Book does not say, and neither did the Messenger of God. What remained is what was needed: a mother’s vow before birth, a daughter’s solitude inside a chamber, the courage to ask how without rebellion, tears beneath a palm tree, silence before slander, and the voice of a cradle. And on the Day when every human stands before God, even then her name is heard once more from heaven: O ʿĪsā, son of Maryam, remember My favour upon you and upon your mother.',
+      "انہوں نے آخری سال کہاں گزارے، وفات کے وقت ان کی عمر کیا تھی، اور ان کی قبر کہاں ہے، کتابِ الٰہی خاموش ہے اور رسول اللہ صلی اللہ علیہ وسلم نے بھی نہیں بتایا۔ جو باقی رہ گیا وہی کافی تھا: پیدائش سے پہلے ماں کی نذر، حجرے کی تنہائی، بغیر سرکشی کے سوال پوچھنے کی سچائی، کھجور کے نیچے کے آنسو، تہمت کے سامنے خاموشی، اور پنگھوڑے کی گواہی۔ اور قیامت کے دن جب ہر انسان رب کے سامنے کھڑا ہو گا، تب بھی آسمان سے ان کا نام ایک بار پھر پکارا جائے گا: اے عیسیٰ ابنِ مریم، میرا وہ احسان یاد کرو جو میں نے تم پر اور تمہاری ماں پر کیا۔",
+      [Q('19:16'), Q('5:110'), Q('66:12')],
+      {
+        ref: 'Qur’an 5:110',
+        arabic: 'إِذۡ قَالَ ٱللَّهُ يَٰعِيسَى ٱبۡنَ مَرۡيَمَ ٱذۡكُرۡ نِعۡمَتِي عَلَيۡكَ وَعَلَىٰ وَٰلِدَتِكَ',
+        english: '“When God will say: O ʿĪsā, son of Maryam, remember My favour upon you and upon your mother.”',
+      },
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'The date of Maryam’s death, her age when she passed away, or whether her tomb lies in Jerusalem or Ephesus.',
+      reason: 'Absent from the Qur’an and the Two Ṣaḥīḥs. Later traditions differ sharply and cannot be verified.',
+    },
+    {
+      claim: 'Whether Maryam held formal prophethood (nubuwwah) alongside her Qur’anic title of ṣiddīqah.',
+      reason: 'Classical scholars discussed this point (Ibn Kathīr cites both positions), while the Qur’an explicitly names her ṣiddīqah (5:75) and confines messengers elsewhere to men (12:109). We narrate her Qur’anic title without claiming what revelation left open.',
+    },
+    {
+      claim: 'Apocryphal accounts of her later travels, miracles after ʿĪsā’s raising, or bodily assumption into heaven.',
+      reason: 'Extra-canonical narratives absent from the Qur’an and the Two Ṣaḥīḥs.',
+    },
+  ],
+}
+
 
 export const stories: Story[] = [
   {
@@ -1870,12 +2537,12 @@ export const stories: Story[] = [
     title: 'The Palm Tree',
     prophet: 'Maryam',
     arabic: 'مريم',
-    categories: ['mercy'],
-    blurb: 'Alone and accused, under the weight of an impossible thing.',
-    cover: 'ruins.png',
-    accent: '#8A8578',
-    status: 'soon',
-    chapters: [],
+    categories: ['endurance', 'mercy'],
+    blurb: 'Pledged before her birth, spoken to in solitude, and vindicated from a cradle.',
+    cover: 'maryam-palm.png',
+    accent: '#9A8B7A',
+    status: 'ready',
+    chapters: [maryam1, maryam2, maryam3, maryam4, maryam5, maryam6, maryam7],
   },
 ]
 

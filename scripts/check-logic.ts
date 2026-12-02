@@ -164,6 +164,27 @@ ok('every Nuh night carries at least five scenes', nuhChapters.every((c) => c.sc
 ok('every Nuh night left something out', nuhChapters.every((c) => (c.leftOut?.length ?? 0) >= 3),
   nuhChapters.map((c) => c.leftOut?.length ?? 0).join(' '))
 
+// 15b. Maryam follows the same rules across seven nights and seven surahs:
+// every quoted Arabic span must be an exact substring of the Uthmani verse
+// in verses.ts, every night must carry at least five scenes, and every night
+// must name what was left out.
+const maryamBlock = nuhSrc.slice(nuhSrc.indexOf('const maryam1: Chapter'), nuhSrc.indexOf('export const stories: Story[]'))
+const maryamDrift: string[] = []
+let maryamQuoted = 0
+for (const m of maryamBlock.matchAll(/ref: 'Qur’an (\d+:\d+)',\s*\n\s*arabic: '([^']*)'/g)) {
+  maryamQuoted++
+  const full = verseText(m[1])
+  if (!full || !full.includes(m[2])) maryamDrift.push(m[1])
+}
+ok('every Maryam quote is an exact run of its verse', maryamDrift.length === 0, `${maryamQuoted} quotes ${maryamDrift.join(' ')}`)
+
+const maryamChapters = allChapters.filter((c) => c.id.startsWith('maryam-'))
+ok('the Maryam season has seven nights', maryamChapters.length === 7, `${maryamChapters.length} nights`)
+ok('every Maryam night carries at least five scenes', maryamChapters.every((c) => c.scenes.length >= 5),
+  maryamChapters.map((c) => c.scenes.length).join(' '))
+ok('every Maryam night left something out', maryamChapters.every((c) => (c.leftOut?.length ?? 0) >= 3),
+  maryamChapters.map((c) => c.leftOut?.length ?? 0).join(' '))
+
 
 // 16. a season that ships with silent scenes is the failure this pass can most
 // easily produce, because narration is generated outside the code. Read the
@@ -774,8 +795,8 @@ const totalScenes = readyStories.reduce((n, s) => n + s.chapters.reduce((m, c) =
 const totalNights = readyStories.reduce((n, s) => n + s.chapters.length, 0)
 const home = readPage('index.html')
 ok('the homepage states the real citation count', home.includes(`<span>${totalCitations} citations</span>`), `${totalCitations}`)
-ok('the homepage states the real number of nights', home.includes('<span>19 nights</span>'), `${totalNights}`)
-ok('the homepage states the real number of scenes', home.includes('<span>99 scenes</span>'), `${totalScenes}`)
+ok('the homepage states the real number of nights', home.includes(`<span>${totalNights} nights</span>`), `${totalNights}`)
+ok('the homepage states the real number of scenes', home.includes(`<span>${totalScenes} scenes</span>`), `${totalScenes}`)
 
 // The three story pages must name their own story, not another's.
 for (const s of readyStories) {
