@@ -629,5 +629,33 @@ ok('the closing note matches the app data', siteHtml.includes(`${totalScenes} sc
 const seasonTags = (siteHtml.match(/<(h[1-6]) class="display season-title"/g) || []).map((m) => m.slice(1, 3))
 ok('season headings outrank the night titles', seasonTags.length === 3 && seasonTags.every((t) => t === 'h2'), seasonTags.join(' '))
 
+// 33. the landing page must scroll, and the seasons must read as one thing.
+//
+// Two faults. Every revealed element carried will-change, which promoted all
+// eighteen to their own GPU layer including the three night grids: thousands
+// of pixels tall each, so the compositor rasterised tens of megabytes and
+// scrolling stuck. And the season headings carried a hairline plus a large
+// top margin, which made each one look like the start of a NEW section and
+// undid the point of gathering them together.
+const siteCss = fsMod.readFileSync('site/assets/site.css', 'utf8')
+
+ok('no element is pinned to its own GPU layer for the whole page', !/will-change:\s*opacity,\s*transform/.test(siteCss))
+ok(
+  'the reveal stops transitioning once it has played',
+  /\.reveal\.in \{[^}]*transition:\s*none/.test(siteCss),
+)
+
+// The heading must sit closer to its own grid than to the previous one, or it
+// reads as a new section rather than a chapter of this one.
+const headMargin = siteCss.match(/\.season-head \{\s*margin-top:\s*clamp\((\d+)px/)
+const gridMargin = siteCss.match(/\.season-head \+ \.nights \{\s*margin-top:\s*clamp\((\d+)px/)
+ok(
+  'a season heading belongs to the grid below it',
+  !!headMargin && !!gridMargin && Number(headMargin[1]) > Number(gridMargin[1]),
+  headMargin && gridMargin ? `${headMargin[1]}px above, ${gridMargin[1]}px below` : 'missing',
+)
+
+ok('no hairline splits the seasons into separate sections', !/\.season-head \{[^}]*border-top/.test(siteCss))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
