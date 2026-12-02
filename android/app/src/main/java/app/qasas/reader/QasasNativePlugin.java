@@ -9,22 +9,21 @@ import android.os.Build;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.getcapacitor.Bridge;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
+import java.lang.ref.WeakReference;
+
 /**
  * The small native surface the web layer cannot provide for itself.
  *
- * POST_NOTIFICATIONS matters more than it looks. Since Android 13 an app that
- * has not asked for it gets no media notification, and the lock-screen
- * play/pause buttons live inside that notification. Asking here is what makes
- * the existing media session visible at all.
- *
- * Now-playing state goes to SharedPreferences because a home-screen widget is
- * a separate process and has no way to reach the WebView.
+ *   1. Asks for POST_NOTIFICATIONS on Android 13+.
+ *   2. Drives QasasMediaService (MediaSession + foreground media notification).
+ *   3. Stores now-playing state in SharedPreferences and redraws the widget.
  */
 @CapacitorPlugin(name = "QasasNative")
 public class QasasNativePlugin extends Plugin {
@@ -36,11 +35,29 @@ public class QasasNativePlugin extends Plugin {
     public static final String KEY_CHAPTER = "chapterId";
     public static final String KEY_PLAYING = "playing";
 
-    private static final int REQUEST_NOTIFICATIONS = 4701;
+    public static final int REQUEST_NOTIFICATIONS = 4701;
     private static volatile String pendingChapter = null;
+    private static volatile boolean hasPromptedNotifications = false;
+    private static volatile WeakReference<Bridge> activeBridge = new WeakReference<>(null);
+
+    @Override
+    public void load() {
+        activeBridge = new WeakReference<>(getBridge());
+    }
 
     public static void setPendingChapter(String chapterId) {
         pendingChapter = chapterId;
+    }
+
+    /** Forwards notification/lock-screen transport controls to the web layer. */
+    public static void emitMediaControl(String message, Double positionSeconds) {
+        Bridge bridge = activeBridge.get();
+        if (bridge == null) return;
+        JSObject payload = new JSObject();
+        payload.put("message", message);
+        if (positionSeconds != null) payload.put("position", positionSeconds);
+        String json = payload.toString();
+        bridge.executeOnMainThread(() -> bridge.triggerJSEvent("controlsNotification", "document", json));
     }
 
     @PluginMethod
@@ -56,15 +73,13 @@ public class QasasNativePlugin extends Plugin {
     }
 
     /**
-     * Resolves at once with the current answer, and asks if the answer is no.
-     * The caller must never be made to wait on a dialog: playback should start
-     * whether or not the reader allows notifications.
+     * Resolves at once with the current answer, and asks once per session if
+     * denied. Playback must never stall on a permission dialog.
      */
     @PluginMethod
     public void requestNotificationPermission(PluginCall call) {
         JSObject out = new JSObject();
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            // Below 13 the permission does not exist and notifications just work.
             out.put("granted", true);
             call.resolve(out);
             return;
@@ -73,7 +88,8 @@ public class QasasNativePlugin extends Plugin {
                 getContext(),
                 Manifest.permission.POST_NOTIFICATIONS
         ) == PackageManager.PERMISSION_GRANTED;
-        if (!granted && getActivity() != null) {
+        if (!granted && !hasPromptedNotifications && getActivity() != null) {
+            hasPromptedNotifications = true;
             ActivityCompat.requestPermissions(
                     getActivity(),
                     new String[]{ Manifest.permission.POST_NOTIFICATIONS },
@@ -82,6 +98,43 @@ public class QasasNativePlugin extends Plugin {
         }
         out.put("granted", granted);
         call.resolve(out);
+    }
+
+    /** Updates the MediaSession and foreground playback notification. */
+    @PluginMethod
+    public void updateMediaSession(PluginCall call) {
+        try {
+            String title = call.getString("title", "Qasas");
+            String artist = call.getString("artist", "");
+            String album = call.getString("album", "");
+            String cover = call.getString("cover", "");
+            double durationSec = call.getDouble("duration", 0.0);
+            double elapsedSec = call.getDouble("elapsed", 0.0);
+            boolean playing = Boolean.TRUE.equals(call.getBoolean("playing", false));
+            QasasMediaService.update(
+                    getContext(),
+                    title,
+                    artist,
+                    album,
+                    cover,
+                    Math.round(durationSec * 1000.0),
+                    Math.round(elapsedSec * 1000.0),
+                    playing);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("could not update media session", e);
+        }
+    }
+
+    /** Clears the MediaSession and dismisses the playback notification. */
+    @PluginMethod
+    public void clearMediaSession(PluginCall call) {
+        try {
+            QasasMediaService.stop(getContext());
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("could not clear media session", e);
+        }
     }
 
     /** Stores the current scene and tells any home-screen widget to redraw. */

@@ -1,6 +1,7 @@
 package app.qasas.reader;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 
 import com.getcapacitor.BridgeActivity;
@@ -23,6 +24,16 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         handleWidgetIntent(intent);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == QasasNativePlugin.REQUEST_NOTIFICATIONS
+                && grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            QasasMediaService.refreshIfActive(this);
+        }
     }
 
     private void handleWidgetIntent(Intent intent) {

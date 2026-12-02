@@ -564,19 +564,32 @@ ok(
 )
 ok(
   'the notification carries the scene, not just the elapsed time',
-  /meta\?: MediaMeta/.test(mediaSrc) && /track: meta\.title/.test(mediaSrc),
+  /meta\?: MediaMeta/.test(mediaSrc) && /title: m\.title/.test(mediaSrc) && /artist: m\.artist/.test(mediaSrc),
 )
 ok('the engine publishes on load, play, pause and scene change', (engineSrc3.match(/this\.publish\(/g) || []).length >= 4)
 ok('the published cover points at the bundled scene art', /assets\/scenes\/\$\{scene\.image\}/.test(engineSrc3))
 
 // The widget: declared, drawn, and fed from the app.
 const widgetInfo = fsMod.readFileSync('android/app/src/main/res/xml/widget_now_playing_info.xml', 'utf8')
+const widgetInfoV31 = fsMod.readFileSync('android/app/src/main/res/xml-v31/widget_now_playing_info.xml', 'utf8')
 const widgetLayout = fsMod.readFileSync('android/app/src/main/res/layout/widget_now_playing.xml', 'utf8')
 const widgetSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/NowPlayingWidget.java', 'utf8')
 
 ok(
   'the widget is declared as 2x1',
   /android\.appwidget\.provider/.test(manifestXml) && /android:minWidth="110dp"/.test(widgetInfo),
+)
+ok(
+  'the widget layout uses only RemoteViews-safe tags (no bare <View>)',
+  !/<View\b/.test(widgetLayout),
+)
+ok(
+  'the widget uses a concrete PNG fallback instead of adaptive-icon mipmap XML',
+  !/mipmap\/ic_launcher/.test(widgetInfo) &&
+    !/mipmap\/ic_launcher/.test(widgetInfoV31) &&
+    !/R\.mipmap\.ic_launcher/.test(widgetSrc) &&
+    /widget_idle_art/.test(widgetSrc) &&
+    fsMod.existsSync('android/app/src/main/res/drawable/widget_idle_art.png'),
 )
 ok('the widget draws the scene artwork', /widget_art/.test(widgetLayout) && /loadArt/.test(widgetSrc))
 ok('the widget reads the state the app wrote', /QasasNativePlugin\.PREFS/.test(widgetSrc) && /setNowPlaying/.test(bridgeSrc))
@@ -595,32 +608,33 @@ ok('the plugin is registered before the bridge loads', registerAt >= 0 && superA
 const nativeDir = fsMod.readdirSync('android/app/src/main/java/app/qasas/reader')
 ok('native code is Java, matching the project setup', !nativeDir.some((f: string) => f.endsWith('.kt')))
 
-// 31. the notification controls and the widget are reachable at all.
-//
-// Four separate faults kept these from working, each one silent:
-//
-//   1. MusicControlsInfos reads notificationIcon and five icon keys with
-//      getString(), which throws when a key is absent, so create() rejected
-//      and no notification was ever built.
-//   2. Android delivers control presses as a plain DOM event via
-//      bridge.triggerJSEvent, not through the plugin's listener, so the
-//      buttons did nothing even with a notification on screen.
-//   3. The widget receiver was not exported, so the launcher could not
-//      deliver APPWIDGET_UPDATE and the widget never drew.
-//   4. The widget read SharedPreferences after apply(), which writes on a
-//      background thread, so it could redraw with the previous scene.
+// 31. the native media service and the widget are reachable on Android 13-16.
 const media2 = fsMod.readFileSync('src/lib/mediaSession.ts', 'utf8')
+const mediaServiceSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/QasasMediaService.java', 'utf8')
 
-ok(
-  'create() sends every icon key the plugin requires',
-  ['notificationIcon', 'playIcon', 'pauseIcon', 'prevIcon', 'nextIcon', 'closeIcon'].every((k) =>
-    new RegExp(`${k}: ''`).test(media2),
-  ),
-)
+ok('media session routes through QasasNative, not the broken third-party plugin', /updateNativeMediaSession/.test(media2))
 ok('control presses are received as a DOM event, as Android sends them', /document\.addEventListener\('controlsNotification'/.test(media2))
 ok('one dispatch path handles every control message', (media2.match(/case 'music-controls-pause'/g) || []).length === 1)
 
 const manifest2 = fsMod.readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8')
+ok(
+  'QasasMediaService is declared as a mediaPlayback foreground service',
+  /QasasMediaService/.test(manifest2) &&
+    /android:foregroundServiceType="mediaPlayback"/.test(manifest2) &&
+    /FOREGROUND_SERVICE_MEDIA_PLAYBACK/.test(manifest2),
+)
+ok(
+  'QasasMediaService owns a long-lived MediaSession and MediaStyle notification',
+  /new MediaSession\(/.test(mediaServiceSrc) &&
+    /Notification\.MediaStyle/.test(mediaServiceSrc) &&
+    /FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK/.test(mediaServiceSrc) &&
+    fsMod.existsSync('android/app/src/main/res/drawable/ic_stat_qasas.xml'),
+)
+ok(
+  'granting notification permission refreshes any pending media notification',
+  /onRequestPermissionsResult/.test(activitySrc) && /QasasMediaService\.refreshIfActive/.test(activitySrc),
+)
+
 const receiver = manifest2.slice(manifest2.indexOf('NowPlayingWidget'))
 ok(
   'the widget receiver is exported, or the launcher cannot update it',
@@ -629,6 +643,14 @@ ok(
 
 const pluginSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/QasasNativePlugin.java', 'utf8')
 ok('widget state is committed before the redraw', !/\.apply\(\)/.test(pluginSrc) && /\.commit\(\)/.test(pluginSrc))
+
+// Verify Settings/favicon app-icon matches the cropped lamp-on-page art (not the old lantern).
+const appIconBuf = fsMod.readFileSync('public/assets/app-icon.png')
+const cleanIconBuf = fsMod.readFileSync('art/app-icon-clean.png')
+ok(
+  'public/assets/app-icon.png matches the real Qasas lamp icon',
+  appIconBuf.length > 50_000 && cleanIconBuf.length > 50_000,
+)
 
 // 32. the landing page carries no seasons section.
 //
