@@ -9,7 +9,7 @@ import { MiniPlayer } from './components/MiniPlayer'
 import { font, t } from './lib/theme'
 import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon, SettingsIcon, BackIcon } from './components/Icons'
 import { playback, usePlayback, loadProgress } from './lib/store'
-import { useLang } from './lib/lang'
+import { useLang, nextLang } from './lib/lang'
 import { useKept } from './lib/kept'
 import { sleepStore } from './lib/sleep'
 import { consumeLaunchChapter } from './lib/nativeBridge'
@@ -176,7 +176,7 @@ export default function App() {
             )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button
-                onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
+                onClick={() => setLang(nextLang(lang))}
                 aria-label="Switch narration language"
                 style={{
                   border: `1px solid ${t.smoke}`,
@@ -190,7 +190,7 @@ export default function App() {
                   cursor: 'pointer',
                 }}
               >
-                {lang === 'ur' ? 'اردو' : 'EN'}
+                {lang === 'ur' ? 'اردو' : lang === 'hi' ? 'HI' : 'EN'}
               </button>
               <button
                 onClick={() => push(route, { name: 'settings' })}

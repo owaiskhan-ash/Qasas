@@ -15,6 +15,45 @@
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ── subtle splash screen, once per session ───────────────────────────── */
+  var splash = document.getElementById('splash');
+  if (splash) {
+    var seen = false;
+    try {
+      seen = window.sessionStorage.getItem('qasas.splash.v1') === '1';
+    } catch (e) {
+      seen = false;
+    }
+
+    if (reduced || seen) {
+      splash.classList.add('is-gone');
+      splash.setAttribute('aria-hidden', 'true');
+    } else {
+      try {
+        window.sessionStorage.setItem('qasas.splash.v1', '1');
+      } catch (e) {}
+
+      var dismissed = false;
+      var dismissSplash = function () {
+        if (dismissed) return;
+        dismissed = true;
+        splash.classList.add('is-leaving');
+        splash.setAttribute('aria-hidden', 'true');
+        window.setTimeout(function () {
+          splash.classList.add('is-gone');
+        }, 680);
+      };
+
+      window.setTimeout(dismissSplash, 1150);
+      splash.addEventListener('click', dismissSplash);
+      window.addEventListener('wheel', dismissSplash, { once: true, passive: true });
+      window.addEventListener('touchstart', dismissSplash, { once: true, passive: true });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') dismissSplash();
+      }, { once: true });
+    }
+  }
+
   /* ── current year, so the footer does not go stale ───────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

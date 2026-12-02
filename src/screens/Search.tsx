@@ -66,6 +66,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef, scene
       chapter.scenes.forEach((scene, sceneIndex) => {
         const fields: { where: string; text: string }[] = [
           { where: 'Script', text: scene.text },
+          { where: 'Script', text: scene.textHi ?? '' },
           { where: 'Script', text: scene.textUr ?? '' },
           { where: 'Image', text: `${scene.caption} ${scene.alt}` },
           { where: 'Night', text: `${chapter.title} ${chapter.kicker}` },
