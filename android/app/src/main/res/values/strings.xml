@@ -6,4 +6,5 @@
     <string name="custom_url_scheme">app.qasas.reader</string>
     <string name="widget_description">The scene being read, with its artwork</string>
     <string name="widget_art_description">Artwork for the scene being read</string>
+    <string name="widget_idle_scene">The prophets\' stories, told in full</string>
 </resources>

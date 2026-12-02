@@ -1,19 +1,14 @@
 /**
  * The app's own Android plugin.
  *
- * Two jobs, both of which the web layer cannot do for itself:
+ * Three jobs the web layer cannot provide on its own:
  *
- *   1. Ask for POST_NOTIFICATIONS. Android 13 stopped showing media
- *      notifications to apps that have not asked, and the lock-screen controls
- *      live inside that notification, so without this the whole feature is
- *      invisible no matter how correctly the player is wired.
+ *   1. Ask for POST_NOTIFICATIONS on Android 13+.
+ *   2. Drive QasasMediaService (MediaSession + foreground media notification)
+ *      so lock-screen and notification controls stay alive across scenes.
+ *   3. Publish what is playing to SharedPreferences for the home-screen widget.
  *
- *   2. Publish what is playing to the home-screen widget. The widget is a
- *      native view with no access to the WebView, so it reads the scene title
- *      and artwork from SharedPreferences. We write that here on every scene
- *      change.
- *
- * On the web both calls are no-ops, so the same code runs everywhere.
+ * On the web all calls are safe no-ops.
  */
 
 import { Capacitor, registerPlugin } from '@capacitor/core'
@@ -21,6 +16,16 @@ import { Capacitor, registerPlugin } from '@capacitor/core'
 type QasasNativePlugin = {
   requestNotificationPermission: () => Promise<{ granted: boolean }>
   getLaunchChapter: () => Promise<{ chapterId?: string }>
+  updateMediaSession: (o: {
+    title: string
+    artist: string
+    album: string
+    cover: string
+    duration: number
+    elapsed: number
+    playing: boolean
+  }) => Promise<void>
+  clearMediaSession: () => Promise<void>
   setNowPlaying: (o: {
     title: string
     scene: string
@@ -36,8 +41,7 @@ const plugin = registerPlugin<QasasNativePlugin>('QasasNative')
 const isNative = () => Capacitor.isNativePlatform()
 
 /**
- * Ask once, and never let a refusal break playback. The media notification is
- * a nicety; the audio must keep working either way.
+ * Ask once per launch, and never let a refusal break playback.
  */
 let askedPermission = false
 export const requestNotificationPermission = async (): Promise<boolean> => {
@@ -49,6 +53,32 @@ export const requestNotificationPermission = async (): Promise<boolean> => {
     return !!out?.granted
   } catch {
     return false
+  }
+}
+
+export const updateNativeMediaSession = async (o: {
+  title: string
+  artist: string
+  album: string
+  cover: string
+  duration: number
+  elapsed: number
+  playing: boolean
+}): Promise<void> => {
+  if (!isNative()) return
+  try {
+    await plugin.updateMediaSession(o)
+  } catch {
+    /* playback continues without native notification */
+  }
+}
+
+export const clearNativeMediaSession = async (): Promise<void> => {
+  if (!isNative()) return
+  try {
+    await plugin.clearMediaSession()
+  } catch {
+    /* no-op */
   }
 }
 
