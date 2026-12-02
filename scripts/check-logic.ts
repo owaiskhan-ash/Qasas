@@ -559,5 +559,40 @@ ok('the plugin is registered before the bridge loads', registerAt >= 0 && superA
 const nativeDir = fsMod.readdirSync('android/app/src/main/java/app/qasas/reader')
 ok('native code is Java, matching the project setup', !nativeDir.some((f: string) => f.endsWith('.kt')))
 
+// 31. the notification controls and the widget are reachable at all.
+//
+// Four separate faults kept these from working, each one silent:
+//
+//   1. MusicControlsInfos reads notificationIcon and five icon keys with
+//      getString(), which throws when a key is absent, so create() rejected
+//      and no notification was ever built.
+//   2. Android delivers control presses as a plain DOM event via
+//      bridge.triggerJSEvent, not through the plugin's listener, so the
+//      buttons did nothing even with a notification on screen.
+//   3. The widget receiver was not exported, so the launcher could not
+//      deliver APPWIDGET_UPDATE and the widget never drew.
+//   4. The widget read SharedPreferences after apply(), which writes on a
+//      background thread, so it could redraw with the previous scene.
+const media2 = fsMod.readFileSync('src/lib/mediaSession.ts', 'utf8')
+
+ok(
+  'create() sends every icon key the plugin requires',
+  ['notificationIcon', 'playIcon', 'pauseIcon', 'prevIcon', 'nextIcon', 'closeIcon'].every((k) =>
+    new RegExp(`${k}: ''`).test(media2),
+  ),
+)
+ok('control presses are received as a DOM event, as Android sends them', /document\.addEventListener\('controlsNotification'/.test(media2))
+ok('one dispatch path handles every control message', (media2.match(/case 'music-controls-pause'/g) || []).length === 1)
+
+const manifest2 = fsMod.readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8')
+const receiver = manifest2.slice(manifest2.indexOf('NowPlayingWidget'))
+ok(
+  'the widget receiver is exported, or the launcher cannot update it',
+  /android:exported="true"/.test(receiver.slice(0, 200)),
+)
+
+const pluginSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/QasasNativePlugin.java', 'utf8')
+ok('widget state is committed before the redraw', !/\.apply\(\)/.test(pluginSrc) && /\.commit\(\)/.test(pluginSrc))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

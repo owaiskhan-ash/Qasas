@@ -24,10 +24,16 @@
 
         </activity>
 
-        <!-- 2x1 now-playing widget. Not exported: only the launcher binds it. -->
+        <!--
+          2x1 now-playing widget. This MUST be exported: the home-screen
+          launcher is a different process and cannot deliver
+          APPWIDGET_UPDATE to a receiver that is not exported, so the widget
+          would appear in the picker and then never draw.
+        -->
         <receiver
             android:name=".NowPlayingWidget"
-            android:exported="false">
+            android:exported="true"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

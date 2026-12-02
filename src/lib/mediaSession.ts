@@ -52,6 +52,31 @@ export type MediaHandlers = {
   onSeek: (seconds: number) => void
 }
 
+/** Turns a plugin control message into an engine call. */
+function handleControl(msg: string, position: number) {
+  switch (msg) {
+    case 'music-controls-pause':
+      handlers?.onPause()
+      break
+    case 'music-controls-play':
+    case 'music-controls-media-button':
+      handlers?.onPlay()
+      break
+    case 'music-controls-next':
+      handlers?.onNext()
+      break
+    case 'music-controls-previous':
+      handlers?.onPrev()
+      break
+    case 'music-controls-headset-unplugged':
+    case 'music-controls-destroy':
+      handlers?.onPause()
+      break
+    default:
+      if (msg.startsWith('music-controls-seek-to')) handlers?.onSeek(position)
+  }
+}
+
 let handlers: MediaHandlers | null = null
 
 /** Register the media notification once, and bind its buttons to the engine. */
@@ -67,38 +92,22 @@ export async function attachMediaSession(meta: MediaMeta, h: MediaHandlers) {
 
   if (!initialised) {
     initialised = true
+    // Android does NOT deliver these through the plugin's own listener. The
+    // native side calls bridge.triggerJSEvent(), which raises a plain DOM
+    // event on `document`, and the plugin's README says as much. Listening
+    // with b.addListener() (the iOS path) meant every lock-screen button press
+    // went nowhere: play and pause did nothing.
+    document.addEventListener('controlsNotification', (event: Event) => {
+      const detail = event as Event & { message?: string; position?: number }
+      handleControl(detail.message ?? '', typeof detail.position === 'number' ? detail.position : 0)
+    })
+    // iOS and anything else that routes through the bridge listener.
     try {
       await b.addListener('controlsNotification', (info: any) => {
-        const msg = info?.message ?? info?.action
-        const pos = typeof info?.position === 'number' ? info.position : 0
-        switch (msg) {
-          case 'music-controls-pause':
-            handlers?.onPause()
-            break
-          case 'music-controls-play':
-            handlers?.onPlay()
-            break
-          case 'music-controls-next':
-            handlers?.onNext()
-            break
-          case 'music-controls-previous':
-            handlers?.onPrev()
-            break
-          case 'music-controls-media-button':
-            handlers?.onPlay()
-            break
-          case 'music-controls-headset-unplugged':
-            handlers?.onPause()
-            break
-          case 'music-controls-destroy':
-            handlers?.onPause()
-            break
-          default:
-            if (msg?.startsWith('music-controls-seek-to')) handlers?.onSeek(pos)
-        }
+        handleControl(info?.message ?? info?.action ?? '', typeof info?.position === 'number' ? info.position : 0)
       })
     } catch {
-      /* older Android: playback still works, just no notification buttons */
+      /* older Android: the DOM event above still works */
     }
   }
 
@@ -116,6 +125,16 @@ export async function attachMediaSession(meta: MediaMeta, h: MediaHandlers) {
       hasNext: true,
       hasClose: true,
       ticker: `${meta.title} · ${meta.album}`,
+        // These six are not optional. MusicControlsInfos reads them with
+        // getString(), which throws when a key is absent, so a create() call
+        // without them rejects and the notification is never built at all.
+        // That is why nothing appeared on the lock screen.
+        notificationIcon: '',
+        playIcon: '',
+        pauseIcon: '',
+        prevIcon: '',
+        nextIcon: '',
+        closeIcon: '',
     })
   } catch {
     /* no-op */
@@ -148,6 +167,16 @@ export async function setPlaying(playing: boolean, elapsed: number, meta?: Media
         hasNext: true,
         hasClose: true,
         ticker: meta.title,
+        // These six are not optional. MusicControlsInfos reads them with
+        // getString(), which throws when a key is absent, so a create() call
+        // without them rejects and the notification is never built at all.
+        // That is why nothing appeared on the lock screen.
+        notificationIcon: '',
+        playIcon: '',
+        pauseIcon: '',
+        prevIcon: '',
+        nextIcon: '',
+        closeIcon: '',
       })
     } else {
       b.updateElapsed({ elapsed: Math.round(elapsed), isPlaying: playing })
