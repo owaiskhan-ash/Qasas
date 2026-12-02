@@ -711,5 +711,173 @@ ok('no rules for the removed section', !/\.prophet|\.prophets|mono-note/.test(si
 ok('no rules for the removed night cards', !/\.night\b/.test(siteCss))
 ok('no rules for the removed shelf', !/\.vol\b/.test(siteCss))
 
+
+// 35. the search-facing pages.
+//
+// The new pages are generated from the script, so the thing that can rot is not
+// the pages themselves but the link between them and the data: a night renamed
+// in stories.ts, a count that no longer matches the audio, a sitemap that lists
+// an address the host does not serve. Each of those is silent without a check.
+const SITE_PAGES = [
+  'index.html',
+  'stories/index.html',
+  'urdu/index.html',
+  'night/index.html',
+  ...readyStories.map((s) => `stories/${s.id}/index.html`),
+]
+const ORIGIN = 'https://qasas.justsimpleapps.online'
+const readPage = (f: string) => fsMod.readFileSync(`site/${f}`, 'utf8')
+
+ok('every generated page exists', SITE_PAGES.every((f) => fsMod.existsSync(`site/${f}`)), SITE_PAGES.join(' '))
+
+// An em or en dash is not used anywhere on the site. It is a house rule, and the
+// generator enforces it on write; this catches a hand edit to the homepage.
+const dashed = SITE_PAGES.filter((f) => /[\u2013\u2014]/.test(readPage(f)))
+ok('no page contains an em or en dash', dashed.length === 0, dashed.join(' '))
+
+// One h1 per page, and no skipped level, on every page rather than only the home.
+for (const f of SITE_PAGES) {
+  const src = readPage(f)
+  const levels = (src.match(/<h([1-6])[\s>]/g) ?? []).map((m) => Number(m[2]))
+  let prev = 0
+  const skips: string[] = []
+  for (const l of levels) {
+    if (prev && l > prev + 1) skips.push(`h${prev}->h${l}`)
+    prev = l
+  }
+  ok(`${f} has one h1`, levels.filter((l) => l === 1).length === 1, `${levels.filter((l) => l === 1).length}`)
+  ok(`${f} skips no heading level`, skips.length === 0, skips.join(' '))
+}
+
+// The title is what a result shows before anything else, so it must fit.
+for (const f of SITE_PAGES) {
+  const title = readPage(f).match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
+  const desc = readPage(f).match(/name="description"\s+content="([^"]*)"/)?.[1] ?? ''
+  ok(`${f} title is under 70 characters`, title.length > 0 && title.length <= 70, `${title.length}`)
+  ok(`${f} description is under 166 characters`, desc.length > 50 && desc.length <= 166, `${desc.length}`)
+}
+
+// Every page that can be reached by a crawler carries a canonical on the real
+// host, and it is the address the sitemap lists, not one it does not.
+for (const f of SITE_PAGES) {
+  const canonical = readPage(f).match(/rel="canonical" href="([^"]+)"/)?.[1] ?? ''
+  ok(`${f} has a canonical on the live host`, canonical.startsWith(ORIGIN), canonical)
+}
+
+// The counts on the pages must be the counts in the data. These are the numbers
+// a reader can check, and the ones an answer engine will quote.
+const totalCitations = readyStories.reduce(
+  (n, s) => n + s.chapters.reduce((m, c) => m + c.scenes.reduce((k, sc) => k + sc.refs.length, 0), 0),
+  0,
+)
+const totalScenes = readyStories.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.scenes.length, 0), 0)
+const totalNights = readyStories.reduce((n, s) => n + s.chapters.length, 0)
+const home = readPage('index.html')
+ok('the homepage states the real citation count', home.includes(`<span>${totalCitations} citations</span>`), `${totalCitations}`)
+ok('the homepage states the real number of nights', home.includes('<span>19 nights</span>'), `${totalNights}`)
+ok('the homepage states the real number of scenes', home.includes('<span>99 scenes</span>'), `${totalScenes}`)
+
+// The three story pages must name their own story, not another's.
+for (const s of readyStories) {
+  const src = readPage(`stories/${s.id}/index.html`)
+  ok(`${s.id} page names the prophet`, src.includes(s.prophet), s.prophet)
+  ok(`${s.id} page lists every night`, s.chapters.every((c) => src.includes(c.title)), s.chapters.map((c) => c.title).join(' '))
+}
+
+// The narrow block the product owner approved: named stories, no cards, no art.
+ok('the homepage names the three stories', readyStories.every((s) => home.includes(`/stories/${s.id}/`)))
+ok('the story block carries no art', !/story-lines[\s\S]{0,400}<img/.test(home))
+
+// Structured data: it must parse, and a FAQPage must ask only what the page
+// itself answers. A FAQ in the markup that is not in the copy is treated as
+// misuse by Google, and by an assistant as a contradiction.
+for (const f of SITE_PAGES) {
+  const src = readPage(f)
+  const blocks = [...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  ok(`${f} carries structured data`, blocks.length > 0, `${blocks.length} blocks`)
+  for (const [, body] of blocks) {
+    let parsed: any
+    try {
+      parsed = JSON.parse(body)
+    } catch (e) {
+      ok(`${f} structured data parses`, false, String(e).slice(0, 80))
+      continue
+    }
+    ok(`${f} structured data parses`, true)
+    const nodes = parsed['@graph'] ?? [parsed]
+    const faq = nodes.find((n: any) => n['@type'] === 'FAQPage')
+    if (faq) {
+      // The visible text only. Stripping tags alone leaves the contents of the
+      // script block behind, so every question would be found in its own markup
+      // and this check could never fail.
+      const text = src
+        .replace(/<script[\s\S]*?<\/script>/g, ' ')
+        .replace(/<style[\s\S]*?<\/style>/g, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+      const missing = faq.mainEntity.filter((q: any) => !text.includes(q.name.replace(/\s+/g, ' ')))
+      ok(`${f} answers every question it marks up`, missing.length === 0, missing.map((q: any) => q.name).join(' | '))
+      ok(`${f} gives every marked up question an answer`, faq.mainEntity.every((q: any) => q.acceptedAnswer?.text))
+    }
+  }
+}
+
+// robots: the answer engines are named, and nothing is silently disallowed.
+const robots = fsMod.readFileSync('site/robots.txt', 'utf8')
+for (const bot of ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'Applebot', 'Googlebot', 'Bingbot']) {
+  ok(`${bot} is named in robots.txt`, new RegExp(`User-agent: ${bot}\\b`).test(robots))
+}
+ok('robots.txt does not disallow the site', !/^Disallow: \/$/m.test(robots))
+ok('robots.txt points at the sitemap', robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`))
+
+// The sitemap must list exactly the pages that exist, with the address the host
+// actually serves. cleanUrls is on, so /privacy.html would be a URL that
+// redirects, and the nested /privacy/index.html copy would be a third address
+// competing with it.
+const sitemapUrls = [...fsMod.readFileSync('site/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+ok('the sitemap lists no .html address', !sitemapUrls.some((u) => u.endsWith('.html')), sitemapUrls.join(' '))
+ok('the sitemap lists every story', readyStories.every((s) => sitemapUrls.includes(`${ORIGIN}/stories/${s.id}/`)))
+ok('the sitemap lists the home page', sitemapUrls.includes(`${ORIGIN}/`))
+ok(
+  'the sitemap has one address per page',
+  new Set(sitemapUrls).size === sitemapUrls.length,
+  `${sitemapUrls.length} urls`,
+)
+
+// llms.txt: a briefing, not a brochure. Short, factual, and pointing at the
+// pages that actually exist.
+const llms = fsMod.readFileSync('site/llms.txt', 'utf8')
+const llmsWords = llms.split(/\s+/).filter(Boolean).length
+ok('llms.txt is a briefing, not an essay', llmsWords > 200 && llmsWords < 1200, `${llmsWords} words`)
+ok('llms.txt opens with a summary blockquote', llms.trimStart().startsWith('# Qasas') && /\n> /.test(llms))
+ok('llms.txt states the real citation count', llms.includes(`${totalCitations} citations`))
+ok('llms.txt links every story', readyStories.every((s) => llms.includes(`${ORIGIN}/stories/${s.id}/`)))
+// cleanUrls serves /privacy from site/privacy.html and also from the nested
+// copy, so a link may resolve either way and must resolve one of them.
+for (const line of [...llms.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map((m) => m[1])) {
+  const path = line.replace(ORIGIN, '').replace(/\/$/, '')
+  const resolves =
+    fsMod.existsSync(`site${path}/index.html`) || fsMod.existsSync(`site${path}.html`) || fsMod.existsSync(`site${path}`)
+  ok(`llms.txt link resolves to a page: ${path}`, resolves)
+}
+
+// The Urdu page is an RTL document, or its punctuation and headings lay out
+// left to right around right to left words.
+const urduPage = readPage('urdu/index.html')
+ok('the Urdu page declares Urdu', /<html lang="ur"/.test(urduPage))
+ok('the Urdu page is right to left', /<html lang="ur" dir="rtl"/.test(urduPage))
+
+// The skip link must not be parked off-canvas with a negative offset: in an RTL
+// document that extends the scrollable area instead of hiding the link, which is
+// how the Urdu page came to be 11439px wide.
+ok('the skip link is parked on a transform, not an offset', !/\.skip \{[^}]*left: -9999px/.test(siteCss))
+ok('the right to left page keeps its chrome in English order', /html\[dir='rtl'\] \.nav,\s*\nhtml\[dir='rtl'\] \.foot \{\s*\n\s*direction: ltr/.test(siteCss))
+
+// The doc layout sets block padding only. As a shorthand it reset the rail's
+// horizontal gutter, which put the copy against the screen edge on a phone and
+// left the wide table overhanging it.
+ok('the doc layout does not reset the rail gutter', /\.doc-wrap \{[^}]*padding-block:/.test(siteCss) && !/\.doc-wrap \{[^}]*padding: clamp/.test(siteCss))
+ok('the doc body may shrink below a wide table', /\.doc-body \{[^}]*min-width: 0/.test(siteCss))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

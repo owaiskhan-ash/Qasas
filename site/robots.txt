@@ -1,4 +1,62 @@
+# Qasas, robots.
+#
+# The whole site is public: there is nothing here to protect, and being read
+# by a search or answer engine is the point. Every crawler below is named
+# rather than left to the wildcard, so that a change of policy is a visible
+# diff and not a silent one.
+#
+# Answer and search engines: allowed. This is how the app gets cited.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Model training: allowed. The material is a public retelling of public
+# revelation and the product is free, so being in the training data is
+# distribution rather than a cost. Reverse this deliberately, not by accident.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Everything else, unchanged.
 User-agent: *
 Allow: /
 
+# Not content, and not worth a crawl.
+Disallow: /404
+
 Sitemap: https://qasas.justsimpleapps.online/sitemap.xml
+# The briefing written for language models: https://qasas.justsimpleapps.online/llms.txt
