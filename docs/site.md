@@ -1,16 +1,38 @@
 # The website
 
-One static site, three pages, one small generator for the copies and one for
-the art. It lives in `site/`, and Vercel deploys it straight from this
-repository.
+One static site, one hand-written page and three generators. It lives in
+`site/`, and Vercel deploys it straight from this repository.
+
+| Generator | What it writes | Run it when |
+|---|---|---|
+| `scripts/build-pages.mjs` | the story pages, the story index, the Urdu page, the night page, `sitemap.xml`, `llms.txt`, `robots.txt` | the script, the audio, or a page template changes |
+| `scripts/build-site.mjs` | the nested `/privacy/` and `/terms/` copies | a policy changes |
+| `scripts/build-landing-art.mjs` | the hero frames | the hero painting changes |
+
+Nothing in the generated set is typed by hand. The counts on the pages ("218
+citations", "19 nights", "41 minutes") are computed from `src/data/stories.ts`
+and `public/audio/manifest.json`, so a page cannot claim a number the app does
+not have. `npm run check` asserts that the homepage, the sitemap and `llms.txt`
+all agree with the data.
 
 ## URLs
 
-| Page | URL |
-|---|---|
-| Landing | `https://qasas.justsimpleapps.online/` |
-| Privacy Policy | `https://qasas.justsimpleapps.online/privacy` |
-| Terms of Use | `https://qasas.justsimpleapps.online/terms` |
+| Page | URL | Source |
+|---|---|---|
+| Landing | `https://qasas.justsimpleapps.online/` | `site/index.html`, by hand |
+| Stories | `https://qasas.justsimpleapps.online/stories/` | generated |
+| Yusuf | `https://qasas.justsimpleapps.online/stories/yusuf/` | generated |
+| Adam | `https://qasas.justsimpleapps.online/stories/adam/` | generated |
+| Nuh | `https://qasas.justsimpleapps.online/stories/nuh/` | generated |
+| Urdu | `https://qasas.justsimpleapps.online/urdu/` | generated, `lang="ur" dir="rtl"` |
+| Night mode | `https://qasas.justsimpleapps.online/night/` | generated |
+| Privacy Policy | `https://qasas.justsimpleapps.online/privacy` | `site/privacy.html` |
+| Terms of Use | `https://qasas.justsimpleapps.online/terms` | `site/terms.html` |
+
+The sitemap lists the extensionless address, because `cleanUrls` is on and
+`/privacy.html` would be a redirect rather than the page. The nested
+`privacy/index.html` copy exists for hosts that do not rewrite extensionless
+paths; both copies carry the same canonical, so they do not compete.
 
 Put the last two in Play Console. The privacy policy is a required field; the
 terms are optional, but they belong in the listing.
@@ -222,3 +244,78 @@ The config file `.htmlvalidate.json` lives at the repository root. Every local
 `href` and `src` should resolve, the fonts declared in `site.css` should all
 exist on disk, and nothing should reference `qasas-reader.vercel.app`, which
 does not exist.
+
+## Search and the answer engines
+
+`docs/seo.md` holds the research: the keyword cluster, who holds it now, and
+what is winnable. This is the part that describes the shipped site.
+
+### One page per intent
+
+The homepage is one page and cannot rank for five different searches. Each
+search now has an address:
+
+| Address | The search it answers |
+|---|---|
+| `/` | what the app is |
+| `/stories/` | browse the library |
+| `/stories/{yusuf,adam,nuh}/` | "story of prophet X", the long tail |
+| `/urdu/` | the Urdu cluster, in Urdu, as an RTL document |
+| `/night/` | calm night mode, sleep, listening in the dark |
+
+The three seed words the site already owned (`stories of the prophets`, `audio
+book`, `free`) live in the homepage title, its `h1`, and its description. The
+other two (`Urdu`, `calm night mode`) each got a page, because a section inside
+a long landing page competes with that page's own title.
+
+### The narrow block
+
+The landing page does not list the prophets, at the product's request, and that
+holds: there is no season section, no card, no art. What the product owner
+allowed is one text block of three lines naming the three finished stories and
+linking to them. It exists because a crawler that does not run the app's
+JavaScript otherwise sees a page that never says what it contains.
+
+### Structured data
+
+Every page carries JSON-LD, and the parts that matter:
+
+- `Organization` and `WebSite` on the homepage, with `sameAs` to the Play
+  listing and the GitHub repository, so the name resolves to one entity.
+- `MobileApplication` with a `featureList`, because the features are what a
+  question about the app is asking about.
+- `Book` per story, with `inLanguage` en and ur, `isAccessibleForFree`, its
+  chapters, and its citations.
+- `FAQPage` on the three story pages, `/night/` and `/urdu/`. Each question in
+  the markup is also in the visible copy, and `npm run check` compares the two,
+  because a FAQ that is not on the page is treated as misuse.
+- `BreadcrumbList` on every page below the root.
+
+The homepage does **not** carry a `FAQPage`. It did in the first draft, and was
+removed: the questions were answered in the markup and nowhere on the page.
+
+### robots and llms.txt
+
+`robots.txt` names each crawler rather than leaving them to the wildcard, so
+the policy is a visible diff. Answer and search engines (`OAI-SearchBot`,
+`ChatGPT-User`, `PerplexityBot`, `Perplexity-User`, `Claude-SearchBot`,
+`Claude-User`, `Applebot`, `Bingbot`, `Googlebot`) are allowed. Training
+crawlers (`GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`) are also allowed,
+deliberately: the product is free, the material is public, and being in the
+training data is distribution rather than a cost. Reversing that is a one line
+change and should be a deliberate one.
+
+`llms.txt` is a briefing for a model, not a brochure: about six hundred words,
+the counts, the sources, what is free, and the exact pages to read. It is
+linked from `robots.txt`.
+
+### Two faults the page carried before this
+
+Both were invisible in the markup and only showed up when measured:
+
+- `.doc-wrap` set `padding`, a shorthand, which reset the rail's horizontal
+  gutter. On a phone the policy and story pages ran flush to the screen edge,
+  and the wide table overhung it by exactly one gutter.
+- `.skip` hid the skip link with `left: -9999px`. In a right to left document
+  that does not hide the link, it extends the scrollable area to the left: the
+  Urdu page measured 11439px wide. It is now parked on a transform.

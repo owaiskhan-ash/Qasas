@@ -383,10 +383,14 @@ section {
 }
 
 /* ── skip link ─────────────────────────────────────────────────────────── */
+/* Parked on a transform, not at left: -9999px. A negative left in a
+   right-to-left document (the Urdu page) extends the scrollable area to the
+   left instead of hiding the link, which produced a 11439px wide page. */
 .skip {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
+  transform: translateY(-200%);
   z-index: 100;
   padding: 12px 18px;
   background: var(--coal);
@@ -400,6 +404,7 @@ section {
 .skip:focus {
   left: 16px;
   top: 16px;
+  transform: none;
 }
 
 /* ── navigation ────────────────────────────────────────────────────────── */
@@ -589,6 +594,13 @@ section {
 
 .hero-title {
   max-width: 15ch;
+}
+
+/* The phrase the page is ranked for is four words longer than the title it
+   replaced, so the cap is wider and the break is explicit. Without this the
+   line breaks after "of the" and the hero runs to four lines. */
+h1.hero-title {
+  max-width: 20ch;
 }
 
 .hero .arabic {
@@ -1294,6 +1306,61 @@ section {
 }
 
 /* ── footer ────────────────────────────────────────────────────────────── */
+.story-lines {
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hair);
+  max-width: 780px;
+}
+
+.story-lines a {
+  display: grid;
+  grid-template-columns: minmax(88px, 1fr) 2fr auto;
+  align-items: baseline;
+  gap: 10px 22px;
+  padding: 17px 2px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--bone);
+}
+
+.story-lines .n {
+  font-family: var(--display);
+  font-size: 19px;
+  color: var(--bone);
+}
+
+.story-lines .t {
+  font-size: 14px;
+  color: var(--ash);
+  font-weight: 300;
+  transition: color 220ms ease;
+}
+
+.story-lines .m {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ada79a;
+}
+
+.story-lines a:hover .t {
+  color: var(--ember);
+}
+
+@media (max-width: 620px) {
+  .story-lines a {
+    grid-template-columns: 1fr auto;
+    padding: 16px 2px;
+  }
+
+  .story-lines .t {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
 .foot {
   padding: clamp(56px, 8vw, 84px) 0 40px;
   background: var(--ink);
@@ -1315,8 +1382,8 @@ section {
 }
 
 .foot-top {
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 56px;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 44px;
   }
 }
 
@@ -1479,7 +1546,10 @@ section {
 .doc-wrap {
   display: grid;
   gap: clamp(36px, 5vw, 64px);
-  padding: clamp(44px, 6vw, 72px) 0 clamp(64px, 9vw, 104px);
+  /* Block padding only. As a shorthand this reset .rail's horizontal gutter to
+     zero, which put the text flush against the screen edge on a phone and left
+     the table's bleed with a gutter to overhang. */
+  padding-block: clamp(44px, 6vw, 72px) clamp(64px, 9vw, 104px);
 }
 
 @media (min-width: 960px) {
@@ -1544,8 +1614,43 @@ section {
   color: var(--bone);
 }
 
+/* ── the Urdu page ──────────────────────────────────────────────────────
+   The document direction is RTL, so the two chrome pieces that are in English
+   keep their own direction rather than mirroring. The headings are set in
+   Nastaliq, which is what Urdu is set in, and given the leading that script
+   needs; Amiri would make an Urdu page look like an Arabic one. */
+html[dir='rtl'] .nav,
+html[dir='rtl'] .foot {
+  direction: ltr;
+}
+
+html[dir='rtl'] h1.display,
+html[dir='rtl'] h2.display,
+html[dir='rtl'] .doc-body h2 {
+  font-family: var(--urdu);
+  letter-spacing: 0;
+  line-height: 1.9;
+}
+
+html[dir='rtl'] h1.display {
+  font-size: clamp(30px, 5vw, 52px);
+}
+
+html[dir='rtl'] h2.display {
+  font-size: clamp(24px, 3.4vw, 34px);
+}
+
+html[dir='rtl'] .eyebrow::before {
+  background: linear-gradient(to right, transparent, var(--ember-dim));
+}
+
 .doc-body {
   max-width: 70ch;
+  /* A grid item defaults to min-width: auto, which is min-content. A table with
+     four columns is wider than a phone, so without this the item grows to fit
+     the table and the whole page scrolls sideways instead of the table's own
+     container scrolling inside it. */
+  min-width: 0;
 }
 
 .doc-body section {
