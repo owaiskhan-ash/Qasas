@@ -24,6 +24,18 @@
 
         </activity>
 
+        <!-- 2x1 now-playing widget. Not exported: only the launcher binds it. -->
+        <receiver
+            android:name=".NowPlayingWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_now_playing_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -38,4 +50,11 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Android 13 stopped showing media notifications to apps that have not
+      asked, and the lock-screen play/pause controls are the notification.
+      Without this the media session exists but is never visible.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

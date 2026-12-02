@@ -4,4 +4,6 @@
     <string name="title_activity_main">Qasas</string>
     <string name="package_name">app.qasas.reader</string>
     <string name="custom_url_scheme">app.qasas.reader</string>
+    <string name="widget_description">The scene being read, with its artwork</string>
+    <string name="widget_art_description">Artwork for the scene being read</string>
 </resources>
