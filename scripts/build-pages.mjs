@@ -113,11 +113,14 @@ const LEFT_OUT = SITE_FACTS.leftOut
 
 /** The shortest and longest night actually shipped, in whole minutes. */
 const NIGHT_RANGE = (() => {
-  const secs = allFacts.flatMap((f) => f.nights.map((n) => n.seconds))
-  return [Math.round(Math.min(...secs) / 60), Math.round(Math.max(...secs) / 60)]
+  const secs = allFacts.flatMap((f) => f.nights.map((n) => n.seconds)).filter((s) => s > 0)
+  return secs.length ? [Math.round(Math.min(...secs) / 60), Math.round(Math.max(...secs) / 60)] : [0, 0]
 })()
 const RANGE = `${NIGHT_RANGE[0]} to ${NIGHT_RANGE[1]} minutes`
 const URDU_MINUTES = allFacts.reduce((n, f) => n + f.minutes.ur, 0)
+const STORY_WORD = { 3: 'three', 4: 'four', 5: 'five' }[SITE_FACTS.stories] ?? String(SITE_FACTS.stories)
+const STORY_CAP = STORY_WORD.charAt(0).toUpperCase() + STORY_WORD.slice(1)
+const URDU_STORY_WORD = { 3: 'تین', 4: 'چار', 5: 'پانچ' }[SITE_FACTS.stories] ?? String(SITE_FACTS.stories)
 
 /* ── the shared chrome ───────────────────────────────────────────────────── */
 
@@ -383,6 +386,16 @@ const HOOKS = {
     keywords: ['story of prophet nuh', 'nuh ark flood', 'qawm e nuh'],
     image: 'nuh-ark.jpg',
   },
+  maryam: {
+    lede: 'Pledged before her birth, spoken to in solitude, and vindicated from a cradle. Seven nights, from the vow of Imran’s house to what remained.',
+    why: 'Few figures in human memory have been surrounded by so many unverified tales. Qasas strips away the apocrypha: no names invented for her mother beyond Imran’s wife, no ages guessed, no extra-canonical childhood marvels, only the verses, the Two Sahihs, and named commentary.',
+    ask: 'What does the Qur’an actually say about the story of Maryam?',
+    answer:
+      'Seven nights, following Al Imran, Surah Maryam, al-Anbiya, al-Muminun, al-Maidah, and al-Tahrim from her mother’s vow before birth to the cradle speaking in the courtyard and the Prophet’s witness in the Two Sahihs. Every verse is quoted in Uthmani script, and additions that could not be traced to the Qur’an or the Two Sahihs are named in the notes instead of narrated.',
+    keywords: ['story of maryam in quran', 'surah maryam', 'maryam daughter of imran'],
+    image: 'maryam-vow.jpg',
+    isProphet: false,
+  },
 }
 
 function storyBody(s, f) {
@@ -390,13 +403,16 @@ function storyBody(s, f) {
   const first = s.chapters[0].scenes[0]
   const verse = first.verse
   const opener = strip(first.text)
+  const heading = hook.isProphet === false
+    ? `${esc(s.prophet)}: ${esc(s.title)}, her story in full`
+    : `${esc(s.prophet)}: ${esc(s.title)}, the story of the prophet in full`
 
   const nightRows = f.nights
     .map(
       (n) => `                  <tr>
                     <td><b>${esc(n.kicker)}</b></td>
                     <td>${esc(n.title)}</td>
-                    <td>${n.scenes} scenes · ${Math.round(n.seconds / 60)} min</td>
+                    <td>${n.scenes} scenes${n.seconds > 0 ? ` · ${Math.round(n.seconds / 60)} min` : ''}</td>
                     <td>${n.citations} citations${n.quran.length ? ` · ${n.quran.length} verses` : ''}</td>
                   </tr>`,
     )
@@ -408,7 +424,7 @@ function storyBody(s, f) {
       <div class="doc-head grain">
         <div class="rail">
           <p class="eyebrow">${esc(s.prophet)} · ${plural(f.nightCount, 'night', 'nights')} · Arabic ${esc(s.arabic)}</p>
-          <h1 class="display">${esc(s.prophet)}: ${esc(s.title)}, the story of the prophet in full</h1>
+          <h1 class="display">${heading}</h1>
           <p class="lede">${esc(hook.lede)}</p>
           <div class="doc-meta">
             <span>${f.scenes} scenes</span>
@@ -537,7 +553,7 @@ ${nightRows}
             <h2><span class="num">04</span> What was left out, and why</h2>
             <p>
               ${plural(LEFT_OUT, 'statement', 'statements')} could not be traced to those
-              sources across the three stories told so far, ${plural(f.leftOut, 'statement', 'statements')} of them
+              sources across the ${STORY_WORD} stories told so far, ${plural(f.leftOut, 'statement', 'statements')} of them
               in this one. They are named at the end of the night they belong to, with
               the reason, rather than narrated. The first:
             </p>
@@ -607,8 +623,12 @@ function storyFaqs(s, f) {
 async function storyPage(s, f) {
   const hook = HOOKS[s.id]
   const path = `/stories/${s.id}/`
-  const title = `${s.prophet} · Stories of the Prophets in English and Urdu · Qasas`
-  const description = `${s.prophet}, the story of the prophet in full: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio book in English and Urdu, every line sourced.`
+  const title = hook.isProphet === false
+    ? `${s.prophet} · Qasas in English and Urdu`
+    : `${s.prophet} · Stories of the Prophets in English and Urdu · Qasas`
+  const description = hook.isProphet === false
+    ? `${s.prophet}, her story in full: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio book in English and Urdu, every line sourced.`
+    : `${s.prophet}, the story of the prophet in full: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio book in English and Urdu, every line sourced.`
 
   const jsonld = [
     {
@@ -616,7 +636,7 @@ async function storyPage(s, f) {
       '@type': 'WebPage',
       '@id': `${ORIGIN}${path}#page`,
       url: `${ORIGIN}${path}`,
-      name: `The story of Prophet ${s.prophet}`,
+      name: hook.isProphet === false ? `The story of ${s.prophet}` : `The story of Prophet ${s.prophet}`,
       description: strip(description),
       isPartOf: { '@id': `${ORIGIN}/#website` },
       about: { '@id': `${ORIGIN}/stories/${s.id}/#story` },
@@ -741,7 +761,7 @@ function indexPage() {
           <p class="eyebrow">The library · ${SITE_FACTS.nights} nights · ${SITE_FACTS.citations} citations</p>
           <h1 class="display">Stories of the Prophets, read aloud</h1>
           <p class="lede">
-            Three stories finished, ${SITE_FACTS.nights} nights, ${SITE_FACTS.scenes} scenes. Each one free, each one
+            ${STORY_CAP} stories finished, ${SITE_FACTS.nights} nights, ${SITE_FACTS.scenes} scenes. Each one free, each one
             narrated in English and in Urdu, and each line carrying the source it
             came from.
           </p>
@@ -788,7 +808,7 @@ ${rows}
               commentary.
             </p>
             <p>
-              Across these three stories that produces ${SITE_FACTS.citations} citations beside
+              Across these ${STORY_WORD} stories that produces ${SITE_FACTS.citations} citations beside
               ${SITE_FACTS.scenes} scenes, and ${LEFT_OUT} statements that were left out and are named
               with their reason. The Qur’an is a human reciter in both languages,
               never synthesised.
@@ -861,8 +881,8 @@ function urduPage() {
     .map(
       (f) => `              <a href="/stories/${f.story.id}/">
                 <span class="k" style="font-family: var(--arabic); font-size: 13px; letter-spacing: 0">${esc(f.story.arabic)}</span>
-                <span class="t" style="font-family: var(--urdu); font-size: 15px">حضرت ${esc(URDU_NAME[f.story.id])} علیہ السلام</span>
-                <span class="u">${f.nightCount} راتیں · ${f.minutes.ur} منٹ</span>
+                <span class="t" style="font-family: var(--urdu); font-size: 15px">${esc(URDU_LABEL[f.story.id])}</span>
+                <span class="u">${f.nightCount} راتیں${f.minutes.ur > 0 ? ` · ${f.minutes.ur} منٹ` : ''}</span>
               </a>`,
     )
     .join('\n')
@@ -891,7 +911,7 @@ function urduPage() {
           name: 'کیا قصص الانبیاء کی آڈیو مفت ہے؟',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `جی ہاں۔ قصص مفت ہے، کوئی اکاؤنٹ نہیں چاہیے، کوئی اشتہار نہیں۔ تین واقعات، ${SITE_FACTS.nights} راتیں، اردو اور انگریزی دونوں میں، اور آڈیو ایپ کے ساتھ ڈاؤن لوڈ ہو جاتی ہے، انٹرنیٹ کے بغیر بھی چلتی ہے۔`,
+            text: `جی ہاں۔ قصص مفت ہے، کوئی اکاؤنٹ نہیں چاہیے، کوئی اشتہار نہیں۔ ${URDU_STORY_WORD} واقعات، ${SITE_FACTS.nights} راتیں، اردو اور انگریزی دونوں میں، اور آڈیو ایپ کے ساتھ ڈاؤن لوڈ ہو جاتی ہے، انٹرنیٹ کے بغیر بھی چلتی ہے۔`,
           },
         },
         {
@@ -927,10 +947,10 @@ function urduPage() {
           <h1 class="display">قصص الانبیاء اردو آڈیو</h1>
           <p class="lede">
             انبیائے کرام کے واقعات، اردو میں سنائے گئے، ہر سطر کے ساتھ اس کا ماخذ۔
-            تین واقعات، ${URDU_MINUTES} منٹ، اور ایک بھی اشتہار نہیں۔
+            ${URDU_STORY_WORD} واقعات، ${URDU_MINUTES} منٹ، اور ایک بھی اشتہار نہیں۔
           </p>
           <div class="doc-meta">
-            <span>تین واقعات</span>
+            <span>${URDU_STORY_WORD} واقعات</span>
             <span>${SITE_FACTS.nights} راتیں</span>
             <span>${SITE_FACTS.citations} حوالے</span>
             <span>${SITE_FACTS.verses} آیات</span>
@@ -972,7 +992,7 @@ function urduPage() {
           <section id="list">
             <h2><span class="num">02</span> کون سے واقعات</h2>
             <div class="urdu" lang="ur" dir="rtl" style="line-height: 2.4">
-              <p>تین واقعات مکمل ہیں: حضرت یوسف، حضرت آدم، اور حضرت نوح علیہم السلام۔</p>
+              <p>${URDU_STORY_WORD} واقعات شامل ہیں: حضرت یوسف، حضرت آدم، حضرت نوح علیہم السلام اور حضرت مریم علیہا السلام۔</p>
             </div>
             <nav class="nf-list" aria-label="واقعات" lang="ur" dir="rtl">
 ${rows}
@@ -999,7 +1019,7 @@ ${rows}
           <section id="masail">
             <h2><span class="num">04</span> عام سوالات</h2>
             <div class="urdu" lang="ur" dir="rtl" style="font-size: 16px; line-height: 2.4">
-              <p><strong>کیا قصص الانبیاء کی آڈیو مفت ہے؟</strong> جی ہاں۔ قصص مفت ہے، کوئی اکاؤنٹ نہیں چاہیے، کوئی اشتہار نہیں۔ تین واقعات، ${SITE_FACTS.nights} راتیں، اردو اور انگریزی دونوں میں، اور آڈیو ایپ کے ساتھ ڈاؤن لوڈ ہو جاتی ہے۔</p>
+              <p><strong>کیا قصص الانبیاء کی آڈیو مفت ہے؟</strong> جی ہاں۔ قصص مفت ہے، کوئی اکاؤنٹ نہیں چاہیے، کوئی اشتہار نہیں۔ ${URDU_STORY_WORD} واقعات، ${SITE_FACTS.nights} راتیں، اردو اور انگریزی دونوں میں، اور آڈیو ایپ کے ساتھ ڈاؤن لوڈ ہو جاتی ہے۔</p>
               <p><strong>کیا ہر سطر کا حوالہ موجود ہے؟</strong> ہر سطر کے ساتھ اس کا ماخذ لکھا ہوتا ہے: قرآن کریم، صحیح بخاری یا صحیح مسلم، حسن درجے کی روایت، یا نام لے کر کسی تفسیر کا حوالہ۔ مجموعی طور پر ${SITE_FACTS.citations} حوالے ہیں، اور جو باتیں ان ماخذوں میں نہیں ملتیں وہ رات کے آخر میں وجہ کے ساتھ لکھ دی جاتی ہیں۔</p>
 ${URDU_FAQS.map(([q, a]) => `              <p><strong>${q}</strong> ${a}</p>`).join('\n')}
             </div>
@@ -1023,7 +1043,7 @@ ${URDU_FAQS.map(([q, a]) => `              <p><strong>${q}</strong> ${a}</p>`).j
     {
       title: 'قصص الانبیاء اردو آڈیو · مفت · ہر سطر کا حوالہ · Qasas',
       description:
-        'قصص الانبیاء اردو میں مفت آڈیو: حضرت یوسف، آدم اور نوح کے مکمل واقعات، ہر سطر کے ساتھ حوالہ۔ بغیر اکاؤنٹ، بغیر اشتہار۔',
+        'قصص الانبیاء اردو میں مفت آڈیو: حضرت یوسف، آدم، نوح اور مریم کے مکمل واقعات، ہر سطر کے ساتھ حوالہ۔ بغیر اکاؤنٹ، بغیر اشتہار۔',
       canonical: '/urdu/',
       jsonld,
       htmlLang: 'ur',
@@ -1033,7 +1053,12 @@ ${URDU_FAQS.map(([q, a]) => `              <p><strong>${q}</strong> ${a}</p>`).j
   )
 }
 
-const URDU_NAME = { yusuf: 'یوسف', adam: 'آدم', nuh: 'نوح' }
+const URDU_LABEL = {
+  yusuf: 'حضرت یوسف علیہ السلام',
+  adam: 'حضرت آدم علیہ السلام',
+  nuh: 'حضرت نوح علیہ السلام',
+  maryam: 'حضرت مریم علیہا السلام',
+}
 
 /* ── the night page ──────────────────────────────────────────────────────── */
 
@@ -1159,7 +1184,7 @@ function nightPage() {
             <p>
               A night runs ${RANGE} and ends somewhere it is possible to stop,
               and autoplay carries straight into the next, so a story plays as one
-              continuous piece rather than in pieces. The three stories told so far
+              continuous piece rather than in pieces. The ${STORY_WORD} stories told so far
               run ${SITE_FACTS.minutes} minutes in English and ${URDU_MINUTES} in Urdu. The narration is
               measured and plain, closer to reading than to performance, and the
               scene art is a painting rather than a photograph of a person. There is
@@ -1258,7 +1283,7 @@ ${stories}
 ## Pages
 
 - [Home](${ORIGIN}/): what the app is, how the player works, and how to install it.
-- [Stories](${ORIGIN}/stories/): the three finished stories with their night by night breakdown.
+- [Stories](${ORIGIN}/stories/): the ${STORY_WORD} finished stories with their night by night breakdown.
 - [Urdu](${ORIGIN}/urdu/): the same material described in Urdu, for readers searching in Urdu.
 - [Night mode](${ORIGIN}/night/): listening in the dark, the sleep timer, and autoplay.
 - [Privacy](${ORIGIN}/privacy) and [Terms](${ORIGIN}/terms): no data is collected or transmitted.

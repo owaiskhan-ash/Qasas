@@ -37,12 +37,24 @@ When real per-sentence timing is available, replace `buildTimings()` with a dire
 ## Voices
 
 The narrator voices, recorded so a re-cut does not mean auditioning again.
+
+### Yūsuf, Ādam, and Nūḥ
+
 Both are deep, masculine, and read at the slow end the player expects.
 
 | Track | Voice | Chosen |
 |---|---|---|
 | English | `voice-09` | 2026-12-01 |
 | Urdu | `voice-16` | 2026-12-01 |
+
+### Maryam
+
+Soft, feminine narration voices chosen for Maryam’s season.
+
+| Track | Voice | Chosen |
+|---|---|---|
+| English | `voice-07` | 2026-12-02 |
+| Urdu | `voice-14` | 2026-12-02 |
 
 The Yusuf season was cut with a different English voice per scene across
 five takes, which is why its scenes are 15 to 19 seconds rather than a

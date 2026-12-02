@@ -1,14 +1,14 @@
 # Qasas
 
-> Qasas is a free audio book of the stories of the prophets, narrated in English and Urdu, with every line sourced to the Qur'an, the two Sahih collections, a report graded hasan, or a named classical commentary. It is an Android app with no account, no advertising and no analytics. 3 stories are complete: Yūsuf, Ādam, Nūḥ, in 19 nights and 99 scenes.
+> Qasas is a free audio book of the stories of the prophets, narrated in English and Urdu, with every line sourced to the Qur'an, the two Sahih collections, a report graded hasan, or a named classical commentary. It is an Android app with no account, no advertising and no analytics. 4 stories are complete: Yūsuf, Ādam, Nūḥ, Maryam, in 26 nights and 134 scenes.
 
 ## Facts
 
 - Free. No subscription, no account, no sign-up, no advertising.
 - Android 7.0 and above. Version 1.7.1. Published at https://play.google.com/store/apps/details?id=app.qasas.reader.
 - Narrated in English and Urdu, scene for scene, in the same order. Neither is a summary of the other.
-- 218 citations across 99 scenes, and 160 distinct Qur'anic verses. A citation is shown beside the line as it is read.
-- 61 statements that could not be traced to those sources are named, with the reason, instead of being narrated.
+- 290 citations across 134 scenes, and 202 distinct Qur'anic verses. A citation is shown beside the line as it is read.
+- 84 statements that could not be traced to those sources are named, with the reason, instead of being narrated.
 - Qur'an quotations are a human reciter in both languages. No synthetic speech is used anywhere.
 - A night is one sitting, 1 to 3 minutes. Autoplay continues from one night into the next.
 - Built for listening in the dark: the screen can be off, the controls sit on the lock screen, and the sleep timer runs from 5 minutes to the end of the night.
@@ -21,11 +21,12 @@
 - [Yūsuf: The Best of Stories](https://qasas.justsimpleapps.online/stories/yusuf/): 6 nights, 29 scenes, 58 citations, 8 minutes in English and 9 in Urdu. A boy, a dream, a well, and forty years of what it cost.
 - [Ādam: The First Morning](https://qasas.justsimpleapps.online/stories/adam/): 7 nights, 36 scenes, 96 citations, 16 minutes in English and 16 in Urdu. Announced before he existed. Given a name before he was asked to use one.
 - [Nūḥ: The Long Rain](https://qasas.justsimpleapps.online/stories/nuh/): 6 nights, 34 scenes, 64 citations, 17 minutes in English and 18 in Urdu. Nine hundred and fifty years of calling, and a ship built on dry ground.
+- [Maryam: The Palm Tree](https://qasas.justsimpleapps.online/stories/maryam/): 7 nights, 35 scenes, 72 citations, 22 minutes in English and 21 in Urdu. Pledged before her birth, spoken to in solitude, and vindicated from a cradle.
 
 ## Pages
 
 - [Home](https://qasas.justsimpleapps.online/): what the app is, how the player works, and how to install it.
-- [Stories](https://qasas.justsimpleapps.online/stories/): the three finished stories with their night by night breakdown.
+- [Stories](https://qasas.justsimpleapps.online/stories/): the four finished stories with their night by night breakdown.
 - [Urdu](https://qasas.justsimpleapps.online/urdu/): the same material described in Urdu, for readers searching in Urdu.
 - [Night mode](https://qasas.justsimpleapps.online/night/): listening in the dark, the sleep timer, and autoplay.
 - [Privacy](https://qasas.justsimpleapps.online/privacy) and [Terms](https://qasas.justsimpleapps.online/terms): no data is collected or transmitted.
