@@ -5,6 +5,29 @@ import { ChevronRight, ClockIcon, LockIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
 
 
+/**
+ * Which season to open on.
+ *
+ * The page used to always open on Yusuf, which is why the other two seasons
+ * looked absent even once they shipped. Opening on the season the reader was
+ * most recently inside makes the page resume where their attention was, and
+ * only falls back to the first season when there is no history to go on.
+ */
+function lastTouchedStory(progress: Record<string, { at?: number; done?: boolean }>): string {
+  let bestId = readyStories[0]?.id ?? ''
+  let bestAt = -1
+  for (const story of readyStories) {
+    for (const c of story.chapters) {
+      const at = progress[c.id]?.at
+      if (typeof at === 'number' && at > bestAt) {
+        bestAt = at
+        bestId = story.id
+      }
+    }
+  }
+  return bestId
+}
+
 export function Home({
   onOpenStory,
   onOpenChapter,
@@ -17,18 +40,41 @@ export function Home({
   currentId: string | null
 }) {
   const progress = loadProgress()
-  const featured = readyStories[0]
-  // The featured story's night openings, then its poster, so the reel tells the
-  // shape of the season rather than cycling one image forever.
+
+  // Which prophet the page is currently showing. Every ready season is on the
+  // shelf, so the page opens on whichever one the reader was last inside, and
+  // falls back to the first only when there is nothing to go on. Without this
+  // the whole screen was pinned to one season and the other two were reachable
+  // only by leaving it.
+  const [selected, setSelected] = useState(() => lastTouchedStory(progress))
+  // fall back to whatever the shelf offers first, without assuming an index
+  const featured = readyStories.find((s) => s.id === selected) ?? readyStories.at(0) ?? readyStories[0]
+  const seasonIndex = Math.max(0, readyStories.findIndex((s) => s.id === featured.id))
+
+  // The selected story's night openings, then its own poster, so the reel tells
+  // the shape of that season rather than cycling one image forever.
   const reel = useMemo(
-    () => [...(featured?.chapters ?? []).map((c) => c.scenes[0].image), 'cover.png'],
+    () => [...featured.chapters.map((c) => c.scenes[0].image), featured.cover],
     [featured],
   )
 
-  const resume = featured?.chapters
-    .map((c, i) => ({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }))
-    .filter((c) => progress[c.id] && !progress[c.id].done)
-    .pop()
+  // Resume spans every season, not just the shown one, so "continue" means the
+  // thing you were actually listening to.
+  const resume = useMemo(() => {
+    let best: ChapterRef | undefined
+    let bestAt = -1
+    for (const story of readyStories) {
+      story.chapters.forEach((c, i) => {
+        const p = progress[c.id]
+        if (!p || p.done) return
+        if (p.at > bestAt) {
+          bestAt = p.at
+          best = { ...c, storyId: story.id, storyTitle: story.prophet, index: i }
+        }
+      })
+    }
+    return best
+  }, [progress])
 
   return (
     <div style={{ paddingBottom: 150 }}>
@@ -55,7 +101,7 @@ export function Home({
               marginBottom: 14,
             }}
           >
-            Season One · {featured.chapters.length} Nights
+            Season {roman[seasonIndex]} · {featured.chapters.length} Nights
           </div>
           <h1
             className="rise rise-2"
@@ -82,7 +128,7 @@ export function Home({
               direction: 'rtl',
             }}
           >
-            يوسف
+            {featured.arabic}
           </div>
           <p
             className="rise rise-4"
@@ -96,13 +142,22 @@ export function Home({
               fontWeight: 400,
             }}
           >
-            A boy, a dream, a well, and forty years of what it cost.
+            {featured.blurb}
           </p>
           <button
             className="rise rise-5"
             onClick={() => {
-              const c = featured.chapters[0]
-              onOpenChapter({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: 0 })
+              const mine = featured.chapters
+                .map((c, i) => ({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }))
+                .filter((c) => progress[c.id] && !progress[c.id].done)
+                .pop()
+              const target = mine ?? {
+                ...featured.chapters[0],
+                storyId: featured.id,
+                storyTitle: featured.prophet,
+                index: 0,
+              }
+              onOpenChapter(target)
             }}
             style={{
               border: `1px solid ${t.ember}70`,
@@ -120,13 +175,161 @@ export function Home({
               gap: 10,
             }}
           >
-            {resume ? 'Continue the thread' : 'Begin with Night I'}
+            {featured.chapters.some((c) => progress[c.id] && !progress[c.id].done)
+              ? 'Continue the thread'
+              : 'Begin with Night I'}
             <ChevronRight size={13} color={t.ember} />
           </button>
         </div>
       </div>
 
       <div style={{ padding: '0 24px' }}>
+        {/* ── the shelf: every prophet, one tap away ──
+            The page used to open on a single season with the others only
+            reachable from inside the library. This puts all of them on the
+            first screen, each with the fraction of it that has been heard,
+            so the shape of the whole collection is visible before any tap. */}
+        <div
+          style={{
+            display: 'flex',
+            gap: 8,
+            marginTop: 18,
+            marginBottom: 22,
+            overflowX: 'auto',
+            scrollbarWidth: 'none',
+            paddingBottom: 2,
+          }}
+        >
+          {readyStories.map((s, i) => {
+            const on = s.id === featured.id
+            const total = s.chapters.length
+            const heard = s.chapters.filter(
+              (c) => progress[c.id]?.done || (progress[c.id]?.scene ?? 0) > 0,
+            ).length
+            const done = s.chapters.filter((c) => progress[c.id]?.done).length
+            return (
+              <button
+                key={s.id}
+                onClick={() => setSelected(s.id)}
+                aria-pressed={on}
+                aria-label={`${s.prophet}, ${total} nights, ${done} finished`}
+                style={{
+                  position: 'relative',
+                  flex: '1 0 0',
+                  minWidth: 96,
+                  height: 108,
+                  borderRadius: 3,
+                  overflow: 'hidden',
+                  padding: 0,
+                  cursor: 'pointer',
+                  border: `1px solid ${on ? `${t.ember}80` : t.smoke}`,
+                  background: t.coal,
+                  transition: 'border-color 260ms ease',
+                }}
+              >
+                <img
+                  src={asset(s.cover)}
+                  alt=""
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    filter: on ? 'saturate(0.9) brightness(0.85)' : 'saturate(0.3) brightness(0.42)',
+                    transition: 'filter 320ms ease',
+                  }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(to top, rgba(7,8,10,0.95) 18%, rgba(7,8,10,0.15) 78%)',
+                  }}
+                />
+
+                {/* heard, as a thin rise along the floor */}
+                <span
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: `${total ? (heard / total) * 100 : 0}%`,
+                    background:
+                      'linear-gradient(to top, rgba(201,162,39,0.34), rgba(201,162,39,0.04))',
+                    transition: 'height 700ms cubic-bezier(.2,.7,.2,1)',
+                  }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 2,
+                    background: on ? t.ember : heard > 0 ? `${t.ember}80` : '#2A2723',
+                  }}
+                />
+
+                <span
+                  style={{
+                    position: 'absolute',
+                    left: 9,
+                    top: 8,
+                    fontFamily: font.mono,
+                    fontSize: 8,
+                    letterSpacing: 1.4,
+                    color: on ? t.ember : '#6C6A64',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {roman[i]}
+                </span>
+
+                <span
+                  style={{
+                    position: 'absolute',
+                    left: 9,
+                    right: 8,
+                    bottom: 9,
+                    textAlign: 'left',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'block',
+                      fontFamily: font.display,
+                      fontSize: 17,
+                      lineHeight: 1.1,
+                      letterSpacing: -0.2,
+                      color: on ? t.bone : '#9A968E',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {s.prophet}
+                  </span>
+                  <span
+                    style={{
+                      display: 'block',
+                      fontFamily: font.mono,
+                      fontSize: 7.5,
+                      letterSpacing: 1.1,
+                      color: '#5C5A56',
+                      marginTop: 3,
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {total} nights
+                  </span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
         {/* ── resume ── */}
         {resume && (
           <button
@@ -175,6 +378,7 @@ export function Home({
 
         {/* ── where the reader is in the whole arc ── */}
         <SeasonMap
+          title={`${featured.prophet} · the whole arc`}
           chapters={featured.chapters}
           progress={progress}
           onOpen={onOpenChapter}
@@ -183,7 +387,9 @@ export function Home({
         />
 
         {/* ── the nights ── */}
-        <SectionLabel>The Nights</SectionLabel>
+        <SectionLabel action="The season" onAction={() => onOpenStory(featured.id)}>
+          {featured.prophet} · The Nights
+        </SectionLabel>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {featured.chapters.map((c, i) => {
             const ref: ChapterRef = { ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }
@@ -335,6 +541,8 @@ export function Home({
         </div>
 
         {/* ── upcoming ── */}
+        {stories.some((s) => s.status === 'soon') && (
+          <>
         <div style={{ height: 40 }} />
         <SectionLabel>Still to come</SectionLabel>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -375,6 +583,8 @@ export function Home({
             ))}
           <div style={{ borderTop: `1px solid ${t.smoke}` }} />
         </div>
+          </>
+        )}
 
         {/* ── provenance note ── */}
         <div
@@ -407,12 +617,14 @@ export function Home({
  * opening painting; the wash rising inside it is how much has been heard.
  */
 function SeasonMap({
+  title,
   chapters,
   progress,
   onOpen,
   featured,
   currentId,
 }: {
+  title: string
   chapters: { id: string; title: string; kicker: string; scenes: { image: string }[] }[]
   progress: Record<string, { scene: number; done?: boolean }>
   onOpen: (c: ChapterRef) => void
@@ -424,7 +636,7 @@ function SeasonMap({
     <div style={{ marginBottom: 34 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
         <span style={{ fontFamily: font.mono, fontSize: 9.5, letterSpacing: 3, color: t.ash, textTransform: 'uppercase' }}>
-          The whole arc
+          {title}
         </span>
         <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.6, color: '#4A4844' }}>
           {started} of {chapters.length} heard
