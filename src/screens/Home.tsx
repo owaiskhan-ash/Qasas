@@ -313,7 +313,7 @@ export function Home({
                       fontFamily: font.mono,
                       fontSize: 7.5,
                       letterSpacing: 1.1,
-                      color: '#5C5A56',
+                      color: t.muted,
                       marginTop: 3,
                       textTransform: 'uppercase',
                     }}
@@ -364,7 +364,7 @@ export function Home({
               <div style={{ fontFamily: font.display, fontSize: 20, color: t.bone, marginTop: 3 }}>
                 {resume.kicker} · {resume.title}
               </div>
-              <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+              <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 2, fontWeight: 300 }}>
                 Scene {(progress[resume.id]?.scene ?? 0) + 1} of {resume.scenes.length}
               </div>
             </div>
@@ -418,11 +418,11 @@ export function Home({
                   <div style={{ fontFamily: font.display, fontSize: 19, color: '#7A7770', lineHeight: 1.2 }}>
                     {s.prophet}
                   </div>
-                  <div style={{ fontFamily: font.body, fontSize: 11, color: '#4E4B46', lineHeight: 1.45, marginTop: 2, fontWeight: 300 }}>
+                  <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, lineHeight: 1.45, marginTop: 2, fontWeight: 300 }}>
                     {s.blurb}
                   </div>
                 </div>
-                <LockIcon size={14} color="#3F3D38" />
+                <LockIcon size={14} color={t.muted} />
               </div>
             ))}
           <div style={{ borderTop: `1px solid ${t.smoke}` }} />
@@ -440,7 +440,7 @@ export function Home({
             fontSize: 9.5,
             lineHeight: 2,
             letterSpacing: 1.1,
-            color: '#57554F',
+            color: t.muted,
             textTransform: 'uppercase',
           }}
         >
@@ -490,7 +490,7 @@ function ArcWidget({
         <span style={{ fontFamily: font.mono, fontSize: 9.5, letterSpacing: 3, color: t.ash, textTransform: 'uppercase' }}>
           The whole arc
         </span>
-        <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.4, color: '#4A4844' }}>
+        <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.4, color: t.muted }}>
           {done} of {all.length} nights
         </span>
       </div>
@@ -507,7 +507,7 @@ function ArcWidget({
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, alignItems: 'center' }}>
-        <span style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', fontWeight: 300 }}>
+        <span style={{ fontFamily: font.body, fontSize: 11, color: t.muted, fontWeight: 300 }}>
           {done === 0 && started === 0 ? 'Nothing started yet.' : `${started} in progress`}
         </span>
         {last && (
@@ -585,7 +585,7 @@ function VerseWidget() {
       >
         {arabic}
       </div>
-      <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.6, color: '#5C5A56', marginTop: 12 }}>
+      <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.6, color: t.muted, marginTop: 12 }}>
         Qur’an {loc}
       </div>
     </div>
@@ -627,7 +627,7 @@ function ShuffleWidget({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => vo
         <span style={{ display: 'block', fontFamily: font.display, fontSize: 17, color: t.bone }}>
           Any night
         </span>
-        <span style={{ display: 'block', fontFamily: font.body, fontSize: 10.5, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+        <span style={{ display: 'block', fontFamily: font.body, fontSize: 10.5, color: t.muted, marginTop: 2, fontWeight: 300 }}>
           Nineteen nights in three seasons. Let it choose.
         </span>
       </span>
@@ -661,7 +661,7 @@ function KeptWidget() {
       </div>
       <div>
         <div style={{ fontFamily: font.body, fontSize: 12, color: t.bone }}>Verses kept</div>
-        <div style={{ fontFamily: font.body, fontSize: 10.5, color: '#5C5A56', fontWeight: 300 }}>
+        <div style={{ fontFamily: font.body, fontSize: 10.5, color: t.muted, fontWeight: 300 }}>
           Held on to from the nights you have read
         </div>
       </div>

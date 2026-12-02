@@ -144,7 +144,7 @@ export default function App() {
                 >
                   Qasas
                 </span>
-                <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.6, color: '#3F3D38' }}>قصص</span>
+                <span style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 1.6, color: t.muted }}>قصص</span>
               </div>
             )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -261,7 +261,7 @@ function TabBtn({ icon, label, active, onClick }: { icon: React.ReactNode; label
         gap: 6,
         cursor: 'pointer',
         padding: '2px 22px',
-        color: active ? t.ember : '#3F3D38',
+        color: active ? t.ember : t.muted,
       }}
     >
       <div style={{ display: 'flex', color: 'currentColor' }}>{icon}</div>
@@ -319,7 +319,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
       {mode === 'verses' && (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {kept.length === 0 && (
-            <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 34, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+            <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 34, fontFamily: font.body, fontSize: 13, color: t.muted, lineHeight: 1.8 }}>
               Nothing kept yet.
               <br />
               <span style={{ color: t.ash }}>Reveal a verse while listening, then keep it.</span>
@@ -358,7 +358,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
       {mode === 'nights' && (
         <>
           {entries.length === 0 && (
-            <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 34, fontFamily: font.body, fontSize: 13, color: '#5C5A56', lineHeight: 1.8 }}>
+            <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 34, fontFamily: font.body, fontSize: 13, color: t.muted, lineHeight: 1.8 }}>
               Nothing yet.
               <br />
               <span style={{ color: t.ash }}>The thread is still being spun.</span>
@@ -386,7 +386,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>{chapter!.kicker}</div>
                   <div style={{ fontFamily: font.display, fontSize: 19, color: t.bone, marginTop: 2 }}>{chapter!.title}</div>
-                  <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 2, fontWeight: 300 }}>
+                  <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 2, fontWeight: 300 }}>
                     {v.done ? 'Finished' : `Stopped at scene ${v.scene + 1} of ${chapter!.scenes.length}`}
                   </div>
                 </div>

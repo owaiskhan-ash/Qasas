@@ -280,7 +280,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             <Stat value="56" label="Citations" />
           </div>
 
-          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: '#3F3D38', textTransform: 'uppercase', marginTop: 18 }}>
+          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.muted, textTransform: 'uppercase', marginTop: 18 }}>
             Version {APP_VERSION}
           </div>
         </Group>
@@ -311,7 +311,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               fontFamily: font.mono,
               fontSize: 8,
               letterSpacing: 3.4,
-              color: '#3F3D38',
+              color: t.muted,
               textTransform: 'uppercase',
               marginTop: 14,
             }}
@@ -433,7 +433,7 @@ function Toggle({
     >
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontFamily: font.body, fontSize: 14, color: t.bone, fontWeight: 400 }}>{title}</div>
-        <div style={{ fontFamily: font.body, fontSize: 11.5, color: '#5C5A56', lineHeight: 1.55, marginTop: 3, fontWeight: 300 }}>
+        <div style={{ fontFamily: font.body, fontSize: 11.5, color: t.muted, lineHeight: 1.55, marginTop: 3, fontWeight: 300 }}>
           {detail}
         </div>
       </div>
@@ -458,7 +458,7 @@ function Toggle({
             width: 15,
             height: 15,
             borderRadius: '50%',
-            background: on ? t.ember : '#4A4844',
+            background: on ? t.ember : t.muted,
             transition: 'left 240ms cubic-bezier(.2,.7,.2,1), background 240ms ease',
           }}
         />
@@ -504,7 +504,7 @@ function Danger({
       >
         {label}
       </div>
-      <div style={{ fontFamily: font.body, fontSize: 11, color: '#5C5A56', marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>
+      <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>
         {detail}
       </div>
     </button>
@@ -520,7 +520,7 @@ function Stat({ value, label }: { value: string; label: string }) {
           fontFamily: font.mono,
           fontSize: 7.5,
           letterSpacing: 1.6,
-          color: '#4A4844',
+          color: t.muted,
           textTransform: 'uppercase',
           marginTop: 5,
         }}
@@ -537,7 +537,7 @@ function Note({ children }: { children: React.ReactNode }) {
       style={{
         fontFamily: font.body,
         fontSize: 11.5,
-        color: '#5C5A56',
+        color: t.muted,
         lineHeight: 1.65,
         marginTop: 11,
         fontWeight: 300,

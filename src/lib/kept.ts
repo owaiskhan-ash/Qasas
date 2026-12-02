@@ -74,4 +74,3 @@ export function useKept() {
 }
 
 /** Keep the newest first. */
-export const keptSorted = (list: Kept[]) => [...list].sort((a, b) => b.at - a.at)
