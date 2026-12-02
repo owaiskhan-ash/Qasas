@@ -90,7 +90,7 @@ the opening.
 
 Read: the head term is contested by text sites with a decade of links. Do not
 fight for it head on first. Take the long tail, which is where the actual
-queries are, then arrive at the head with three story pages and some history.
+queries are, then arrive at the head with four story pages and some history.
 
 ### C. The sleep cluster, which nobody good is serving
 
@@ -121,7 +121,7 @@ read.
 
 Read: "free" in this niche has been poisoned by ad-heavy apps, and "authentic"
 is the thing every competitor claims and none of them demonstrates. Qasas has
-218 graded citations across 99 scenes, a per-line citation tag in the player,
+291 graded citations across 134 scenes, a per-line citation tag in the player,
 and a published set of statements it deliberately left out with the reason. That
 is not a claim. That is evidence, on the page. It is the single most citable
 thing the project owns, for Google and for an answer engine alike.
@@ -133,17 +133,17 @@ Written as facts, because facts are what get quoted.
 1. Every line of narration carries a source: Qur'an with the verse given
    exactly, Bukhari or Muslim, an explicitly graded hasan report, or a named
    classical commentary cited as commentary.
-2. 218 citations across 99 scenes in three completed stories.
+2. 291 citations across 134 scenes in four completed stories.
 3. Statements that could not be sourced are listed by name with the reason they
    were left out. Most products in this space narrate them.
 4. Two full narration tracks, English and Urdu, scene for scene in the same
    order, not a translation bolted on.
-5. Qur'an quotations are a human reciter, never synthesised.
+5. Qur'an quotations are displayed in Uthmani Arabic script and never synthesised.
 6. Free, no account, no analytics, no advertising, nothing collected.
-7. Nineteen nights, each four to seven scenes. A night runs one to three
+7. Twenty-six nights, each four to six scenes. A night runs one to three
    minutes and autoplay carries it into the next, so a story plays as one
-   continuous piece. The three stories run 41 minutes in English and 43 in Urdu.
-8. Built for the dark: scene changes on its own, screen can be off, sleep timer,
+   continuous piece. The four stories run 62 minutes in English and 64 in Urdu.
+8. Built for listening in the dark: scene changes on its own, screen can be off, sleep timer,
    lock screen controls, resumes where you stopped.
 
 Every one of those is checkable. Amazon does not sell a book with a citation
@@ -158,13 +158,13 @@ lie, so here is the version that is true:
 - **Weeks, not months:** long tail story queries ("story of prophet yusuf"),
   Urdu story queries, the sleep and night-mode queries, and the "free, no sign
   up, sourced" objection queries. Competition here is thin blog posts,
-  YouTube videos, and archive.org listings with no page copy. Three good story
+  YouTube videos, and archive.org listings with no page copy. Four good story
   pages plus a night-mode page can take these, because there is nothing serious
   standing there.
 - **Months:** "stories of the prophets audio", "islamic audiobooks".
 - **The head term, "stories of the prophets", is a link problem, not a copy
   problem.** Text sites have held it for years on accumulated links. The plan
-  gets us in range by owning the long tail first, publishing three real story
+  gets us in range by owning the long tail first, publishing four real story
   URLs, and earning a handful of links from Islamic-studies sites and
   directories. No amount of title tuning substitutes for that.
 
@@ -182,9 +182,10 @@ has now.
 |---|---|---|
 | `/` | the product, the brand, all five seeds at summary level | "what is this" |
 | `/stories/` | index of what can be listened to | browse |
-| `/stories/yusuf/` | Yusuf, 6 nights, 58 citations | story + long form |
+| `/stories/yusuf/` | Yusuf, 6 nights, 59 citations | story + long form |
 | `/stories/adam/` | Adam, 7 nights, 96 citations | story |
 | `/stories/nuh/` | Nuh, 6 nights, 64 citations | story |
+| `/stories/maryam/` | Maryam, 7 nights, 72 citations | story |
 | `/urdu/` | the Urdu surface, in Urdu | Urdu cluster |
 | `/night/` | listening in the dark | calm night mode, sleep |
 | `/privacy/`, `/terms/` | unchanged | |
@@ -201,7 +202,7 @@ searched by someone who does not know the product exists and will never type
 "Qasas". They need a page that answers their search in their words.
 
 Constraint honoured: the landing page keeps its sky, its verse and its player.
-The one addition allowed is a single quiet text block naming the three stories,
+The one addition allowed is a single quiet text block naming the four stories,
 so the content exists in the HTML rather than only inside a JavaScript bundle
 that a crawler will not run.
 
@@ -238,7 +239,7 @@ current site has one `MobileApplication` node and nothing else. Adding:
   brand resolves to one entity rather than to a name collision.
 - `WebSite` with the site name and URL.
 - `MobileApplication` as it exists, plus `featureList` and `screenshot`.
-- `Book` / `BookSeries`-ish nodes for the three stories, with `numberOfPages`
+- `Book` / `BookSeries`-ish nodes for the stories, with `numberOfPages`
   not applicable and `inLanguage` en and ur, `isAccessibleForFree`, `author`,
   and `citation`.
 - `FAQPage` on `/night/` and `/urdu/`. Confirmed present on a competitor that
@@ -279,7 +280,7 @@ executed unchanged:
 - `/stories/` shipped as a plain index rather than a separate hub per prophet.
 - The homepage FAQ node was **removed** after the fact. It described questions
   the homepage does not visibly answer, which is the pattern Google treats as
-  misuse. The four FAQ nodes that ship (`/stories/{yusuf,adam,nuh}/`, `/night/`,
+  misuse. The FAQ nodes that ship (`/stories/{yusuf,adam,nuh,maryam}/`, `/night/`,
   `/urdu/`) each render the same questions in visible copy, and
   `npm run check` compares the markup against the visible text, not the source.
 - The story pages are generated by `scripts/build-pages.mjs` from

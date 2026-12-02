@@ -1,15 +1,14 @@
 # Content model
 
-Two layers, deliberately separate:
+`src/data/stories.ts` is the single source of truth for both the reader and the audio build: every season, night, scene caption, citation tag, English script, Urdu script (`textUr`), Uthmani verse quotation (`verse`), and `leftOut` note lives there.
 
-- **`src/data/stories.ts`**: the *reader* layer. Short, safe, gentle story text for children. Uses `[[img:sceneId|caption]]` inline markers so scenes swap mid-chapter.
-- **`content/scripts/*.md`**: the *production* layer. The full narration + provenance for the audio build. Not shipped in the app bundle.
+The app and audio stay in lockstep because each scene has its own audio clip (`public/audio/en/<chapter>-<scene>.mp3` and `public/audio/ur/<chapter>-<scene>.mp3`) generated directly from `text` and `textUr`.
 
 Both are derived from the same source hierarchy:
 
 | Tier | Source | Use |
 |---|---|---|
-| 1 | Qur'an | Primary. Verses quoted in full context. |
+| 1 | Qur'an | Primary. Verses quoted in Uthmani script via `src/data/verses.ts`. |
 | 2 | Sahih al-Bukhari / Sahih Muslim | Additional detail, incidents. |
 | 3 | Tafsir Ibn Kathir | Narrative continuity; reports individually checked. |
 | 4 | Qisas al-Anbiya (Ibn Kathir) | Chronology scaffolding only: never the sole source of a claim. |
@@ -18,21 +17,11 @@ Both are derived from the same source hierarchy:
 
 ## Scene sync
 
-The reader text carries scene markers:
-
-```
-He was small, and the sky was very wide. [[img:dream-night|The dream]]
-```
-
-`src/lib/audio.ts` builds a **timing map** at load time: each scene's word-count share of the chapter's total words, scaled to the real audio duration, with a small lead-in. It exposes `sceneIndexAt(t)`, which the player polls against `audio.currentTime`.
-
-Because the map is derived from word counts rather than hardcoded timestamps, it stays correct when the audio is regenerated at a different length: and when the audio is missing entirely (the app is usable offline, before audio is built).
-
-When real per-sentence timing is available, replace `buildTimings()` with a direct lookup from an `audio/timings.json` keyed by chapter id. Nothing else needs to change.
+`src/lib/audioEngine.ts` owns one shared `<audio>` element and builds chapter offsets from `public/audio/manifest.json` (`offsets[]`). Each scene plays its clip in sequence; when a clip ends, the next scene and painting cut at the exact boundary. Highlighting inside a scene is estimated proportionally across sentences from the clip's real duration.
 
 ## Audio build
 
-`content/scripts/` holds one markdown file per chapter, split into `## TAKE n`. `scripts/build-audio.mjs` turns those into `public/audio/<chapter>.mp3` plus `public/audio/manifest.json` with real durations read via `music-metadata`.
+`scripts/build-audio.mjs` reads real MP3 durations from `public/audio/en/` and `public/audio/ur/` via `music-metadata` and writes `public/audio/manifest.json`.
 
 ## Voices
 
@@ -42,10 +31,10 @@ The narrator voices, recorded so a re-cut does not mean auditioning again.
 
 Both are deep, masculine, and read at the slow end the player expects.
 
-| Track | Voice | Chosen |
-|---|---|---|
-| English | `voice-09` | 2026-12-01 |
-| Urdu | `voice-16` | 2026-12-01 |
+| Track | Voice | Chosen | Notes |
+|---|---|---|---|
+| English | `voice-09` (initial cut) / `voice-18` (2026-12-02 revisions) | 2026-12-01 / 2026-12-02 | Masculine narration |
+| Urdu | `voice-16` (initial cut) / `voice-19` (2026-12-02 revisions) | 2026-12-01 / 2026-12-02 | Masculine narration |
 
 ### Maryam
 

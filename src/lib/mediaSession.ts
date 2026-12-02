@@ -44,7 +44,7 @@ export type MediaMeta = {
   duration: number
 }
 
-export type MediaHandlers = {
+type MediaHandlers = {
   onPlay: () => void
   onPause: () => void
   onNext: () => void

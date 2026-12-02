@@ -271,10 +271,6 @@ a:hover {
   opacity: 0.9;
 }
 
-.eyebrow.dim {
-  color: var(--ash);
-}
-
 /* the download block and the 404 are centred: the rule sits after the label,
    mirrored, so the mark stays inside the centred column */
 .download .eyebrow,
@@ -1451,24 +1447,6 @@ h1.hero-title {
 
 .foot ul a:hover {
   color: var(--bone);
-}
-
-.foot ul .soon {
-  color: #4a4844;
-  font-size: 12px;
-}
-
-.foot ul .soon::after {
-  content: 'Soon';
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  margin-left: 8px;
-  color: #4a4844;
-  border: 1px solid var(--smoke);
-  padding: 1px 5px;
-  border-radius: 1px;
 }
 
 .foot-base {

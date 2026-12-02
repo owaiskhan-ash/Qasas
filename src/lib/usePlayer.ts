@@ -7,7 +7,7 @@ import { sleepStore, FADE_SECONDS } from './sleep'
 import type { Chapter, ChapterRef } from '../data/stories'
 
 /** Binds a chapter to the single shared audio engine. */
-export function usePlayer(chapter: Chapter | ChapterRef | null) {
+export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: number) {
   const snap = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
   const { lang } = useLang()
   const { speed } = usePrefs()
@@ -29,7 +29,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
     if (!chapter) return
     void audio.load(
       chapter.id,
-      chapter.scenes.map((s) => ({ id: s.id, text: s.text, image: s.image })),
+      chapter.scenes.map((s) => ({ id: s.id, text: s.text, textUr: s.textUr, image: s.image })),
       {
         title: `${chapter.kicker}: ${chapter.title}`,
         album: `${(chapter as ChapterRef).storyTitle ?? 'Qasas'} · Qasas`,
@@ -37,7 +37,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
         cover: chapter.scenes[0]?.image ? `assets/scenes/${chapter.scenes[0].image}` : undefined,
       },
     )
-  }, [chapter, lang])
+  }, [chapter])
 
   // Switching language re-points the same chapter at the other narration track.
   useEffect(() => {
@@ -60,6 +60,14 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
   // your bearings before the voice starts.
   useEffect(() => {
     if (!chapter || !snap.ready || snap.chapterId !== chapter.id) return
+    if (typeof initialScene === 'number') {
+      const targetKey = `${chapter.id}#${initialScene}`
+      if (resumed.current === targetKey) return
+      resumed.current = targetKey
+      audio.jumpToScene(initialScene)
+      if (!live.current.playing) void audio.play()
+      return
+    }
     // A night that is already under way needs nothing from this effect. The
     // engine knows where it is, and this hook can be mounted twice at once
     // (player and mini player) and remounted on every back press, so anything
@@ -79,7 +87,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
       void audio.play()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapter, snap.ready, snap.chapterId])
+  }, [chapter, snap.ready, snap.chapterId, initialScene])
 
   // Persist the reader's place whenever the scene advances.
   useEffect(() => {
@@ -111,7 +119,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
         return
       }
       if (s.mode.kind === 'night') {
-        const now = live.current
+        const now = audio.getSnapshot()
         const last = (chapter?.scenes.length ?? 1) - 1
         if (now.chapterId === chapter?.id && !now.playing && now.sceneIndex >= last && now.progress >= 0.999) {
           sleepStore.clear()
@@ -119,9 +127,11 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
       }
     }
     apply()
-    const off = sleepStore.subscribe(apply)
+    const offSleep = sleepStore.subscribe(apply)
+    const offAudio = audio.subscribe(apply)
     return () => {
-      off()
+      offSleep()
+      offAudio()
     }
   }, [chapter])
 

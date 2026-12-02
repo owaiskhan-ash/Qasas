@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { asset, categories, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
-import { ChevronRight, ClockIcon, LockIcon } from '../components/Icons'
+import { ChevronRight, ClockIcon, LockIcon, BackIcon } from '../components/Icons'
 import { SectionLabel } from './Home'
 
 
@@ -188,7 +188,7 @@ export function StoryDetail({
             cursor: 'pointer',
           }}
         >
-          <ChevronRight size={15} color={t.bone} />
+          <BackIcon size={15} color={t.bone} />
         </button>
         <div style={{ position: 'absolute', left: 24, right: 24, bottom: 22 }}>
           <h1 style={{ fontFamily: font.display, fontSize: 50, color: t.bone, margin: 0, lineHeight: 0.95, letterSpacing: -1.2 }}>

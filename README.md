@@ -8,7 +8,7 @@ Stories of the prophets, told slowly: a cinematic audio reader for Android.
 
 ## What's in it
 
-Three seasons, nineteen narrated nights, in English and Urdu. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Ādam**, from the announcement to the words he was taught; and **Nūḥ**, from a call of nine hundred and fifty years to the mountain of rest.
+Four seasons, twenty-six narrated nights, in English and Urdu. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Ādam**, from the announcement to the words he was taught; **Nūḥ**, from a call of nine hundred and fifty years to the mountain of rest; and **Maryam**, pledged before her birth, spoken to in solitude, and vindicated from a cradle.
 
 Yusuf, six nights:
 
@@ -21,7 +21,7 @@ Yusuf, six nights:
 | 5 | What It Cost | 4 |
 | 6 | The Best of Stories | 5 |
 
-**29 scenes · ~16 minutes of narration in each language.**
+**29 scenes in Yūsuf (8 min EN · 9 min UR) · 134 scenes across all 4 seasons (62 min EN · 64 min UR).**
 
 Screens: **Home · Categories · Story · Player · Mini-player · Kept · Search · Settings**
 
@@ -43,7 +43,7 @@ Real durations are read from the MP3s with `music-metadata` at build time and wr
 - **Skip back 15 / forward 30** · crosses scene boundaries.
 - **Reading speed** · 0.75x to 1.15x, applied to the live clip and everything after it.
 - **Resume** · a night picks up at the scene you stopped on, and Home names that scene.
-- **Season map** · six bars on Home showing how far into the arc you are.
+- **Season shelf & arc** · every ready season on Home with a single arc bar across all nights.
 - **Autoplay** · the next night follows automatically, unless a timer is set to end the night.
 - **Settings** · language, speed, script size, follow the voice, crossfade, autoplay, sleep fade,
   haptics, the timer itself, and controls to clear progress or kept verses. Every switch changes
@@ -123,14 +123,14 @@ workflow do it. **Note:** `npx cap sync android` must run before a native build,
 ## Roadmap
 
 - [x] Six nights of Yūsuf, English and Urdu
+- [x] Seven nights of Ādam, six nights of Nūḥ, seven nights of Maryam
 - [x] Background audio + lock-screen controls
 - [x] Sleep timer, skip, speed, resume, search, kept verses
-- [ ] A human narrator for one night to compare against the synthesised voice
-- [ ] Nūḥ · Mūsā · Maryam seasons
+- [ ] Human Qur’anic recitation audio alongside the narration
+- [ ] Mūsā · Ibrāhīm · ʿĪsā seasons
 - [ ] Ambient bed per season (wind, water, fire)
 
 ## Credits
 
-Illustrations generated for this project in a consistent chiaroscuro style. Fourteen
-paintings are shared across the twenty nine scenes, with Night VI carrying its own five.
-Narration synthesised; **Qur'anic recitation is always a human reciter**, never synthesised.
+Illustrations generated for this project in a consistent chiaroscuro style.
+Story narration is synthesised in English and Urdu; **Qur'anic quotations are always displayed in Uthmani script**, never synthesised.

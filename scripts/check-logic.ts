@@ -1,6 +1,6 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
-import { allChapters, readyStories } from '../src/data/stories'
+import { allChapters, readyStories, stories } from '../src/data/stories'
 
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
@@ -140,12 +140,27 @@ ok('Nuh verse keys are all surah:verse pairs', Object.keys(NUH_VERSES).every((k)
 ok('the same verse number in two surahs stays distinct',
   verseText('11:44') !== verseText('54:11') && !!verseText('11:44') && !!verseText('54:11'))
 
-// 14. Arabic in the reader is quoted, never typed. Every quoted span in the Nuh
-// nights must be a literal run of its own verse, so a copy that drifted by a
-// diacritic cannot ship as scripture.
+// 14. Arabic in the reader is quoted, never typed. Every quoted span across
+// all ready seasons (Yusuf, Adam, Nuh, Maryam) must be a literal run of its own
+// Uthmani verse in verses.ts, so a copy that drifted cannot ship as scripture.
+const allVerseDrift: string[] = []
+let allQuoted = 0
+for (const s of readyStories) {
+  for (const c of s.chapters) {
+    for (const sc of c.scenes) {
+      if (!sc.verse) continue
+      allQuoted++
+      const loc = sc.verse.ref.replace(/^Qur[’']an\s+/, '')
+      const full = verseText(loc)
+      if (!full || !full.includes(sc.verse.arabic)) allVerseDrift.push(`${c.id}/${loc}`)
+    }
+  }
+}
+ok('every quoted Arabic span across all ready seasons is an exact Uthmani substring', allVerseDrift.length === 0, `${allQuoted} quotes ${allVerseDrift.join(' ')}`)
+
+// Also verify literal Uthmani substrings in Nuh source section specifically.
 const nuhSrc = fsMod.readFileSync('src/data/stories.ts', 'utf8')
 const nuhBlock = nuhSrc.slice(nuhSrc.indexOf('const nuh1: Chapter'), nuhSrc.indexOf('export const stories: Story[]'))
-const quoteRe = /ref: 'Qur.u2019an (\d+:\d+)',\s*\n\s*arabic: '([^']*)'/g
 const drift: string[] = []
 let quoted = 0
 for (const m of nuhBlock.matchAll(/ref: 'Qur’an (\d+:\d+)',\s*\n\s*arabic: '([^']*)'/g)) {
@@ -798,7 +813,7 @@ ok('the homepage states the real citation count', home.includes(`<span>${totalCi
 ok('the homepage states the real number of nights', home.includes(`<span>${totalNights} nights</span>`), `${totalNights}`)
 ok('the homepage states the real number of scenes', home.includes(`<span>${totalScenes} scenes</span>`), `${totalScenes}`)
 
-// The three story pages must name their own story, not another's.
+// The story pages must name their own story, not another's.
 for (const s of readyStories) {
   const src = readPage(`stories/${s.id}/index.html`)
   ok(`${s.id} page names the prophet`, src.includes(s.prophet), s.prophet)
@@ -806,7 +821,7 @@ for (const s of readyStories) {
 }
 
 // The narrow block the product owner approved: named stories, no cards, no art.
-ok('the homepage names the three stories', readyStories.every((s) => home.includes(`/stories/${s.id}/`)))
+ok('the homepage names all finished stories', readyStories.every((s) => home.includes(`/stories/${s.id}/`)))
 ok('the story block carries no art', !/story-lines[\s\S]{0,400}<img/.test(home))
 
 // Structured data: it must parse, and a FAQPage must ask only what the page
@@ -899,6 +914,33 @@ ok('the right to left page keeps its chrome in English order', /html\[dir='rtl'\
 // left the wide table overhanging it.
 ok('the doc layout does not reset the rail gutter', /\.doc-wrap \{[^}]*padding-block:/.test(siteCss) && !/\.doc-wrap \{[^}]*padding: clamp/.test(siteCss))
 ok('the doc body may shrink below a wide table', /\.doc-body \{[^}]*min-width: 0/.test(siteCss))
+
+// Regression checks from full audit: persisted narration language, clean
+// playback finish notification/sleep cleanup, and audio pause on media pause.
+const langSrc = fsMod.readFileSync('src/lib/lang.ts', 'utf8')
+ok('narration language reads persisted localStorage on init', /localStorage\.getItem\(KEY\)/.test(langSrc))
+ok('engine publishes paused state when the final scene finishes', /this\.set\(\{ playing: false, elapsed: this\.snap\.duration \}\)\s*\n\s*this\.publish\(false\)/.test(engineSrc))
+ok('usePlayer subscribes night sleep timer to audio updates', /audio\.subscribe\(apply\)/.test(hookSrc))
+
+// Ghost-asset checks: every shipped image in public/assets/scenes and
+// site/assets/scenes must actually be referenced by stories.ts or site/.
+const usedAppImages = new Set<string>()
+for (const s of stories) {
+  usedAppImages.add(s.cover)
+  for (const c of s.chapters) for (const sc of c.scenes) usedAppImages.add(sc.image)
+}
+const shippedAppImages = fsMod.readdirSync('public/assets/scenes')
+const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f))
+ok('no unused scene paintings ship in public/assets/scenes', unusedAppImages.length === 0, unusedAppImages.join(', '))
+
+const siteHtmlAll = fsMod
+  .readdirSync('site', { recursive: true })
+  .filter((f) => typeof f === 'string' && f.endsWith('.html'))
+  .map((f) => fsMod.readFileSync(`site/${f}`, 'utf8'))
+  .join('\n')
+const shippedSiteScenes = fsMod.readdirSync('site/assets/scenes')
+const unusedSiteScenes = shippedSiteScenes.filter((f) => !siteHtmlAll.includes(`assets/scenes/${f}`))
+ok('no unused scene thumbnails ship in site/assets/scenes', unusedSiteScenes.length === 0, unusedSiteScenes.join(', '))
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

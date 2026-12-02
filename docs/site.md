@@ -9,8 +9,8 @@ One static site, one hand-written page and three generators. It lives in
 | `scripts/build-site.mjs` | the nested `/privacy/` and `/terms/` copies | a policy changes |
 | `scripts/build-landing-art.mjs` | the hero frames | the hero painting changes |
 
-Nothing in the generated set is typed by hand. The counts on the pages ("218
-citations", "19 nights", "41 minutes") are computed from `src/data/stories.ts`
+Nothing in the generated set is typed by hand. The counts on the pages ("291
+citations", "26 nights", "62 minutes") are computed from `src/data/stories.ts`
 and `public/audio/manifest.json`, so a page cannot claim a number the app does
 not have. `npm run check` asserts that the homepage, the sitemap and `llms.txt`
 all agree with the data.
@@ -24,6 +24,7 @@ all agree with the data.
 | Yusuf | `https://qasas.justsimpleapps.online/stories/yusuf/` | generated |
 | Adam | `https://qasas.justsimpleapps.online/stories/adam/` | generated |
 | Nuh | `https://qasas.justsimpleapps.online/stories/nuh/` | generated |
+| Maryam | `https://qasas.justsimpleapps.online/stories/maryam/` | generated |
 | Urdu | `https://qasas.justsimpleapps.online/urdu/` | generated, `lang="ur" dir="rtl"` |
 | Night mode | `https://qasas.justsimpleapps.online/night/` | generated |
 | Privacy Policy | `https://qasas.justsimpleapps.online/privacy` | `site/privacy.html` |
@@ -259,7 +260,7 @@ search now has an address:
 |---|---|
 | `/` | what the app is |
 | `/stories/` | browse the library |
-| `/stories/{yusuf,adam,nuh}/` | "story of prophet X", the long tail |
+| `/stories/{yusuf,adam,nuh,maryam}/` | "story of X", the long tail |
 | `/urdu/` | the Urdu cluster, in Urdu, as an RTL document |
 | `/night/` | calm night mode, sleep, listening in the dark |
 
@@ -272,9 +273,9 @@ a long landing page competes with that page's own title.
 
 The landing page does not list the prophets, at the product's request, and that
 holds: there is no season section, no card, no art. What the product owner
-allowed is one text block of three lines naming the three finished stories and
-linking to them. It exists because a crawler that does not run the app's
-JavaScript otherwise sees a page that never says what it contains.
+allowed is one text block naming the finished stories and linking to them. It
+exists because a crawler that does not run the app's JavaScript otherwise sees a
+page that never says what it contains.
 
 ### Structured data
 
@@ -286,8 +287,8 @@ Every page carries JSON-LD, and the parts that matter:
   question about the app is asking about.
 - `Book` per story, with `inLanguage` en and ur, `isAccessibleForFree`, its
   chapters, and its citations.
-- `FAQPage` on the three story pages, `/night/` and `/urdu/`. Each question in
-  the markup is also in the visible copy, and `npm run check` compares the two,
+- `FAQPage` on the story pages, `/night/` and `/urdu/`. Each question in the
+  markup is also in the visible copy, and `npm run check` compares the two,
   because a FAQ that is not on the page is treated as misuse.
 - `BreadcrumbList` on every page below the root.
 

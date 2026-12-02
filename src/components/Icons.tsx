@@ -49,13 +49,6 @@ export const BackIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }:
   </svg>
 )
 
-export const PrevIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
-  <svg {...base(size)}>
-    <path d="M16 5.5 9.5 12l6.5 6.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M6.5 5.5v13" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
-  </svg>
-)
-
 export const NextIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
   <svg {...base(size)}>
     <path d="M8 5.5 14.5 12 8 18.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
@@ -86,20 +79,6 @@ export const ShuffleIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1
 export const ChevronRight = ({ size = 20, color = 'currentColor', strokeWidth = 2.2 }: P) => (
   <svg {...base(size)}>
     <path d="m9.5 5.5 6.5 6.5-6.5 6.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
-
-export const BookIcon = ({ size = 22, color = 'currentColor', strokeWidth = 1.9 }: P) => (
-  <svg {...base(size)}>
-    <path d="M4 5.2c2.6-.9 5.2-.9 8 .6v13c-2.8-1.5-5.4-1.5-8-.6V5.2Z" stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
-    <path d="M20 5.2c-2.6-.9-5.2-.9-8 .6v13c2.8-1.5 5.4-1.5 8-.6V5.2Z" stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
-  </svg>
-)
-
-export const SparkleIcon = ({ size = 20, color = 'currentColor' }: P) => (
-  <svg {...base(size)}>
-    <path d="M12 3.2c.5 3.6 1.9 5.1 5.6 5.6-3.7.5-5.1 2-5.6 5.6-.5-3.6-1.9-5.1-5.6-5.6 3.7-.5 5.1-2 5.6-5.6Z" fill={color} />
-    <path d="M18 15.4c.26 1.85.98 2.6 2.9 2.86-1.92.26-2.64 1.01-2.9 2.86-.26-1.85-.98-2.6-2.9-2.86 1.92-.26 2.64-1.01 2.9-2.86Z" fill={color} opacity=".7" />
   </svg>
 )
 
