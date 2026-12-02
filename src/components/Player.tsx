@@ -440,6 +440,7 @@ export function Player({
           }}
         >
           <div
+            className="vrs vrs-1"
             style={{
               fontFamily: font.arabic,
               fontSize: 27,
@@ -451,8 +452,9 @@ export function Player({
           >
             {openVerse.arabic}
           </div>
-          <div style={{ width: 26, height: 1, background: `${t.ember}60`, margin: '28px 0' }} />
+          <div className="vrs vrs-2" style={{ width: 26, height: 1, background: `${t.ember}60`, margin: '28px 0' }} />
           <div
+            className="vrs vrs-3"
             style={{
               fontFamily: font.body,
               fontSize: 15,
@@ -467,7 +469,7 @@ export function Player({
               ? scene.verse.english
               : 'The verse as it stands in the Uthmanic text.'}
           </div>
-          <div style={{ marginTop: 26, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
+          <div className="vrs vrs-4" style={{ marginTop: 26, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
             Qur’an {openVerse.loc}
           </div>
 
@@ -685,7 +687,7 @@ export function Player({
               transition: 'box-shadow 700ms ease',
             }}
           >
-            {player.playing ? <PauseIcon size={23} color={t.ember} /> : <PlayIcon size={23} color={t.ember} />}
+            <GlyphSwap on={player.playing} a={<PauseIcon size={23} color={t.ember} />} b={<PlayIcon size={23} color={t.ember} />} />
             {/* the sleep timer, as a cooling ring around play */}
             {sleep.mode.kind === 'minutes' && (
               <span
@@ -992,4 +994,34 @@ const timeStyle: React.CSSProperties = {
   letterSpacing: 0.8,
   color: '#57554F',
   fontVariantNumeric: 'tabular-nums',
+}
+
+/**
+ * Play/pause as one control rather than two glyphs swapping.
+ *
+ * The two icons sit on top of each other and cross-fade, while the button
+ * itself gives a small settle. A hard swap reads as a flicker on a dark screen.
+ */
+function GlyphSwap({ on, a, b }: { on: boolean; a: React.ReactNode; b: React.ReactNode }) {
+  return (
+    <span style={{ position: 'relative', width: 23, height: 23, display: 'block' }}>
+      {[{ k: 'a', node: a, vis: on }, { k: 'b', node: b, vis: !on }].map(({ k, node, vis }) => (
+        <span
+          key={k}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: vis ? 1 : 0,
+            transform: vis ? 'scale(1)' : 'scale(0.94)',
+            transition: 'opacity 220ms ease, transform 220ms ease',
+          }}
+        >
+          {node}
+        </span>
+      ))}
+    </span>
+  )
 }

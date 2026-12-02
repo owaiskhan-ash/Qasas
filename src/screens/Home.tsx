@@ -76,7 +76,7 @@ export function Home({
     <div style={{ paddingBottom: 150 }}>
       {/* ── hero: the season poster ── */}
       <div style={{ position: 'relative', height: 430, overflow: 'hidden' }}>
-        <HeroReel scenes={reel} />
+        <HeroReel key={featured.id} scenes={reel} />
         <div
           style={{
             position: 'absolute',
@@ -471,6 +471,11 @@ function ArcWidget({
     () => readyStories.flatMap((s) => s.chapters.map((c, i) => ({ c, s, i }))),
     [],
   )
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setMounted(true), 120)
+    return () => clearTimeout(id)
+  }, [])
   const done = all.filter((x) => progress[x.c.id]?.done).length
   const started = all.filter((x) => progress[x.c.id] && !progress[x.c.id].done).length
   const pct = all.length ? (done / all.length) * 100 : 0
@@ -493,7 +498,7 @@ function ArcWidget({
       <div style={{ height: 3, background: t.smoke, borderRadius: 2, overflow: 'hidden' }}>
         <div
           style={{
-            width: `${pct}%`,
+            width: mounted ? `${pct}%` : '0%',
             height: '100%',
             background: `linear-gradient(to right, ${t.emberDim}, ${t.ember})`,
             transition: 'width 900ms cubic-bezier(.2,.7,.2,1)',
@@ -676,7 +681,7 @@ function HeroReel({ scenes }: { scenes: string[] }) {
   }, [scenes.length])
 
   return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+    <div className="drift" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       {scenes.map((src, i) => (
         <img
           key={src + i}
