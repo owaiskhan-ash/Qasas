@@ -199,5 +199,16 @@ ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/
 ok('the hero blurb comes from data, not a literal', /\{featured\.blurb\}/.test(homeSrc))
 ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(homeSrc))
 
+
+// 18. the removed sections must stay removed, and the widgets must exist.
+// These were asked for by name, so a later edit that quietly restores a
+// season-long nights list on the home screen is a regression, not a choice.
+ok('home has no per-season nights list', !/\{featured\.prophet\} · The Nights/.test(homeSrc))
+ok('home has no themes grid', !/categories\.map\(/.test(homeSrc))
+ok('home has no per-season arc map', !/function SeasonMap/.test(homeSrc))
+for (const w of ['ArcWidget', 'VerseWidget', 'ShuffleWidget']) {
+  ok(`home renders ${w}`, new RegExp(`function ${w}\\(`).test(homeSrc) && new RegExp(`<${w}\\b`).test(homeSrc))
+}
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
