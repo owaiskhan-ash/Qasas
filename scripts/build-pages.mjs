@@ -245,7 +245,7 @@ ${readyStories
         </div>
 
         <div class="foot-base">
-          <p>Qasas · Version 1.7.1 · © <span id="year">2026</span></p>
+          <p>Qasas · Version 1.8.0 · © <span id="year">2026</span></p>
           <div class="legal">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
@@ -313,7 +313,7 @@ const APP = {
   url: `${ORIGIN}/`,
   downloadUrl: PLAY,
   installUrl: PLAY,
-  softwareVersion: '1.7.1',
+  softwareVersion: '1.8.0',
   datePublished: '2026-11-01',
   publisher: { '@id': `${ORIGIN}/#organization` },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
@@ -1265,7 +1265,7 @@ function llmsTxt() {
 ## Facts
 
 - Free. No subscription, no account, no sign-up, no advertising.
-- Android 7.0 and above. Version 1.7.1. Published at ${PLAY}.
+- Android 7.0 and above. Version 1.8.0. Published at ${PLAY}.
 - Narrated in English and Urdu, scene for scene, in the same order. Neither is a summary of the other.
 - ${SITE_FACTS.citations} citations across ${SITE_FACTS.scenes} scenes, and ${SITE_FACTS.verses} distinct Qur'anic verses. A citation is shown beside the line as it is read.
 - ${LEFT_OUT} statements that could not be traced to those sources are named, with the reason, instead of being narrated.
