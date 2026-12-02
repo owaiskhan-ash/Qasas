@@ -67,10 +67,22 @@
       <!-- ─── hero ─── -->
       <section class="hero grain" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
+          <!--
+            Four frames, one per screen: 1080 for a phone, 1600 for a laptop,
+            2560 for a studio display, 3840 for a 4K panel. The browser picks
+            the smallest that covers its width at its pixel ratio, so a phone
+            never downloads the 402 KB 4K frame and a 4K screen is never handed
+            a 1376px painting to stretch across 3840 pixels.
+          -->
           <img
             class="on"
-            src="assets/landing/hero-stars.jpg"
-            srcset="assets/landing/hero-stars-m.jpg 1080w, assets/landing/hero-stars.jpg 1376w"
+            src="assets/landing/hero-stars-1600.jpg"
+            srcset="
+              assets/landing/hero-stars-1080.jpg 1080w,
+              assets/landing/hero-stars-1600.jpg 1600w,
+              assets/landing/hero-stars-2560.jpg 2560w,
+              assets/landing/hero-stars-3840.jpg 3840w
+            "
             sizes="100vw"
             alt=""
             fetchpriority="high"
