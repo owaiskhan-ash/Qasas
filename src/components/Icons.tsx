@@ -77,6 +77,12 @@ export const ClockIcon = ({ size = 16, color = 'currentColor', strokeWidth = 2 }
   </svg>
 )
 
+export const ShuffleIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.7 }: P) => (
+  <svg {...base(size)}>
+    <path d="M17 4.5h3.5V8M20.5 4.5 14 11M17 19.5h3.5V16M20.5 19.5 14 13M4 5.5l5 5M4 18.5l5-5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
 export const ChevronRight = ({ size = 20, color = 'currentColor', strokeWidth = 2.2 }: P) => (
   <svg {...base(size)}>
     <path d="m9.5 5.5 6.5 6.5-6.5 6.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />

@@ -195,12 +195,7 @@ export default function App() {
           }}
         >
           {route.name === 'tabs' && route.tab === 'home' && (
-            <Home
-              onOpenStory={(id) => push({ name: 'story', id })}
-              onOpenChapter={openChapter}
-              onOpenCategories={() => setRoute({ name: 'tabs', tab: 'themes' })}
-              currentId={chapterId}
-            />
+            <Home onOpenChapter={openChapter} />
           )}
           {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push({ name: 'story', id })} />}
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}

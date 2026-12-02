@@ -1,6 +1,6 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
-import { allChapters } from '../src/data/stories'
+import { allChapters, readyStories } from '../src/data/stories'
 
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
@@ -181,6 +181,34 @@ for (const c of allChapters) {
 ok('every shipped scene has narration in both languages', silent.length === 0,
   silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
 ok('the manifest covers every night', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`ur/${c.id}`]))
+
+
+// 17. the home screen must offer every ready season, not just the first.
+// It used to read readyStories[0] throughout, with a literal prophet name and
+// blurb, so two shipped seasons were invisible from the front door. Guard the
+// shape rather than the pixels: the source must iterate the shelf and must not
+// hardcode a season into the hero.
+const homeSrc = fsMod.readFileSync('src/screens/Home.tsx', 'utf8')
+ok('the shelf has more than one ready season to show', readyStories.length >= 3, `${readyStories.length} ready`)
+ok('home renders the whole shelf, not index zero', /readyStories\.map\(/.test(homeSrc))
+// The real defect was not an index, it was content: the hero carried a literal
+// prophet name, a literal Arabic name and one season's blurb, so no amount of
+// data would ever change it. Assert the hero reads from the data instead.
+ok('home no longer pins the hero to the first season', /const featured = readyStories\.find\(/.test(homeSrc))
+ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/.test(homeSrc))
+ok('the hero blurb comes from data, not a literal', /\{featured\.blurb\}/.test(homeSrc))
+ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(homeSrc))
+
+
+// 18. the removed sections must stay removed, and the widgets must exist.
+// These were asked for by name, so a later edit that quietly restores a
+// season-long nights list on the home screen is a regression, not a choice.
+ok('home has no per-season nights list', !/\{featured\.prophet\} · The Nights/.test(homeSrc))
+ok('home has no themes grid', !/categories\.map\(/.test(homeSrc))
+ok('home has no per-season arc map', !/function SeasonMap/.test(homeSrc))
+for (const w of ['ArcWidget', 'VerseWidget', 'ShuffleWidget']) {
+  ok(`home renders ${w}`, new RegExp(`function ${w}\\(`).test(homeSrc) && new RegExp(`<${w}\\b`).test(homeSrc))
+}
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
