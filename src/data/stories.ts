@@ -24,6 +24,8 @@ export type Scene = {
   text: string
   /** The same narration in Urdu, matching the Urdu audio track. */
   textUr?: string
+  /** The same narration in Roman Hinglish, matching the Hindi/Hinglish audio track. */
+  textHi?: string
   refs: Ref[]
   verse?: { ref: string; arabic: string; english: string }
 }
@@ -61,7 +63,8 @@ const scene = (
   textUr: string,
   refs: Ref[],
   verse?: Scene['verse'],
-): Scene => ({ id, image, alt, caption, text, textUr, refs, verse })
+  textHi?: string,
+): Scene => ({ id, image, alt, caption, text, textUr, ...(textHi ? { textHi } : {}), refs, verse })
 
 const Q = (loc: string): Ref => ({ work: 'Qur’an', loc, degree: 'quran' })
 
@@ -93,6 +96,7 @@ const net1: Chapter = {
         arabic: 'إِنِّي رَأَيۡتُ أَحَدَ عَشَرَ كَوۡكَبٗا وَٱلشَّمۡسَ وَٱلۡقَمَرَ رَأَيۡتُهُمۡ لِي سَٰجِدِينَ',
         english: '“I saw eleven stars, and the sun and the moon: I saw them bowing down to me.”',
       },
+      'Kana’an mein ek ladke ne khwaab dekha. Jab woh jaaga, toh woh khwaab ab bhi uske andar jal raha tha, aur woh use apne paas chhupa kar nahi rakh saka. Woh apne abbu ke paas gaya aur bilkul saaf bata diya jo usne dekha tha: gyarah sitare, aur suraj, aur chaand, sab ke sab uske saamne jhuke hue the.',
     ),
     scene(
       'dunes',
@@ -102,6 +106,8 @@ const net1: Chapter = {
       'Yaqub understood what his son did not. His first word was not joy. It was a warning. Say nothing of this to your brothers, or they will plot against you; Shayṭān is to man a clear enemy. A father knew his own house well enough to be afraid of it.',
       "یعقوب سمجھ گئے جو بیٹا نہیں سمجھا۔ ان کا پہلا لفظ خوشی نہیں، ڈر تھا۔ کہا: یہ خواب اپنے بھائیوں کو نہ بتانا، ورنہ وہ تمہارے خلاف کوئی چال چلیں گے۔ اور یقیناً شیطان انسان کا کھلا دشمن ہے۔ ایک باپ اپنے گھر کو اتنا جانتا تھا کہ اس سے ڈرے۔",
       [Q('12:5'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:5', degree: 'tafsir' }],
+      undefined,
+      'Ya’qub woh baat samajh gaye jo unka beta abhi nahi samajhta tha. Unka pehla lafz khushi ka nahi tha. Woh ek warning thi. Apne bhaiyon ko is khwaab ke baare mein kuch mat batana, warna woh tumhare khilaaf koi chaal chalenge; shaitaan insaan ka khula dushman hai. Ek baap apne hi ghar ko itna jaanta tha ki use apne ghar se darr lag gaya.',
     ),
     scene(
       'ruins',
@@ -111,6 +117,8 @@ const net1: Chapter = {
       'For the dream did not stay in that room. It became a splinter in the brothers’ hearts. They counted themselves many and him one; they counted that they were stronger, and therefore that they were owed. Envy rarely announces itself. It arrives disguised as a grievance.',
       "کیونکہ خواب اس کمرے میں نہ رہا۔ وہ بھائیوں کے دلوں میں کانٹا بن گیا۔ انہوں نے خود کو بہت گنا اور اسے ایک، خود کو طاقتور گنا، اور پھر سمجھ بیٹھے کہ یہ حق انہی کا ہے۔ حسد کبھی اپنا تعارف نہیں کرواتا۔ وہ شکایت کا لباس پہن کر آتا ہے۔",
       [Q('12:8'), Q('12:9')],
+      undefined,
+      'Kyunki woh khwaab sirf us kamre ke andar nahi ruka. Woh bhaiyon ke dil mein ek kaante ki tarah chubh gaya. Unhone khud ko gina ki woh zyada hain aur woh akela hai; unhone hisaab lagaya ki woh zyada taaqatwar hain, isliye jo kuch hai unka haq banta hai. Hasad kabhi apna naam lekar saamne nahi aata. Woh hamesha kisi shikayat ka parda odh kar aata hai.',
     ),
     scene(
       'shirt',
@@ -120,6 +128,8 @@ const net1: Chapter = {
       'And so it was settled among them: do not kill him, cast him into the depths of the well, some caravan will take him away. They said it to each other as though it were mercy. Then they came back to their father weeping with a shirt in their hands.',
       "اور یوں ان کے درمیان طے ہو گیا کہ اس کی جان نہ لو، بلکہ اسے کنویں کی گہرائی میں ڈال دو، راستے کا کوئی قافلہ اسے ساتھ لے جائے گا۔ انہوں نے یہ جملہ ایک دوسرے کو مہربانی کی طرح کہا۔ پھر وہ شام کو باپ کے پاس روتے ہوئے واپس آئے، ہاتھ میں ایک قمیص لیے۔",
       [Q('12:10'), Q('12:16')],
+      undefined,
+      'Aur is tarah unke beech yeh tay ho gaya: use jaan se mat maaro, bas ek gehre kuen ke andar daal do, koi qafila guzrega toh use utha kar le jayega. Unhone aapas mein yeh baat is tarah ki jaise koi reham kar rahe hon. Aur phir shaam ko woh rote hue apne abbu ke paas laute, haath mein ek qameez liye.',
     ),
     scene(
       'stars',
@@ -134,6 +144,7 @@ const net1: Chapter = {
         arabic: 'فَصَبۡرٞ جَمِيلٞۖ وَٱللَّهُ ٱلۡمُسۡتَعَانُ',
         english: '“So: beautiful patience. And God is the one whose help is sought.”',
       },
+      'Unhone us qameez par jhootha khoon lagaya tha. Unke abbu ne us qameez ko dekha aur unki baat par yaqeen nahi kiya. Qameez khud unki banayi kahani se mel nahi khaati thi. Lekin jo ho chuka tha uske aage woh kuch kar bhi nahi sakte the. Unhone sirf itna kaha: sabr-e-jameel, ek khoobsurat sabr. Aur wahan andhere mein, ek kuen ke andar, ek ladka upar aasmaan ke ek chhote se daayre ko dekh raha tha.',
     ),
   ],
   leftOut: [
@@ -164,6 +175,8 @@ const net2: Chapter = {
       'They took him out past the last fields, to where the ground gives way. And they cast him into the depths of the well. The Qur’an gives no sound to it, no plea, no record of what he said. Only the well, and the boy inside it.',
       "وہ اسے آخری کھیتوں سے آگے لے گئے، وہاں جہاں زمین اچانک کھل جاتی ہے۔ اور انہوں نے اسے کنویں کی گہرائی میں ڈال دیا۔ قرآن اس منظر میں کوئی آواز نہیں دیتا، کوئی التجا نہیں، اس کی بات کا کوئی ریکارڈ نہیں۔ صرف کنواں، اور اس میں ایک لڑکا۔",
       [Q('12:10')],
+      undefined,
+      'Woh use aakhri kheton se bhi door le gaye, wahan jahan zameen bilkul khul jaati hai. Aur unhone use kuen ki gehrai mein daal diya. Qur’an is manzar ko koi aawaz nahi deta, na koi faryaad, na is baat ka koi zikr ki usne kya kaha. Bas woh kuan tha, aur uske andar woh ladka.',
     ),
     scene(
       'well',
@@ -173,6 +186,8 @@ const net2: Chapter = {
       'He sat below in the cool and the dark. What he had was a circle of sky and the few stars still burning in it, and the memory of a dream that now looked like a cruelty rather than a promise.',
       "وہ نیچے ٹھنڈک اور اندھیرے میں بیٹھا رہا۔ اس کے پاس تھا آسمان کا ایک دائرہ، اور اس میں چند ستارے جو ابھی بجھے نہیں تھے، اور ایک خواب کی یاد جو اب وعدے کی طرح نہیں، سزا کی طرح لگ رہا تھا۔",
       [Q('12:10'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:10', degree: 'tafsir' }],
+      undefined,
+      'Woh neeche thandak aur andhere mein baitha raha. Uske paas bas upar aasmaan ka ek chhota sa daayra tha, aur usmein chamakte kuch sitare jo ab bhi baki the, aur us khwaab ki yaad jo ab kisi waade se zyada ek saza jaisi lag rahi thi.',
     ),
     scene(
       'shirt',
@@ -182,6 +197,8 @@ const net2: Chapter = {
       'Above, the brothers were already rehearsing it. They came to their father in the evening weeping, and they gave him the shirt. A wolf took him, they said. He looked at the tear and at the blood and knew the two did not agree. But grief is not always permitted to speak, so he kept it inside his chest.',
       "اوپر بھائی پہلے سے اپنی بات تیار کر رہے تھے۔ وہ شام کو باپ کے پاس روتے ہوئے آئے اور قمیص ان کے ہاتھ میں تھی۔ کہا: بھیڑیا اسے کھا گیا۔ انہوں نے قمیص کے پھٹے کنارے دیکھے اور خون دیکھا، اور سمجھ گئے کہ یہ دونوں باتیں آپس میں نہیں ملتیں۔ لیکن غم کو ہر وقت بولنے کا حق نہیں ہوتا، اس لیے انہوں نے یہ سینے میں رکھ لیا۔",
       [Q('12:16'), Q('12:17'), Q('12:18')],
+      undefined,
+      'Upar, uske bhai pehle se hi apni kahani taiyaar kar rahe the. Woh shaam hote hi rote hue apne abbu ke paas aaye aur woh qameez unhein de di. Unhone kaha, ek bhediya use kha gaya. Abbu ne phati hui qameez aur us par lage khoon ko dekha, aur turant jaan liya ki yeh dono baatein aapas mein mel nahi khaati. Magar har gham ko bolne ki ijaazat nahi hoti, isliye unhone yeh baat apne seene mein hi dafan rakhi.',
     ),
     scene(
       'dunes',
@@ -191,6 +208,8 @@ const net2: Chapter = {
       'Then a caravan passed, and their water-drawer let down his bucket, and the boy was drawn up out of the earth into the light. They did not see him as a deliverance. They saw merchandise. He was sold for a handful of dirhams, and taken away into a country he had never seen.',
       "پھر ایک قافلہ گزرا، اور ان کے پانی بھرنے والے نے رسی نیچے ڈالی، اور لڑکا زمین سے باہر روشنی میں آ گیا۔ انہوں نے اسے رحمت نہیں سمجھا۔ انہوں نے اسے مال سمجھا۔ وہ چند درہموں میں بک گیا، اور اسے ایک ایسے ملک کی طرف لے جایا گیا جسے اس نے کبھی نہیں دیکھا تھا۔",
       [Q('12:19'), Q('12:20')],
+      undefined,
+      'Phir wahan se ek qafila guzra, aur unke paani bharne wale ne apni balti neeche daali, aur woh ladka zameen ki gehrai se baahar roshni mein nikal aaya. Un logon ne use koi najaat ya rehmat samajh kar nahi dekha. Unhein toh usmein sirf bikne wala maal nazar aaya. Woh sirf kuch chand dirham mein bech diya gaya, aur ek aise mulk mein le jaaya gaya jise usne pehle kabhi dekha hi nahi tha.',
     ),
     scene(
       'ruins',
@@ -200,6 +219,8 @@ const net2: Chapter = {
       'What the story keeps in view is not the boy who rose. It is the old man who stayed, and aged, and lost his sight in the years that followed, and who told his sons that he knew from God what they did not know.',
       "اس کہانی میں نظر میں رہنے والا لڑکا نہیں جو اوپر اٹھا۔ نظر میں رہتا ہے وہ بوڑھا باپ جو پیچھے رہ گیا، جو برسوں میں بڑھتا گیا، جو ان سالوں میں اپنی بینائی کھو بیٹھا، اور جس نے اپنے بیٹوں سے کہا کہ میں اللہ کی طرف سے وہ جانتا ہوں جو تم نہیں جانتے۔",
       [Q('12:86'), Q('12:96')],
+      undefined,
+      'Yeh kahani sirf us ladke par nazar nahi rakhti jo upar bulandi par pahuncha. Yeh us boodhe baap ko bhi saamne rakhti hai jo peeche reh gaye, jo guzarte saalon ke saath aur boodhe hote gaye, jinhone is intezar mein apni aankhon ki roshni tak kho di, aur jinhone apne beton se kaha ki main Allah ki taraf se woh jaanta hoon jo tum nahi jaante.',
     ),
   ],
   leftOut: [
@@ -230,6 +251,8 @@ const net3: Chapter = {
       'He grew up in a house that was not his, in a country that was not his. And then he was accused of a thing he had not done. He spoke the truth and it was not enough. The door closed anyway.',
       "وہ ایک ایسے گھر میں بڑا ہوا جو اس کا نہ تھا، ایک ایسے ملک میں جو اس کا نہ تھا۔ اور پھر اس پر ایک ایسی بات کا الزام لگایا گیا جو اس نے نہیں کی تھی۔ اس نے سچ کہا اور سچ کافی نہ ہوا۔ دروازہ پھر بھی بند ہو گیا۔",
       [Q('12:21'), Q('12:23'), Q('12:25')],
+      undefined,
+      'Woh ek aise ghar mein bade hue jo unka apna nahi tha, ek aise mulk mein jo unka nahi tha. Aur phir un par ek aisi galti ka ilzaam lagaya gaya jo unhone kabhi ki hi nahi thi. Unhone sach kaha, magar sirf sach kehna bhi kaafi nahi hua. Darwaza phir bhi unke peeche band ho gaya.',
     ),
     scene(
       'prison',
@@ -244,6 +267,7 @@ const net3: Chapter = {
         arabic: 'رَبِّ ٱلسِّجۡنُ أَحَبُّ إِلَيَّ مِمَّا يَدۡعُونَنِيٓ إِلَيۡهِ',
         english: '“My Lord, prison is dearer to me than that to which they invite me.”',
       },
+      'Unhein wahan se bach nikalne ka ek raasta dikhaya gaya jiski qimat unki izzat aur saaf-dil hona thi, aur unhone saaf inkaar kar diya. Unhone khul kar kaha ki unhein qaidkhana zyada pasand hai us kaam se jis ki taraf unhein bulaya ja raha hai. Isliye unhein qaid kar diya gaya. Aur us andhere mein bhi unhone Allah se kabhi koi shikayat nahi ki.',
     ),
     scene(
       'hall',
@@ -253,6 +277,8 @@ const net3: Chapter = {
       'Years, in a room. Then two prisoners came to him with dreams, and he read them truly. And he did not ask to be let out. He asked instead that his case be remembered. The one who should have remembered forgot, and the years went on.',
       "برسوں، ایک کمرے میں۔ پھر دو قیدی اپنے خواب لے کر اس کے پاس آئے، اور اس نے وہ خواب سچے پڑھے۔ اور اس نے رہائی نہیں مانگی۔ اس نے صرف اتنا کہا کہ اس کا معاملہ یاد رکھا جائے۔ اور جسے یاد رکھنا تھا وہ بھول گیا، اور برس یونہی گزرتے رہے۔",
       [Q('12:36'), Q('12:41'), Q('12:42')],
+      undefined,
+      'Saal guzarte gaye, ek hi band kamre mein. Phir do qaidi apne khwaab lekar unke paas aaye, aur Yusuf ne dono ke khwaabon ka bilkul sach matlab bataya. Aur unhone apne liye rihai nahi maangi. Bas itna kaha ki baahar jaakar unke maamle ko yaad rakha jaaye. Magar jise yaad rakhna tha woh bhool gaya, aur saal yunhi aage guzarte chale gaye.',
     ),
     scene(
       'hall',
@@ -262,6 +288,8 @@ const net3: Chapter = {
       'At last a king dreamed seven thin cows devouring seven fat, and seven dry ears of corn, and no one in that kingdom could read it. The forgotten man was remembered. Seven years of plenty, then seven of want: store the grain. He gave the reading and asked for nothing.',
       "آخر ایک بادشاہ نے خواب دیکھا: سات دبلی گائیں سات موٹی گائیوں کو کھا رہی ہیں، اور سات سوکھی بالیاں۔ اس سلطنت میں کوئی اسے پڑھ نہ سکا۔ بھولے ہوئے آدمی کو یاد کیا گیا۔ سات سال فراوانی، پھر سات سال قحط۔ اناج جمع کرو۔ اس نے تعبیر دی اور بدلے میں کچھ نہیں مانگا۔",
       [Q('12:43'), Q('12:46'), Q('12:47'), Q('12:49')],
+      undefined,
+      'Aakhir ek din badshah ne khwaab dekha ki saat dubli gaayein saat moti gaayon ko kha rahi hain, aur saat sookhi baaliyan hain — aur us poori saltanat mein koi bhi use samajh nahi saka. Tab us bhoole hue insaan ko yaad kiya gaya. Saat saal khush-hali ke, phir saat saal qahat ke: anaaj sambhal kar jama karo. Unhone khwaab ka matlab bataya, aur badle mein kuch bhi nahi maanga.',
     ),
     scene(
       'dawn',
@@ -271,6 +299,8 @@ const net3: Chapter = {
       'And then he walked out of the prison into a palace in a single morning. But before he would take the keys, he asked a question: what became of the women whose case was the reason for all this? He would not accept a position on top of a reputation that had not been cleared.',
       "اور پھر وہ ایک ہی صبح میں جیل سے نکل کر محل میں پہنچا۔ لیکن کنجیاں لینے سے پہلے اس نے ایک سوال کیا: ان عورتوں کا کیا ہوا جن کی وجہ سے یہ سب ہوا تھا۔ وہ ایسی جگہ نہیں بیٹھنا چاہتا تھا جس کے نیچے اس کی ناموس ابھی صاف نہ ہوئی ہو۔",
       [Q('12:51'), Q('12:54'), Q('12:55')],
+      undefined,
+      'Aur phir woh ek hi subah qaidkhane se nikal kar seedhe mahal mein aa gaye. Magar khazaane ki chaabiyan lene se pehle unhone ek sawaal poocha: un auraton ka kya maamla tha jiski wajah se yeh sab kuch hua? Woh aisi kisi izzat ya ohde par baithne ko taiyaar nahi the jahan unke naam par laga daagh pehle poori tarah saaf na hua ho.',
     ),
   ],
   leftOut: [
@@ -301,6 +331,8 @@ const net4: Chapter = {
       'When the years of plenty had been gathered, he said to the men who came for grain: bring me a brother of yours, that I may see him. He asked for one thing only. It had been years since he had asked for anything.',
       "جب فراوانی کے سال جمع ہو گئے، اس نے ان لوگوں سے کہا جو اناج لینے آتے تھے: اپنے ایک بھائی کو میرے پاس لے آؤ تاکہ میں اسے دیکھ سکوں۔ اس نے صرف ایک بات مانگی۔ برسوں میں پہلی بار اس نے کچھ مانگا تھا۔",
       [Q('12:59'), Q('12:68')],
+      undefined,
+      'Jab khush-hali ke saalon ka anaaj jama ho chuka, toh unhone un logon se kaha jo galla lene aate the: apna ek aur bhai bhi mere paas lekar aana, taaki main use dekh sakoon. Unhone bas ek hi cheez maangi. Guzre saalon mein yeh pehli baar tha jab unhone kisi se kuch maanga tha.',
     ),
     scene(
       'hall',
@@ -310,6 +342,8 @@ const net4: Chapter = {
       'He did not say: I am your brother, the one you left at the bottom of a well. He fed them and gave them their measure, and then he placed the cup in the bag of the youngest. There was a purpose in it: a way to keep the boy close without naming the wound.',
       "اس نے یہ نہیں کہا کہ میں تمہارا بھائی ہوں، وہی جسے تم نے کنویں کی تہہ میں چھوڑ دیا تھا۔ اس نے انہیں کھانا دیا اور ان کا ناپ پورا کیا، اور پھر سب سے چھوٹے کے تھیلے میں پیالہ رکھ دیا۔ اس میں ایک مقصد تھا: لڑکے کو اپنے قریب رکھنے کا ایک راستہ، بغیر زخم کا نام لیے۔",
       [Q('12:70'), Q('12:76')],
+      undefined,
+      'Unhone yeh nahi kaha: main tumhara wahi bhai hoon jise tum ek kuen ki gehrai mein chhod aaye the. Unhone unhein khana khilaya, unka poora anaaj naap kar diya, aur phir sabse chhote bhai ke saamaan mein woh chandi ka pyaala rakhwa diya. Iske peeche ek maqsad tha: us ladke ko apne paas rok lene ka ek tareeqa, bina us purane zakhm ka naam liye.',
     ),
     scene(
       'prison',
@@ -319,6 +353,8 @@ const net4: Chapter = {
       'The call went out before the caravan had gone far. They were brought back, and they protested, and then the cup was found, and their faces fell. One of them had lost a brother already and now had lost his place. None of them had been told the truth of what was happening to them.',
       "قافلہ ابھی دور نہیں گیا تھا کہ پکار اٹھی۔ وہ واپس لائے گئے، انہوں نے انکار کیا، اور پھر پیالہ مل گیا، اور ان کے چہرے گر گئے۔ ان میں ایک بھائی پہلے ہی کھو چکا تھا اور اب اس نے اپنی جگہ بھی گنوا دی۔ ان میں سے کسی کو نہیں بتایا گیا تھا کہ ان کے ساتھ کیا ہو رہا ہے۔",
       [Q('12:70'), Q('12:77')],
+      undefined,
+      'Qafila abhi zyada door nahi gaya tha ki peeche se pukaar aa gayi. Sab ko waapas bulaya gaya, unhone saaf inkaar kiya, aur phir woh pyaala nikal aaya, aur sab ke chehre utar gaye. Unmein se ek bhai ko toh woh pehle hi kho chuke the, aur ab usne apna yeh bharosa bhi kho diya tha. Unmein se kisi ko bhi abhi yeh sach nahi bataya gaya tha ki unke saath kya ho raha hai.',
     ),
     scene(
       'dawn',
@@ -333,6 +369,7 @@ const net4: Chapter = {
         arabic: 'قَالَ أَنَا۠ يُوسُفُ وَهَٰذَآ أَخِي',
         english: '“I am Yusuf, and this is my brother.”',
       },
+      'Aur phir Yusuf bole, aur us ek pal mein woh sab kuch jo unhone sehra ke us din ke baare mein maan rakha tha, poori tarah palat gaya. Unhone bina kisi ghamand ke kaha: kya tumhein yaad hai tumne Yusuf aur uske bhai ke saath kya kiya tha, jab tum naadaan the? Unhone unhein gaur se dekha. Aur woh bol pade: kya tum waqayi Yusuf ho?',
     ),
     scene(
       'ruins',
@@ -347,6 +384,7 @@ const net4: Chapter = {
         arabic: 'لَا تَثۡرِيبَ عَلَيۡكُمُ ٱلۡيَوۡمَ',
         english: '“No blame upon you today. May God forgive you.”',
       },
+      'Yusuf ne unhein bataya ki us andhere waqt mein kis cheez ne unhein thaam rakha tha: jo Allah se darta hai aur sabr karta hai, Allah nek kaam karne walon ka badla kabhi zaya nahi karta. Bhaiyon ne kaha: Allah ne tumhein hum par fazeelat di hai. Aur unke paas poora haq tha ki woh har hisaab ginate, magar unhone sirf itna kaha: aaj tum par koi ilzaam nahi hai.',
     ),
   ],
   leftOut: [
@@ -373,6 +411,8 @@ const net5: Chapter = {
       'When the caravan left Egypt, their father said in Canaan: I can indeed smell Yusuf, if only you did not think me senile. His family told him he was lost in an old thought. He said: I know from God what you do not know.',
       "جب قافلہ مصر سے نکلا، تو کنعان میں ان کے باپ نے کہا: میں یوسف کی خوشبو پا رہا ہوں، اگر تم مجھے سٹھیا ہوا نہ سمجھو۔ گھر والوں نے کہا کہ وہ پرانی باتوں میں کھو گئے ہیں۔ انہوں نے کہا: میں اللہ کی طرف سے وہ جانتا ہوں جو تم نہیں جانتے۔",
       [Q('12:94'), Q('12:95'), Q('12:96')],
+      undefined,
+      'Jab woh qafila Misr se rawana hua, toh Kana’an mein unke abbu ne kaha: mujhe waqayi Yusuf ki khushboo aa rahi hai, bas agar tum log mujhe sathiyaaya hua na samjho. Ghar walon ne kaha ki woh ab bhi apni purani baaton aur khayal mein khoye hue hain. Unhone jawaab diya: main Allah ki taraf se woh jaanta hoon jo tum nahi jaante.',
     ),
     scene(
       'shirt',
@@ -387,6 +427,7 @@ const net5: Chapter = {
         arabic: 'فَلَمَّآ أَن جَآءَ ٱلۡبَشِيرُ أَلۡقَىٰهُ عَلَىٰ وَجۡهِهِۦ فَٱرۡتَدَّ بَصِيرٗا',
         english: '“Then, when the bearer of good news arrived, he cast it over his face, and his sight returned.”',
       },
+      'Phir khushkhabri laane wala pahuncha, aur usne woh qameez unke chehre par daal di, aur usi waqt unki aankhon ki roshni laut aayi. Unhone itne lambe saal intezar mein guzaare the jab koi khabar nahi aayi. Woh boodhe ho chuke the, beenai kho chuke the, logon ne unhein sathiyaaya hua kaha tha. Aur is poore waqt mein unhone bas yahi kaha tha: sabr-e-jameel.',
     ),
     scene(
       'cover',
@@ -396,6 +437,8 @@ const net5: Chapter = {
       'And they all came, and bowed, and the dream from the desert made sense at last. The sun and the moon and the eleven, after all the years of waiting. He said: my Lord has made it true. Not: I have arrived.',
       "اور وہ سب آئے، اور جھکے، اور صحرا کا خواب آخر معنی پا گیا: سورج اور چاند اور وہ گیارہ، برسوں کے انتظار کے بعد۔ انہوں نے کہا: میرے رب نے اسے سچ کر دیا۔ یہ نہیں کہا: میں پہنچ گیا۔",
       [Q('12:99'), Q('12:100')],
+      undefined,
+      'Aur phir woh sab aaye, aur jhuk gaye, aur sehra mein dekha gaya woh khwaab aakhirkaar poora maani paa gaya. Suraj, chaand, aur woh gyarah sitare, intezar ke in saare saalon ke baad. Yusuf ne kaha: mere Rabb ne mera woh khwaab sach kar dikhaya. Yeh nahi kaha ki main khud yahan tak pahuncha hoon.',
     ),
     scene(
       'dawn',
@@ -410,6 +453,7 @@ const net5: Chapter = {
         arabic: 'تَوَفَّنِي مُسۡلِمٗا وَأَلۡحِقۡنِي بِٱلصَّـٰلِحِينَ',
         english: '“Take my soul in the fold of those who surrendered, and join me with the righteous.”',
       },
+      'Itni bulandi par pahunch kar bhi unhone apni tareef mein kuch nahi kaha. Unhone bas yeh dua ki ki unki rooh usi farmabardari ke raaste par nikle jis par woh chalte rahe, aur unhein nek logon ke saath mila diya jaaye. Aur kahani yahin khatam hoti hai, ek aise insaan par jo ek kuen se nikal kar mahal tak pahuncha, aur jo yeh maang raha tha ki uska anjaam uske sabr se zyada bada na ho.',
     ),
   ],
   leftOut: [
@@ -441,6 +485,7 @@ const net6: Chapter = {
         arabic: 'ذَٰلِكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهِ إِلَيۡكَ',
         english: '“That is of the tidings of the unseen which We reveal to you.”',
       },
+      'Is kahani ke sirf shuru aur aakhir ko yaad rakhna aur beech ke safar ko bhool jaana bahut aasaan hai. Haan, unhone shuruat ek kuen se ki aur ek saltanat ke upar khatam kiya. Magar iske beech mein ek poori zindagi guzri thi, aur asal sabr usi beech ke waqt mein kharch hua tha.',
     ),
     scene(
       'n6-road',
@@ -455,6 +500,7 @@ const net6: Chapter = {
         arabic: 'قُلۡ هَٰذِهِۦ سَبِيلِيٓ أَدۡعُوٓاْ إِلَى ٱللَّهِۚ عَلَىٰ بَصِيرَةٍ',
         english: '“Say: this is my way. I invite to God with clear insight.”',
       },
+      'Aur Allah ne is kahani ke baare mein woh baat kahi jo pehle kisi bayaan mein nahi kahi gayi thi: aksar log, chahe tum kitni bhi koshish kar lo, yaqeen nahi layenge. Isliye is paigham ko sunana kabhi koi sauda nahi tha. Yeh bas poori samajh aur baseerat ke saath ek raaste par chalna tha, aur phir sab kuch Allah ke bharose chhod dena.',
     ),
     scene(
       'n6-signs',
@@ -464,6 +510,8 @@ const net6: Chapter = {
       'Walk the earth, and look at the end of those who came before you. That is what the close of the surah asks of a reader: not to admire the story, but to read the ground. There are signs in the heavens and the earth, and people pass them by with their faces turned away.',
       "زمین میں چلو اور دیکھو کہ تم سے پہلے والوں کا انجام کیا ہوا۔ سورت کا اختتام قاری سے یہی مانگتا ہے: کہانی کی تعریف نہیں، زمین کو پڑھنا۔ آسمانوں اور زمین میں نشانیاں ہیں، اور لوگ ان سے منہ پھیر کر گزر جاتے ہیں۔",
       [Q('12:105'), Q('12:106'), Q('12:109')],
+      undefined,
+      'Zameen par chalo phiro, aur dekho ki jo log tumse pehle guzre unka anjaam kya hua. Surah ka aakhri hissa padhne wale se bas yahi maangta hai: kahani ki sirf taareef mat karo, balki zameen ki haqeeqat ko padho. Aasmaanon aur zameen mein kitni hi nishaniyan bikhri hain, aur log unse munh pher kar guzar jaate hain.',
     ),
     scene(
       'n6-despaired',
@@ -478,6 +526,7 @@ const net6: Chapter = {
         arabic: 'حَتَّىٰٓ إِذَا ٱسۡتَيۡـَٔسَ ٱلرُّسُلُ وَظَنُّوٓاْ أَنَّهُمۡ قَدۡ كُذِبُواْ جَآءَهُمۡ نَصۡرُنَا',
         english: '“Until, when the messengers despaired and thought that they had been lied to, Our help came to them.”',
       },
+      'Aur phir woh aayat aati hai jo har lambe intezar ko sachcha rakhti hai. Jab paighambar lagbhag na-ummeed hone lage, aur unhein lagne laga ki unki baat ko jhutla diya gaya hai, tab Hamari madad un tak pahunchi. Usse pehle nahi. Jab sab kuch poori tarah khatam hota dikha, tab madad aayi.',
     ),
     scene(
       'n6-closing',
@@ -487,6 +536,8 @@ const net6: Chapter = {
       'In their stories there is a lesson for people of understanding. This was no invented tale. And so the season closes where it opened, on a boy under eleven stars, except that now we know what it cost him to stand beneath them again.',
       "ان کے قصوں میں عقل والوں کے لیے عبرت ہے۔ یہ کوئی گھڑی ہوئی بات نہیں تھی۔ اور یوں یہ موسم وہیں ختم ہوتا ہے جہاں سے شروع ہوا تھا: گیارہ ستاروں کے نیچے ایک لڑکا، فرق صرف یہ ہے کہ اب ہم جانتے ہیں کہ ان کے نیچے کھڑے ہونے کی قیمت کیا تھی۔",
       [Q('12:111')],
+      undefined,
+      'Unke in qisson mein samajhne aur sochne walon ke liye ek gehri naseehat hai. Yeh koi man-ghadant kahani nahi thi. Aur is tarah yeh hissa wahin khatam hota hai jahan se shuru hua tha, gyarah sitaron ke neeche khade ek ladke par — bas ab hum yeh jaante hain ki un sitaron ke neeche dobara khade hone ki qimat kya chukani padi thi.',
     ),
   ],
   leftOut: [
@@ -512,6 +563,8 @@ const adam1: Chapter = {
       'Before there was a house to come back to, or a name to be called by, there was ground. Bare, and wide, and not yet asked to carry anything. And above it, a question was about to be answered that had not been asked out loud.',
       "اس سے پہلے کہ کوئی گھر ہو جسے لوٹ کر آنا ہو، یا کوئی نام ہو جس سے پکارا جائے، زمین تھی۔ خالی، وسیع، اور ابھی کچھ اٹھانے کو نہ کہی گئی۔ اور اس کے اوپر ایک ایسا سوال حل ہونے والا تھا جو ابھی بولا نہیں گیا تھا۔",
       [Q('2:30')],
+      undefined,
+      'Isse pehle ki koi ghar hota jahan laut kar aaya ja sake, ya koi naam hota jisse pukara jaaye, bas khaali zameen thi. Door tak phaili hui, bilkul sapaat, aur abhi us par kuch rakha nahi gaya tha. Aur uske upar ek aise sawaal ka jawaab aane wala tha jo abhi kisi ne poocha bhi nahi tha.',
     ),
     scene(
       'adam-light',
@@ -526,6 +579,7 @@ const adam1: Chapter = {
         arabic: 'وَإِذۡ قَالَ رَبُّكَ لِلۡمَلَٰٓئِكَةِ إِنِّي جَاعِلٞ فِي ٱلۡأَرۡضِ خَلِيفَةٗ',
         english: '“And when your Lord said to the angels: I am placing in the earth a successor.”',
       },
+      'Allah ne yeh nahi bataya ki Woh kya banane wale hain. Unhone yeh bataya ki woh zameen ke liye kya hoga. Us par koi raja nahi, koi mehmaan nahi: balki ek jaanasheen, ek zimmedar. Koi aisa jo baad mein aaye, apni jagah sambhale, aur is zameen ke saath jo kare uska hisaab de.',
     ),
     scene(
       'adam-choir',
@@ -540,6 +594,7 @@ const adam1: Chapter = {
         arabic: 'قَالُوٓاْ أَتَجۡعَلُ فِيهَا مَن يُفۡسِدُ فِيهَا وَيَسۡفِكُ ٱلدِّمَآءَ وَنَحۡنُ نُسَبِّحُ بِحَمۡدِكَ وَنُقَدِّسُ لَكَ',
         english: '“Will You place in it one who will corrupt it and shed blood, while we glorify You with praise and declare Your holiness?”',
       },
+      'Farishton se koi salaah nahi maangi ja rahi thi, aur unhone bhi aisa nahi samjha. Woh is samajh ke saath bole ki jab kisi makhlooq ko khud chunne ki choice milti hai, toh woh us choice ke saath kya karti hai. Isliye unhone woh baat seedhi saamne rakh di jo ek samajhdaar gawaah kehta hai, aur phir bataya ki woh khud kya kar rahe hain.',
     ),
     scene(
       'adam-ink',
@@ -554,6 +609,7 @@ const adam1: Chapter = {
         arabic: 'قَالَ إِنِّيٓ أَعۡلَمُ مَا لَا تَعۡلَمُونَ',
         english: '“He said: I know what you do not know.”',
       },
+      'Jawaab sirf ek line mein hai, aur woh unhein galat nahi kehta. Yeh nahi kehta ki aane wala khoon nahi bahayega. Bas yeh kehta hai ki aisa ilm hai jo unhein abhi nahi diya gaya. Poora jawaab bas itna hi hai, aur is raat ka baaki hissa isi ek baat ka matlab samjhata hai.',
     ),
     scene(
       'adam-dust',
@@ -563,6 +619,8 @@ const adam1: Chapter = {
       'What came next was not another argument. It was a making. Clay, water, and a length of time the Qur’an does not number. Before any of it, the successor existed only as a sentence spoken to angels. The next night begins with the dust.',
       "اس کے بعد کوئی اور بحث نہیں آئی۔ ایک تخلیق آئی۔ مٹی، پانی، اور ایک مدت جسے قرآن گن کر نہیں بتاتا۔ اس سب سے پہلے، جانشین صرف ایک جملے کی صورت میں موجود تھا جو فرشتوں سے کہا گیا۔ اگلی رات خاک سے شروع ہوتی ہے۔",
       [Q('2:30'), Q('3:59')],
+      undefined,
+      'Iske baad koi aur behas nahi hui. Balki ek shuruaat hui. Mitti, paani, aur ek aisa waqt jiski ginti Qur’an nahi batata. Is sab se pehle, insaan sirf ek baat tha jo farishton se kahi gayi thi. Agli raat isi mitti se shuru hoti hai.',
     ),
   ],
   leftOut: [
@@ -604,6 +662,7 @@ const adam2: Chapter = {
         arabic: 'ٱلَّذِيٓ أَحۡسَنَ كُلَّ شَيۡءٍ خَلَقَهُۥۖ وَبَدَأَ خَلۡقَ ٱلۡإِنسَٰنِ مِن طِينٖ',
         english: '“He who made everything He created good, and began the creation of man from clay.”',
       },
+      'Qur’an kabhi sirf ek baat nahi kehta ki insaan kis cheez se bana. Woh khaak kehta hai, chikni mitti kehta hai, aisi mitti kehta hai jo badal kar rakh di gayi, aur aisi mitti jo chhoone par aawaaz de. Chaar alag lafz, aur unke peeche ek poora process. Shuruaat ek mutthi mitti se hui jo khud zameen se li gayi thi.',
     ),
     scene(
       'adam-dust',
@@ -618,6 +677,7 @@ const adam2: Chapter = {
         arabic: 'خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ',
         english: '“He created man from a clay that rings, like pottery.”',
       },
+      'Phir us mitti ko chhod diya gaya. Woh wahin rahi, sookhi, aur badalti gayi, jab tak woh geeli zameen na rahi balki ek khokhli shakl ban gayi, aur chhoone par paki hui handi ki tarah goonjne lagi. Yeh Qur’an ki apni misaal hai, aur insaan ke liye badi ajeeb bhi: ki uski shuruaat ek aisi cheez se hui jisme aawaaz sirf isliye aati thi kyunki andar abhi kuch tha hi nahi.',
     ),
     scene(
       'adam-vessel',
@@ -627,6 +687,8 @@ const adam2: Chapter = {
       'And it stood there for a while. The Prophet, peace be upon him, described what happened in that interval: the form was left as long as God willed it left, and Iblīs walked around it, looking, working out what it was. Then he found that it was hollow, and he understood something about what was being made. He had found the one thing in creation that could be entered and could be emptied.',
       "اور وہ وہاں کچھ عرصہ کھڑی رہی۔ نبی کریم صلی اللہ علیہ وسلم نے اس درمیانی مدت کا حال بتایا: وہ صورت اتنی دیر تک ویسی ہی چھوڑی گئی جتنی اللہ نے چاہا، اور ابلیس اس کے گرد پھرتا رہا، دیکھتا رہا، اندازہ لگاتا رہا کہ یہ کیا ہے۔ پھر اس نے پایا کہ یہ کھوکھلی ہے، اور اس نے سمجھ لیا کہ کیا بنایا جا رہا ہے۔ اسے وہ چیز مل گئی جس میں داخل ہوا جا سکتا ہے اور جسے خالی کیا جا سکتا ہے۔",
       [{ work: 'Ṣaḥīḥ Muslim', loc: '2611a', degree: 'sahih' }],
+      undefined,
+      'Aur woh putla kuch waqt tak wahin khada raha. Nabi, peace be upon him, ne us gap ke baare mein bataya: woh shakl tab tak wahin chhodi gayi jab tak Allah ne chaha, aur Iblīs uske chaaron taraf ghoomta raha, dekhta raha aur samajhta raha ki yeh kya hai. Phir usne paaya ki yeh andar se khokhla hai, aur use kuch samajh aa gaya. Use poori duniya mein woh ek cheez mil gayi thi jiske andar jaaya ja sakta tha aur jise khaali kiya ja sakta tha.',
     ),
     scene(
       'adam-light',
@@ -641,6 +703,7 @@ const adam2: Chapter = {
         arabic: 'فَإِذَا سَوَّيۡتُهُۥ وَنَفَخۡتُ فِيهِ مِن رُّوحِي فَقَعُواْ لَهُۥ سَٰجِدِينَ',
         english: '“So when I have shaped him and breathed into him of My spirit, fall down before him prostrate.”',
       },
+      'Phir hukm diya gaya, aur ek fixed order mein diya gaya. Pehle shakl banana, phir rooh phoonkna, aur sirf uske baad sajda. Insaan ko banakar baad mein usmein rooh nahi daali gayi jaise koi baad ka khayal ho. Woh ek mitti ki shakl tha, aur usmein rooh daali gayi, aur jo bhi cheez use sajde ke laayak banati hai woh doosre step mein aayi, pehle mein nahi.',
     ),
     scene(
       'adam-hollow',
@@ -650,6 +713,8 @@ const adam2: Chapter = {
       'And this is why the evening had to say all four words. Dust, because he came from the surface of the earth. Clay, because it was bound with water. Clay changed and left standing, because it was not used at once. Clay that rings, because it was dried until it held a shape. And a handful from all of it, taken from every kind of ground: which is why his children came out red and white and black and between, soft and hard, good and bad, as the earth they were taken from was varied. Nobody is a copy. Everyone is a different part of the same ground.',
       "اور یہی وجہ ہے کہ اس شام کو چاروں لفظ کہنے لازم تھے۔ خاک، کیونکہ وہ زمین کی سطح سے آیا۔ چکنی مٹی، کیونکہ وہ پانی سے ملی۔ بدلی ہوئی اور پڑی رہی، کیونکہ وہ فوراً استعمال نہیں ہوئی۔ آواز دینے والی، کیونکہ وہ سوکھی یہاں تک کہ شکل سمیٹ کر رکھ سکی۔ اور ایک مٹھی، زمین کے ہر حصے سے لی گئی: اسی لیے اس کی اولاد سرخ، سفید، سیاہ اور درمیان کے، نرم اور سخت، اچھے اور برے بن کر آئی، جیسے وہ زمین جہاں سے لی گئی تھی الگ الگ تھی۔ کوئی نقل نہیں ہے۔ ہر شخص اسی زمین کا ایک الگ حصہ ہے۔",
       [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }],
+      undefined,
+      'Aur isi liye aaj ki raat yeh chaaron lafz kehna zaroori tha. Khaak, kyunki woh zameen ke upar se aaya. Chikni mitti, kyunki woh paani se judi. Badli hui aur rakhi gayi mitti, kyunki use fauran istemal nahi kiya gaya. Goonjne wali mitti, kyunki woh itna sookhi ki ek shakl thaam sake. Aur us sab mein se ek mutthi, har tarah ki zameen se li gayi: isi liye uski aulad laal, safed, kaali aur beech ke har rang ki aayi, narm aur sakht, achhi aur buri, bilkul waisi hi alag-alag jaisi woh zameen thi jahan se woh liye gaye. Koi kisi ki copy nahi hai. Har insaan usi ek zameen ka ek alag hissa hai.',
     ),
   ],
   leftOut: [
@@ -692,6 +757,7 @@ const adam3: Chapter = {
         arabic: 'وَعَلَّمَ ءَادَمَ ٱلۡأَسۡمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمۡ عَلَى ٱلۡمَلَـٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِي بِأَسۡمَآءِ هَـٰٓؤُلَآءِ إِن كُنتُمۡ صَٰدِقِينَ',
         english: '“And He taught Adam the names, all of them, then set them before the angels and said: tell Me the names of these, if you are truthful.”',
       },
+      'Yeh behas taaqat se nahi suljhayi gayi. Yeh ek lesson se suljhayi gayi. Allah ne insaan ko cheezon ke naam sikhaye, saare ke saare, aur phir un naam wali cheezon ko farishton ke saamne rakh kar poocha ki batayein yeh kya hain. Agar farishte is makhlooq ko kamtar samajhne mein sahi hote, toh yeh ek chhota sawaal hota. Par yeh chhota sawaal nahi tha.',
     ),
     scene(
       'adam-light',
@@ -706,6 +772,7 @@ const adam3: Chapter = {
         arabic: 'قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ',
         english: '“They said: glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise.”',
       },
+      'Unka jawaab woh sabse behtar jawaab hai jo kisi aise ke paas ho sakta hai jise woh ilm nahi mila. Unhone koi tukka nahi lagaya aur na behas ki. Unhone kaha: Paak hain Aap, hamare paas koi knowledge nahi hai siwaye uske jo Aapne hamein sikhaya. Phir unhone Allah ke do naam liye, Sab kuch jaanne wala aur Hikmat wala, yani yeh hamari koi kami nahi, yeh Woh limit hai jo Aapne tay ki hai.',
     ),
     scene(
       'adam-barren',
@@ -720,6 +787,7 @@ const adam3: Chapter = {
         arabic: 'قَالَ يَـٰٓـَٔادَمُ أَنۢبِئۡهُم بِأَسۡمَآئِهِمۡۖ فَلَمَّآ أَنۢبَأَهُم بِأَسۡمَآئِهِمۡ قَالَ أَلَمۡ أَقُل لَّكُمۡ إِنِّيٓ أَعۡلَمُ غَيۡبَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَأَعۡلَمُ مَا تُبۡدُونَ وَمَا كُنتُمۡ تَكۡتُمُونَ',
         english: '“He said: O Adam, tell them their names. And when he had told them their names, He said: did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you concealed?”',
       },
+      'Phir hukm palat gaya. Is baar farishton ki taraf nahi: insaan ki taraf. Bolo. Aur usne kaha, aur jo usne kaha woh bilkul sahi tha, aur yeh sawaal wahin sabke saamne band ho gaya jinhone ise poocha tha. Par yeh aayat insaan par khatam nahi hoti. Yeh un do lines par khatam hoti hai jo Allah shuru se thaame hue the: Main jaanta hoon jo aasmaanon aur zameen mein chhupa hai, aur Main jaanta hoon jo tum zaahir karte ho aur jo chhupate ho.',
     ),
     scene(
       'adam-refusal',
@@ -729,6 +797,8 @@ const adam3: Chapter = {
       'Then the command that this whole night was arranged to reach. Bow to him. And they bowed, all of them together, everything created from light going low at once. Except one. Not because the command had been unclear, and not because he had a question, but because he had an answer: I am better than him. Of all the ground in the story, this is the first field that is claimed rather than given.',
       "پھر وہ حکم جس تک پوری یہ رات پہنچنے کے لیے ترتیب دی گئی تھی۔ اس کے آگے جھکو۔ اور وہ جھک گئے، سب کے سب، نور سے بنی ہر چیز ایک ساتھ نیچے آئی۔ سوائے ایک کے۔ اس لیے نہیں کہ حکم واضح نہ تھا، اور اس لیے نہیں کہ اس کا کوئی سوال تھا، بلکہ اس لیے کہ اس کے پاس جواب تھا: میں اس سے بہتر ہوں۔ کہانی کی ساری زمینوں میں سے یہ پہلی زمین ہے جو عطا نہیں کی گئی، دعوی کی گئی ہے۔",
       [Q('2:34'), Q('15:30'), Q('15:31'), Q('7:11')],
+      undefined,
+      'Phir woh hukm aaya jahan tak poori yeh raat pahunchne ke liye banaayi gayi thi. Iske aage jhuk jao. Aur woh sab ek saath jhuk gaye, noor se bani har cheez ek saath neeche aayi. Siwaye ek ke. Isliye nahi ki hukm clear nahi tha, ya uske paas koi sawaal tha, balki isliye ki uske paas ek jawaab tha: Main is se behtar hoon. Kahani ki saari zameenon mein se, yeh pehli jagah hai jo di nahi gayi, balki us par haq jataya gaya.',
     ),
     scene(
       'adam-ink',
@@ -743,6 +813,7 @@ const adam3: Chapter = {
         arabic: 'إِلَّآ إِبۡلِيسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦٓ',
         english: '“Except Iblīs: he was of the jinn, and he broke away from the command of his Lord.”',
       },
+      'Qur’an uske baare mein ek baat bilkul clear kar deta hai, aur use miss kar dena aasaan hai. Woh koi naafarmaan farishta nahi tha. Woh jinnon mein se tha, aag se bana, jo farishton ki line mein khada tha jab farishton ke liye hukm aaya. Tirmidhī aur Muslim mein Nabi ne teenon ka farq bataya hai: farishte noor se, jinn bina dhuen ki aag se, aur insaan us cheez se jo tumhein batayi gayi. Jisne inkaar kiya woh doosri cheez se bana tha.',
     ),
   ],
   leftOut: [
@@ -785,6 +856,7 @@ const adam4: Chapter = {
         arabic: 'قَالَ يَـٰٓإِبۡلِيسُ مَا مَنَعَكَ أَن تَسۡجُدَ لِمَا خَلَقۡتُ بِيَدَيَّۖ أَسۡتَكۡبَرۡتَ أَمۡ كُنتَ مِنَ ٱلۡعَالِينَ',
         english: '“Iblīs, what prevented you from bowing to what I created with My own two hands? Were you proud, or were you of the high ones?”',
       },
+      'Qur’an mein yeh sawaal teen tareeqon se aata hai, aur har tareeqa ek alag bahaana band kar deta hai. Kis cheez ne tumhein sajde se roka? Kya tumne ghamand kiya, ya tum khud ko unche darje ka samajhte the? Aur ek jagah: kis baat ne tumhein uske saamne jhukne se roka jise Maine apne haathon se banaya? Inmein se koi sawaal bahaana nahi maangta. Bas ek seedha jawaab maangta hai, aur woh jawaab deta hai.',
     ),
     scene(
       'adam-ink',
@@ -799,6 +871,7 @@ const adam4: Chapter = {
         arabic: 'قَالَ أَنَا۠ خَيۡرٞ مِّنۡهُ خَلَقۡتَنِي مِن نَّارٖ وَخَلَقۡتَهُۥ مِن طِينٖ',
         english: '“I am better than him. You created me from fire, and You created him from clay.”',
       },
+      'Uska jawaab is kahani ki pehli daleel hai, aur woh comparison ki daleel hai. Tune mujhe aag se banaya, aur use mitti se. Aag mitti se behtar hai. Isliye main behtar hoon. Woh hukm ka jawaab ek theory se deta hai. Aur us se yeh poocha bhi nahi gaya ki dono kis se bane hain; dono ek hi haathon se bane hain. Aane wali raaton ki har galti yahin se shuru hoti hai, is chhote se farq se ki koi cheez kis se bani hai, na ki uski asal qadr kya hai.',
     ),
     scene(
       'adam-departure',
@@ -813,6 +886,7 @@ const adam4: Chapter = {
         arabic: 'قَالَ فَٱهۡبِطۡ مِنۡهَا فَمَا يَكُونُ لَكَ أَن تَتَكَبَّرَ فِيهَا فَٱخۡرُجۡ إِنَّكَ مِنَ ٱلصَّـٰغِرِينَ',
         english: '“Get down from here. It is not for you to be proud in it. So get out: you are among the humiliated.”',
       },
+      'Iska jawaab koi behas nahi hai. Yeh seedha nikala jaana hai, teen baar, aise lafzon mein jo chhote aur bhaari hote jaate hain. Yahan se neeche utar, kyunki yahan tera ghamand karna nahi chalta. Phir: nikal ja, zaleel aur thukraya hua. Aur teesri jagah: yahan se bahar nikal, kyunki tu dutkaara hua hai. Us par jo faisla sunaya gaya woh wahi lafz hai jo pehle farishton se kaha gaya tha, aur uske liye iska matlab bilkul ulta hai: neeche girna, na ki upar uthaya jaana.',
     ),
     scene(
       'adam-road',
@@ -827,6 +901,7 @@ const adam4: Chapter = {
         arabic: 'قَالَ رَبِّ فَأَنظِرۡنِيٓ إِلَىٰ يَوۡمِ يُبۡعَثُونَ',
         english: '“My Lord, give me respite until the day they are raised.”',
       },
+      'Phir woh makhlooq woh kaam karti hai jo use sirf galat nahi, balki khatarnaak banata hai. Woh gaali nahi deta, aur na moonh phula kar baithta hai. Woh time maangta hai. Mujhe us din tak mohlat de jab yeh sab dobara uthaye jayenge. Aur use mohlat mil jaati hai, ek fixed waqt tak jo use bataya nahi jaata: us Din tak jiska waqt tay hai. Use maaf nahi kiya gaya. Use bas permission di gayi. In dono baaton ke beech ka farq is poori kahani ka beech wala hissa hai.',
     ),
     scene(
       'adam-dunes',
@@ -841,6 +916,7 @@ const adam4: Chapter = {
         arabic: 'قَالَ فَبِمَآ أَغۡوَيۡتَنِي لَأَقۡعُدَنَّ لَهُمۡ صِرَٰطَكَ ٱلۡمُسۡتَقِيمَ',
         english: '“Because You have led me astray, I will sit in wait for them on Your straight path.”',
       },
+      'Aur phir woh batata hai ki is waqt ke saath woh kya karne wala hai, aur apni saafgoi ki wajah se yeh Qur’an ki sabse khaofnaak baat hai. Kyunki Tune mujhe bhatkaya, main Tere seedhe raaste par ghaat laga kar baithunga. Unke aage se, peeche se, daayein se aur baayein se. Woh chaaron taraf ke naam leta hai kyunki woh raaste par hamla nahi karna chahta. Woh har side par khada hokar us raaste ko kam yaqeeni dikhana chahta hai. Aur phir usi saans mein khud hi exception bhi maan leta hai: sab par, siwaye Tere sachche bandon ke.',
     ),
     scene(
       'adam-barren',
@@ -855,6 +931,7 @@ const adam4: Chapter = {
         arabic: 'إِنَّ عِبَادِي لَيۡسَ لَكَ عَلَيۡهِمۡ سُلۡطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلۡغَاوِينَ',
         english: '“Over My servants you have no authority, except those who follow you, of the astray.”',
       },
+      'Aur is baat ka jawaab koi dhamki nahi hai. Yeh ek limit hai, aur yeh poori kahani ki sabse zaroori line hai. Mere bandon par tera koi control nahi hai, siwaye unke jo apni marzi se tere peeche chalein. Use waqt diya gaya, taaqat nahi. Uska har behkawa kisi ke maan-ne par hi kaam kar sakta hai. Seedha raasta waisa hi rehta hai. Woh bas kinaare par khada hokar baatein kar sakta hai.',
     ),
   ],
   leftOut: [
@@ -897,6 +974,7 @@ const adam5: Chapter = {
         arabic: 'وَقُلۡنَا يَـٰٓـَٔادَمُ ٱسۡكُنۡ أَنتَ وَزَوۡجُكَ ٱلۡجَنَّةَ وَكُلَا مِنۡهَا رَغَدًا حَيۡثُ شِئۡتُمَا وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“Dwell, you and your wife, in the garden, and eat from it freely wherever you wish. But do not come near this tree, or you will be of the wrongdoers.”',
       },
+      'Is raat ko shuru karne wala hukm koi warning nahi hai. Yeh ek tohfa hai, aur bahut khule dil se diya gaya: tum aur tumhari biwi jannat mein raho, aur ismein se jahan se chaaho, jitna chaaho, aaram se khao. Do aayatein yeh baat kehti hain, ek sirf uske liye aur ek dono ke liye. Dono mein se kisi ko yeh nahi kaha gaya ki iske liye mehnat karni hogi. Pehli rok lagne se pehle hi itni azaadi aur barkat di gayi, aur is order ke peeche ek gehri wajah hai.',
     ),
     scene(
       'adam-light',
@@ -911,6 +989,7 @@ const adam5: Chapter = {
         arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
       },
+      'Phir ek rok aayi, aur yeh kisi phal ke chaaron taraf koi deewar nahi thi. Is ped ke paas mat jaana. Yeh nahi kaha ki mat khaana: kaha paas bhi mat jaana. Boundary us cheez se kaafi door rakhi gayi, aur Qur’an mein aage aane wala har hukm jo insaan ko nuqsaan se bachata hai bilkul aise hi kheenchta hai, insaan aur khatre ke kinaare ke beech ek gap rakh kar. Aur yeh baat ek aise lafz par khatam hoti hai jo saza ka nahi hai: tum khud par zulm karne walon mein ho jaoge.',
     ),
     scene(
       'adam-threshold',
@@ -925,6 +1004,7 @@ const adam5: Chapter = {
         arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
       },
+      'Gaur karo ki Qur’an hamein kya batane se mana kar deta hai. Is kahani ki sabse badi cheez ka naam kabhi nahi bataya jaata. Na gehun, na angoor, na anjeer. Bas yeh ped, is se zyada kuch nahi. Aur yeh na batana koi bhool nahi hai, kyunki hukm kisi phal ke aas-paas nahi balki ek doori ke aas-paas rakha gaya tha. Zaroori yeh nahi ki us ped par kya laga tha, zaroori yeh hai ki uske baare mein kya kaha gaya, aur kitaab baaki sab chhod kar hamari nazar wahin tikaaye rakhti hai.',
     ),
     scene(
       'adam-refusal',
@@ -939,6 +1019,7 @@ const adam5: Chapter = {
         arabic: 'فَقُلۡنَا يَـٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوّٞ لَّكَ وَلِزَوۡجِكَ فَلَا يُخۡرِجَنَّكُمَا مِنَ ٱلۡجَنَّةِ فَتَشۡقَىٰٓ',
         english: '“So We said: Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable.”',
       },
+      'Kisi bhi behkawe ke aane se pehle hi, Qur’an saaf position bata deta hai. Aur Humne kaha: Adam, yeh tumhara aur tumhari biwi ka dushman hai, toh dekhna yeh tum dono ko jannat se nikalwa na de, warna tum mushkil mein pad jaoge. Poora message bas itna hai. Na koi bhoot, na koi saanp, na andhere mein koi darawna saaya. Ek dushman, pehle se announce kar diya gaya, aur usi saans mein uski chaal bhi bata di gayi: woh dono ko baahar nikalna chahta hai. Warning us cheez ke aane se pehle hi de di gayi jiske khilaaf sawdhan rehna tha.',
     ),
     scene(
       'adam-earth',
@@ -953,6 +1034,7 @@ const adam5: Chapter = {
         arabic: 'إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعۡرَىٰ',
         english: '“You have in it that you neither hunger nor become naked.”',
       },
+      'Aur phir aayatein ek aisi baat kehti hain jo khamoshi se sab saaf kar deti hai. Woh ginti hain ki uske paas kya hai: na bhookh, na be-parda hona, na pyaas, na dhoop. Chaar zarooratein, sab poori, sabki pehle se guarantee. Toh jab behkawa kuch behtar dene ka offer lekar aata hai, toh bharne ke liye wahan koi kami thi hi nahi. Yeh girne ka sabse pehla sach hai, aur ped ke waqiye ke peeche ise bhool jaana aasaan hai: offer ek aise insaan ko diya gaya jiske paas pehle hi sab kuch tha, isliye use ek aisi kami ka jhooth banana pada jo asal mein thi hi nahi.',
     ),
   ],
   leftOut: [
@@ -995,6 +1077,7 @@ const adam6: Chapter = {
         arabic: 'وَقَاسَمَهُمَآ إِنِّي لَكُمَا لَمِنَ ٱلنَّـٰصِحِينَ',
         english: '“And he swore to them both: I am, to you, among the sincere advisers.”',
       },
+      'Behkawa do baaton mein aata hai aur dono jhooth hoti hain, aur doosri baat pehli se bhi zyada kharaab hai. Is ped ka phal khao toh tum farishte ban jaoge, ya hamesha zinda rahoge. Aur phir woh baat aati hai jo is kahani ko gehra bana deti hai: usne un dono ke saamne qasam khaayi. Usne sirf koi mashwara nahi diya. Usne qasam uthayi. Aur Qur’an yeh bhi likh deta hai ki jab unhone use dekha toh kya samjha: woh koi darawni cheez nahi tha. Ek khair-khwah lag raha tha. Bas yahi poora tareeqa hai, aur aaj tak bilkul yahi chalta aaya hai.',
     ),
     scene(
       'adam-garden',
@@ -1009,6 +1092,7 @@ const adam6: Chapter = {
         arabic: 'فَوَسۡوَسَ إِلَيۡهِ ٱلشَّيۡطَٰنُ قَالَ يَـٰٓـَٔادَمُ هَلۡ أَدُلُّكَ عَلَىٰ شَجَرَةِ ٱلۡخُلۡدِ وَمُلۡكٖ لَّا يَبۡلَىٰ',
         english: '“Then Shayṭān whispered to him: Adam, shall I show you the tree of immortality, and a kingdom that does not decay?”',
       },
+      'Dhyaan se dekho ki usne pesh kya kiya tha, kyunki woh koi phal nahi tha. Woh hamesha ki zindagi thi aur kabhi na khatam hone wali badshahi thi, do aisi cheezein jinki khwahish pehle insaan se kabhi nahi karayi gayi thi. Aur yahi offer har daur mein insaan ke saamne rakha jaata hai, aur isi wajah se yeh kahani kisi baagh ka ek chhota qissa nahi balki insaani haalat ki shuruat ke taur par sunayi jaati hai. Pehli aazmaish bura ban-ne ki nahi thi. Woh is baat ki thi ki insaan apni hadd se badh kar kuch zyada ban jaaye.',
     ),
     scene(
       'adam-hollow',
@@ -1023,6 +1107,7 @@ const adam6: Chapter = {
         arabic: 'فَأَزَلَّهُمَا ٱلشَّيۡطَٰنُ عَنۡهَا فَأَخۡرَجَهُمَا مِمَّا كَانَا فِيهِ',
         english: '“So Shayṭān caused them both to slip from it, and brought them out of what they had been in.”',
       },
+      'Aur phir woh aayat aati hai jo ise koi bada drama banane se inkaar kar deti hai. Usne un dono ko phisla diya. Na koi jeet, na koi jaadu, na ghasit kar le jaana. Bas ek phislan. Ek hi waqiya, usi zameen par jahan woh pehle se khade the, usi jagah jahan woh bilkul mehfooz the. Aur aayat wahin rukti nahi hai, kyunki Qur’an ko galti ki detail mein jaane ka shauq nahi. Use is baat se matlab hai ki aage kya hota hai, aur agla lafz sabse zaroori hai: jab unhone use chakh liya.',
     ),
     scene(
       'adam-leaf',
@@ -1037,6 +1122,7 @@ const adam6: Chapter = {
         arabic: 'فَلَمَّا ذَاقَا ٱلشَّجَرَةَ بَدَتۡ لَهُمَا سَوۡءَٰتُهُمَا وَطَفِقَا يَخۡصِفَانِ عَلَيۡهِمَا مِن وَرَقِ ٱلۡجَنَّةِ',
         english: '“When they tasted the tree, their shame became visible to them, and they began to cover themselves with leaves of the garden.”',
       },
+      'Aur uske baad pehle hi lamhe mein jo hua woh zidd ya baghawat nahi thi. Woh sharm thi, aur phir khud ko sambhalne ki koshish. Unka libaas chala gaya aur woh baagh ke patton ko ek ke upar ek rakh kar khud ko dhanpne lage. Qur’an kehta hai ki woh libaas mein the, woh parda utar gaya, aur unka pehla reaction ek doosre se chhupna nahi balki khud ko dhanpna tha. Girne ke baad insaan ka yeh sabse pehla kaam hai jo darj hai, aur yeh gunaah nahi hai. Yeh tooti hui haalat mein bhi haya aur sharm ka zinda rehna hai.',
     ),
     scene(
       'adam-barren',
@@ -1051,6 +1137,7 @@ const adam6: Chapter = {
         arabic: 'وَنَادَىٰهُمَا رَبُّهُمَآ أَلَمۡ أَنۡهَكُمَا عَن تِلۡكُمَا ٱلشَّجَرَةِ وَأَقُل لَّكُمَآ إِنَّ ٱلشَّيۡطَٰنَ لَكُمَا عَدُوّٞ مُّبِينٞ',
         english: '“And their Lord called to them: did I not forbid you that tree, and did I not say to you that Shayṭān is a clear enemy to you?”',
       },
+      'Aur phir woh line jiske liye yeh poori raat sajayi gayi thi. Unke Rabb ne unhein pukaara. Kisi khamoshi ke baad nahi, koi bada faisla likhne ke baad nahi, kisi doori se nahi. Bas pukaara. Aur jo pukaara woh ek sawaal tha jismein jawaab pehle se maujood tha: kya Maine tumhein us ped se mana nahi kiya tha, aur kya Maine tumhein nahi bataya tha ki yeh shaitaan tumhara khula dushman hai? Woh unhi se sach bulwa rahe hain. Aur Qur’an, galti ko poora likhne ke baad, aage kya hua yeh sirf kuch lafzon mein likh deta hai: phir uske Rabb ne use chun liya.',
     ),
   ],
   leftOut: [
@@ -1093,6 +1180,7 @@ const adam7: Chapter = {
         arabic: 'فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتٖ فَتَابَ عَلَيۡهِۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ',
         english: '“Then Adam received words from his Lord, and He turned to him in mercy. He is the Ever Returning, the Merciful.”',
       },
+      'Aayat yeh nahi kehti ki Adam ne khud alfaaz dhoonde, ya soche, ya koi aisi dua banayi jo qubool ho gayi. Yeh kehti hai ki unhein woh alfaaz diye gaye. Unki zindagi ke sabse mushkil waqt mein wahi unke saamne rakhe gaye jinki naafarmani abhi-abhi hui thi, aur sirf usi wajah se aage kuch kaha ja saka. Is kahani mein tauba chahe kuch bhi ho, uski shuruat ek tohfe se hui thi, aur girne ke baad sabse pehla kaam sikhaana tha.',
     ),
     scene(
       'adam-dawn',
@@ -1107,6 +1195,7 @@ const adam7: Chapter = {
         arabic: 'قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ',
         english: '“They both said: our Lord, we have wronged ourselves, and if You do not forgive us and have mercy on us, we will surely be among the losers.”',
       },
+      'Woh alfaaz hamein bata diye gaye hain, aur woh do baatein hain, aur yeh poori kahani ki sabse chhoti magar sabse bhaari line hai. Hamare Rabb, humne khud par zulm kiya. Aur agar Tune hamein maaf nahi kiya, aur hum par reham nahi kiya, toh hum yaqeenan nuksaan uthane walon mein ho jayenge. Dekho bol kaun raha hai. Koi saanp nahi, koi ek shakhs doosre par ilzaam daalta hua nahi. Dono milkar, ek saath bol rahe hain, bina kisi aur par bojh daale.',
     ),
     scene(
       'adam-earth',
@@ -1121,6 +1210,7 @@ const adam7: Chapter = {
         arabic: 'رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا',
         english: '“Our Lord, we have wronged ourselves.”',
       },
+      'Aur yeh iqraar bilkul sahi hai, isliye ise aahista aur gaur se sunna chahiye. Unhone yeh nahi kaha ki humne Tere khilaaf gunaah kiya. Unhone kaha humne khud apna nuksaan kiya. Chot wahin batayi gayi jahan woh asal mein lagi thi, aur jinhone galti ki wahi uska naam le rahe hain, bina kisi safai ke aur bina kisi aur se compare kiye. Qur’an isi ko tauba kehta hai: saza se bachne ke liye bas maafi maangna nahi, balki unke saamne apni galti ko sahi naam dena jo use theek kar sakte hain.',
     ),
     scene(
       'adam-light',
@@ -1135,6 +1225,7 @@ const adam7: Chapter = {
         arabic: 'ثُمَّ ٱجۡتَبَٰهُ رَبُّهُۥ فَتَابَ عَلَيۡهِ وَهَدَىٰ',
         english: '“Then his Lord chose him, and turned to him in mercy, and guided him.”',
       },
+      'Ab us aayat mein baaton ka order dekho jo iska nateeja batati hai, kyunki aisa order koi insaan kabhi nahi likhta. Unhein chuna gaya. Unki tauba qubool hui. Unhein raasta dikhaya gaya. Teen cheezein, aur pehli cheez maafi nahi balki chuna jaana hai: sabse neeche ke waqt mein, kuch karne se bhi pehle unhein chun liya gaya. Aur yeh sab ek hi aayat mein keh diya gaya jo galti par ruke bina aage badh jaati hai. Girna is kahani ka end nahi hai, aur iska centre bhi nahi hai.',
     ),
     scene(
       'adam-guidance',
@@ -1149,6 +1240,7 @@ const adam7: Chapter = {
         arabic: 'فَإِمَّا يَأۡتِيَنَّكُم مِّنِّي هُدٗى فَمَن تَبِعَ هُدَايَ فَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ',
         english: '“If guidance comes to you from Me, whoever follows My guidance, no fear will be upon them, nor will they grieve.”',
       },
+      'Yeh hissa jannat ke baahar khatam hota hai, aur yeh kisi saza par nahi balki ek waade par khatam hota hai. Tum sab yahan se neeche jao. Phir, usi saans mein: jab Meri taraf se tumhare paas guidance aaye, toh jo Meri hidayat par chalega use na koi darr hoga aur na koi gham. Aur doosra pehlu bhi saaf bata diya gaya, kyunki Qur’an kahani ko meetha karne ke liye warning ko halka nahi karta: jo munh modega uski zindagi tang hogi aur Qayamat ke din woh andha uthaya jayega, aur poochega kyun.',
     ),
   ],
   leftOut: [
@@ -1191,6 +1283,7 @@ const nuh1: Chapter = {
         arabic: 'وَلَقَدۡ أَرۡسَلۡنَا نُوحًا إِلَىٰ قَوۡمِهِۦ فَلَبِثَ فِيهِمۡ أَلۡفَ سَنَةٍ إِلَّا خَمۡسِينَ عَامٗا',
         english: '“And We sent Nūḥ to his people, and he stayed among them a thousand years less fifty.”',
       },
+      'Qur’an yeh ginti bilkul saaf likhta hai, aur poori kitaab mein apni tarah ka yeh akela hisaab hai. Woh unke beech ek hazaar saal rahe, bas pachaas kam. Sirf ek umr nahi. Sirf ek peedhi nahi. Ek hazaar saal mein pachaas kam, ek aisi dharti par jahan mitti pehle se thos thi aur patthar pehle se wahan the. Aur aayat ise koi ajuba bana kar pesh nahi karti. Yeh ise bas ek sachche waqt ki tarah likhti hai, bilkul waise hi jaise koi itihaas ek haqeeqat darj karta hai.',
     ),
     scene(
       'nuh-rain',
@@ -1205,6 +1298,7 @@ const nuh1: Chapter = {
         arabic: 'إِنَّآ أَرۡسَلۡنَا نُوحًا إِلَىٰ قَوۡمِهِۦٓ أَنۡ أَنذِرۡ قَوۡمَكَ مِن قَبۡلِ أَن يَأۡتِيَهُمۡ عَذَابٌ أَلِيمٞ',
         english: '“We sent Nūḥ to his people: warn your people before a painful punishment comes to them.”',
       },
+      'Daawat ki har shuruat ek hi tarah hoti hai, aur unka maqsad bina kisi dikhawe ke keh diya jaata hai: apni qaum ko darao isse pehle ki un par ek dardnaak azaab aa jaaye. Yeh nahi kaha ki unhein manao, ya jab tak woh raazi na hon behas karo. Bas khabardar karo. Aur Qur’an yahi shuruat paanch alag-alag suraton mein dohrata hai, jo khud is baat ka saboot hai: yeh paigham diya gaya, bilkul saaf diya gaya, aur aakhir mein koi yeh nahi keh payega ki hamein bataya nahi gaya tha.',
     ),
     scene(
       'adam-light',
@@ -1219,6 +1313,7 @@ const nuh1: Chapter = {
         arabic: 'يَغۡفِرۡ لَكُم مِّن ذُنُوبِكُمۡ وَيُؤَخِّرۡكُمۡ إِلَىٰٓ أَجَلٖ مُّسَمًّى',
         english: '“He will forgive you some of your sins, and give you respite to a named term.”',
       },
+      'Aur yeh chetavni koi bahut mushkil shart nahi rakhti. Allah ki ibaadat karo, Us se daro, aur meri baat maano. Phir yeh waada: Woh tumhare kuch gunaah maaf kar dega, aur tumhein ek tay waqt tak mohlat dega. Bas itna sa offer hai, aur kitna saadharan hai. Pehle jannat nahi, pehle jeet nahi. Bas maafi, aur waqt. Woh ek aisi qaum se yeh keh rahe the jinke paas khone ko kuch nahi tha aur paane ko sab kuch, aur poori raat is baat ko yaad rakhna zaroori hai.',
     ),
     scene(
       'nuh-plain',
@@ -1233,6 +1328,7 @@ const nuh1: Chapter = {
         arabic: 'مَا نَرَىٰكَ إِلَّا بَشَرٗا مِّثۡلَنَا وَمَا نَرَىٰكَ ٱتَّبَعَكَ إِلَّا ٱلَّذِينَ هُمۡ أَرَاذِلُنَا بَادِيَ ٱلرَّأۡيِ',
         english: '“We see you as only a man like us, and only the lowest of us, acting on impulse, have followed you.”',
       },
+      'Aur jawaab wahi mila jo har khabardar karne wale ko milta hai, kyunki asal mein woh kisi daleel ka jawaab nahi tha. Tum toh bas hamare jaise ek aam insaan ho. Tumhare peeche toh hamare sabse kamzor aur neeche darje ke log chalte hain. Tumhein hum par koi badayi haasil nahi hai. Hamein toh lagta hai tum jhooth bol rahe ho. Teen aiteraz, aur unmein se ek bhi Allah ke baare mein nahi. Saara masla paigham laane wale ke ohde aur maan-ne walon ki haisiyat par tha, yaani haqeeqat par kabhi gaur kiya hi nahi gaya.',
     ),
     scene(
       'nuh-surge',
@@ -1247,6 +1343,7 @@ const nuh1: Chapter = {
         arabic: 'وَمَآ أَنَا۠ بِطَارِدِ ٱلَّذِينَ ءَامَنُوٓاْۚ إِنَّهُم مُّلَٰقُواْ رَبِّهِمۡ',
         english: '“And I will not drive away those who believe. They are going to meet their Lord.”',
       },
+      'Aur yahin se is raat ka rukh badalta hai, kyunki qaum ke is paighambar ke saamne ek sauda rakha jaata hai aur woh us ek baat par inkaar kar dete hain jahan koi samjhauta nahi ho sakta. Woh koi badla nahi maangte. Woh yeh daawa nahi karte ki unke paas Allah ke khazaane hain, ya woh gaib jaante hain, ya woh koi farishta hain. Aur jin logon ko tum chahte ho ki main door kar doon, jinhein tumhari aankhein haqeer samajhti hain: main unhein kabhi nahi bhagaunga. Unka Rabb behtar jaanta hai ki unke dilon mein kya hai. Agar main aisa karoon, toh main khud zaalimon mein se ho jaunga.',
     ),
     scene(
       'nuh-rain',
@@ -1261,6 +1358,7 @@ const nuh1: Chapter = {
         arabic: 'قَالُواْ يَٰنُوحُ قَدۡ جَٰدَلۡتَنَا فَأَكۡثَرۡتَ جِدَٰلَنَا فَأۡتِنَا بِمَا تَعِدُنَآ إِن كُنتَ مِنَ ٱلصَّـٰدِقِينَ',
         english: '“They said: Nūḥ, you have argued with us and argued at length, so bring us what you threaten us with, if you are truthful.”',
       },
+      'Aur is behas ka aakhir kisi daleel se nahi hota. Yeh ek challenge bankar us insaan par phenka jaata hai jisne abhi-abhi kaha tha ki uske haath mein kuch nahi: Nūḥ, tumne humse bahut behas kar li, toh ab le aao woh azaab jiska darr dikhate ho, agar tum sachche ho. Aur woh uska jawaab is poore maamle se ek taraf hat kar dete hain. Ilm sirf Allah ke paas hai. Main toh bas khula khabardar karne wala hoon. Woh kisi aisi taaqat ka dikhawa nahi karenge jo unhein kabhi di hi nahi gayi — aur yahi farq hota hai ek sachche nabi aur kisi bhi daawedari karne wale insaan ke beech.',
     ),
   ],
   leftOut: [
@@ -1303,6 +1401,7 @@ const nuh2: Chapter = {
         arabic: 'قَالَ رَبِّ إِنِّي دَعَوۡتُ قَوۡمِي لَيۡلٗا وَنَهَارٗا',
         english: '“He said: my Lord, I have called my people night and day.”',
       },
+      'Is jawaab ke baad, Qur’an kuch bahut anokha aur bahut insaani karta hai: woh paighambar ko khud bolne deta hai. Aur jo woh kehte hain woh koi baddua nahi hai. Woh Allah ke saamne pesh ki gayi ek report hai, aur lagbhag ek gehri aah jaisi hai. Mere Rabb, maine apni qaum ko raat aur din pukara, magar meri is pukaar ne unhein aur door bhagane ke siwa kuch nahi kiya. Poori baat bas itni si hai, aur yeh dhyan dene laayak hai ki is kahani mein Nūḥ updesh dene se zyada apne Rabb se baat kar rahe hain.',
     ),
     scene(
       'nuh-rain',
@@ -1317,6 +1416,7 @@ const nuh2: Chapter = {
         arabic: 'جَعَلُوٓاْ أَصَٰبِعَهُمۡ فِيٓ ءَاذَانِهِمۡ وَٱسۡتَغۡشَوۡاْ ثِيَابَهُمۡ وَأَصَرُّواْ وَٱسۡتَكۡبَرُواْ ٱسۡتِكۡبَارٗا',
         english: '“They put their fingers in their ears, covered themselves with their clothes, persisted, and were arrogant with great arrogance.”',
       },
+      'Phir woh line aati hai jo is poori raat ki tasveer bana deti hai. Jab bhi maine unhein bulaya ki Tu unhein maaf kar de, unhon ne apne kaanon mein ungliyan thoons leen, khud ko apne kapdon se dhak liya, apni zidd par ade rahe, aur bahut bade ghamand mein aa gaye. Zara is manzar ko socho. Yeh koi haarti hui behas nahi thi. Ek insaan un logon se bol raha tha jinhon ne khud hi uski aawaaz ko apne kaanon tak aane se rok liya tha. Band kaan ka koi jawaab nahi hota, phir bhi woh nau sau pachaas saal tak kehte rahe.',
     ),
     scene(
       'adam-light',
@@ -1331,6 +1431,7 @@ const nuh2: Chapter = {
         arabic: 'ثُمَّ إِنِّيٓ أَعۡلَنتُ لَهُمۡ وَأَسۡرَرۡتُ لَهُمۡ إِسۡرَارٗا',
         english: '“Then I spoke to them openly, and I spoke to them in secret.”',
       },
+      'Aur yahin woh mod hai jo unhein har gusse mein aakar bolne wale se alag karta hai. Woh apni aawaaz oonchi nahi karte. Woh apna tareeqa badalte hain, har mumkin darwaza khatkhatate hain: raat ko bhi aur din mein bhi, khul kar sabke saamne, phir khuleaam bhi aur chupke se alag bhi, aur phir unhein maafi maangne ki taraf bulate hain.',
     ),
     scene(
       'nuh-oven',
@@ -1345,6 +1446,7 @@ const nuh2: Chapter = {
         arabic: 'يُرۡسِلِ ٱلسَّمَآءَ عَلَيۡكُم مِّدۡرَارٗا',
         english: '“He will send the sky on you in abundance.”',
       },
+      'Aur yahin se kahani phir baahar ki duniya ki oar mudti hai, kyunki woh jo baat rakhte hain woh Allah ki taaqat par nahi, balki baarish par hai. Apne Rabb se maafi maango, woh bahut maaf karne wala hai, woh tum par aasman se jhamajham baarish bhejega, tumhare maal aur bachchon mein barkat dega, aur tumhein baag aur nahrein ata karega. Anaaj, paani, aulad, zameen. Unhon ne unke saamne wahi aam cheezein rakheen jo woh asal mein chahte the, aur bataya ki darwaza ab bhi khula hai.',
     ),
     scene(
       'nuh-surge',
@@ -1359,6 +1461,7 @@ const nuh2: Chapter = {
         arabic: 'وَقَالُواْ لَا تَذَرُنَّ ءَالِهَتَكُمۡ وَلَا تَذَرُنَّ وَدّٗا وَلَا سُوَاعٗا وَلَا يَغُوثَ وَيَعُوقَ وَنَسۡرٗا',
         english: '“And they said: do not abandon your gods, and do not abandon Wadd, nor Suwāʿ, nor Yaghūth, Yaʿūq and Nasr.”',
       },
+      'Lekin Qur’an is peshkash ko akela nahi chhodta, kyunki woh dikhata hai ki unka inkaar asal mein kya tha. Woh aapas mein kehte rahe: apne maaboodon ko mat chhodo. Wadd, Suwāʿ, Yaghūth, Yaʿūq, aur Nasr. Paanch naam, aur surah inhein saamne rakhti hai taaki koi yeh na keh sake ki aiteraz kisi falsafe ka tha. Aur iske saath ek aur gehri baat: unhon ne badi chaal chali, aur apne maal aur aulad ke zariye doosron ko is daawat se door rakha.',
     ),
     scene(
       'nuh-judiyy',
@@ -1373,6 +1476,7 @@ const nuh2: Chapter = {
         arabic: 'وَٱصۡنَعِ ٱلۡفُلۡكَ بِأَعۡيُنِنَا وَوَحۡيِنَا',
         english: '“And build the ark under Our eyes and Our revelation.”',
       },
+      'Aur unki zidd ke baad jo hukm aaya woh koi daant nahi tha, aur koi tasalli bhi nahi thi. Woh ek seedha hukm tha. Hamari nigrani mein aur Hamari wahi ke mutabiq kashti banao, aur zaalimon ke baare mein Mujhse baat mat karna, kyunki woh sab doobne wale hain. Nau sau pachaas saal ke inkaar ka anjaam yahin aakar ruka, aur is aayat mein ek aisi baat chhupi hai jo aksar nazar se chhoot jaati hai: unhein yeh isliye kaha gaya kyunki ab unki qaum mein se aur koi imaan nahi laane wala tha.',
     ),
   ],
   leftOut: [
@@ -1415,6 +1519,7 @@ const nuh3: Chapter = {
         arabic: 'فَأَوۡحَيۡنَآ إِلَيۡهِ أَنِ ٱصۡنَعِ ٱلۡفُلۡكَ بِأَعۡيُنِنَا وَوَحۡيِنَا',
         english: '“So We revealed to him: build the ark under Our eyes and by Our revelation.”',
       },
+      'Hukm chhota hai aur yeh Qur’an ka sabse anokha farman hai: ek kashti banao. Paani par nahi, paani ke kinare bhi nahi, balki sukhi zameen par, un logon ke saamne jinhon ne sadiyon tak unhein jhootha kaha tha. Aur jis lafz par yeh poora kaam tika hai, use yaad rakhna zaroori hai: Hamari aankhon ke saamne, aur Hamari wahi se. Woh kisi aane wale dikhaye dene wale sailaab ke khilaf naav nahi bana rahe. Woh lakdi se ek daleel bana rahe hain, aur jab woh ise bana rahe hain, unhein upar se dekha ja raha hai.',
     ),
     scene(
       'nuh-plain',
@@ -1429,6 +1534,7 @@ const nuh3: Chapter = {
         arabic: 'وَيَصۡنَعُ ٱلۡفُلۡكَ وَكُلَّمَا مَرَّ عَلَيۡهِ مَلَأٞ مِّن قَوۡمِهِۦ سَخِرُواْ مِنۡهُ',
         english: '“And he built the ark, and every time a group of his people passed by they mocked him.”',
       },
+      'Aur yahi woh tafseel hai jo is manzar ko haqeeqi banati hai: jab bhi unki qaum ka koi giroh unke paas se guzarta, woh unka mazaak udata. Sirf ek baar nahi, sirf elaan ke waqt nahi. Har baar, jab woh kaam kar rahe hote. Woh ek bahut boodhe insaan ko maidan mein lakdi naapte, cheerte aur dhote dekhte, din ba din, aur unhein hasi ka nishana bana lete. Aur unka jawaab is poore hisse ka sabse sabr wala jumla hai: agar tum aaj hum par haste ho, toh hum bhi tum par waise hi hasenge jaise tum haste ho, aur jald jaan loge ki ruswa karne wala azaab kis par aata hai.',
     ),
     scene(
       'nuh-oven',
@@ -1443,6 +1549,7 @@ const nuh3: Chapter = {
         arabic: 'حَتَّىٰٓ إِذَا جَآءَ أَمۡرُنَا وَفَارَ ٱلتَّنُّورُ قُلۡنَا ٱحۡمِلۡ فِيهَا مِن كُلّٖ زَوۡجَيۡنِ ٱثۡنَيۡنِ',
         english: '“Until, when Our command came and the oven boiled over, We said: load it with two of every kind.”',
       },
+      'Nishani koi baadal ki garaj nahi aur koi farishta nahi hai. Nishani ek tandoor hai. Jab Hamara hukm aa jaaye aur tandoor ubalne lage, toh us kashti mein har tarah ke jodon mein se do-do sawaar kar lo, aur apne ghar walon ko bhi, siwaye unke jin par pehle se faisla ho chuka hai, aur har us shakhs ko jo imaan laaya. Poora ishaara bas itna hi hai, aur yeh jaan-boojh kar ek aam si baat hai: ghar ke aangan ki ek cheez, ek basti mein, tab ubal rahi hai jab use nahi ubalna chahiye. Aur aayat us ginti par khatam hoti hai jo baaki poori raat ka bhoj uthati hai: aur unke saath bas kuch hi log imaan laaye the.',
     ),
     scene(
       'adam-light',
@@ -1457,6 +1564,7 @@ const nuh3: Chapter = {
         arabic: 'وَمَآ ءَامَنَ مَعَهُۥٓ إِلَّا قَلِيلٞ',
         english: '“And none believed with him except a few.”',
       },
+      'Is aakhri jumle par zara theher jaaiye, kyunki ek aisi kahani mein jise jaanwaron se bhari kashti ke liye yaad rakha jaata hai, yeh sabse hairaan karne wali baat hai. Aur unke saath bas kuch hi log imaan laaye. Kisi bigdi hui duniya se bachayi gayi badi bheed nahi. Bas kuch log. Nau sau pachaas saal tak ek hi lehje mein, din aur raat, khuleaam aur chupke se, baarish aur maafi aur aulad ke waade ke saath bolne ke baad. Itihaas ki sabse lambi daawat ka nateeja bas itna, aur Qur’an bina kisi shikayat ke ise darj kar deta hai.',
     ),
     scene(
       'nuh-judiyy',
@@ -1471,6 +1579,7 @@ const nuh3: Chapter = {
         arabic: 'وَقَالَ ٱرۡكَبُواْ فِيهَا بِسۡمِ ٱللَّهِ مَجۡرٜىٰهَا وَمُرۡسَىٰهَآ',
         english: '“And he said: embark in it, in the name of God, in its course and its coming to rest.”',
       },
+      'Aur kashti ka saaman bhi utne hi sade lafzon mein bataya gaya hai. Har kisam ke do-do, taaki jo bachaya ja raha hai woh sirf ek gharana na ho balki ek poori zinda duniya ho, aur aapka parivaar, aur har imaan laane wala. Koi naap-taul nahi, koi lambi fihrist nahi, janwaron ke naam nahi, unhein khilane ka koi intezam nahi. Qur’an usool batata hai aur ginti ki tafseel se door rehta hai, bilkul waise hi jaise yeh poori kahani har jagah karti hai: jo kaha gaya woh kaho, aur jo chup hai use chup rehne do.',
     ),
   ],
   leftOut: [
@@ -1513,6 +1622,7 @@ const nuh4: Chapter = {
         arabic: 'فَفَتَحۡنَآ أَبۡوَٰبَ ٱلسَّمَآءِ بِمَآءٖ مُّنۡهَمِرٖ',
         english: '“So We opened the gates of the sky with water pouring down.”',
       },
+      'Jab woh aata hai toh kisi ek lehar ki tarah nahi aata. Qur’an pani ke poore bahav ki baat karta hai. Humne aasman ke darwaze lagatar baraste pani se khol diye, aur zameen ko chashmon se phaad diya, toh dono taraf ka pani ek pehle se tay kiye gaye hukm ke mutabiq aapas mein aa mila. Do srot, upar se aur neeche se, ek saath ek maqsad se milte hue. Yeh koi achanak bada ho gaya toofan nahi tha. Yeh woh darwaza tha jo dono or se khola gaya, aur phir un dono se nikle hue pani ka milna.',
     ),
     scene(
       'nuh-ark',
@@ -1527,6 +1637,7 @@ const nuh4: Chapter = {
         arabic: 'وَحَمَلۡنَٰهُ عَلَىٰ ذَاتِ أَلۡوَٰحٖ وَدُسُرٖ',
         english: '“And We carried him on a vessel of boards and pegs.”',
       },
+      'Aur khud kashti ka zikr sirf chaar lafzon mein hota hai, aur aapko bas itna hi milta hai: takhte aur keelein. Dhāti alwāḥin wa dusur. Koi kamra nahi, koi patwar nahi, koi baadbaan nahi, koi sajawat nahi, koi likha hua naam nahi. Bas lakdi ke takhton aur keelon se jodi gayi ek cheez, aur koi bhi kashti nishani ban-ne se pehle yahi hoti hai. Aur phir Qur’an woh jumla jodta hai jo ise ek cheez se uthakar ek gawahi bana deta hai: woh Hamari aankhon ke saamne chalti hai, us insaan ki taraf se ek badla jise jhutlaya gaya tha.',
     ),
     scene(
       'nuh-surge',
@@ -1541,6 +1652,7 @@ const nuh4: Chapter = {
         arabic: 'وَهِيَ تَجۡرِي بِهِمۡ فِي مَوۡجٖ كَٱلۡجِبَالِ',
         english: '“And it sailed with them among waves like mountains.”',
       },
+      'Aur phir paani ko ek aisa paimana diya jaata hai jisse woh kashti bahut chhoti lagne lagti hai, aur yahi baat samjhani hai: aur woh unhein lekar pahaadon jaisi lehron ke beech chali. Pahaad. Wahi lafz jo Qur’an un cheezon ke liye istemal karta hai jinhein dikha kar Nūḥ ne unse kaha tha ki zameen ki buniyad mazboot hai. Ab pahaad chal rahe hain aur paani ne unka roop le liya hai. Aur kashti ko mehfooz nahi kaha gaya, balki us toofan ke andar chalti hui bataya gaya hai, ek nigehbaan nazar ke saaye mein.',
     ),
     scene(
       'nuh-rain',
@@ -1555,6 +1667,7 @@ const nuh4: Chapter = {
         arabic: 'إِنَّا لَمَّا طَغَا ٱلۡمَآءُ حَمَلۡنَٰكُمۡ فِي ٱلۡجَارِيَةِ',
         english: '“When the water overflowed, We carried you in the running ship.”',
       },
+      'Aur Qur’an ek aur baat saamne rakhta hai, aur woh doobne walon ke baare mein nahi balki padhne wale ke liye hai. Surah al-Ḥāqqah mein aata hai: jab paani had se badh gaya, toh Humne tumhein chalti hui kashti mein sawaar kar diya, taaki Hum ise tumhare liye ek yaad-dihani bana dein, aur yaad rakhne wala kaan ise samajh kar rakh le. Tumhein. Sadiyon baad tilawat sun-ne walon se kaha ja raha hai ki tum us kashti mein the. Sailaab koi aisa waqia nahi jise aap door se dekhte hain. Yeh woh hadsa hai jisse aap bach kar guzre hain, aur yeh bas itna poochta hai ki kya aapko yaad hai.',
     ),
     scene(
       'nuh-plain',
@@ -1569,6 +1682,7 @@ const nuh4: Chapter = {
         arabic: 'وَلَقَد تَّرَكۡنَٰهَآ ءَايَةٗ فَهَلۡ مِن مُّدَّكِرٖ',
         english: '“And We left it as a sign, so is there any who will take heed?”',
       },
+      'Aur Qur’an mein is sailaab ka aakhri lafz kisi ginti ka hisaab nahi hai. Woh ek nishani hai. Aur Humne ise ek nishani ke taur par baaki chhod diya, toh kya koi hai jo naseehat le? Nishani woh paani nahi hai, kyunki woh toh utar gaya. Nishani woh cheez hai jo us se bach gayi aur ab bhi dekhi ja sakti hai. Sailaab ka poora maqsad, jaisa Qur’an bayaan karta hai, yahi hai ki usne peeche kuch aisa chhoda jo sawaal poochhna band nahi karega, aur woh sawaal har aane wali nasl ke saamne khada rahega.',
     ),
   ],
   leftOut: [
@@ -1611,6 +1725,7 @@ const nuh5: Chapter = {
         arabic: 'وَنَادَىٰ نُوحٌ ٱبۡنَهُۥ وَكَانَ فِي مَعۡزِلٖ يَٰبُنَيَّ ٱرۡكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلۡكَٰفِرِينَ',
         english: '“And Nūḥ called to his son, who was standing apart: my son, embark with us, and do not be with the disbelievers.”',
       },
+      'Sab kuch chalta rehta hai, kashti pahaadon jaisi lehron par badh rahi hai, aur beech mein Nūḥ apne bete ko pukarte hain, aur Qur’an bilkul wahi lafz likhta hai jo na koi bhashan hain aur na koi taana. Mere bete, hamare saath sawaar ho jaao, aur inkaar karne walon ke saath mat raho. Bas itna. Koi daleel nahi, dahaiyon tak batayi gayi baaton ka koi tazkira nahi, guzre saalon ki koi duhai nahi. Ek baap aakhri mumkin pal mein paani ke paar bas ek seedhi si pukaar laga raha hai.',
     ),
     scene(
       'nuh-judiyy',
@@ -1625,6 +1740,7 @@ const nuh5: Chapter = {
         arabic: 'قَالَ سَـَٔاوِيٓ إِلَىٰ جَبَلٖ يَعۡصِمُنِي مِنَ ٱلۡمَآءِۚ قَالَ لَا عَاصِمَ ٱلۡيَوۡمَ مِنۡ أَمۡرِ ٱللَّهِ إِلَّا مَن رَّحِمَ',
         english: '“He said: I will take refuge on a mountain that will protect me from the water. He said: there is no protector today from the command of God, except one upon whom He has mercy.”',
       },
+      'Aur bete ka jawaab is poori kahani ka sabse insaani jumla hai, kyunki usmein na koi bagawat hai aur na koi behas. Usmein bas ek tadbeer hai. Main kisi pahaad ki panah le loonga, woh mujhe paani se bacha lega. Woh yeh nahi keh raha ki sailaab jhooth hai. Woh wahi paani dekh raha hai jo uska baap dekh raha hai, aur us ek cheez ka sahaara dhoondh raha hai jisne hamesha thama hai. Ek pahaad. Ek oonchai. Paani ki satah se upar kuch. Aur baap woh akeli haqeeqat kehta hai jo aakhir mein maayne rakhne wali thi: aaj Allah ke hukm se koi bachane wala nahi, siwaye uske jis par Woh reham farmaye.',
     ),
     scene(
       'nuh-rain',
@@ -1639,6 +1755,7 @@ const nuh5: Chapter = {
         arabic: 'وَحَالَ بَيۡنَهُمَا ٱلۡمَوۡجُ فَكَانَ مِنَ ٱلۡمُغۡرَقِينَ',
         english: '“And the wave came between them, and he was among the drowned.”',
       },
+      'Yeh aayat kisi kashmakash, kisi badhaye gaye haath, kisi hichkichahat, ya kisi aakhri lafz ka zikr nahi karti. Yeh sirf chaar shabd deti hai, aur apni chhoti si ginti mein woh dil hila dene wale hain: aur un dono ke beech ek lehar aa gayi, aur woh doobne walon mein shamil ho gaya. Dono ke beech. Paani ko zalim nahi kaha gaya, sirf beech mein aaya bataya gaya. Poora safar yahin tak aa raha tha, aur Qur’an ise bina ek bhi extra lafz ke bayaan karke aage badh jaata hai.',
     ),
     scene(
       'nuh-plain',
@@ -1653,6 +1770,7 @@ const nuh5: Chapter = {
         arabic: 'قَالَ يَٰنُوحُ إِنَّهُۥ لَيۡسَ مِنۡ أَهۡلِكَۖ إِنَّهُۥ عَمَلٌ غَيۡرُ صَٰلِحٖ',
         english: '“He said: Nūḥ, he is not of your family. It is an act that was not righteous.”',
       },
+      'Aur phir Nūḥ woh kaam karte hain jo har padhne wale ko bechain kar sakta hai, kyunki woh ek nabi the aur phir bhi unhon ne yeh kaha. Woh apne Rabb ko pukarte hain aur Unhein Unka waada yaad dilate hain. Mere Rabb, mera beta mere ghar walon mein se hai, aur Tera waada sachcha hai. Aur jawaab mein unhein seedha tok diya jaata hai: woh tere ghar walon mein se nahi hai, uska kaam sahi nahi tha, isliye Mujhse us baat ka sawaal mat kar jiska tujhe ilm nahi. Jo rishta maayne rakhta tha woh kabhi khoon ka nahi tha. Aur Qur’an apne nabi ko is baat par sabke saamne galat saabit hone deta hai.',
     ),
     scene(
       'adam-light',
@@ -1667,6 +1785,7 @@ const nuh5: Chapter = {
         arabic: 'قَالَ رَبِّ إِنِّيٓ أَعُوذُ بِكَ أَنۡ أَسۡـَٔلَكَ مَا لَيۡسَ لِي بِهِۦ عِلۡمٞ',
         english: '“He said: my Lord, I seek refuge with You from asking You about what I have no knowledge of.”',
       },
+      'Aur uske baad jo woh kehte hain, wahi wajah hai ki yeh raat sirf ek dukh bhari kahani nahi rehti. Woh koi behas nahi karte, aur apni fariyaad ko sahi thehrane ki koshish nahi karte. Woh kehte hain: mere Rabb, main Teri panah maangta hoon ki Tujhse aisi cheez poochhun jiska mujhe ilm nahi, aur agar Tu ne mujhe maaf na kiya aur mujh par reham na farmaya, toh main nuksaan uthane walon mein ho jaunga. Wahi alfaaz jo unke dada Ādam ko utarte waqt sikhaye gaye the, bas ek alag sur mein. Ek nabi, apni zindagi ke sabse bhaari lamhe mein, ek aise sawaal ki maafi maang raha hai jo use nahi poochhna chahiye tha.',
     ),
     scene(
       'nuh-ark',
@@ -1681,6 +1800,7 @@ const nuh5: Chapter = {
         arabic: 'ضَرَبَ ٱللَّهُ مَثَلٗا لِّلَّذِينَ كَفَرُواْ ٱمۡرَأَتَ نُوحٖ وَٱمۡرَأَتَ لُوطٖ',
         english: '“God gives an example for those who disbelieve: the wife of Nūḥ and the wife of Lūṭ.”',
       },
+      'Aur is kahani mein ek aur aayat hai, ek doosri surah mein, jise yahin kehna zaroori hai kyunki woh isi raat se judi hai. Allah un logon ke liye jinhon ne inkaar kiya do auraton ki misaal deta hai: Nūḥ ki biwi aur Lūṭ ki biwi. Woh dono Hamare do nek bandon ke nikah mein thin, magar unhon ne unke saath vafadari nahi ki, toh woh dono nabi Allah ke saamne unke kisi kaam na aa sake. Yeh usi sachai ka doosra hissa hai. Khoon ya nikah ke rishte ne kisi aise ko nahi bachaya jo imaan nahi laaya, aur kisi ko is wajah se saza nahi di. Aur Qur’an apne nabi se yeh baat do baar kehlwata hai.',
     ),
   ],
   leftOut: [
@@ -1723,6 +1843,7 @@ const nuh6: Chapter = {
         arabic: 'وَقِيلَ يَـٰٓأَرۡضُ ٱبۡلَعِي مَآءَكِ وَيَٰسَمَآءُ أَقۡلِعِي وَغِيضَ ٱلۡمَآءُ وَقُضِيَ ٱلۡأَمۡرُ وَٱسۡتَوَتۡ عَلَى ٱلۡجُودِيِّ',
         english: '“And it was said: earth, swallow your water; sky, hold back. And the water receded, and the matter was decided, and it came to rest on al-Jūdī.”',
       },
+      'Sailab ka khatam hona koi dheeme-dheeme hone wali baat nahi thi. Woh ek seedha hukm hai, aur Qur’an ise bilkul farman ke andaaz mein deta hai, jo seedha is duniya se kaha gaya. Ae zameen, apna paani nigal ja. Ae aasman, tham ja. Aur paani utar gaya, faisla poora ho gaya, aur kashti al-Jūdī pahaad par ja ruki. Chaar chhote hisse, aur poori tabahi aise samet di gayi jaise koi kaam poora ho chuka ho. Marne walon ki koi tafseel nahi, jo khoya gaya uski koi ginti nahi. Bas ek hukm, ghat-ta hua paani, aur ek pahaad par theharti hui kashti.',
     ),
     scene(
       'nuh-rain',
@@ -1737,6 +1858,7 @@ const nuh6: Chapter = {
         arabic: 'وَقِيلَ بُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِينَ',
         english: '“And it was said: away with the wrongdoing people.”',
       },
+      'Aur yeh aayat wahin nahi rukti, kyunki uska aakhri hissa kashti ke baare mein nahi hai. Aur keh diya gaya: door hon yeh zaalim log. Sailab ko Qur’an yahi anjaam deta hai, aur yeh kisi saza ki tasveer se zyada ek bigde hue daur par aakhri faisla hai. Ek aisi qaum jise nau sau pachaas saal tak unke saamne khade ek insaan ne khabardar kiya, bas paanch shabdon mein khatam kar di jaati hai. Koi jashn nahi, koi taana nahi, koi safai ka khat nahi. Bas ek faisla, aur phir gehra sannaata.',
     ),
     scene(
       'adam-light',
@@ -1751,6 +1873,7 @@ const nuh6: Chapter = {
         arabic: 'قِيلَ يَٰنُوحُ ٱهۡبِطۡ بِسَلَٰمٖ مِّنَّا وَبَرَكَٰتٍ عَلَيۡكَ وَعَلَىٰٓ أُمَمٖ مِّمَّن مَّعَكَ',
         english: '“It was said: Nūḥ, go down in peace from Us, and blessings upon you and upon communities from those with you.”',
       },
+      'Aur phir ek aisa lafz bola jaata hai jiski kashti mein baithe kisi insaan ko shayad ummeed nahi thi. Hamari taraf se salamti aur barkaton ke saath neeche utro, tum par bhi aur un aane wali qaumon par bhi jo tumhare saath walon se niklengi. Salamti, Us zaat ki taraf se jisne abhi duniya ko sameta tha, aur barkatein, aur aage badhta hua mustaqbil: kai qaumein, sirf ek nahi, pahaad ki dhalan par bache hue mutthi bhar logon se phailti hui. Aur wahi aayat bina ruke yeh bhi kehti hai ki kuch aur qaumein hongi jinhein unka waqt diya jayega aur phir ek dardnaak azaab unhein chhuyega. Dono baatein, ek hi saans mein.',
     ),
     scene(
       'nuh-plain',
@@ -1765,6 +1888,7 @@ const nuh6: Chapter = {
         arabic: 'وَقَالَ نُوحٞ رَّبِّ لَا تَذَرۡ عَلَى ٱلۡأَرۡضِ مِنَ ٱلۡكَٰفِرِينَ دَيَّارًا',
         english: '“And Nūḥ said: my Lord, do not leave on the earth a single dweller of the disbelievers.”',
       },
+      'Aur phir Qur’an woh aakhri baat darj karta hai jo Nūḥ kehte hain, aur woh baat narm nahi hai. Mere Rabb, zameen par inkaar karne walon mein se ek bhi rehne wale ko baaki mat chhod. Agar Tu ne inhein chhod diya toh yeh Tere bandon ko gumrah kar denge, aur inki nasl se sirf badkaar aur naashukre log hi paida honge. Yeh wahi insaan hain jinhon ne pehli raat mein gareeb imaan walon ko door karne se inkaar kiya tha. Woh khud ke khilaf nahi jaa rahe: woh bas yeh maang rahe hain ki burai paida karne wala yeh silsila yahin ruk jaaye — aur agli hi aayat dikhati hai ki woh iske badle mein kya chahte hain, aur woh badla lena nahi hai.',
     ),
     scene(
       'nuh-oven',
@@ -1779,6 +1903,7 @@ const nuh6: Chapter = {
         arabic: 'رَّبِّ ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِمَن دَخَلَ بَيۡتِيَ مُؤۡمِنٗا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِ',
         english: '“My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women.”',
       },
+      'Aur yeh poori kahani us dua par khatam hoti hai jo uska asal jawaab hai, aur yeh Qur’an ki sabse badi aur khule dil wali duaon mein se ek hai. Mere Rabb, mujhe maaf farma, aur mere maa-baap ko, aur har us shakhs ko jo imaan laakar mere ghar mein dakhil ho, aur sabhi momin mardon aur momin auraton ko. Sailaab ke baad, apne bete ke baad, hazaar saal ke inkaar ke baad, unke aakhri likhe hue alfaaz maafi ki ek iltija hain — pehle apne liye, phir un do ke liye jinhon ne unhein paala, phir har us shakhs ke liye jo kabhi unke ghar mein panah le, phir har jagah aur har peedhi ke momin mardon aur auraton ke liye.',
     ),
     scene(
       'nuh-surge',
@@ -1793,6 +1918,7 @@ const nuh6: Chapter = {
         arabic: 'تِلۡكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهَآ إِلَيۡكَۖ مَا كُنتَ تَعۡلَمُهَآ أَنتَ وَلَا قَوۡمُكَ مِن قَبۡلِ هَٰذَاۖ فَٱصۡبِرۡ',
         english: '“These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient.”',
       },
+      'Aur is kahani ke baare mein Qur’an jo aakhri baat kehta hai, woh Nūḥ ke baare mein hai hi nahi. Yeh gaib ki woh khabrein hain jo Hum aap par wahi karte hain. Isse pehle na aap inhein jaante the, aur na aapki qaum. Toh sabr kijiye: aakhir mein jeet parhezgaron ki hi hai. Yeh ek yaad-dihani hai ki yeh poora safar ek aisi gawahi raha hai jo ek aise nabi ko sunayi gayi jo wahan maujood nahi the, ek aise insaan ke baare mein jinse woh kabhi mile nahi — taaki dono ka sabr hi asal maqsad ban sake. Sailaab tham jaata hai. Magar yeh naseehat kabhi khatam nahi hoti.',
     ),
   ],
   leftOut: [
@@ -1836,6 +1962,7 @@ const maryam1: Chapter = {
         arabic: 'إِذۡ قَالَتِ ٱمۡرَأَتُ عِمۡرَٰنَ رَبِّ إِنِّي نَذَرۡتُ لَكَ مَا فِي بَطۡنِي مُحَرَّرٗا فَتَقَبَّلۡ مِنِّيٓۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ',
         english: '“When the wife of ʿImrān said: My Lord, I have pledged to You what is in my womb, consecrated to Your service, so accept this from me.”',
       },
+      'Maryam ke saans lene se pehle hi, unki kahani ek chune hue gharane ke andar shuru hui. Qur’an Āl-e-ʿImrān ko Ādam, Nūḥ, aur Āl-e-Ibrāhīm ke saath rakhta hai — ek hi ibadat aur wafa ki dori mein ek doosre se nikli hui naslein. Usi ghar se ek aurat Allah ke saamne khadi hui, apne andar ek andekhi jaan liye hue, aur usne woh nazar maani jise koi insaani aankh abhi dekh bhi nahi sakti thi: mere Rabb, jo mere pet mein hai main use sirf Teri bandagi ke liye aazaad karke Tere naam karti hoon, toh mujhse yeh qubool farma; beshak Tu sab kuch sun-ne wala, sab kuch jaan-ne wala hai. Usne yeh nahi poocha ki duniya mein us bachche ko kya milega. Usne paidaish se pehle hi use Allah ke supurd kar diya.',
     ),
     scene(
       'm1-birth',
@@ -1850,6 +1977,7 @@ const maryam1: Chapter = {
         arabic: 'فَلَمَّا وَضَعَتۡهَا قَالَتۡ رَبِّ إِنِّي وَضَعۡتُهَآ أُنثَىٰ وَٱللَّهُ أَعۡلَمُ بِمَا وَضَعَتۡ وَلَيۡسَ ٱلذَّكَرُ كَٱلۡأُنثَىٰۖ',
         english: '“When she delivered her, she said: My Lord, I have delivered a female, and God knew best what she delivered, and the male is not like the female.”',
       },
+      'Jab bachche ki paidaish hui, toh woh woh beta nahi tha jiski tasveer unhon ne ibadat-gaah ke aangan mein seva karte hue dekhi thi. Unke pehle alfaaz hairat aur sar jhuka kar maanne se bhare hue the: mere Rabb, maine toh ek beti ko janam diya hai. Aayat turant insaani ummeed ke paimane ko theek karne ke liye rukti hai: Allah behtar jaanta tha jo unhon ne jana tha, aur woh ladka jiski unhein aas thi us ladki jaisa nahi tha jo Unhon ne abhi ata ki thi. Phir us maa ne do aise kaam kiye jinhon ne us bachchi ki poori zindagi thaam li. Unhon ne uska naam Maryam rakha, Rabb ki bandi, aur unhon ne use aur uski aane wali aulad ko thukraye hue shaitan se Allah ki panah mein de diya.',
     ),
     scene(
       'm1-refuge',
@@ -1864,6 +1992,7 @@ const maryam1: Chapter = {
         arabic: 'وَإِنِّيٓ أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ',
         english: '“And I seek refuge for her in You and for her descendants from Shayṭān the outcast.”',
       },
+      'Ek maa ek navzaat bachchi ke sirhane chupke se ek dua maangti hai, yeh bina soche ki itihaas mein kabhi koi yeh ginti karega ki woh dua kaise poori hui. Sadiyon baad, Allah ke Rasool ne Abū Hurayrah ko bataya ki gaib ki duniya mein kya hota hai jab bhi koi bachcha is zameen ki hawa mein pehla saans leta hai: Ādam ki aulad mein se har bachche ko paidaish ke waqt shaitan chhoota hai, isliye woh us chhuan se zor se rota hai — siwaye Maryam aur unke bete ke. Aur yeh hadees sunane ke turant baad Abū Hurayrah ne kaha: agar tum chaho toh yeh aayat padho, main ise aur iski aulad ko thukraye hue shaitan se Teri panah mein deti hoon. Woh dua sirf lafz nahi thi. Woh pehle saans ki chaukhat par hi qubool ho chuki thi.',
     ),
     scene(
       'm1-pens',
@@ -1878,6 +2007,7 @@ const maryam1: Chapter = {
         arabic: 'وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ يُلۡقُونَ أَقۡلَٰمَهُمۡ أَيُّهُمۡ يَكۡفُلُ مَرۡيَمَ وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ يَخۡتَصِمُونَ',
         english: '“You were not with them when they cast their pens as to which of them should take charge of Maryam, nor when they disputed.”',
       },
+      'Unke Rabb ne unhein bahut khubsurti se qubool kiya aur ek komal, paakeeza paudhe ki tarah unki parwarish ki. Lekin jab unhein ibadat-gaah mein laaya gaya, toh aalimon aur ibadat-guzaron mein is baat par behas chhid gayi ki unki dekhbhal ka sharaf kise milega. Aakhirkaar unhon ne paani mein apni sarkande ki qalmein daal kar qura nikala. Yeh zimmedari Zakariyyā ko mili, jo peshe se ek badhai the, jaisa ki Allah ke Rasool ne Ṣaḥīḥ Muslim mein bataya hai — aur wahi mein is manzar ko bhi ek gaib ki gawahi ke taur par darj kiya gaya hai: aap unke paas maujood nahi the jab woh apni qalmein daal kar yeh faisla kar rahe the ki Maryam ka zimmedar kaun hoga, aur na hi aap tab wahan the jab woh aapas mein behas kar rahe the.',
     ),
     scene(
       'm1-mihrab',
@@ -1892,6 +2022,7 @@ const maryam1: Chapter = {
         arabic: 'كُلَّمَا دَخَلَ عَلَيۡهَا زَكَرِيَّا ٱلۡمِحۡرَابَ وَجَدَ عِندَهَا رِزۡقٗاۖ قَالَ يَٰمَرۡيَمُ أَنَّىٰ لَكِ هَٰذَاۖ قَالَتۡ هُوَ مِنۡ عِندِ ٱللَّهِۖ إِنَّ ٱللَّهَ يَرۡزُقُ مَن يَشَآءُ بِغَيۡرِ حِسَابٍ',
         english: '“Every time Zakariyyā entered the prayer chamber to see her, he found provision with her. He said: Maryam, where is this from? She said: It is from God.”',
       },
+      'Woh ibadat-gaah ke hujre, yaani miḥrāb ke andar, duniya ke shor se alag badi huin. Magar jab bhi Zakariyyā unki khabar lene andar aate, toh unke paas taaza rizq pehle se rakha hua paate. Unhon ne poocha: Ae Maryam, yeh tumhare paas kahan se aaya? Unka jawaab kisi bhi ghamand se khaali tha: Yeh Allah ki taraf se hai; beshak Allah jise chahta hai behisaab rizq deta hai. Mufassireen likhte hain ki bina kisi insaani haath ke yeh khana aata dekh kar us boodhe nabi ke andar bhi ek band darwaza khul gaya. Wahin us chaukhat par khade hokar Zakariyyā ne apne Rabb ko pukara aur apne liye ek waaris maanga — pehli baar yeh bharosa karke ki naamumkin sirf insaan ki taraf se hota hai.',
     ),
   ],
   leftOut: [
@@ -1935,6 +2066,7 @@ const maryam2: Chapter = {
         arabic: 'وَإِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ ٱصۡطَفَىٰكِ وَطَهَّرَكِ وَٱصۡطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلۡعَٰلَمِينَ',
         english: '“And when the angels said: O Maryam, indeed God has chosen you and purified you and chosen you above the women of the worlds.”',
       },
+      'Un patthar ki deewaron ke andar khamoshi mein saal guzarte gaye, jab tak ki ek din woh sannaata toot nahi gaya. Farishton ne seedha unse baat ki, aur do baar unhein chune jaane ki khabar di: Ae Maryam, beshak Allah ne tumhein chun liya hai, tumhein paak kiya hai, aur tumhein saare jahan ki auraton par chun kar darja diya hai. Ibn Kathīr samjhate hain ki chune jaane ka zikr do baar kyun aaya: pehle unhein ibadat, sachai aur dil ki paakeezgi ke liye chuna gaya, kisi bhi aazmaish ke aane se bahut pehle; aur doosri baar apne daur ki har aurat se upar isliye chuna gaya ki woh bina baap ke ek nishani ko janam dein. Pehle paakeezgi aayi. Chamatkar us chhupi hui ibadat ke saalon baad aaya jis par kisi bheed ne kabhi taali nahi bajayi thi.',
     ),
     scene(
       'm2-devotion',
@@ -1949,6 +2081,7 @@ const maryam2: Chapter = {
         arabic: 'يَٰمَرۡيَمُ ٱقۡنُتِي لِرَبِّكِ وَٱسۡجُدِي وَٱرۡكَعِي مَعَ ٱلرَّـٰكِعِينَ',
         english: '“O Maryam, be devoutly obedient to your Lord, and prostrate, and bow with those who bow.”',
       },
+      'Qur’an mein izzat kabhi kisi ko sust karne ke liye nahi aati; woh hamesha namaz mein aur zyada der khade rehne ka hukm lekar aati hai. Saare jahanon ki auraton par chune jaane ka elaan karne ke turant baad, farishton ne unhein ek hidayat di: Ae Maryam, apne Rabb ki bandagi mein jhuk kar khadi raho, sajda karo, aur ruku karne walon ke saath ruku karo. Baad mein Surah al-Taḥrīm mein, yeh Kitaab unhein ek aisi aurat ke taur par yaad karti hai jo itni mazbooti se ibadat mein khadi rahi ki unka naam qānitīn — yaani hamesha wafa ke saath jhuke rehne walon mein likha gaya. Aane wale waqt ke liye unhein kisi bharose ne nahi, balki thande patthar par tike unke ghutnon ne taiyaar kiya tha.',
     ),
     scene(
       'm2-word',
@@ -1963,6 +2096,7 @@ const maryam2: Chapter = {
         arabic: 'إِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ يُبَشِّرُكِ بِكَلِمَةٖ مِّنۡهُ ٱسۡمُهُ ٱلۡمَسِيحُ عِيسَى ٱبۡنُ مَرۡيَمَ وَجِيهٗا فِي ٱلدُّنۡيَا وَٱلۡأٓخِرَةِ وَمِنَ ٱلۡمُقَرَّبِينَ',
         english: '“O Maryam, indeed God gives you good tidings of a Word from Him, whose name will be the Messiah, ʿĪsā son of Maryam, honoured in this world and the Hereafter.”',
       },
+      'Phir woh elaan aaya jisne unke kamre ke ird-gird itihaas ko hamesha ke liye badal diya. Farishton ne kaha: Ae Maryam, beshak Allah tumhein Apni taraf se ek Kalime ki khushkhabri deta hai; uska naam Maseeh, ʿĪsā ibn-e-Maryam hoga, duniya aur aakhirat mein izzat wala aur Allah ke qareeb kiye gaye logon mein se. Unhon ne bachche ke wajood mein aane se pehle hi yeh bhi bata diya ki woh paalne se bhi logon se baat karega aur poori umr mein bhi, aur nek logon mein hoga, jise Kitaab, hikmat, Tawrāt aur Injīl sikhayi jayegi. Ghaur kijiye ki ek bhi saans lene se pehle uska naam maa ke naam se jod diya gaya tha: ʿĪsā, Maryam ka beta.',
     ),
     scene(
       'm2-question',
@@ -1977,6 +2111,7 @@ const maryam2: Chapter = {
         arabic: 'قَالَتۡ رَبِّ أَنَّىٰ يَكُونُ لِي وَلَدٞ وَلَمۡ يَمۡسَسۡنِي بَشَرٞۖ قَالَ كَذَٰلِكِ ٱللَّهُ يَخۡلُقُ مَا يَشَآءُۚ إِذَا قَضَىٰٓ أَمۡرٗا فَإِنَّمَا يَقُولُ لَهُۥ كُن فَيَكُونُ',
         english: '“She said: My Lord, how can I have a child when no man has touched me? He said: Thus is God; He creates what He wills. When He decrees a matter, He only says to it: Be, and it is.”',
       },
+      'Unhon ne yeh poori izzat bhari khabar suni — Maseeh, Allah ke qareeb, paalne mein bolne wala — aur phir woh ek sachcha sawaal poocha jo ek band hujre mein koi bhi insaan poochhta. Unhon ne kaha: Mere Rabb, mere haan bachcha kaise hoga jabki mujhe kisi insaan ne chhua tak nahi? Unhon ne bagawat nahi ki, aur na hi Allah ki qudrat par shaq kiya; woh bas unhi niyamon ke andar khadi thin jo Allah ne khud insaani jism ke liye likhe the, aur poochh rahi thin ki yeh kaise poora hoga. Qur’an mein Allah ke saamne ki gayi sachchi hairat ko kabhi saza nahi milti. Use jawaab milta hai.',
     ),
     scene(
       'm2-decree',
@@ -1991,6 +2126,7 @@ const maryam2: Chapter = {
         arabic: 'إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَۖ خَلَقَهُۥ مِن تُرَابٖ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ',
         english: '“Indeed, the example of ʿĪsā before God is like that of Ādam: He created him from dust, then said to him: Be, and he was.”',
       },
+      'Jawaab mein koi jismani wajah nahi samjhayi gayi. Usne sabab aur nateeje se bhi upar ishara kiya: Allah isi tarah karta hai; Woh jo chahta hai paida karta hai. Jab Woh kisi baat ka faisla kar leta hai, toh bas us se kehta hai: Ho ja, aur woh ho jaati hai. Usi surah mein aage chalkar, Allah ʿĪsā ki paidaish par har behas ko ek hi jumle mein khatam kar deta hai jo saare insaani waqt ke do nabiyon ko jodta hai: Beshak Allah ke nazdeek ʿĪsā ki misaal Ādam ki tarah hai — Usne unhein mitti se banaya, phir unse kaha: Ho ja, aur woh ho gaye. Agar paidaish ek baar bina maa aur bina baap ke shuru ho sakti hai, toh woh sirf ek maa se toh zaroor shuru ho sakti hai.',
     ),
   ],
   leftOut: [
@@ -2030,6 +2166,7 @@ const maryam3: Chapter = {
         arabic: 'وَٱذۡكُرۡ فِي ٱلۡكِتَٰبِ مَرۡيَمَ إِذِ ٱنتَبَذَتۡ مِنۡ أَهۡلِهَا مَكَانٗا شَرۡقِيّٗا',
         english: '“And mention in the Book, Maryam, when she withdrew from her people to an eastern place.”',
       },
+      'Jab Surah Maryam aayat solah par unki kahani shuru karti hai, toh woh kisi bhari hui mehfil se shuru nahi hoti. Woh unke har jaan-ne wale se door jaane se shuru hoti hai: Aur is Kitaab mein Maryam ka zikr kijiye, jab woh apne ghar walon se alag hokar mashriq ki taraf ek jagah chali gayin. Yahan wahi se pehle doori aati hai. Aawaazon se door, jaani-pehchani nazron se door, unhon ne ibadat aur tanhai ke liye ek aisi simt mein sukoon dhoondha jahan pehli roshni aati hai. Is surah ka lagbhag har bada mod taaliyon se door, us khaali zameen par aata hai jahan Allah ke siwa koi gawaah nahi hota.',
     ),
     scene(
       'm3-screen',
@@ -2044,6 +2181,7 @@ const maryam3: Chapter = {
         arabic: 'فَٱتَّخَذَتۡ مِن دُونِهِمۡ حِجَابٗا فَأَرۡسَلۡنَآ إِلَيۡهَا رُوحَنَا فَتَمَثَّلَ لَهَا بَشَرٗا سَوِيّٗا',
         english: '“And she took a screen between herself and them. Then We sent to her Our Spirit, and he took the likeness of a well-proportioned man.”',
       },
+      'Tanhai mein bhi unhon ne apne aur baahar ki duniya ke beech ek parda daal liya: unhon ne logon se alag hone ke liye ek parda, yaani ḥijāb le liya. Phir us parde se dhaki khamoshi mein Allah ne Apni Rooh ko bheja, jise Ibn Kathīr is aayat ki tafseer mein farishta Jibrīl batate hain, jo unki aankhon ke saamne ek poore, barabar insaan ke roop mein aaye. Zara us ghabrahat ke lamhe ko sochiye: ek jawaan aurat jo jaan-boojh kar haya aur parde ke peeche band baithi hai, aur upar dekhti hai toh apne hujre ke andar ek anjaan aadmi ko khada paati hai.',
     ),
     scene(
       'm3-refuge',
@@ -2058,6 +2196,7 @@ const maryam3: Chapter = {
         arabic: 'قَالَتۡ إِنِّيٓ أَعُوذُ بِٱلرَّحۡمَٰنِ مِنكَ إِن كُنتَ تَقِيّٗا',
         english: '“She said: Indeed, I seek refuge in the Most Merciful from you, if you fear God.”',
       },
+      'Unke haath mein koi hathiyar nahi tha aur itni door tak koi parivaar nahi tha jo ek awaaz par pahunch sake. Phir bhi unke dil ka pehla jawaab batata hai ki unke dil mein sabse gehre kya basa tha: Beshak, main tumse sabse zyada meharban Rabb, yaani al-Raḥmān ki panah maangti hoon, agar tum Allah se darne wale ho. Unhon ne al-Raḥmān ka naam liya, apne aur us ajnabi ke beech Allah ko laakar rakh diya, aur har baat se pehle uske zameer ko pukara. Aane wale ne ek pal ke liye bhi unka darr badhne nahi diya: Main toh sirf tumhare Rabb ka bheja hua ek farishta hoon, taaki tumhein ek paakeeza beta ata karoon.',
     ),
     scene(
       'm3-chaste',
@@ -2072,6 +2211,7 @@ const maryam3: Chapter = {
         arabic: 'قَالَ كَذَٰلِكِ قَالَ رَبُّكِ هُوَ عَلَيَّ هَيِّنٞۖ وَلِنَجۡعَلَهُۥٓ ءَايَةٗ لِّلنَّاسِ وَرَحۡمَةٗ مِّنَّاۚ وَكَانَ أَمۡرٗا مَّقۡضِيّٗا',
         english: '“He said: Thus it will be; your Lord says, It is easy for Me, and We will make him a sign to the people and a mercy from Us. It is a matter decreed.”',
       },
+      'Unke lafz phir usi hairat bhari sachai ke saath laute, aur ab aur bhi teekhe kyunki woh seedha paigham laane wale ko dekh rahi thin: Mere haan ladka kaise ho sakta hai jabki mujhe kisi insaan ne chhua nahi, aur main kabhi badkaar nahi rahi? Farishte ne bilkul saaf jawaab diya: Baat aisi hi hogi; tumhare Rabb ne farmaya hai ki yeh Mere liye bahut aasan hai, aur Hum ise logon ke liye ek nishani aur Apni taraf se ek rehmat banayenge, aur yeh aisa faisla hai jo pehle hi ho chuka hai. Ek aisa bachcha jo duniya ke liye ek nishani bhi hoga, aur jab tak duniya baat samajh na le, apni maa ke liye ek bhaari zimmedari bhi.',
     ),
     scene(
       'm3-conceive',
@@ -2086,6 +2226,7 @@ const maryam3: Chapter = {
         arabic: 'فَحَمَلَتۡهُ فَٱنتَبَذَتۡ بِهِۦ مَكَانٗا قَصِيّٗا',
         english: '“So she conceived him, and she withdrew with him to a remote place.”',
       },
+      'Qur’an hamal theherne ke is lamhe ko bade adab aur chhote lafzon mein samet-ta hai: Kitaab mein doosri jagah sirf itna aata hai ki unhon ne apni paakeezgi ki hifazat ki aur Humne usmein Apni Rooh phoonk di; aur yahan Surah Maryam mein ek hi aayat faisle se seedha unke doosre safar par chalti hai: Toh unhein hamal thehra, aur woh use lekar ek bahut door ki jagah chali gayin. Ab yeh apne ghar walon ke paas mashriq ka kamra nahi tha, balki ek aisi door ki jagah jahan koi dekh na sake, koi sargoshi na kar sake, aur koi andaza na laga sake ki Allah khamoshi mein kya rach raha hai.',
     ),
   ],
   leftOut: [
@@ -2125,6 +2266,7 @@ const maryam4: Chapter = {
         arabic: 'فَأَجَآءَهَا ٱلۡمَخَاضُ إِلَىٰ جِذۡعِ ٱلنَّخۡلَةِ قَالَتۡ يَٰلَيۡتَنِي مِتُّ قَبۡلَ هَٰذَا وَكُنتُ نَسۡيٗا مَّنسِيّٗا',
         english: '“And the pains of childbirth drove her to the trunk of a palm tree. She said: Oh, I wish I had died before this and was a thing forgotten, utterly forgotten.”',
       },
+      'Qur’an mein kisi aurat ke alfaaz us pal se zyada khule aur sachche kahin nahi aate jitna Maryam ke khajoor ke ped ke neeche aate hain. Paidaish ki dard unhein ek khajoor ke ped ke sukhe tane ke paas le aayi, bilkul akeli, jahan unhein jism ki peeda ke saath is baat ka bhi khauf tha ki jab woh goad mein ek bachcha liye shahar lautengi toh kya hoga. Woh toot gayin aur unhon ne kisi aaraam ke liye nahi, kisi taali ke liye nahi, yahan tak ki apni safai ke liye bhi nahi — bas mit jaane ki dua maangi: Kaash main isse pehle mar gayi hoti aur bilkul bhooli hui, sabke dil se mita di gayi hoti.',
     ),
     scene(
       'm4-stream',
@@ -2139,6 +2281,7 @@ const maryam4: Chapter = {
         arabic: 'فَنَادَىٰهَا مِن تَحۡتِهَآ أَلَّا تَحۡزَنِي قَدۡ جَعَلَ رَبُّكِ تَحۡتَكِ سَرِيّٗا',
         english: '“Then he called to her from beneath her: Do not grieve; your Lord has provided beneath you a stream.”',
       },
+      'Woh mit jaana chahti thin, aur aasman ne unhein zameen ke paani aur meharbani se jawaab diya. Unke neeche se ek aawaaz ne unhein pukara: Gham mat karo; tumhare Rabb ne tumhare neeche ek chashma baha diya hai. Ibn Kathīr batate hain ki shuruati aalimon ke beech do raay thin ki woh lafz kisne kahe — ya toh dhalan ke neeche se Jibrīl ne awaz di, ya khud navzaat ʿĪsā ne — jabki aayat bolne wale ka naam chhupa kar rakhti hai taaki poora dhyan sirf is khayal rakhne par rahe. Kisi bheed ke saamne ek bhi safai bole jaane se pehle, Allah sabse pehle maa ki pyaas aur unke dukh ki khabar leta hai.',
     ),
     scene(
       'm4-shake',
@@ -2153,6 +2296,7 @@ const maryam4: Chapter = {
         arabic: 'وَهُزِّيٓ إِلَيۡكِ بِجِذۡعِ ٱلنَّخۡلَةِ تُسَٰقِطۡ عَلَيۡكِ رُطَبٗا جَنِيّٗا',
         english: '“And shake toward you the trunk of the palm tree; it will drop upon you ripe, fresh dates.”',
       },
+      'Phir ek shant si hidayat aati hai jo dikhati hai ki rehmat kaise kaam karti hai: Aur khajoor ke tane ko apni taraf hilaao; woh tum par taazi, paki hui khajoorein gira dega. Ek khajoor ke ped ke tane ka khayal kijiye — mota, gehri jadon wala, jo registan ki hawa mein bhi nahi hilta — aur ek aisi aurat jisne abhi khaali zameen par akele ek bachche ko janam diya hai. Woh apni taaqat se itni oonchai se kabhi khajoorein nahi gira sakti thin. Phir bhi unse haath badha kar koshish karne ko kaha jaata hai. Mehnat insaan ke haath ki hoti hai; phal Allah ki taraf se aata hai.',
     ),
     scene(
       'm4-comfort',
@@ -2167,6 +2311,7 @@ const maryam4: Chapter = {
         arabic: 'فَكُلِي وَٱشۡرَبِي وَقَرِّي عَيۡنٗاۖ',
         english: '“So eat, and drink, and cool your eye.”',
       },
+      'Aur in teen hukmon ko dekhiye jo unhein apni qaum ki taraf ek bhi qadam wapas rakhne se pehle diye jaate hain: Toh khaao, aur piyo, aur apni aankhon ko thanda karo. Arbi mein aankh thandi karne ka matlab hota hai aansuon ka ruk kar ek gehre, thehre hue sukoon mein badal jaana. Allah ki rehmat mein koi jaldi nahi hoti. Tohmatein shuru hone se pehle, poore shahar ke unki goad ke bachche ko ghoor kar dekhne se pehle, unse kaha jaata hai ki chashme ke paas baithein, taazi khajoorein chakhein, saaf paani piyein, aur apne dare hue dil ko shaant hone dein.',
     ),
     scene(
       'm4-vow',
@@ -2181,6 +2326,7 @@ const maryam4: Chapter = {
         arabic: 'فَإِمَّا تَرَيِنَّ مِنَ ٱلۡبَشَرِ أَحَدٗا فَقُولِيٓ إِنِّي نَذَرۡتُ لِلرَّحۡمَٰنِ صَوۡمٗا فَلَنۡ أُكَلِّمَ ٱلۡيَوۡمَ إِنسِيّٗا',
         english: '“And if you see anyone of humankind, say: I have vowed a fast to the Most Merciful, so I will not speak today to any human.”',
       },
+      'Khaane aur aaraam karne ke baad hi unhein woh dhaal milti hai jise woh shahar mein lekar jaayengi: Agar tum kisi bhi insaan ko dekho toh keh dena: Beshak maine al-Raḥmān ke liye ek roze ki nazar maani hai, isliye aaj main kisi insaan se baat nahi karoongi. Ibn Kathīr samjhate hain ki yahan ṣawm ka matlab bolne se roza rakhna tha, jo pehle ke logon mein ek jaani hui baat thi. Unhein aise logon se behas karne wapas nahi bheja gaya tha jo apna mann pehle hi bana chuke the. Unhein khamosh rehne ka hukm diya gaya, kyunki paalne mein ek bachcha ab wahan bolne wala tha jahan ek maa ki aawaaz kabhi suni hi nahi jaati.',
     ),
   ],
   leftOut: [
@@ -2224,6 +2370,7 @@ const maryam5: Chapter = {
         arabic: 'فَأَتَتۡ بِهِۦ قَوۡمَهَا تَحۡمِلُهُۥۖ قَالُواْ يَٰمَرۡيَمُ لَقَدۡ جِئۡتِ شَيۡـٔٗا فَرِيّٗا',
         english: '“Then she brought him to her people, carrying him. They said: O Maryam, you have certainly done an unprecedented thing.”',
       },
+      'Woh us waadi mein tab tak chhupi nahi rahin jab tak ki guzarte saal unka naam mita dein. Unhon ne us navzaat bachche ko apni baanhon mein uthaya aur khule din mein seedhe apne hi logon ke saamne chal padin, use sabke saamne lekar. Aayat mein chaar chhote Arbi shabd aate hain jo unki poori himmat ka bhoj uthaye hue hain: fa-atat bihi qawmahā taḥmiluhu — phir woh use lekar apni qaum ke paas aayin, use god mein uthaye hue. Kisi ko unhein chhupne ki jagah se ghasit kar baahar nahi laana pada. Woh shahar ki nazron ke saamne chal kar aayin, jahan unki baanhon mein sirf sachai aur khamoshi ki ek nazar thi.',
     ),
     scene(
       'm5-charge',
@@ -2238,6 +2385,7 @@ const maryam5: Chapter = {
         arabic: 'فَأَتَتۡ بِهِۦ قَوۡمَهَا تَحۡمِلُهُۥۖ قَالُواْ يَٰمَرۡيَمُ لَقَدۡ جِئۡتِ شَيۡـٔٗا فَرِيّٗا',
         english: '“They said: O Maryam, you have certainly brought a thing monstrous and unprecedented.”',
       },
+      'Unke kisi chaukhat tak pahunchne se pehle hi shor uth khada hua: Ae Maryam, tumne toh ek behad anokha aur bhari kaam kar daala hai. Log hujre mein unki ibadat jaante the, jaante the ki woh parde ke peeche rehti thin — aur phir bhi unki nazrein unki baanhon ke bachche par ruk gayin aur ek hi saans mein unhein doshi thehra diya. Qur’an doosri jagah is ghadi par laut-ta hai aur isse phailne wali berahmi ka naam leta hai: unke inkaar ki wajah se aur Maryam par ek bahut bada jhootha ilzam — buhtānan ʿaẓīman — lagane ki wajah se. Jaldbaazi mein kahe gaye lafz unhein bolne walon se kahin zyada waqt tak zinda rahe.',
     ),
     scene(
       'm5-harun',
@@ -2252,6 +2400,7 @@ const maryam5: Chapter = {
         arabic: 'يَـٰٓأُخۡتَ هَٰرُونَ مَا كَانَ أَبُوكِ ٱمۡرَأَ سَوۡءٖ وَمَا كَانَتۡ أُمُّكِ بَغِيّٗا',
         english: '“O sister of Hārūn, your father was not a man of evil, nor was your mother unchaste.”',
       },
+      'Phir unhon ne unke khandan ke nek naam ka vaasta dekar unhein aur ghera: Ae Hārūn ki behan, na tumhara baap koi bura insaan tha aur na hi tumhari maa badkaar thin. Sadiyon baad Najrān mein logon ne al-Mughīrah ibn Shuʿbah se poocha ki Maryam ko Hārūn ki behan kaise kaha ja sakta hai jabki Mūsā ke bhai Hārūn kai peedhiyon pehle guzar chuke the. Al-Mughīrah yeh sawaal Madinah mein Allah ke Rasool ke paas le gaye, jaisa ki Ṣaḥīḥ Muslim mein darj hai, aur Nabi ne seedha jawaab diya: woh log apne nabiyon aur apne se pehle guzre nek logon ke naam par apne naam rakha karte the. Unki qaum unhein sharminda karne ke liye unke khandan ki izzat ko unke saamne rakh rahi thi.',
     ),
     scene(
       'm5-gesture',
@@ -2266,6 +2415,7 @@ const maryam5: Chapter = {
         arabic: 'فَأَشَارَتۡ إِلَيۡهِۖ قَالُواْ كَيۡفَ نُكَلِّمُ مَن كَانَ فِي ٱلۡمَهۡدِ صَبِيّٗا',
         english: '“So she pointed to him. They said: How can we speak to one who is in the cradle, a child?”',
       },
+      'Unke honthon se ek lafz bhi bahar nahi nikla. Unhon ne apne baap ki yaad ko saaf karne ke liye apni aawaaz oonchi nahi ki, aur shaam ke waqt chillaate hue aangan se unhon ne koi behas nahi ki. Khajoor ke ped ke paas sikhaye gaye khamoshi ke roze par qayam rehte hue, unhon ne har ilzam ka jawaab apne haath ke ek shant ishaare se diya: unhon ne us bachche ki taraf ishara kar diya. Yeh apni poori safai ko Allah ke haath mein saump dena tha — ek navzaat bachche ko ek aisi gawahi dene dena jise kisi bade insaan ki bhasha kabhi unse manwa nahi sakti thi.',
     ),
     scene(
       'm5-cradle',
@@ -2280,6 +2430,7 @@ const maryam5: Chapter = {
         arabic: 'فَأَشَارَتۡ إِلَيۡهِۖ قَالُواْ كَيۡفَ نُكَلِّمُ مَن كَانَ فِي ٱلۡمَهۡدِ صَبِيّٗا',
         english: '“They said: How can we speak to one who is in the cradle, a child?”',
       },
+      'Aangan ne unki khamoshi ko ek mazaak samjha: Hum us se kaise baat karein jo abhi paalne mein ek bachcha hai? Ibn Kathīr batate hain ki isi sawaal par unka gussa apni had tak pahunch gaya — unhein laga ki ek aise bachche ki taraf ishara karke unka mazaak udaya ja raha hai jo abhi ek shabd bhi nahi bol sakta. Lekin bina jaane, unhon ne abhi wahi sawaal pooch liya tha jisne mojize ko bulaya tha. Har aam safai band ho chuki thi. Har insaani gawaah munh mod chuka tha. Tab jaakar paalne mein halchal hui.',
     ),
   ],
   leftOut: [
@@ -2319,6 +2470,7 @@ const maryam6: Chapter = {
         arabic: 'قَالَ إِنِّي عَبۡدُ ٱللَّهِ ءَاتَىٰنِيَ ٱلۡكِتَٰبَ وَجَعَلَنِي نَبِيّٗا',
         english: '“He said: Indeed, I am the servant of God. He has given me the Scripture and made me a prophet.”',
       },
+      'Ṣaḥīḥ al-Bukhārī aur Ṣaḥīḥ Muslim dono mein, Nabi ne apne saathiyon se farmaya ki paalne mein sirf teen bachchon ne baat ki, aur unmein sabse pehle Maryam ke bete ʿĪsā the. Zara us sabse pehle lafz ko dekhiye jo us navzaat ke honthon se nikla jab ek gusse se bhari bheed uski maa ko neeche ghoor rahi thi. Usne gusse se shuruat nahi ki, aur na hi khudai ka daawa kiya. Usne kaha: Beshak, main Allah ka banda hoon; Usne mujhe kitaab di hai aur mujhe nabi banaya hai. Logon ke saamne Maryam ki izzat bachane se pehle, usne yeh tay kar diya ki Allah ke saamne woh khud kaun hai.',
     ),
     scene(
       'm6-mother',
@@ -2333,6 +2485,7 @@ const maryam6: Chapter = {
         arabic: 'وَبَرَّۢا بِوَٰلِدَتِي وَلَمۡ يَجۡعَلۡنِي جَبَّارٗا شَقِيّٗا',
         english: '“And dutiful to my mother, and He has not made me a wretched tyrant.”',
       },
+      'Phir us bachche ne chaar shant baaton mein apni poori zindagi khol di: Usne mujhe jahan bhi main rahoon barkat wala banaya hai, aur mujh par jab tak main zinda rahoon namaaz aur zakaat farz ki hai, aur apni maa ke saath nek sulook karne wala banaya hai, aur mujhe ek badbakht sarkash nahi banaya. Us aangan mein jahan abhi unki maa ka naam mitti mein ghasita gaya tha, yeh lafz suniye: barran bi-wālidatī — apni maa ke liye naram aur wafadaar. Use unki begunahi par koi lamba bhashan dene ki zaroorat nahi padi. Ek nabi par apni maa ke adab ko farz batana hi poori fiza ko ek hi jumle mein saaf kar gaya.',
     ),
     scene(
       'm6-peace',
@@ -2347,6 +2500,7 @@ const maryam6: Chapter = {
         arabic: 'وَٱلسَّلَٰمُ عَلَيَّ يَوۡمَ وُلِدتُّ وَيَوۡمَ أَمُوتُ وَيَوۡمَ أُبۡعَثُ حَيّٗا',
         english: '“And peace is upon me the day I was born, and the day I die, and the day I am raised alive.”',
       },
+      'Paalne se uski baat har insaan ki zindagi ke teen bade padaavon par khatam hoti hai, bina kisi dar ke: Aur mujh par salaam hai jis din main paida hua, aur jis din main maroonga, aur jis din main phir se zinda uthaya jaaoonga. Wahi paidaish jisne khajoor ke tane ke paas Maryam ko dara diya tha, wahi maut jo har duniyawi safar khatam karti hai, aur aakhiri din uthna — yeh teeno shuru se hi salaam ke andar lapet diye gaye. Aur is ailaan ke saath, woh maa jo aangan mein khamosh khadi rahin, apni nazar tode bina hi sachchi sabit ho gayin.',
     ),
     scene(
       'm6-truth',
@@ -2361,6 +2515,7 @@ const maryam6: Chapter = {
         arabic: 'ذَٰلِكَ عِيسَى ٱبۡنُ مَرۡيَمَۖ قَوۡلَ ٱلۡحَقِّ ٱلَّذِي فِيهِ يَمۡتَرُونَ',
         english: '“That is ʿĪsā, the son of Maryam, the word of truth about which they dispute.”',
       },
+      'Bachche ke alfaaz likhne ke fauran baad, Surah Maryam ek qadam peeche hat-ti hai aur sadiyon baad aane wali har ghalat baat ke aage ek had kheench deti hai: Yahi hain Maryam ke bete ʿĪsā — sachai ki woh baat jiske baare mein yeh log jhagad rahe hain. Allah ke laayaq nahi ki Woh koi beta banaye; Woh Paak hai! Jab Woh kisi baat ka faisla kar leta hai, toh bas use kehta hai: Ho ja, aur woh ho jaati hai. Maa par ilzam bhi, aur bete ke baare mein had se aage badh jaana bhi — dono ek hi seedhi baat ke saamne gir jaate hain: Allah mera bhi Rabb hai aur tumhara bhi Rabb hai, isliye Usi ki ibadat karo; yahi seedha rasta hai.',
     ),
     scene(
       'm6-shelter',
@@ -2375,6 +2530,7 @@ const maryam6: Chapter = {
         arabic: 'وَجَعَلۡنَا ٱبۡنَ مَرۡيَمَ وَأُمَّهُۥٓ ءَايَةٗ وَءَاوَيۡنَٰهُمَآ إِلَىٰ رَبۡوَةٖ ذَاتِ قَرَارٖ وَمَعِينٖ',
         english: '“And We made the son of Maryam and his mother a sign, and sheltered them upon high ground with settled comfort and flowing water.”',
       },
+      'Na toh Surah al-Nisāʾ aur na hi Surah al-Muʾminūn us din ke baad maa aur bete ko khatre mein bhatakta chhodti hain. Ek aayat saaf karti hai ki ʿĪsā Allah ke Rasool the, Uska kalimah jo Maryam ki taraf bheja gaya, aur Uski taraf se paida ki gayi ek rooh the, aur logon ko deen mein had se aage na badhne ki chetavni deti hai. Doosri surah ek hi jumle mein unhein ek shaant panaah de deti hai: Aur Humne Maryam ke bete aur unki maa ko ek nishani banaya, aur unhein ek oonchi jagah par panaah di jahan theherne ki jagah aur behta hua saaf paani tha. Ibn Kathīr batate hain ki aalimon ke beech raay alag-alag thi ki woh oonchi zameen kaun-si thi — Dimashq, Ramlah, Jerusalem, ya Misr — aur Qur’an shahar ka naam ankaha chhod deta hai taaki sirf unki hifazat nazar ke saamne rahe.',
     ),
   ],
   leftOut: [
@@ -2414,6 +2570,7 @@ const maryam7: Chapter = {
         arabic: 'مَّا ٱلۡمَسِيحُ ٱبۡنُ مَرۡيَمَ إِلَّا رَسُولٞ قَدۡ خَلَتۡ مِن قَبۡلِهِ ٱلرُّسُلُ وَأُمُّهُۥ صِدِّيقَةٞۖ كَانَا يَأۡكُلَانِ ٱلطَّعَامَۗ',
         english: '“The Messiah, son of Maryam, was not but a messenger; messengers passed on before him. And his mother was a woman of truth; they both used to eat food.”',
       },
+      'Baad ki surahein Maryam ki taraf aur zyada karishme jodne ke liye nahi, balki un karishmon ko mazbooti se insaani zindagi ke andar utarne ke liye laut-ti hain. Surah al-Māʾidah mein Allah maa aur bete ke ird-gird gadhi har kahani ka jawaab zameen aur roti ke ek seedhe jumle se deta hai: Maryam ke bete Masīḥ toh bas ek rasool the, unse pehle bhi rasool guzar chuke the, aur unki maa ek sachai par qayam aurat, yaani ṣiddīqah thin — woh dono khaana khaaya karte the. Bhookh, roz ki roti, fana hona, aur sachai: unki azmat ne unhein kabhi insaani mitti se alag nahi kiya. Usne sabit kiya ki jab insaan sachcha rahe, toh woh kya-kya sambhal sakta hai.',
     ),
     scene(
       'm7-example',
@@ -2428,6 +2585,7 @@ const maryam7: Chapter = {
         arabic: 'وَمَرۡيَمَ ٱبۡنَتَ عِمۡرَٰنَ ٱلَّتِيٓ أَحۡصَنَتۡ فَرۡجَهَا فَنَفَخۡنَا فِيهِ مِن رُّوحِنَا وَصَدَّقَتۡ بِكَلِمَٰتِ رَبِّهَا وَكُتُبِهِۦ وَكَانَتۡ مِنَ ٱلۡقَٰنِتِينَ',
         english: '“And Maryam, daughter of ʿImrān, who guarded her chastity, so We breathed into it of Our Spirit, and she believed in the words of her Lord and His scriptures, and was of the devoutly obedient.”',
       },
+      'Surah al-Taḥrīm ke aakhir mein Allah har zamaane ke har momin ke liye — mardon aur auraton dono ke liye — do auraton ko jeeti-jaagti misaal bana kar saamne rakhta hai. Unmein doosri ʿImrān ki beti Maryam hain, jinhein sabit-qadmi ke teen kaamon se yaad kiya gaya: unhon ne apni paakeezgi ki hifazat ki, unhon ne apne Rabb ke kalimaat aur Uski kitaabon par gehra yaqeen rakha, aur woh sachche dil se farmaabardaar rehne walon mein se thin. Surah al-Anbiyāʾ mein unhein unke bete ke saath ek hi jumle mein jod diya gaya: Humne unhein aur unke bete ko tamaam jahaanon ke liye ek nishani bana diya. Beete waqt ka koi qissa nahi, balki hamesha rehne wala ek paimana.',
     ),
     scene(
       'm7-best',
@@ -2437,6 +2595,8 @@ const maryam7: Chapter = {
       'And centuries after her chamber had returned to dust, her name was spoken with tears of honour in Arabia. In Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, ʿAlī ibn Abī Ṭālib narrated that he heard the Messenger of God say: The best of its women is Maryam daughter of ʿImrān, and the best of its women is Khadījah. Two women across two eras who stood beside revelation before anyone else understood what was being born, one carrying a child alone under a palm tree, the other wrapping a trembling prophet in Mecca.',
       "صدیوں بعد جب ان کے حجرے کی مٹی بھی ہوا ہو چکی تھی، سرزمینِ عرب میں ان کا نام عزت کے ساتھ لیا گیا۔ صحیح بخاری اور صحیح مسلم میں علی بن ابی طالب رضی اللہ عنہ روایت کرتے ہیں کہ انہوں نے رسول اللہ صلی اللہ علیہ وسلم کو فرماتے سنا: اپنے زمانے کی عورتوں میں سب سے بہتر مریم بنتِ عمران ہیں، اور اس امت کی عورتوں میں سب سے بہتر خدیجہ رضی اللہ عنہا ہیں۔ دو مختلف زمانوں کی دو خواتین جو وحی کے ساتھ اس وقت کھڑی رہیں جب اردگرد کوئی حقیقت کو نہیں سمجھتا تھا، ایک کھجور کے نیچے تنہا بچے کو سنبھالے ہوئے، اور دوسری مکہ میں لرزتے ہوئے نبی کو چادر اوڑھاتے ہوئے۔",
       [{ work: 'Ṣaḥīḥ al-Bukhārī', loc: '3432', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2430', degree: 'sahih' }],
+      undefined,
+      'Aur sadiyon baad jab unke hujre ka waqt guzar chuka tha, Arab ki sarzameen mein unka zikr bade ehtiraam aur muhabbat ke saath kiya gaya. Ṣaḥīḥ al-Bukhārī aur Ṣaḥīḥ Muslim mein ʿAlī ibn Abī Ṭālib ne bayan kiya ki unhon ne Allah ke Rasool ko farmate hue suna: Apne daur ki khawateen mein sabse behtar ʿImrān ki beti Maryam hain, aur is daur ki khawateen mein sabse behtar Khadījah hain. Do alag-alag zamaanon ki do nek hastiyan, jo waḥy ke saath us waqt khadi rahin jab baahar koi yeh samjha bhi nahi tha ki kya aaghaz ho raha hai — ek khajoor ke ped ke neeche akeli ek bachche ko god mein liye, aur doosri Makkah mein Nabi ko chaadar odhaati hui.',
     ),
     scene(
       'm7-perfection',
@@ -2450,6 +2610,8 @@ const maryam7: Chapter = {
         { work: 'Ṣaḥīḥ Muslim', loc: '2431', degree: 'sahih' },
         { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3445', degree: 'sahih' },
       ],
+      undefined,
+      'Ṣaḥīḥ al-Bukhārī aur Ṣaḥīḥ Muslim ki ek aur ṣaḥīḥ riwayat mein Abū Mūsā al-Ashʿarī ne bayan kiya ki Allah ke Rasool ne farmaya: Mardon mein bahut se log kamaal tak pahunche, lekin khawateen mein Firʿawn ki biwi Āsiyah aur ʿImrān ki beti Maryam ke siwa koi kamaal tak nahi pahunchi. Phir bhi is bulandi par aakar Islam muhabbat aur ibadat ke beech ki had ki hifazat karta hai. Ṣaḥīḥ al-Bukhārī mein Nabi ne taakeed farmaai: Meri taareef mein had se aage mat badh jaana, jaise pehle ke logon ne Maryam ke bete ke baare mein had paar ki; main toh sirf Allah ka ek banda hoon, isliye kaho: Allah ka banda aur Uska rasool.',
     ),
     scene(
       'm7-silence',
@@ -2464,6 +2626,7 @@ const maryam7: Chapter = {
         arabic: 'إِذۡ قَالَ ٱللَّهُ يَٰعِيسَى ٱبۡنَ مَرۡيَمَ ٱذۡكُرۡ نِعۡمَتِي عَلَيۡكَ وَعَلَىٰ وَٰلِدَتِكَ',
         english: '“When God will say: O ʿĪsā, son of Maryam, remember My favour upon you and upon your mother.”',
       },
+      'Unhon ne apne aakhiri saal kahan guzaare, duniya se rukhsat hote waqt unki umr kya thi, aur unki aakhiri aaramgah kahan hai — yeh na Kitaab mein likha hai, aur na hi Allah ke Rasool ne bataya. Jo baaqi raha woh wahi hai jiski zaroorat thi: paidaish se pehle ek maa ki nazar, hujre ke andar ek beti ki tanhaai, bina kisi shikaayat ke yeh poochne ki sachai ki yeh kaise hoga, khajoor ke ped ke neeche ke aansu, ilzam ke saamne khamoshi, aur paalne se aayi aawaaz. Aur us din jab har insaan Allah ke saamne khada hoga, tab bhi aasman se ek baar phir unka naam liya jaayega: Ae Maryam ke bete ʿĪsā, Meri us neʿmat ko yaad karo jo Maine tum par aur tumhari maa par ata ki.',
     ),
   ],
   leftOut: [

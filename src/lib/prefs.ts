@@ -26,6 +26,10 @@ type Prefs = {
   autoplay: boolean
   /** Fade rather than cut when the sleep timer runs out. */
   fade: boolean
+  /** Subtle warm sanctuary reverb around the narration voice. */
+  echo: boolean
+  /** Decorrelated stereo room width tuned for earphones. */
+  stereo: boolean
 }
 
 const KEY = 'qasas.prefs.v2'
@@ -40,6 +44,8 @@ const fallback: Prefs = {
   haptics: true,
   autoplay: true,
   fade: true,
+  echo: true,
+  stereo: true,
 }
 
 function load(): Prefs {
@@ -61,7 +67,7 @@ function load(): Prefs {
       const parsed = JSON.parse(raw) as Partial<Prefs>
       if (SPEEDS.includes(parsed.speed as Speed)) out.speed = parsed.speed as Speed
       if (SIZES.includes(parsed.size as Size)) out.size = parsed.size as Size
-      for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade'] as const) {
+      for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo'] as const) {
         if (typeof parsed[k] === 'boolean') out[k] = parsed[k] as boolean
       }
     }

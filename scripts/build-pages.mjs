@@ -93,7 +93,11 @@ const factsOf = (story) => {
     works,
     leftOut: nights.reduce((n, x) => n + x.leftOut, 0),
     verses: new Set(nights.flatMap((n) => n.quran)).size,
-    minutes: { en: minutes(runtime(story, 'en')), ur: minutes(runtime(story, 'ur')) },
+    minutes: {
+      en: minutes(runtime(story, 'en')),
+      hi: minutes(runtime(story, 'hi')),
+      ur: minutes(runtime(story, 'ur')),
+    },
   }
 }
 
@@ -117,6 +121,7 @@ const NIGHT_RANGE = (() => {
   return secs.length ? [Math.round(Math.min(...secs) / 60), Math.round(Math.max(...secs) / 60)] : [0, 0]
 })()
 const RANGE = `${NIGHT_RANGE[0]} to ${NIGHT_RANGE[1]} minutes`
+const HINGLISH_MINUTES = allFacts.reduce((n, f) => n + f.minutes.hi, 0)
 const URDU_MINUTES = allFacts.reduce((n, f) => n + f.minutes.ur, 0)
 const STORY_WORD = { 3: 'three', 4: 'four', 5: 'five' }[SITE_FACTS.stories] ?? String(SITE_FACTS.stories)
 const STORY_CAP = STORY_WORD.charAt(0).toUpperCase() + STORY_WORD.slice(1)
@@ -245,7 +250,7 @@ ${readyStories
         </div>
 
         <div class="foot-base">
-          <p>Qasas · Version 1.8.0 · © <span id="year">2026</span></p>
+          <p>Qasas · Version 1.9.0 · © <span id="year">2026</span></p>
           <div class="legal">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
@@ -283,9 +288,9 @@ const ORG = {
     height: 1024,
   },
   description:
-    'Qasas is a free, ad-free audio library of the stories of the prophets, narrated in English and Urdu, with every line sourced to the Qur’an, the two Ṣaḥīḥ collections, or a named classical commentary.',
+    'Qasas is a free, ad-free audio library of the stories of the prophets, narrated in English, Hinglish, and Urdu, with every line sourced to the Qur’an, the two Ṣaḥīḥ collections, or a named classical commentary.',
   foundingDate: '2026',
-  knowsLanguage: ['en', 'ur', 'ar'],
+  knowsLanguage: ['en', 'hi', 'ur', 'ar'],
   sameAs: [PLAY, REPO],
 }
 
@@ -295,9 +300,9 @@ const WEBSITE = {
   url: `${ORIGIN}/`,
   name: 'Qasas',
   alternateName: 'قصص الأنبياء',
-  description: 'Stories of the prophets as a free audio book in English and Urdu, with every line sourced.',
+  description: 'Stories of the prophets as a free audio book in English, Hinglish, and Urdu, with every line sourced.',
   publisher: { '@id': `${ORIGIN}/#organization` },
-  inLanguage: ['en', 'ur'],
+  inLanguage: ['en', 'hi', 'ur'],
 }
 
 const APP = {
@@ -309,22 +314,23 @@ const APP = {
   applicationSubCategory: 'Audiobook',
   operatingSystem: 'Android 7.0 and above',
   description:
-    'A cinematic, free audio book of the stories of the prophets, narrated in English and Urdu, with every line sourced and a citation shown beside it. Built for listening in the dark: the screen can go off, there is a sleep timer, and playback continues between nights.',
+    'A cinematic, free audio book of the stories of the prophets, narrated in English, Hinglish, and Urdu, with every line sourced and a citation shown beside it. Built for listening in the dark with subtle sanctuary spatial audio, a sleep timer, and continuous playback across nights.',
   url: `${ORIGIN}/`,
   downloadUrl: PLAY,
   installUrl: PLAY,
-  softwareVersion: '1.8.0',
+  softwareVersion: '1.9.0',
   datePublished: '2026-11-01',
   publisher: { '@id': `${ORIGIN}/#organization` },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
-  inLanguage: ['en', 'ur'],
+  inLanguage: ['en', 'hi', 'ur'],
   isAccessibleForFree: true,
   isFamilyFriendly: true,
   featureList: [
-    'Full narration in English and Urdu, scene for scene',
+    'Full narration in English, Hinglish (Roman script), and Urdu, scene for scene',
     'Every line carries its source, graded as Qur’an, Ṣaḥīḥ, Ḥasan, or Tafsīr',
     'Statements that could not be sourced are listed with the reason they were left out',
     'Qur’an quotations appear in Uthmani Arabic script, never synthesised',
+    'Subtle sanctuary echo and stereo spatial depth tuned for earphones',
     'Sleep timer of 5 to 30 minutes, or to the end of the night',
     'Plays with the screen off, with controls on the lock screen',
     'Autoplay continues between nights',
@@ -364,7 +370,7 @@ const HOOKS = {
     why: 'It is the surah the Qur’an itself calls the best of stories, and the one most often buried under added detail. Qasas keeps the added detail out: no night sky diagnosed, no well named, no years counted that the text does not count.',
     ask: 'What is the story of Prophet Yusuf, in full and in order?',
     answer:
-      'Six nights, following Surat Yusuf from the dream in Canaan to the family reunited and bowed before him. Each night is four to six scenes of one to two minutes, narrated in English and again in Urdu, and each scene carries the verse it rests on. The material added by later storytellers, such as the name of the well and the number of years in prison, is listed at the end of the night with the reason it was left out.',
+      'Six nights, following Surat Yusuf from the dream in Canaan to the family reunited and bowed before him. Each night is four to six scenes of one to two minutes, narrated in English, Hinglish, and Urdu, and each scene carries the verse it rests on. The material added by later storytellers, such as the name of the well and the number of years in prison, is listed at the end of the night with the reason it was left out.',
     keywords: ['story of prophet yusuf', 'surah yusuf', 'yusuf and the well'],
     image: 'well.jpg',
   },
@@ -430,8 +436,9 @@ function storyBody(s, f) {
             <span>${f.scenes} scenes</span>
             <span><b>${f.citations}</b> citations</span>
             <span>${f.verses} Qur’anic verses</span>
-            <span>${f.minutes.en} min in English</span>
-            <span>${f.minutes.ur} min in Urdu</span>
+            <span>${f.minutes.en} min English</span>
+            <span>${f.minutes.hi} min Hinglish</span>
+            <span>${f.minutes.ur} min Urdu</span>
             <span>Free · no account</span>
           </div>
         </div>
@@ -471,13 +478,14 @@ function storyBody(s, f) {
               </p>`
                   : ''
               }
+              <p style="border-top: 1px solid var(--smoke); padding-top: 16px; color: #b2ada4; font-size: 14px">${esc((first.textHi ?? '').replace(/\s*[\u2014\u2013]\s*/g, ', '))}</p>
               <p class="ur urdu" lang="ur" dir="rtl">${esc(first.textUr ?? '')}</p>
-              <span class="pulled" style="color: #ada79a">The same line, in the Urdu narration</span>
+              <span class="pulled" style="color: #ada79a">The same line, in Hinglish and Urdu</span>
             </div>
             <p style="margin-top: 22px">
-              Every one of the ${f.scenes} scenes is narrated twice, once in English
-              and once in Urdu, in the same order, so the words on the screen are
-              always the words in your ears.
+              Every one of the ${f.scenes} scenes is narrated in English,
+              Hinglish (Roman script), and Urdu, in the same order, so the words
+              on the screen are always the words in your ears.
             </p>
           </section>
 
@@ -582,8 +590,9 @@ ${storyFaqs(s, f)
             <h2><span class="num">06</span> How to listen</h2>
             <p>
               Qasas is a free Android app, with no account and no advertising.
-              ${plural(f.nightCount, 'night', 'nights')} of ${esc(s.prophet)}, ${f.minutes.en} minutes in English and
-              ${f.minutes.ur} in Urdu, download with the app and play without a connection.
+              ${plural(f.nightCount, 'night', 'nights')} of ${esc(s.prophet)}, ${f.minutes.en} minutes in English,
+              ${f.minutes.hi} in Hinglish and ${f.minutes.ur} in Urdu, download with
+              the app and play without a connection.
             </p>
             <p>
               It is built for the dark. The screen can be off, the controls sit on
@@ -624,11 +633,11 @@ async function storyPage(s, f) {
   const hook = HOOKS[s.id]
   const path = `/stories/${s.id}/`
   const title = hook.isProphet === false
-    ? `${s.prophet} · Qasas in English and Urdu`
-    : `${s.prophet} · Stories of the Prophets in English and Urdu · Qasas`
+    ? `${s.prophet} · Qasas in English, Hinglish & Urdu`
+    : `${s.prophet} · Stories in English, Hinglish & Urdu · Qasas`
   const description = hook.isProphet === false
-    ? `${s.prophet}, her story in full: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio book in English and Urdu, every line sourced.`
-    : `${s.prophet}, the story of the prophet in full: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio book in English and Urdu, every line sourced.`
+    ? `${s.prophet}, her story in full: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio in English, Hinglish and Urdu.`
+    : `${s.prophet}, the prophet's story: ${plural(f.nightCount, 'night', 'nights')}, ${plural(f.scenes, 'scene', 'scenes')}, ${f.citations} citations. Free audio in English, Hinglish and Urdu.`
 
   const jsonld = [
     {
@@ -649,9 +658,9 @@ async function storyPage(s, f) {
       '@type': 'Book',
       '@id': `${ORIGIN}${path}#story`,
       name: `${s.prophet}: ${s.title}`,
-      alternateName: [`قصة ${s.arabic}`, `${s.prophet} story in Urdu`],
+      alternateName: [`قصة ${s.arabic}`, `${s.prophet} story in Urdu`, `${s.prophet} story in Hinglish`],
       description: s.blurb,
-      inLanguage: ['en', 'ur'],
+      inLanguage: ['en', 'hi', 'ur'],
       bookFormat: 'https://schema.org/AudiobookFormat',
       isAccessibleForFree: true,
       numberOfPages: f.scenes,
@@ -726,10 +735,10 @@ function indexPage() {
       '@id': `${ORIGIN}/stories/#page`,
       url: `${ORIGIN}/stories/`,
       name: 'Stories of the Prophets, read aloud',
-      description: `The stories of the prophets available as free audio books in English and Urdu: ${readyStories.map((s) => s.prophet).join(', ')}.`,
+      description: `The stories of the prophets available as free audio books in English, Hinglish and Urdu: ${readyStories.map((s) => s.prophet).join(', ')}.`,
       isPartOf: { '@id': `${ORIGIN}/#website` },
       publisher: { '@id': `${ORIGIN}/#organization` },
-      inLanguage: ['en', 'ur'],
+      inLanguage: ['en', 'hi', 'ur'],
       mainEntity: { '@id': `${ORIGIN}/stories/#series` },
     },
     {
@@ -738,9 +747,9 @@ function indexPage() {
       '@id': `${ORIGIN}/stories/#series`,
       name: 'Qasas: Stories of the Prophets',
       description:
-        'The stories of the prophets, one season per prophet, narrated in English and Urdu with every line sourced.',
+        'Season One of the stories of the prophets, narrated in English, Hinglish, and Urdu with every line sourced.',
       numberOfItems: SITE_FACTS.stories,
-      inLanguage: ['en', 'ur'],
+      inLanguage: ['en', 'hi', 'ur'],
       isAccessibleForFree: true,
       publisher: { '@id': `${ORIGIN}/#organization` },
       hasPart: allFacts.map((f) => ({ '@id': `${ORIGIN}/stories/${f.story.id}/#story` })),
@@ -758,11 +767,11 @@ function indexPage() {
   const body = `    <main id="main">
       <div class="doc-head grain">
         <div class="rail">
-          <p class="eyebrow">The library · ${SITE_FACTS.nights} nights · ${SITE_FACTS.citations} citations</p>
+          <p class="eyebrow">Season one Released · ${SITE_FACTS.nights} nights · ${SITE_FACTS.citations} citations</p>
           <h1 class="display">Stories of the Prophets, read aloud</h1>
           <p class="lede">
-            ${STORY_CAP} stories finished, ${SITE_FACTS.nights} nights, ${SITE_FACTS.scenes} scenes. Each one free, each one
-            narrated in English and in Urdu, and each line carrying the source it
+            ${STORY_CAP} stories finished, ${SITE_FACTS.nights} nights, ${SITE_FACTS.scenes} scenes. Each one free,
+            narrated in English, Hinglish, and Urdu, and carrying the source it
             came from.
           </p>
           <div class="doc-meta">
@@ -846,8 +855,8 @@ ${rows}
 
   return page(
     {
-      title: 'Stories of the Prophets, read aloud in English and Urdu · Qasas',
-      description: `The stories of the prophets as free audio books: ${readyStories.map((s) => s.prophet).join(', ')}, ${SITE_FACTS.nights} nights in English and Urdu, ${SITE_FACTS.citations} citations, every line sourced.`,
+      title: 'Stories of the Prophets in English, Hinglish & Urdu · Qasas',
+      description: `Season One finished: ${readyStories.map((s) => s.prophet).join(', ')}, ${SITE_FACTS.nights} nights in English, Hinglish and Urdu, ${SITE_FACTS.citations} citations.`,
       canonical: '/stories/',
       jsonld,
     },
@@ -1073,7 +1082,7 @@ const NIGHT_FAQS = [
   ],
   [
     'Is there music under it?',
-    'No. The narration is a calm voice in English or Urdu, and quotations from the Qur\u2019an appear on screen in Uthmani Arabic script rather than synthetic speech. There is no music and no ambient bed anywhere in either language.',
+    'No. The narration is a calm voice in English, Hinglish or Urdu, shaped with an optional subtle sanctuary reverb and stereo depth, and quotations from the Qur\u2019an appear on screen in Uthmani Arabic script rather than synthetic speech. There is no music anywhere in any language.',
   ],
   [
     'Does it need an account?',
@@ -1185,7 +1194,7 @@ function nightPage() {
               A night runs ${RANGE} and ends somewhere it is possible to stop,
               and autoplay carries straight into the next, so a story plays as one
               continuous piece rather than in pieces. The ${STORY_WORD} stories told so far
-              run ${SITE_FACTS.minutes} minutes in English and ${URDU_MINUTES} in Urdu. The narration is
+              run ${SITE_FACTS.minutes} minutes in English, ${HINGLISH_MINUTES} in Hinglish and ${URDU_MINUTES} in Urdu. The narration is
               measured and plain, closer to reading than to performance, and the
               scene art is a painting rather than a photograph of a person. There is
               nothing to look at, which is the point.
@@ -1254,22 +1263,23 @@ ${NIGHT_FAQS.map(
 function llmsTxt() {
   const stories = allFacts
     .map(
-      (f) => `- [${f.story.prophet}: ${f.story.title}](${ORIGIN}/stories/${f.story.id}/): ${f.nightCount} nights, ${f.scenes} scenes, ${f.citations} citations, ${f.minutes.en} minutes in English and ${f.minutes.ur} in Urdu. ${strip(f.story.blurb)}`,
+      (f) => `- [${f.story.prophet}: ${f.story.title}](${ORIGIN}/stories/${f.story.id}/): ${f.nightCount} nights, ${f.scenes} scenes, ${f.citations} citations, ${f.minutes.en} minutes in English, ${f.minutes.hi} in Hinglish and ${f.minutes.ur} in Urdu. ${strip(f.story.blurb)}`,
     )
     .join('\n')
 
   return `# Qasas
 
-> Qasas is a free audio book of the stories of the prophets, narrated in English and Urdu, with every line sourced to the Qur'an, the two Sahih collections, a report graded hasan, or a named classical commentary. It is an Android app with no account, no advertising and no analytics. ${SITE_FACTS.stories} stories are complete: ${readyStories.map((s) => s.prophet).join(', ')}, in ${SITE_FACTS.nights} nights and ${SITE_FACTS.scenes} scenes.
+> Qasas is a free audio book of the stories of the prophets, narrated in English, Hinglish (Roman script), and Urdu, with every line sourced to the Qur'an, the two Sahih collections, a report graded hasan, or a named classical commentary. It is an Android app with no account, no advertising and no analytics. Season One is complete across ${SITE_FACTS.stories} stories: ${readyStories.map((s) => s.prophet).join(', ')}, in ${SITE_FACTS.nights} nights and ${SITE_FACTS.scenes} scenes.
 
 ## Facts
 
 - Free. No subscription, no account, no sign-up, no advertising.
-- Android 7.0 and above. Version 1.8.0. Published at ${PLAY}.
-- Narrated in English and Urdu, scene for scene, in the same order. Neither is a summary of the other.
+- Android 7.0 and above. Version 1.9.0. Published at ${PLAY}.
+- Narrated in English, Hinglish (Roman script), and Urdu, scene for scene, in the same order. Neither is a summary of another.
 - ${SITE_FACTS.citations} citations across ${SITE_FACTS.scenes} scenes, and ${SITE_FACTS.verses} distinct Qur'anic verses. A citation is shown beside the line as it is read.
 - ${LEFT_OUT} statements that could not be traced to those sources are named, with the reason, instead of being narrated.
-- Narration is in English and Urdu; Qur'an quotations are displayed in Uthmani Arabic script and are never synthesised.
+- Narration is in English, Hinglish, and Urdu; Qur'an quotations are displayed in Uthmani Arabic script and are never synthesised.
+- Optional Sanctuary echo and Stereo earphones depth run live on the playback voice without music or instruments.
 - A night is one sitting, ${RANGE}. Autoplay continues from one night into the next.
 - Built for listening in the dark: the screen can be off, the controls sit on the lock screen, and the sleep timer runs from 5 minutes to the end of the night.
 - Audio downloads with the app and plays without a connection.

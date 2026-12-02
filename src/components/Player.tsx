@@ -3,7 +3,7 @@ import type { ChapterRef, Scene } from '../data/stories'
 import { asset, nextChapter, roman } from '../data/stories'
 import { verseText } from '../data/verses'
 import { usePlayer } from '../lib/usePlayer'
-import { useLang } from '../lib/lang'
+import { useLang, LANGS, type Lang } from '../lib/lang'
 import { font, t } from '../lib/theme'
 import { useSleep, sleepStore } from '../lib/sleep'
 import { usePrefs, prefsStore, scaleFor } from '../lib/prefs'
@@ -53,7 +53,6 @@ export function Player({
   const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
-  const [cast, setCast] = useState(false)
   const [sheet, setSheet] = useState(false)
   const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string; english?: string } | null>(null)
   const [share, setShare] = useState<'idle' | 'working' | 'shared' | 'downloaded' | 'failed'>('idle')
@@ -85,9 +84,11 @@ export function Player({
     if (panel && node) {
       const panelRect = panel.getBoundingClientRect()
       const nodeRect = node.getBoundingClientRect()
-      // Distance from the top of the scroll content to this scene, then leave a
-      // little air above it so the first line is not flush with the edge.
-      const top = panel.scrollTop + (nodeRect.top - panelRect.top) - 12
+      // Distance from the top of the scroll content to this scene; leaving 2px of
+      // breathing room stays safely inside the active scene's 22px bottom gap
+      // below the previous scene so the prior scene's tail does not peek half-cut
+      // at the top edge when playback advances.
+      const top = panel.scrollTop + (nodeRect.top - panelRect.top) - 2
       // Scroll as far as is useful and no further. Past this the browser would
       // clamp anyway, but easing toward an impossible value made the tail of
       // the last scene stop short of the bottom of the panel.
@@ -134,7 +135,7 @@ export function Player({
   return (
     <div style={{ position: 'absolute', inset: 0, background: t.ink, display: 'flex', flexDirection: 'column', zIndex: 40 }}>
       {/* ══ the frame ══ */}
-      <div style={{ position: 'relative', flex: '0 0 auto', height: '44vh', background: '#000' }}>
+      <div style={{ position: 'relative', flex: '0 0 auto', height: '44vh', background: t.ink, overflow: 'hidden' }}>
         {chapter.scenes.map((s, i) => (
           <img
             key={i}
@@ -161,7 +162,7 @@ export function Player({
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(to top, #07080A 1%, rgba(7,8,10,0.72) 26%, rgba(7,8,10,0.05) 62%, rgba(7,8,10,0.7) 100%)',
+              'linear-gradient(to top, #07080A 0%, rgba(7,8,10,0.82) 22%, rgba(7,8,10,0.05) 62%, rgba(7,8,10,0.7) 100%)',
             pointerEvents: 'none',
           }}
         />
@@ -195,36 +196,41 @@ export function Player({
             <BackIcon size={19} color={t.bone} />
           </button>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <button onClick={() => setCast((v) => !v)} aria-label="Cast" style={iconBtn}>
-              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.6, textTransform: 'uppercase', color: cast ? t.ember : t.ash }}>
-                Cast
-              </span>
-            </button>
-            {/* language switch, always visible: shows the language you can switch TO */}
-            <button
-              onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')}
-              aria-label="Switch narration language"
-              style={{
-                ...iconBtn,
-                padding: '0 13px',
-                border: `1px solid ${t.ember}80`,
-                background: `${t.ember}14`,
-                gap: 6,
-              }}
-            >
-              <span style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.4, color: t.ash, textTransform: 'uppercase' }}>
-                {lang === 'ur' ? 'EN' : 'اردو'}
-              </span>
-            </button>
+            {/* alternative languages, always visible: one tap to switch directly */}
+            {LANGS.filter((l) => l !== lang).map((alt) => (
+              <button
+                key={alt}
+                onClick={() => setLang(alt)}
+                aria-label={`Switch to ${alt === 'ur' ? 'Urdu' : alt === 'hi' ? 'Hinglish' : 'English'}`}
+                style={{
+                  ...iconBtn,
+                  padding: '0 13px',
+                  border: `1px solid ${t.ember}80`,
+                  background: `${t.ember}14`,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: alt === 'ur' ? font.urdu : font.mono,
+                    fontSize: alt === 'ur' ? 11 : 8.5,
+                    letterSpacing: alt === 'ur' ? 0 : 1.4,
+                    color: t.ash,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {alt === 'ur' ? 'اردو' : alt === 'hi' ? 'HI' : 'EN'}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
         {/* bottom meta */}
-        <div style={{ position: 'absolute', left: 22, right: 22, bottom: 16 }}>
-          <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 9 }}>
+        <div style={{ position: 'absolute', left: 22, right: 22, bottom: 12 }}>
+          <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 8 }}>
             Night {roman[chapter.index]} · {scene?.caption}
           </div>
-          <h1 style={{ fontFamily: font.display, fontSize: 38, lineHeight: 1, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
+          <h1 style={{ fontFamily: font.display, fontSize: 36, lineHeight: 1.05, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
             {chapter.title}
           </h1>
         </div>
@@ -236,6 +242,7 @@ export function Player({
         style={{
           flex: 1,
           overflowY: 'auto',
+          background: t.ink,
           // a positioned box so any offsetTop inside it stays local
           position: 'relative',
           // never hand a scroll gesture back to the page underneath
@@ -244,36 +251,10 @@ export function Player({
           // the tail matters: the last scene and the "what we left out" block
           // were being clipped because the scroll was clamped to the panel
           // height with no room left under them
-          padding: '26px 24px 96px',
+          padding: '18px 24px 96px',
           scrollbarWidth: 'none',
         }}
       >
-        {cast && (
-          <div
-            style={{
-              border: `1px solid ${t.smoke}`,
-              background: t.coal,
-              borderRadius: 2,
-              padding: '14px 16px',
-              marginBottom: 24,
-              fontFamily: font.mono,
-              fontSize: 10,
-              lineHeight: 2.1,
-              letterSpacing: 1.1,
-              color: t.ash,
-            }}
-          >
-            <div style={{ color: t.bone, letterSpacing: 2.4, marginBottom: 8, textTransform: 'uppercase' }}>Season Cast</div>
-            Narrator · <span style={{ color: t.bone }}>Qasas</span>
-            <br />
-            {chapter.storyTitle} · <span style={{ color: t.bone }}>{chapter.kicker}</span>
-            <br />
-            Verses · <span style={{ color: t.ember }}>Uthmani script</span>
-            <br />
-            Language · <span style={{ color: t.bone }}>{lang === 'ur' ? 'Urdu' : 'English'}</span>
-          </div>
-        )}
-
         {chapter.scenes.map((s, i) => {
           const active = i === player.sceneIndex
           const past = i < player.sceneIndex
@@ -793,8 +774,10 @@ export function Player({
 
 /* ── the script, with the spoken sentences carrying the light ── */
 
-function shownText(scene: Scene, lang: 'en' | 'ur') {
-  return lang === 'ur' && scene.textUr ? scene.textUr : scene.text
+function shownText(scene: Scene, lang: Lang) {
+  if (lang === 'hi' && scene.textHi) return scene.textHi
+  if (lang === 'ur' && scene.textUr) return scene.textUr
+  return scene.text
 }
 
 /**
@@ -826,7 +809,7 @@ function SceneText({
   live,
 }: {
   scene: Scene
-  lang: 'en' | 'ur'
+  lang: Lang
   active: boolean
   past: boolean
   spoken: number

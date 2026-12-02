@@ -220,6 +220,25 @@ for (const c of allChapters) {
 ok('every shipped scene has narration in both languages', silent.length === 0,
   silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
 ok('the manifest covers every night', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`ur/${c.id}`]))
+const hiIncomplete: string[] = []
+for (const c of allChapters) {
+  const list = manifest[`hi/${c.id}`]
+  for (let i = 0; i < c.scenes.length; i++) {
+    const clip = list?.find((x) => x.scene === i)
+    if (!clip || !clip.file || clip.duration <= 0) hiIncomplete.push(`hi/${c.id}/${i}`)
+    if (!c.scenes[i].textHi) hiIncomplete.push(`textHi:${c.id}/${i}`)
+    else if (/[\u0600-\u06FF\u0900-\u097F]/.test(c.scenes[i].textHi!)) hiIncomplete.push(`script:${c.id}/${i}`)
+  }
+}
+ok('all 26 nights (134 scenes) ship complete Roman Hinglish text and audio', hiIncomplete.length === 0, hiIncomplete.join(', '))
+ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
+const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
+ok('Player frame clips scaled Ken Burns painting inside 44vh', /height:\s*'44vh'[^}]*overflow:\s*'hidden'/.test(playerUiSrc))
+const settingsSrc = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
+ok('Settings exposes Sanctuary echo and Stereo earphones toggles', /Sanctuary echo/.test(settingsSrc) && /Stereo earphones/.test(settingsSrc))
+ok('Player removes Cast drawer and exposes direct alternative language switches', !/Season Cast/.test(playerUiSrc) && /LANGS\.filter/.test(playerUiSrc))
+ok('sanctuaryReverb uses decorrelated stereo ConvolverNode with normalize disabled', /normalize\s*=\s*false/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')))
+ok('Search indexes Hinglish textHi alongside English and Urdu', /scene\.textHi/.test(fsMod.readFileSync('src/screens/Search.tsx', 'utf8')))
 
 
 // 17. the home screen must offer every ready season, not just the first.
@@ -265,7 +284,7 @@ ok('opening a verse does not touch playback', !/openVerse[\s\S]{0,200}?(pause\(|
 // 20. the script scroller must leave room under the last block, or the tail of
 // a night is unreachable at the bottom of the panel.
 const playerSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
-ok('the script panel has a tail gutter', /padding: '26px 24px (9[0-9]|\d{3})px'/.test(playerSrc))
+ok('the script panel has a tail gutter', /padding: '(18|26)px 24px (9[0-9]|\d{3})px'/.test(playerSrc))
 ok('the auto scroll is clamped to real scrollable height', /Math\.min\(Math\.max\(0, top\), max\)/.test(playerSrc))
 
 
@@ -399,7 +418,19 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
 
   // A real language switch still has to work, and must keep the offset into
   // the section rather than snapping to its start.
-  const { langStore } = await import('../src/lib/lang')
+  const { langStore, nextLang } = await import('../src/lib/lang')
+  ok('nextLang cycles en -> hi -> ur -> en', nextLang('en') === 'hi' && nextLang('hi') === 'ur' && nextLang('ur') === 'en')
+
+  langStore.set('hi')
+  engine.reloadForLanguage()
+  await new Promise((r) => setTimeout(r, 80))
+  const hiFallback = engine.getSnapshot()
+  ok(
+    'Hinglish falls back cleanly to English on chapters without Hinglish audio',
+    hiFallback.duration === 180 && hiFallback.sceneIndex === before.sceneIndex,
+    `duration=${hiFallback.duration}, scene=${hiFallback.sceneIndex}`,
+  )
+
   langStore.set('ur')
   engine.reloadForLanguage()
   await new Promise((r) => setTimeout(r, 80))
@@ -768,6 +799,19 @@ ok('reduced motion stops the grain', /\.grain::after \{\s*animation: none/.test(
 ok('no rules for the removed section', !/\.prophet|\.prophets|mono-note/.test(siteCss))
 ok('no rules for the removed night cards', !/\.night\b/.test(siteCss))
 ok('no rules for the removed shelf', !/\.vol\b/.test(siteCss))
+ok('landing page includes subtle splash screen with logo and tagline',
+  /id="splash"/.test(siteHtml) &&
+    /class="splash-mark"[^>]*mark\.png/.test(siteHtml) &&
+    /class="splash-tag"/.test(siteHtml) &&
+    /splashAutoHide/.test(siteCss) &&
+    /qasas\.splash\.v1/.test(siteJs),
+)
+ok('hero includes Season one Released tiny tag', /class="hero-tag[^"]*"[\s\S]*?Season one Released/.test(siteHtml))
+ok('landing page reflects all three narration languages and sanctuary audio',
+  /English · Hinglish · اردو/.test(siteHtml) &&
+    /Sanctuary echo/.test(siteHtml) &&
+    /Three Languages, One Script/.test(siteHtml),
+)
 
 
 // 35. the search-facing pages.

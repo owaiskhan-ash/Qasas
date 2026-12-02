@@ -1442,5 +1442,727 @@
       "scene": 4,
       "duration": 38.256
     }
+  ],
+  "hi/yusuf-1": [
+    {
+      "file": "yusuf-1-0.mp3",
+      "scene": 0,
+      "duration": 19.331
+    },
+    {
+      "file": "yusuf-1-1.mp3",
+      "scene": 1,
+      "duration": 21.891
+    },
+    {
+      "file": "yusuf-1-2.mp3",
+      "scene": 2,
+      "duration": 22.883
+    },
+    {
+      "file": "yusuf-1-3.mp3",
+      "scene": 3,
+      "duration": 19.644
+    },
+    {
+      "file": "yusuf-1-4.mp3",
+      "scene": 4,
+      "duration": 26.854
+    }
+  ],
+  "hi/yusuf-2": [
+    {
+      "file": "yusuf-2-0.mp3",
+      "scene": 0,
+      "duration": 20.297
+    },
+    {
+      "file": "yusuf-2-1.mp3",
+      "scene": 1,
+      "duration": 17.502
+    },
+    {
+      "file": "yusuf-2-2.mp3",
+      "scene": 2,
+      "duration": 26.044
+    },
+    {
+      "file": "yusuf-2-3.mp3",
+      "scene": 3,
+      "duration": 23.249
+    },
+    {
+      "file": "yusuf-2-4.mp3",
+      "scene": 4,
+      "duration": 22.883
+    }
+  ],
+  "hi/yusuf-3": [
+    {
+      "file": "yusuf-3-0.mp3",
+      "scene": 0,
+      "duration": 19.566
+    },
+    {
+      "file": "yusuf-3-1.mp3",
+      "scene": 1,
+      "duration": 21.603
+    },
+    {
+      "file": "yusuf-3-2.mp3",
+      "scene": 2,
+      "duration": 21.76
+    },
+    {
+      "file": "yusuf-3-3.mp3",
+      "scene": 3,
+      "duration": 24.816
+    },
+    {
+      "file": "yusuf-3-4.mp3",
+      "scene": 4,
+      "duration": 20.611
+    }
+  ],
+  "hi/yusuf-4": [
+    {
+      "file": "yusuf-4-0.mp3",
+      "scene": 0,
+      "duration": 16.901
+    },
+    {
+      "file": "yusuf-4-1.mp3",
+      "scene": 1,
+      "duration": 23.562
+    },
+    {
+      "file": "yusuf-4-2.mp3",
+      "scene": 2,
+      "duration": 23.301
+    },
+    {
+      "file": "yusuf-4-3.mp3",
+      "scene": 3,
+      "duration": 22.57
+    },
+    {
+      "file": "yusuf-4-4.mp3",
+      "scene": 4,
+      "duration": 25.652
+    }
+  ],
+  "hi/yusuf-5": [
+    {
+      "file": "yusuf-5-0.mp3",
+      "scene": 0,
+      "duration": 21.499
+    },
+    {
+      "file": "yusuf-5-1.mp3",
+      "scene": 1,
+      "duration": 22.439
+    },
+    {
+      "file": "yusuf-5-2.mp3",
+      "scene": 2,
+      "duration": 20.167
+    },
+    {
+      "file": "yusuf-5-3.mp3",
+      "scene": 3,
+      "duration": 24.398
+    }
+  ],
+  "hi/yusuf-6": [
+    {
+      "file": "yusuf-6-0.mp3",
+      "scene": 0,
+      "duration": 19.096
+    },
+    {
+      "file": "yusuf-6-1.mp3",
+      "scene": 1,
+      "duration": 20.323
+    },
+    {
+      "file": "yusuf-6-2.mp3",
+      "scene": 2,
+      "duration": 21.499
+    },
+    {
+      "file": "yusuf-6-3.mp3",
+      "scene": 3,
+      "duration": 19.331
+    },
+    {
+      "file": "yusuf-6-4.mp3",
+      "scene": 4,
+      "duration": 19.618
+    }
+  ],
+  "hi/adam-1": [
+    {
+      "file": "adam-1-0.mp3",
+      "scene": 0,
+      "duration": 20.741
+    },
+    {
+      "file": "adam-1-1.mp3",
+      "scene": 1,
+      "duration": 19.2
+    },
+    {
+      "file": "adam-1-2.mp3",
+      "scene": 2,
+      "duration": 21.342
+    },
+    {
+      "file": "adam-1-3.mp3",
+      "scene": 3,
+      "duration": 18.442
+    },
+    {
+      "file": "adam-1-4.mp3",
+      "scene": 4,
+      "duration": 17.685
+    }
+  ],
+  "hi/adam-2": [
+    {
+      "file": "adam-2-0.mp3",
+      "scene": 0,
+      "duration": 20.219
+    },
+    {
+      "file": "adam-2-1.mp3",
+      "scene": 1,
+      "duration": 24.163
+    },
+    {
+      "file": "adam-2-2.mp3",
+      "scene": 2,
+      "duration": 25.26
+    },
+    {
+      "file": "adam-2-3.mp3",
+      "scene": 3,
+      "duration": 21.002
+    },
+    {
+      "file": "adam-2-4.mp3",
+      "scene": 4,
+      "duration": 43.598
+    }
+  ],
+  "hi/adam-3": [
+    {
+      "file": "adam-3-0.mp3",
+      "scene": 0,
+      "duration": 21.29
+    },
+    {
+      "file": "adam-3-1.mp3",
+      "scene": 1,
+      "duration": 22.648
+    },
+    {
+      "file": "adam-3-2.mp3",
+      "scene": 2,
+      "duration": 29.205
+    },
+    {
+      "file": "adam-3-3.mp3",
+      "scene": 3,
+      "duration": 30.459
+    },
+    {
+      "file": "adam-3-4.mp3",
+      "scene": 4,
+      "duration": 29.884
+    }
+  ],
+  "hi/adam-4": [
+    {
+      "file": "adam-4-0.mp3",
+      "scene": 0,
+      "duration": 26.018
+    },
+    {
+      "file": "adam-4-1.mp3",
+      "scene": 1,
+      "duration": 29.78
+    },
+    {
+      "file": "adam-4-2.mp3",
+      "scene": 2,
+      "duration": 30.537
+    },
+    {
+      "file": "adam-4-3.mp3",
+      "scene": 3,
+      "duration": 29.336
+    },
+    {
+      "file": "adam-4-4.mp3",
+      "scene": 4,
+      "duration": 32.862
+    },
+    {
+      "file": "adam-4-5.mp3",
+      "scene": 5,
+      "duration": 25.757
+    }
+  ],
+  "hi/adam-5": [
+    {
+      "file": "adam-5-0.mp3",
+      "scene": 0,
+      "duration": 31.086
+    },
+    {
+      "file": "adam-5-1.mp3",
+      "scene": 1,
+      "duration": 29.022
+    },
+    {
+      "file": "adam-5-2.mp3",
+      "scene": 2,
+      "duration": 29.806
+    },
+    {
+      "file": "adam-5-3.mp3",
+      "scene": 3,
+      "duration": 34.638
+    },
+    {
+      "file": "adam-5-4.mp3",
+      "scene": 4,
+      "duration": 36.65
+    }
+  ],
+  "hi/adam-6": [
+    {
+      "file": "adam-6-0.mp3",
+      "scene": 0,
+      "duration": 30.642
+    },
+    {
+      "file": "adam-6-1.mp3",
+      "scene": 1,
+      "duration": 33.776
+    },
+    {
+      "file": "adam-6-2.mp3",
+      "scene": 2,
+      "duration": 29.78
+    },
+    {
+      "file": "adam-6-3.mp3",
+      "scene": 3,
+      "duration": 29.44
+    },
+    {
+      "file": "adam-6-4.mp3",
+      "scene": 4,
+      "duration": 39.523
+    }
+  ],
+  "hi/adam-7": [
+    {
+      "file": "adam-7-0.mp3",
+      "scene": 0,
+      "duration": 29.414
+    },
+    {
+      "file": "adam-7-1.mp3",
+      "scene": 1,
+      "duration": 29.518
+    },
+    {
+      "file": "adam-7-2.mp3",
+      "scene": 2,
+      "duration": 29.048
+    },
+    {
+      "file": "adam-7-3.mp3",
+      "scene": 3,
+      "duration": 32.522
+    },
+    {
+      "file": "adam-7-4.mp3",
+      "scene": 4,
+      "duration": 31.242
+    }
+  ],
+  "hi/nuh-1": [
+    {
+      "file": "nuh-1-0.mp3",
+      "scene": 0,
+      "duration": 29.283
+    },
+    {
+      "file": "nuh-1-1.mp3",
+      "scene": 1,
+      "duration": 27.611
+    },
+    {
+      "file": "nuh-1-2.mp3",
+      "scene": 2,
+      "duration": 30.772
+    },
+    {
+      "file": "nuh-1-3.mp3",
+      "scene": 3,
+      "duration": 33.045
+    },
+    {
+      "file": "nuh-1-4.mp3",
+      "scene": 4,
+      "duration": 37.381
+    },
+    {
+      "file": "nuh-1-5.mp3",
+      "scene": 5,
+      "duration": 36.18
+    }
+  ],
+  "hi/nuh-2": [
+    {
+      "file": "nuh-2-0.mp3",
+      "scene": 0,
+      "duration": 31.216
+    },
+    {
+      "file": "nuh-2-1.mp3",
+      "scene": 1,
+      "duration": 32.967
+    },
+    {
+      "file": "nuh-2-2.mp3",
+      "scene": 2,
+      "duration": 18.887
+    },
+    {
+      "file": "nuh-2-3.mp3",
+      "scene": 3,
+      "duration": 29.936
+    },
+    {
+      "file": "nuh-2-4.mp3",
+      "scene": 4,
+      "duration": 30.877
+    },
+    {
+      "file": "nuh-2-5.mp3",
+      "scene": 5,
+      "duration": 30.537
+    }
+  ],
+  "hi/nuh-3": [
+    {
+      "file": "nuh-3-0.mp3",
+      "scene": 0,
+      "duration": 34.011
+    },
+    {
+      "file": "nuh-3-1.mp3",
+      "scene": 1,
+      "duration": 37.773
+    },
+    {
+      "file": "nuh-3-2.mp3",
+      "scene": 2,
+      "duration": 40.725
+    },
+    {
+      "file": "nuh-3-3.mp3",
+      "scene": 3,
+      "duration": 35.291
+    },
+    {
+      "file": "nuh-3-4.mp3",
+      "scene": 4,
+      "duration": 32
+    }
+  ],
+  "hi/nuh-4": [
+    {
+      "file": "nuh-4-0.mp3",
+      "scene": 0,
+      "duration": 30.642
+    },
+    {
+      "file": "nuh-4-1.mp3",
+      "scene": 1,
+      "duration": 32.444
+    },
+    {
+      "file": "nuh-4-2.mp3",
+      "scene": 2,
+      "duration": 31.608
+    },
+    {
+      "file": "nuh-4-3.mp3",
+      "scene": 3,
+      "duration": 35.213
+    },
+    {
+      "file": "nuh-4-4.mp3",
+      "scene": 4,
+      "duration": 31.451
+    }
+  ],
+  "hi/nuh-5": [
+    {
+      "file": "nuh-5-0.mp3",
+      "scene": 0,
+      "duration": 34.769
+    },
+    {
+      "file": "nuh-5-1.mp3",
+      "scene": 1,
+      "duration": 42.658
+    },
+    {
+      "file": "nuh-5-2.mp3",
+      "scene": 2,
+      "duration": 31.086
+    },
+    {
+      "file": "nuh-5-3.mp3",
+      "scene": 3,
+      "duration": 36.415
+    },
+    {
+      "file": "nuh-5-4.mp3",
+      "scene": 4,
+      "duration": 37.878
+    },
+    {
+      "file": "nuh-5-5.mp3",
+      "scene": 5,
+      "duration": 36.18
+    }
+  ],
+  "hi/nuh-6": [
+    {
+      "file": "nuh-6-0.mp3",
+      "scene": 0,
+      "duration": 36.859
+    },
+    {
+      "file": "nuh-6-1.mp3",
+      "scene": 1,
+      "duration": 32.418
+    },
+    {
+      "file": "nuh-6-2.mp3",
+      "scene": 2,
+      "duration": 42.606
+    },
+    {
+      "file": "nuh-6-3.mp3",
+      "scene": 3,
+      "duration": 37.773
+    },
+    {
+      "file": "nuh-6-4.mp3",
+      "scene": 4,
+      "duration": 39.288
+    },
+    {
+      "file": "nuh-6-5.mp3",
+      "scene": 5,
+      "duration": 36.937
+    }
+  ],
+  "hi/maryam-1": [
+    {
+      "file": "maryam-1-0.mp3",
+      "scene": 0,
+      "duration": 43.807
+    },
+    {
+      "file": "maryam-1-1.mp3",
+      "scene": 1,
+      "duration": 42.762
+    },
+    {
+      "file": "maryam-1-2.mp3",
+      "scene": 2,
+      "duration": 45.322
+    },
+    {
+      "file": "maryam-1-3.mp3",
+      "scene": 3,
+      "duration": 41.535
+    },
+    {
+      "file": "maryam-1-4.mp3",
+      "scene": 4,
+      "duration": 44.042
+    }
+  ],
+  "hi/maryam-2": [
+    {
+      "file": "maryam-2-0.mp3",
+      "scene": 0,
+      "duration": 48.797
+    },
+    {
+      "file": "maryam-2-1.mp3",
+      "scene": 1,
+      "duration": 43.886
+    },
+    {
+      "file": "maryam-2-2.mp3",
+      "scene": 2,
+      "duration": 44.121
+    },
+    {
+      "file": "maryam-2-3.mp3",
+      "scene": 3,
+      "duration": 35.448
+    },
+    {
+      "file": "maryam-2-4.mp3",
+      "scene": 4,
+      "duration": 41.927
+    }
+  ],
+  "hi/maryam-3": [
+    {
+      "file": "maryam-3-0.mp3",
+      "scene": 0,
+      "duration": 38.296
+    },
+    {
+      "file": "maryam-3-1.mp3",
+      "scene": 1,
+      "duration": 34.638
+    },
+    {
+      "file": "maryam-3-2.mp3",
+      "scene": 2,
+      "duration": 38.661
+    },
+    {
+      "file": "maryam-3-3.mp3",
+      "scene": 3,
+      "duration": 40.359
+    },
+    {
+      "file": "maryam-3-4.mp3",
+      "scene": 4,
+      "duration": 35.318
+    }
+  ],
+  "hi/maryam-4": [
+    {
+      "file": "maryam-4-0.mp3",
+      "scene": 0,
+      "duration": 38.74
+    },
+    {
+      "file": "maryam-4-1.mp3",
+      "scene": 1,
+      "duration": 38.06
+    },
+    {
+      "file": "maryam-4-2.mp3",
+      "scene": 2,
+      "duration": 37.381
+    },
+    {
+      "file": "maryam-4-3.mp3",
+      "scene": 3,
+      "duration": 34.534
+    },
+    {
+      "file": "maryam-4-4.mp3",
+      "scene": 4,
+      "duration": 38.478
+    }
+  ],
+  "hi/maryam-5": [
+    {
+      "file": "maryam-5-0.mp3",
+      "scene": 0,
+      "duration": 36.101
+    },
+    {
+      "file": "maryam-5-1.mp3",
+      "scene": 1,
+      "duration": 37.93
+    },
+    {
+      "file": "maryam-5-2.mp3",
+      "scene": 2,
+      "duration": 40.882
+    },
+    {
+      "file": "maryam-5-3.mp3",
+      "scene": 3,
+      "duration": 34.821
+    },
+    {
+      "file": "maryam-5-4.mp3",
+      "scene": 4,
+      "duration": 32.496
+    }
+  ],
+  "hi/maryam-6": [
+    {
+      "file": "maryam-6-0.mp3",
+      "scene": 0,
+      "duration": 34.56
+    },
+    {
+      "file": "maryam-6-1.mp3",
+      "scene": 1,
+      "duration": 40.255
+    },
+    {
+      "file": "maryam-6-2.mp3",
+      "scene": 2,
+      "duration": 32.862
+    },
+    {
+      "file": "maryam-6-3.mp3",
+      "scene": 3,
+      "duration": 40.647
+    },
+    {
+      "file": "maryam-6-4.mp3",
+      "scene": 4,
+      "duration": 48.536
+    }
+  ],
+  "hi/maryam-7": [
+    {
+      "file": "maryam-7-0.mp3",
+      "scene": 0,
+      "duration": 41.561
+    },
+    {
+      "file": "maryam-7-1.mp3",
+      "scene": 1,
+      "duration": 40.255
+    },
+    {
+      "file": "maryam-7-2.mp3",
+      "scene": 2,
+      "duration": 42.318
+    },
+    {
+      "file": "maryam-7-3.mp3",
+      "scene": 3,
+      "duration": 38.4
+    },
+    {
+      "file": "maryam-7-4.mp3",
+      "scene": 4,
+      "duration": 41.456
+    }
   ]
 }

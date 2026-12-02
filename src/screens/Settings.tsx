@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { font, t } from '../lib/theme'
-import { useLang } from '../lib/lang'
+import { useLang, type Lang } from '../lib/lang'
 import { usePrefs, prefsStore, SPEEDS, type Speed } from '../lib/prefs'
 import { useSleep, sleepStore } from '../lib/sleep'
 import { keptStore, useKept } from '../lib/kept'
@@ -9,7 +9,7 @@ import { allChapters, readyStories } from '../data/stories'
 import { tick, press } from '../lib/haptics'
 
 /** Kept in step with package.json when a release is cut. */
-const APP_VERSION = '1.8.0'
+const APP_VERSION = '1.9.0'
 
 /**
  * Settings.
@@ -71,17 +71,18 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <Choice
             options={[
               { id: 'en', label: 'English' },
+              { id: 'hi', label: 'Hinglish' },
               { id: 'ur', label: 'اردو' },
             ]}
             value={lang}
             onPick={(v) => {
-              setLang(v as 'en' | 'ur')
+              setLang(v as Lang)
               void tick()
             }}
           />
           <Note>
             Changes the voice, the script and the recitation together. The night you are on stays where it is,
-            by scene.
+            by scene. Hinglish covers all 26 nights across Yūsuf, Ādam, Nūḥ, and Maryam.
           </Note>
         </Group>
 
@@ -145,6 +146,18 @@ export function Settings({ onClose }: { onClose: () => void }) {
               prefsStore.set('haptics', v)
               if (v) void press()
             }}
+          />
+          <Toggle
+            title="Sanctuary echo"
+            detail="A very subtle warm reverb around the narration voice."
+            on={prefs.echo}
+            onChange={(v) => prefsStore.set('echo', v)}
+          />
+          <Toggle
+            title="Stereo earphones"
+            detail="Gentle left-right spatial depth tuned for earphones."
+            on={prefs.stereo}
+            onChange={(v) => prefsStore.set('stereo', v)}
           />
         </Group>
 
@@ -254,8 +267,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
               marginTop: 12,
             }}
           >
-            Every night is narrated in English or Urdu, and the script follows the voice, so nothing drifts out of
-            step. Each image changes at the sample where its narration ends, not on a guess.
+            Every night is narrated in English, Hinglish, or Urdu, and the script follows the voice, so nothing
+            drifts out of step. Each image changes at the sample where its narration ends, not on a guess.
           </div>
 
           <div
@@ -270,7 +283,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
           >
             Nothing is invented. Every line is sourced from the Qur’an first, then the Two Ṣaḥīḥs, then Tafsīr Ibn
             Kathīr. Where the sources are silent, the app says so rather than filling the gap. Qur’anic quotations
-            are displayed in Uthmani script and never synthesised; the story prose is narrated in English and Urdu.
+            are displayed in Uthmani script and never synthesised; the story prose is narrated in English, Hinglish,
+            and Urdu.
           </div>
 
           <div

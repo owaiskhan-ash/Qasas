@@ -8,10 +8,12 @@
  */
 
 import { attachMediaSession, detachMediaSession, setPlaying } from './mediaSession'
-import { langStore } from './lang'
+import { langStore, type Lang } from './lang'
 import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
+import { prefsStore } from './prefs'
+import { sanctuary } from './sanctuaryReverb'
 
-type Clip = { file: string; scene: string | number; duration: number }
+type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
 export type Snapshot = {
   chapterId: string | null
   sceneIndex: number
@@ -51,7 +53,7 @@ class AudioEngine {
   private clipsByChapter: Record<string, Clip[]> = {}
   private manifestLoaded: Promise<void> | null = null
   private chapterMeta: { id: string; title: string; album: string } | null = null
-  private loadedLang: 'en' | 'ur' = 'en'
+  private loadedLang: Lang = 'en'
   /** Increments on every load(); a stale load compares and bails. */
   private loadTicket = 0
   /**
@@ -63,7 +65,7 @@ class AudioEngine {
    * into it they had got.
    */
   private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
-  private scenesCache: { id: string; text: string; textUr?: string; image?: string }[] = []
+  private scenesCache: { id: string; text: string; textUr?: string; textHi?: string; image?: string }[] = []
   /** The scene texts, for the notification and the widget. Indexed by scene. */
   private sceneTexts: string[] = []
   private sessionBound = false
@@ -72,6 +74,19 @@ class AudioEngine {
   private listeners = new Set<Listener>()
   private rate = 1
   private gain = 1
+  private audioFxWired = false
+
+  private syncFx() {
+    const p = prefsStore.get()
+    sanctuary.apply(p.echo, p.stereo)
+  }
+
+  private ensureFx() {
+    if (this.audioFxWired) return
+    this.audioFxWired = true
+    this.syncFx()
+    prefsStore.subscribe(() => this.syncFx())
+  }
 
   /* ── store plumbing ── */
 
@@ -149,7 +164,7 @@ class AudioEngine {
   /** Load a chapter and prepare its clips. Safe to call repeatedly. */
   async load(
     chapterId: string,
-    scenes: { id: string; text: string; textUr?: string; image?: string }[],
+    scenes: { id: string; text: string; textUr?: string; textHi?: string; image?: string }[],
     meta?: { title: string; album: string; cover?: string },
   ) {
     const lang = langStore.get()
@@ -169,10 +184,17 @@ class AudioEngine {
 
     this.scenesCache = scenes
     this.loadedLang = langStore.get()
-    this.sceneTexts = scenes.map((s) => (this.loadedLang === 'ur' && s.textUr ? s.textUr : s.text))
-    const found = (this.clipsByChapter[`${this.loadedLang}/${chapterId}`] ??
+    const rawFound = (this.clipsByChapter[`${this.loadedLang}/${chapterId}`] ??
       this.clipsByChapter[chapterId] ??
       []) as Clip[]
+    const hasLangAudio = rawFound.some((c) => !!c.file && (c.duration ?? 0) > 0)
+    // Chapters without a Hinglish track yet fall back cleanly to English audio + text
+    // instead of playing silence or mismatching text and narration.
+    const trackLang: Lang = !hasLangAudio && this.loadedLang === 'hi' ? 'en' : this.loadedLang
+    const found = trackLang === this.loadedLang ? rawFound : ((this.clipsByChapter[`en/${chapterId}`] ?? []) as Clip[])
+    this.sceneTexts = scenes.map((s) =>
+      trackLang === 'hi' && s.textHi ? s.textHi : trackLang === 'ur' && s.textUr ? s.textUr : s.text,
+    )
     // Index by the manifest's own scene number, not array position, so a
     // missing clip can never make a picture play against the wrong narration.
     const byScene = new Map<number, Clip>(found.map((c) => [Number(c.scene), c]))
@@ -182,6 +204,7 @@ class AudioEngine {
       return {
         file: hasAudio ? meta!.file : '',
         scene: s.id,
+        lang: trackLang,
         // Real durations come from music-metadata; a scene with no audio is
         // held for a reading-time estimate instead.
         duration: hasAudio ? meta!.duration : Math.max(3, s.text.split(/\s+/).length / 2.5),
@@ -246,6 +269,9 @@ class AudioEngine {
     this.set({ playing: true })
     this.publish(true)
     const el = this.ensureElement()
+    this.ensureFx()
+    sanctuary.ensure(el)
+    void sanctuary.resume(true)
     if (!el.src || el.paused) {
       const clip = this.clips[this.snap.sceneIndex]
       if (clip?.file) {
@@ -288,6 +314,7 @@ class AudioEngine {
   pause() {
     this.stopGap()
     this.el?.pause()
+    void sanctuary.resume(false)
     this.set({ playing: false })
     this.publish(false)
   }
@@ -425,7 +452,7 @@ class AudioEngine {
   }
 
   private fileFor(clip: Clip) {
-    return `audio/${this.loadedLang}/${clip.file}`
+    return `audio/${clip.lang ?? this.loadedLang}/${clip.file}`
   }
 
   /** Point the element at a clip and carry the listener's speed and gain over. */
