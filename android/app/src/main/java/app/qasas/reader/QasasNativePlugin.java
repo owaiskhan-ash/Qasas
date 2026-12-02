@@ -81,7 +81,10 @@ public class QasasNativePlugin extends Plugin {
                     .putString(KEY_IMAGE, call.getString("image", ""))
                     .putString(KEY_CHAPTER, call.getString("chapterId", ""))
                     .putBoolean(KEY_PLAYING, Boolean.TRUE.equals(call.getBoolean("playing", false)))
-                    .apply();
+                    // commit(), not apply(): apply() writes on a background
+                    // thread, so the refresh() below could read the previous
+                    // scene and redraw the widget with stale content.
+                    .commit();
             NowPlayingWidget.refresh(getContext());
             call.resolve();
         } catch (Exception e) {
@@ -93,7 +96,7 @@ public class QasasNativePlugin extends Plugin {
     @PluginMethod
     public void clearNowPlaying(PluginCall call) {
         try {
-            prefs().edit().clear().apply();
+            prefs().edit().clear().commit();
             NowPlayingWidget.refresh(getContext());
             call.resolve();
         } catch (Exception e) {
