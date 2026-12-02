@@ -8,6 +8,7 @@
  */
 
 import { Capacitor } from '@capacitor/core'
+import { requestNotificationPermission } from './nativeBridge'
 
 type Bridge = {
   create: (o: Record<string, unknown>) => Promise<unknown>
@@ -58,6 +59,11 @@ export async function attachMediaSession(meta: MediaMeta, h: MediaHandlers) {
   handlers = h
   const b = await getBridge()
   if (!b) return
+
+  // Android 13 and later will not show the media notification at all without
+  // this permission, and the lock-screen controls come FROM that notification.
+  // Its absence was why play/pause never appeared on a locked screen.
+  void requestNotificationPermission()
 
   if (!initialised) {
     initialised = true
@@ -116,11 +122,36 @@ export async function attachMediaSession(meta: MediaMeta, h: MediaHandlers) {
   }
 }
 
-export async function setPlaying(playing: boolean, elapsed: number) {
+/**
+ * Push the current state to the notification.
+ *
+ * updateElapsed only flips the play/pause icon and the scrubber. The title,
+ * the artwork and the lock-screen metadata all come from create(), so a scene
+ * change has to go through create() or the notification keeps announcing the
+ * scene you started the night with.
+ */
+export async function setPlaying(playing: boolean, elapsed: number, meta?: MediaMeta) {
   const b = await getBridge()
   if (!b) return
   try {
-    b.updateElapsed({ elapsed: Math.round(elapsed), isPlaying: playing })
+    if (meta) {
+      await b.create({
+        track: meta.title,
+        artist: meta.artist,
+        album: meta.album,
+        cover: meta.cover,
+        duration: Math.round(meta.duration),
+        elapsed: Math.round(elapsed),
+        isPlaying: playing,
+        dismissable: true,
+        hasPrev: true,
+        hasNext: true,
+        hasClose: true,
+        ticker: meta.title,
+      })
+    } else {
+      b.updateElapsed({ elapsed: Math.round(elapsed), isPlaying: playing })
+    }
   } catch {
     /* no-op */
   }

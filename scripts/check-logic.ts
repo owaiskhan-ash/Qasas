@@ -512,5 +512,52 @@ ok(
   /const ticket = \+\+this\.loadTicket/.test(engineSrc2) && /if \(ticket !== this\.loadTicket\) return/.test(engineSrc2),
 )
 
+// 30. the lock-screen controls and the widget are wired, not just present.
+//
+// Both failed silently before. The media session existed, but Android 13 will
+// not show it without POST_NOTIFICATIONS, and nothing ever told the
+// notification which scene was playing.
+const manifestXml = fsMod.readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8')
+const mediaSrc = fsMod.readFileSync('src/lib/mediaSession.ts', 'utf8')
+const engineSrc3 = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
+const bridgeSrc = fsMod.readFileSync('src/lib/nativeBridge.ts', 'utf8')
+
+ok(
+  'the app asks for notification permission',
+  /POST_NOTIFICATIONS/.test(manifestXml) && /requestNotificationPermission\(\)/.test(mediaSrc),
+)
+ok(
+  'the notification carries the scene, not just the elapsed time',
+  /meta\?: MediaMeta/.test(mediaSrc) && /track: meta\.title/.test(mediaSrc),
+)
+ok('the engine publishes on load, play, pause and scene change', (engineSrc3.match(/this\.publish\(/g) || []).length >= 4)
+ok('the published cover points at the bundled scene art', /assets\/scenes\/\$\{scene\.image\}/.test(engineSrc3))
+
+// The widget: declared, drawn, and fed from the app.
+const widgetInfo = fsMod.readFileSync('android/app/src/main/res/xml/widget_now_playing_info.xml', 'utf8')
+const widgetLayout = fsMod.readFileSync('android/app/src/main/res/layout/widget_now_playing.xml', 'utf8')
+const widgetSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/NowPlayingWidget.java', 'utf8')
+
+ok(
+  'the widget is declared as 2x1',
+  /android\.appwidget\.provider/.test(manifestXml) && /android:minWidth="110dp"/.test(widgetInfo),
+)
+ok('the widget draws the scene artwork', /widget_art/.test(widgetLayout) && /loadArt/.test(widgetSrc))
+ok('the widget reads the state the app wrote', /QasasNativePlugin\.PREFS/.test(widgetSrc) && /setNowPlaying/.test(bridgeSrc))
+ok('tapping the widget opens the app on that chapter', /qasas\.chapter/.test(widgetSrc))
+ok('the widget samples artwork instead of decoding it full size', /inSampleSize/.test(widgetSrc))
+ok('scene art resolves against the bundled assets', /public\/assets\/scenes\//.test(widgetSrc))
+
+// Registration has to happen before the bridge is built, or the web layer's
+// calls land on nothing.
+const activitySrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/MainActivity.java', 'utf8')
+const registerAt = activitySrc.indexOf('registerPlugin(QasasNativePlugin.class)')
+const superAt = activitySrc.indexOf('super.onCreate(saved')
+ok('the plugin is registered before the bridge loads', registerAt >= 0 && superAt >= 0 && registerAt < superAt)
+
+// This project has no Kotlin plugin, so a .kt file would silently not compile.
+const nativeDir = fsMod.readdirSync('android/app/src/main/java/app/qasas/reader')
+ok('native code is Java, matching the project setup', !nativeDir.some((f: string) => f.endsWith('.kt')))
+
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

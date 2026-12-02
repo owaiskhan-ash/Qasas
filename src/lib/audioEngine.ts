@@ -9,6 +9,7 @@
 
 import { attachMediaSession, detachMediaSession, setPlaying } from './mediaSession'
 import { langStore } from './lang'
+import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
 
 export type Clip = { file: string; scene: string | number; duration: number }
 export type Snapshot = {
@@ -63,6 +64,8 @@ class AudioEngine {
    */
   private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
   private scenesCache: { id: string; text: string; image?: string }[] = []
+  /** The scene texts, for the notification and the widget. Indexed by scene. */
+  private sceneTexts: string[] = []
   private sessionBound = false
   private gapTimer: number | null = null
   private snap: Snapshot = initial
@@ -164,6 +167,7 @@ class AudioEngine {
     if (ticket !== this.loadTicket) return
 
     this.scenesCache = scenes
+    this.sceneTexts = scenes.map((s) => s.text)
     this.loadedLang = langStore.get()
     const found = (this.clipsByChapter[`${this.loadedLang}/${chapterId}`] ??
       this.clipsByChapter[chapterId] ??
@@ -219,6 +223,8 @@ class AudioEngine {
         this.bindSession(meta.cover)
       }
     }
+    // The notification and the widget both start on the scene we just opened.
+    this.publish(false)
   }
 
   /** Reading speed. Applies to the current clip and every clip after it. */
@@ -237,7 +243,7 @@ class AudioEngine {
     if (!this.clips.length || !this.snap.ready) return
     this.stopGap()
     this.set({ playing: true })
-    void setPlaying(true, this.snap.elapsed)
+    this.publish(true)
     const el = this.ensureElement()
     if (!el.src || el.paused) {
       const clip = this.clips[this.snap.sceneIndex]
@@ -282,7 +288,7 @@ class AudioEngine {
     this.stopGap()
     this.el?.pause()
     this.set({ playing: false })
-    void setPlaying(false, this.snap.elapsed)
+    this.publish(false)
   }
 
   toggle() {
@@ -294,6 +300,8 @@ class AudioEngine {
   release() {
     this.pause()
     void detachMediaSession()
+    // Nothing is playing any more, so the widget should not claim otherwise.
+    void clearNowPlaying()
   }
 
   seek(fraction: number) {
@@ -374,6 +382,41 @@ class AudioEngine {
     )
   }
 
+  /**
+   * Tell the notification and the home-screen widget what is playing now.
+   *
+   * Both read from the engine's own state, so they cannot drift: the title is
+   * the story, the second line is the scene being read, and the artwork is
+   * that scene's image. Called on load, on every scene change and whenever
+   * play/pause flips.
+   */
+  private publish(playing = this.snap.playing) {
+    const scenes = this.scenesCache
+    const i = this.snap.sceneIndex
+    const scene = scenes[i]
+    if (!scene) return
+    const story = this.chapterMeta?.title ?? 'Qasas'
+    const line = (this.sceneTexts[i] ?? '').replace(/\s+/g, ' ').trim()
+    // The widget has two short lines, so the scene text is clipped here rather
+    // than left to ellipsize unpredictably across launchers.
+    const short = line.length > 120 ? `${line.slice(0, 117).trimEnd()}\u2026` : line
+    void publishNowPlaying({
+      title: story,
+      scene: short,
+      image: scene.image ?? '',
+      chapterId: this.snap.chapterId ?? '',
+      playing,
+    })
+    // The notification's own second line, and its artwork, come from create().
+    void setPlaying(playing, this.snap.elapsed, {
+      title: story,
+      album: this.chapterMeta?.album ?? '',
+      artist: short || 'Qasas',
+      cover: scene.image ? `assets/scenes/${scene.image}` : undefined,
+      duration: this.snap.duration,
+    })
+  }
+
   private fileFor(clip: Clip) {
     return `audio/${this.loadedLang}/${clip.file}`
   }
@@ -431,6 +474,7 @@ class AudioEngine {
     const next = this.snap.sceneIndex + 1
     if (next < this.clips.length) {
       this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
+      this.publish()
       if (this.snap.playing) {
         const clip = this.clips[next]
         if (clip?.file) {
