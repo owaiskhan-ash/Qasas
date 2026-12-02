@@ -18,6 +18,12 @@ export type Snapshot = {
   elapsed: number
   duration: number
   ready: boolean
+  /**
+   * Has this night been touched at all? Distinguishes "opened for the first
+   * time" from "you went back to the shelf and came back in", which matters
+   * because only the first should move the playhead.
+   */
+  started: boolean
   progress: number
   /** Start time of every scene in the current chapter, in seconds. */
   offsets: number[]
@@ -32,6 +38,7 @@ const initial: Snapshot = {
   elapsed: 0,
   duration: 0,
   ready: false,
+  started: false,
   progress: 0,
   offsets: [],
 }
@@ -127,7 +134,7 @@ class AudioEngine {
     if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
     this.ensureElement()
-    this.set({ chapterId, ready: false, playing: false, sceneIndex: 0, elapsed: 0, duration: 0 })
+    this.set({ chapterId, ready: false, playing: false, started: false, sceneIndex: 0, elapsed: 0, duration: 0 })
 
     await this.ensureManifest()
 
@@ -213,6 +220,7 @@ class AudioEngine {
         }
         try {
           await el.play()
+          if (!this.snap.started) this.set({ started: true })
         } catch {
           this.set({ playing: false })
         }
@@ -249,7 +257,7 @@ class AudioEngine {
 
     const wasPlaying = this.snap.playing
     this.stopGap()
-    this.set({ sceneIndex: i, elapsed: target })
+    this.set({ sceneIndex: i, elapsed: target, started: true })
 
     const clip = this.clips[i]
     if (clip?.file) {
@@ -274,8 +282,16 @@ class AudioEngine {
   }
 
   /** Start at a scene without starting playback. */
+  /**
+   * Put the playhead on a scene without starting it.
+   *
+   * Only for a night that is being opened cold. A remount used to call this
+   * while the night was already playing, which rewound the audio to the last
+   * saved scene: the reader pressed back, and the night restarted from where
+   * they had been ten minutes earlier.
+   */
   cueScene(index: number) {
-    if (!this.clips.length || this.snap.playing) return
+    if (!this.clips.length || this.snap.playing || this.snap.started) return
     const i = Math.max(0, Math.min(this.clips.length - 1, index))
     this.seek((this.offsets[i] ?? 0) / (this.snap.duration || 1))
   }

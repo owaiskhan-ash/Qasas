@@ -50,6 +50,11 @@ export function usePlayer(chapter: Chapter | ChapterRef | null) {
   // your bearings before the voice starts.
   useEffect(() => {
     if (!chapter || !snap.ready || snap.chapterId !== chapter.id) return
+    // A night that is already under way needs nothing from this effect. The
+    // engine knows where it is, and this hook can be mounted twice at once
+    // (player and mini player) and remounted on every back press, so anything
+    // that moves the playhead here rewinds a night the reader is inside.
+    if (snap.started) return
     if (resumed.current === chapter.id) return
     resumed.current = chapter.id
     const saved = loadProgress()[chapter.id]
