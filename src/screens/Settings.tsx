@@ -9,7 +9,7 @@ import { allChapters, readyStories } from '../data/stories'
 import { tick, press } from '../lib/haptics'
 
 /** Kept in step with package.json when a release is cut. */
-const APP_VERSION = '1.2.1'
+const APP_VERSION = '1.7.1'
 
 /**
  * Settings.
@@ -33,7 +33,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
   }, [])
 
   return (
-    <div style={{ paddingBottom: 60 }}>
+    <div style={{ paddingBottom: 140 }}>
       {/* header */}
       <div
         style={{
@@ -153,6 +153,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <Choice
             options={[
               { id: 'off', label: 'Off' },
+              { id: 5, label: '5m' },
               { id: 10, label: '10m' },
               { id: 20, label: '20m' },
               { id: 30, label: '30m' },
@@ -268,8 +269,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
             }}
           >
             Nothing is invented. Every line is sourced from the Qur’an first, then the Two Ṣaḥīḥs, then Tafsīr Ibn
-            Kathīr. Where the sources are silent, the app says so rather than filling the gap. Qur’anic recitation
-            is always a human reciter; the story prose is a synthesised voice.
+            Kathīr. Where the sources are silent, the app says so rather than filling the gap. Qur’anic quotations
+            are displayed in Uthmani script and never synthesised; the story prose is narrated in English and Urdu.
           </div>
 
           <div
@@ -303,7 +304,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           }}
         >
           <img
-            src="assets/scenes/app-icon.png"
+            src="assets/app-icon.png"
             alt="Qasas"
             style={{
               width: 84,

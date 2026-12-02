@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { allChapters, asset, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
-import { ChevronRight, ClockIcon, LockIcon, ShuffleIcon } from '../components/Icons'
+import { ChevronRight, LockIcon, ShuffleIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
 import { verseText } from '../data/verses'
 import { useKept } from '../lib/kept'
@@ -551,7 +551,11 @@ function VerseWidget() {
       Array.from(
         new Set(
           readyStories.flatMap((s) =>
-            s.chapters.flatMap((c) => c.scenes.flatMap((sc) => sc.refs.map((r) => r.loc))),
+            s.chapters.flatMap((c) =>
+              c.scenes.flatMap((sc) =>
+                sc.refs.filter((r) => r.degree === 'quran' && !!verseText(r.loc)).map((r) => r.loc),
+              ),
+            ),
           ),
         ),
       ),

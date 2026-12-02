@@ -7,7 +7,7 @@
  * none of it can drift from the script. If a night is renamed in
  * src/data/stories.ts, the page says the new name after a rebuild.
  *
- * The counts are the reason this is generated rather than written. "218
+ * The counts are the reason this is generated rather than written. "291
  * citations" is a promise; the only way to keep it true is to count.
  *
  * Run it after editing the script or a page template:
@@ -324,7 +324,7 @@ const APP = {
     'Full narration in English and Urdu, scene for scene',
     'Every line carries its source, graded as Qur’an, Ṣaḥīḥ, Ḥasan, or Tafsīr',
     'Statements that could not be sourced are listed with the reason they were left out',
-    'Qur’an is recited by a human voice, never synthesised',
+    'Qur’an quotations appear in Uthmani Arabic script, never synthesised',
     'Sleep timer of 5 to 30 minutes, or to the end of the night',
     'Plays with the screen off, with controls on the lock screen',
     'Autoplay continues between nights',
@@ -360,11 +360,11 @@ function breadcrumb(trail) {
  */
 const HOOKS = {
   yusuf: {
-    lede: 'A boy, a dream, a well, and forty years of what it cost. Six nights, told in order, with the verse beside the line.',
+    lede: 'A boy, a dream, a well, and the long years of what it cost. Six nights, told in order, with the verse beside the line.',
     why: 'It is the surah the Qur’an itself calls the best of stories, and the one most often buried under added detail. Qasas keeps the added detail out: no night sky diagnosed, no well named, no years counted that the text does not count.',
     ask: 'What is the story of Prophet Yusuf, in full and in order?',
     answer:
-      'Six nights, following Surat Yusuf from the dream in Canaan to the family reunited and bowed before him. Each night is five scenes of about three minutes, narrated in English and again in Urdu, and each scene carries the verse it rests on. The material added by later storytellers, such as the name of the well and the number of years in prison, is listed at the end of the night with the reason it was left out.',
+      'Six nights, following Surat Yusuf from the dream in Canaan to the family reunited and bowed before him. Each night is four to six scenes of one to two minutes, narrated in English and again in Urdu, and each scene carries the verse it rests on. The material added by later storytellers, such as the name of the well and the number of years in prison, is listed at the end of the night with the reason it was left out.',
     keywords: ['story of prophet yusuf', 'surah yusuf', 'yusuf and the well'],
     image: 'well.jpg',
   },
@@ -373,7 +373,7 @@ const HOOKS = {
     why: 'The story most often told with a cast of characters the Qur’an never names: the angel of death gathering clay, the body standing forty years, the sneeze, the different places of descent. Qasas narrates the verses and lists the rest, with the reason.',
     ask: 'What does the Qur’an actually say about the story of Adam?',
     answer:
-      'Seven nights, ninety six sourced lines, eighty five of them direct Qur’an across twenty surahs. It follows the announcement to the angels, the shaping from clay, the naming, the refusal of Iblīs, the tree, the fall, and the words Adam was taught. Twenty eight of the additions most commonly told in the story could not be traced to the Qur’an or the two Ṣaḥīḥ collections, and are named in the notes instead of narrated.',
+      'Seven nights, ninety six sourced lines, eighty five of them direct Qur’an across ten surahs. It follows the announcement to the angels, the shaping from clay, the naming, the refusal of Iblīs, the tree, the fall, and the words Adam was taught. Twenty eight of the additions most commonly told in the story could not be traced to the Qur’an or the two Ṣaḥīḥ collections, and are named in the notes instead of narrated.',
     keywords: ['story of prophet adam', 'adam and hawwa', 'iblis refused to bow'],
     image: 'dawn.jpg',
   },
@@ -544,8 +544,8 @@ ${nightRows}
                 : `<p style="margin-top: 20px">This story rests on the Qur’an alone. Every citation in it is a verse, given exactly, and there is no report from outside it in the narration.</p>`
             }
             <p>
-              The Qur’an is recited by a human voice in both tracks. It is never
-              synthesised, in either language.
+              Qur’an quotations are displayed in Uthmani Arabic script beside the
+              narration. They are never synthesised, in either language.
             </p>
           </section>
 
@@ -649,7 +649,7 @@ async function storyPage(s, f) {
       '@type': 'Book',
       '@id': `${ORIGIN}${path}#story`,
       name: `${s.prophet}: ${s.title}`,
-      alternateName: [`قصة ${s.prophet}`, `${s.prophet} story in Urdu`],
+      alternateName: [`قصة ${s.arabic}`, `${s.prophet} story in Urdu`],
       description: s.blurb,
       inLanguage: ['en', 'ur'],
       bookFormat: 'https://schema.org/AudiobookFormat',
@@ -810,8 +810,8 @@ ${rows}
             <p>
               Across these ${STORY_WORD} stories that produces ${SITE_FACTS.citations} citations beside
               ${SITE_FACTS.scenes} scenes, and ${LEFT_OUT} statements that were left out and are named
-              with their reason. The Qur’an is a human reciter in both languages,
-              never synthesised.
+              with their reason. Qur’an quotations appear in Uthmani Arabic
+              script, never synthesised.
             </p>
             <div class="hero-actions" style="margin-top: 26px">
               <a class="btn ghost" href="/">How the player works</a>
@@ -978,7 +978,7 @@ function urduPage() {
               <p>
                 قصص الانبیاء ایک مفت اینڈرائیڈ ایپ ہے جس میں انبیائے کرام کے
                 واقعات اردو اور انگریزی دونوں میں سنائے گئے ہیں۔ ہر واقعہ راتوں میں
-                تقسیم ہے اور ہر رات چار سے دس منٹ کی ہے، تاکہ سونا آسان رہے اور
+                تقسیم ہے اور ہر رات ایک سے تین منٹ کی ہے، تاکہ سونا آسان رہے اور
                 کہیں رکنا بھی ممکن ہو۔
               </p>
               <p>
@@ -1010,8 +1010,8 @@ ${rows}
               </p>
               <p>
                 اس وقت مجموعی طور پر ${SITE_FACTS.citations} حوالے ہیں، اور ${LEFT_OUT} باتیں ایسی ہیں
-                جو ماخذ میں نہ ملنے کی وجہ سے خارج کی گئیں۔ قرآن کریم کی تلاوت
-                انسان کی آواز میں ہے، کسی مشین کی آواز میں نہیں۔
+                جو ماخذ میں نہ ملنے کی وجہ سے خارج کی گئیں۔ قرآن کریم کی آیات عثمانی
+                رسم الخط میں دکھائی جاتی ہیں، انہیں کسی مشینی آواز میں نہیں پڑھا جاتا۔
               </p>
             </div>
           </section>
@@ -1073,7 +1073,7 @@ const NIGHT_FAQS = [
   ],
   [
     'Is there music under it?',
-    'No. Every word is a human voice and quotations from the Qur\u2019an are a human reciter. There is no music, no ambient bed and no synthetic speech anywhere in either language.',
+    'No. The narration is a calm voice in English or Urdu, and quotations from the Qur\u2019an appear on screen in Uthmani Arabic script rather than synthetic speech. There is no music and no ambient bed anywhere in either language.',
   ],
   [
     'Does it need an account?',
@@ -1081,7 +1081,7 @@ const NIGHT_FAQS = [
   ],
   [
     'Will it autoplay the next night?',
-    'It can. Autoplay carries the narration from one night into the next, so a story continues without anyone reaching for the phone. A night runs ${RANGE}, so the story keeps going at a pace that is easy to fall asleep to.',
+    `It can. Autoplay carries the narration from one night into the next, so a story continues without anyone reaching for the phone. A night runs ${RANGE}, so the story keeps going at a pace that is easy to fall asleep to.`,
   ],
   [
     'Does the screen stay lit while it plays?',
@@ -1269,7 +1269,7 @@ function llmsTxt() {
 - Narrated in English and Urdu, scene for scene, in the same order. Neither is a summary of the other.
 - ${SITE_FACTS.citations} citations across ${SITE_FACTS.scenes} scenes, and ${SITE_FACTS.verses} distinct Qur'anic verses. A citation is shown beside the line as it is read.
 - ${LEFT_OUT} statements that could not be traced to those sources are named, with the reason, instead of being narrated.
-- Qur'an quotations are a human reciter in both languages. No synthetic speech is used anywhere.
+- Narration is in English and Urdu; Qur'an quotations are displayed in Uthmani Arabic script and are never synthesised.
 - A night is one sitting, ${RANGE}. Autoplay continues from one night into the next.
 - Built for listening in the dark: the screen can be off, the controls sit on the lock screen, and the sleep timer runs from 5 minutes to the end of the night.
 - Audio downloads with the app and plays without a connection.

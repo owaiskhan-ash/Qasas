@@ -37,6 +37,19 @@ public class QasasNativePlugin extends Plugin {
     public static final String KEY_PLAYING = "playing";
 
     private static final int REQUEST_NOTIFICATIONS = 4701;
+    private static volatile String pendingChapter = null;
+
+    public static void setPendingChapter(String chapterId) {
+        pendingChapter = chapterId;
+    }
+
+    @PluginMethod
+    public void getLaunchChapter(PluginCall call) {
+        JSObject out = new JSObject();
+        out.put("chapterId", pendingChapter != null ? pendingChapter : "");
+        pendingChapter = null;
+        call.resolve(out);
+    }
 
     private SharedPreferences prefs() {
         return getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);

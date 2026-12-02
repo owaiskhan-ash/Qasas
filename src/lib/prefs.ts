@@ -10,10 +10,10 @@ import { useSyncExternalStore } from 'react'
 export const SPEEDS = [0.75, 0.9, 1, 1.15] as const
 export type Speed = (typeof SPEEDS)[number]
 
-export const SIZES = [0, 1, 2] as const
-export type Size = (typeof SIZES)[number]
+const SIZES = [0, 1, 2] as const
+type Size = (typeof SIZES)[number]
 
-export type Prefs = {
+type Prefs = {
   speed: Speed
   size: Size
   /** Automatic subtitles: light the sentence being spoken. */

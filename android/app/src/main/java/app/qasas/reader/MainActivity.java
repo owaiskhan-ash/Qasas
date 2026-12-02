@@ -1,5 +1,6 @@
 package app.qasas.reader;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import com.getcapacitor.BridgeActivity;
@@ -14,5 +15,25 @@ public class MainActivity extends BridgeActivity {
         // initialiser, so it is already usable here.
         registerPlugin(QasasNativePlugin.class);
         super.onCreate(savedInstanceState);
+        handleWidgetIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleWidgetIntent(intent);
+    }
+
+    private void handleWidgetIntent(Intent intent) {
+        if (intent == null) return;
+        String chapterId = intent.getStringExtra("qasas.chapter");
+        if (chapterId != null && !chapterId.isEmpty()) {
+            QasasNativePlugin.setPendingChapter(chapterId);
+            if (getBridge() != null) {
+                getBridge().triggerWindowJSEvent("qasasOpenChapter", "{\"chapterId\":\"" + chapterId.replace("\"", "") + "\"}");
+            }
+            intent.removeExtra("qasas.chapter");
+        }
     }
 }

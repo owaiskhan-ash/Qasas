@@ -9,7 +9,7 @@ import { useSyncExternalStore } from 'react'
  * dark room at 2am.
  */
 
-export type SleepMode = { kind: 'off' } | { kind: 'minutes'; total: number; endsAt: number } | { kind: 'night' }
+type SleepMode = { kind: 'off' } | { kind: 'minutes'; total: number; endsAt: number } | { kind: 'night' }
 
 /** How long the fade takes. The timer fires this early so the audio is silent on the mark. */
 export const FADE_SECONDS = 20

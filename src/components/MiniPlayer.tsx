@@ -5,12 +5,20 @@ import { PauseIcon, PlayIcon, ChevronRight } from './Icons'
 import { usePlayer } from '../lib/usePlayer'
 
 
-export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: () => void }) {
+export function MiniPlayer({
+  chapter,
+  withTabBar = true,
+  onOpen,
+}: {
+  chapter: ChapterRef
+  withTabBar?: boolean
+  onOpen: () => void
+}) {
   const player = usePlayer(chapter)
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
 
   return (
-    <div style={{ position: 'absolute', left: 10, right: 10, bottom: 82, zIndex: 30 }}>
+    <div style={{ position: 'absolute', left: 10, right: 10, bottom: withTabBar ? 82 : 16, zIndex: 30 }}>
       <div
         style={{
           background: 'rgba(14,16,19,0.97)',
@@ -31,7 +39,7 @@ export function MiniPlayer({ chapter, onOpen }: { chapter: ChapterRef; onOpen: (
           />
           <div onClick={onOpen} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}>
             <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>
-              Night {roman[chapter.index]} \
+              Night {roman[chapter.index]}
             </div>
             <div
               style={{

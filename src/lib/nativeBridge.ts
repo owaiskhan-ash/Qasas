@@ -20,6 +20,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core'
 
 type QasasNativePlugin = {
   requestNotificationPermission: () => Promise<{ granted: boolean }>
+  getLaunchChapter: () => Promise<{ chapterId?: string }>
   setNowPlaying: (o: {
     title: string
     scene: string
@@ -85,5 +86,19 @@ export const clearNowPlaying = async (): Promise<void> => {
     await plugin.clearNowPlaying()
   } catch {
     /* no-op */
+  }
+}
+
+export const consumeLaunchChapter = async (): Promise<string | null> => {
+  if (typeof window !== 'undefined') {
+    const param = new URLSearchParams(window.location.search).get('chapter')
+    if (param) return param
+  }
+  if (!isNative()) return null
+  try {
+    const out = await plugin.getLaunchChapter()
+    return out?.chapterId || null
+  } catch {
+    return null
   }
 }

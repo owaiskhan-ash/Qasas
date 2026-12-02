@@ -12,6 +12,7 @@ import { playback, usePlayback, loadProgress } from './lib/store'
 import { useLang } from './lib/lang'
 import { useKept } from './lib/kept'
 import { sleepStore } from './lib/sleep'
+import { consumeLaunchChapter } from './lib/nativeBridge'
 import { verseText } from './data/verses'
 import { roman } from './data/stories'
 
@@ -19,7 +20,7 @@ type Tab = 'home' | 'themes' | 'library' | 'search'
 type Route =
   | { name: 'tabs'; tab: Tab }
   | { name: 'story'; id: string }
-  | { name: 'player'; chapterId: string }
+  | { name: 'player'; chapterId: string; sceneIndex?: number }
   | { name: 'settings' }
 
 export default function App() {
@@ -35,6 +36,8 @@ export default function App() {
   // button was inert. Every forward move now pushes a real entry; every back
   // move rewinds one.
   const depth = useRef(0)
+  const routeRef = useRef(route)
+  routeRef.current = route
 
   const push = useCallback(
     (previous: Route, r: Route) => {
@@ -61,11 +64,18 @@ export default function App() {
   // Opening a night must never wipe where the reader stopped. That single
   // line used to reset every night to scene one.
   const openChapter = useCallback(
-    (c: ChapterRef) => {
+    (c: ChapterRef, sceneIndex?: number) => {
+      const cur = routeRef.current
       playback.set({ chapterId: c.id })
-      push(route, { name: 'player', chapterId: c.id })
+      if (cur.name === 'player') {
+        if (cur.chapterId !== c.id || typeof sceneIndex === 'number') {
+          setRoute({ name: 'player', chapterId: c.id, sceneIndex })
+        }
+        return
+      }
+      push(cur, { name: 'player', chapterId: c.id, sceneIndex })
     },
-    [push, route],
+    [push],
   )
 
   const onPlayerScreen = route.name === 'player'
@@ -73,6 +83,18 @@ export default function App() {
 
   useEffect(() => {
     sleepStore.hydrate()
+    void consumeLaunchChapter().then((id) => {
+      const c = id ? chapterById(id) : undefined
+      if (c) openChapter(c)
+    })
+    const onWidgetOpen = (e: Event) => {
+      const id = (e as CustomEvent<{ chapterId?: string }>).detail?.chapterId
+      const c = id ? chapterById(id) : undefined
+      if (c) openChapter(c)
+    }
+    window.addEventListener('qasasOpenChapter', onWidgetOpen)
+    return () => window.removeEventListener('qasasOpenChapter', onWidgetOpen)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // One popstate listener, reading only stable setters, so it never needs to be
@@ -196,7 +218,6 @@ export default function App() {
             scrollbarWidth: 'none',
             opacity: onPlayerScreen ? 0 : 1,
             pointerEvents: onPlayerScreen ? 'none' : 'auto',
-            paddingTop: onPlayerScreen ? 0 : 0,
           }}
         >
           {route.name === 'tabs' && route.tab === 'home' && (
@@ -211,7 +232,11 @@ export default function App() {
 
         {/* ── mini player ── */}
         {!onPlayerScreen && activeChapter && (
-          <MiniPlayer chapter={activeChapter} onOpen={() => setRoute({ name: 'player', chapterId: activeChapter.id })} />
+          <MiniPlayer
+            chapter={activeChapter}
+            withTabBar={route.name === 'tabs'}
+            onOpen={() => push(route, { name: 'player', chapterId: activeChapter.id })}
+          />
         )}
 
         {/* ── tab bar ── */}
@@ -235,15 +260,17 @@ export default function App() {
         )}
 
         {/* ── full player ── */}
-        {onPlayerScreen && chapterId && chapterById(chapterId) && (
+        {route.name === 'player' && chapterById(route.chapterId) && (
           <Player
-            chapter={chapterById(chapterId)!}
+            key={route.chapterId}
+            chapter={chapterById(route.chapterId)!}
+            initialScene={route.sceneIndex}
             onClose={back}
             onOpenChapter={(id) => {
               const c = chapterById(id)
               if (c) {
                 playback.set({ chapterId: c.id })
-                setRoute({ name: 'player', chapterId: id })
+                setRoute({ name: 'player', chapterId: id, sceneIndex: 0 })
               }
             }}
           />
@@ -277,7 +304,7 @@ function TabBtn({ icon, label, active, onClick }: { icon: React.ReactNode; label
 
 /* ─────────────── Kept (progress) ─────────────── */
 
-function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
+function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) => void }) {
   const progress = loadProgress()
   const kept = useKept()
   const [mode, setMode] = useState<'nights' | 'verses'>('nights')
@@ -333,10 +360,17 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef) => void }) {
           {kept.map((k) => {
             const chapter = chapterById(k.chapterId)
             const arabic = verseText(k.loc)
+            const sceneIdx = chapter
+              ? chapter.scenes.findIndex(
+                  (sc) =>
+                    sc.refs.some((r) => r.loc === k.loc) ||
+                    sc.verse?.ref.replace(/^Qur[’']an\s+/, '') === k.loc,
+                )
+              : -1
             return (
               <button
                 key={k.loc}
-                onClick={() => chapter && onOpen(chapter)}
+                onClick={() => chapter && onOpen(chapter, sceneIdx >= 0 ? sceneIdx : undefined)}
                 style={{
                   textAlign: 'left',
                   background: 'none',

@@ -5,7 +5,7 @@
  * citation tags; `degree` is the grading of that report (Qur'anic / ṣaḥīḥ /
  * ḥasan / tafsīr / NOT narrated).
  *
- * Grading rules (docs/sourcing.md):
+ * Grading rules (docs/content.md):
  *   Qur'an        quotation from the Qur'an, verse given exactly
  *   Ṣaḥīḥ         Bukhārī / Muslim, or explicitly graded ṣaḥīḥ
  *   Ḥasan         graded ḥasan by a recognised authority
@@ -50,7 +50,7 @@ export type Story = {
   chapters: Chapter[]
 }
 
-export type Category = { id: string; label: string; blurb: string; image: string; color: string }
+type Category = { id: string; label: string; blurb: string; image: string; color: string }
 
 const scene = (
   id: string,
@@ -90,7 +90,7 @@ const net1: Chapter = {
       [Q('12:4')],
       {
         ref: 'Qur’an 12:4',
-        arabic: 'إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ رَأَيْتُهُمْ لِي سَاجِدِينَ',
+        arabic: 'إِنِّي رَأَيۡتُ أَحَدَ عَشَرَ كَوۡكَبٗا وَٱلشَّمۡسَ وَٱلۡقَمَرَ رَأَيۡتُهُمۡ لِي سَٰجِدِينَ',
         english: '“I saw eleven stars, and the sun and the moon: I saw them bowing down to me.”',
       },
     ),
@@ -100,7 +100,7 @@ const net1: Chapter = {
       'Dark dunes receding into haze',
       'What the dream cost',
       'Yaqub understood what his son did not. His first word was not joy. It was a warning. Say nothing of this to your brothers, or they will plot against you; Shayṭān is to man a clear enemy. A father knew his own house well enough to be afraid of it.',
-      "یعقوب سمجھ گئے جو بیٹا نہیں سمجھا۔ ان کا پہلا لفظ خوشی نہیں، ڈر تھا۔ کہا: یہ خواب اپنے بھائیوں کو نہ بتانا، ورنہ وہ تمہارے خلاف کوئی چال چلیں گے۔ ایک باپ اپنے گھر کو اتنا جانتا تھا کہ اس سے ڈرے۔",
+      "یعقوب سمجھ گئے جو بیٹا نہیں سمجھا۔ ان کا پہلا لفظ خوشی نہیں، ڈر تھا۔ کہا: یہ خواب اپنے بھائیوں کو نہ بتانا، ورنہ وہ تمہارے خلاف کوئی چال چلیں گے۔ اور یقیناً شیطان انسان کا کھلا دشمن ہے۔ ایک باپ اپنے گھر کو اتنا جانتا تھا کہ اس سے ڈرے۔",
       [Q('12:5'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:5', degree: 'tafsir' }],
     ),
     scene(
@@ -118,7 +118,7 @@ const net1: Chapter = {
       'A torn linen garment on dark wet stone',
       'The pact',
       'And so it was settled among them: do not kill him, cast him into the depths of the well, some caravan will take him away. They said it to each other as though it were mercy. Then they came back to their father weeping with a shirt in their hands.',
-      "اور یوں ان کے درمیان طے ہو گیا کہ ایسا نہ کریں جو بہت بڑا ہو۔ اسے کنویں کی گہرائی میں پہنچا دو، راستے کا کوئی قافلہ اسے ساتھ لے جائے گا۔ انہوں نے یہ جملہ ایک دوسرے کو مہربانی کی طرح کہا۔ پھر وہ شام کو باپ کے پاس روتے ہوئے واپس آئے، ہاتھ میں ایک قمیص لیے۔",
+      "اور یوں ان کے درمیان طے ہو گیا کہ اس کی جان نہ لو، بلکہ اسے کنویں کی گہرائی میں ڈال دو، راستے کا کوئی قافلہ اسے ساتھ لے جائے گا۔ انہوں نے یہ جملہ ایک دوسرے کو مہربانی کی طرح کہا۔ پھر وہ شام کو باپ کے پاس روتے ہوئے واپس آئے، ہاتھ میں ایک قمیص لیے۔",
       [Q('12:10'), Q('12:16')],
     ),
     scene(
@@ -127,11 +127,11 @@ const net1: Chapter = {
       'Stars above a black horizon',
       'Beautiful patience',
       'They had stained it with false blood. Their father looked at it and would not believe them. Even the shirt did not fit the story they told. But he could do nothing against what had already happened. He said only: beautiful patience. And in the dark, in a well, a boy looked up at a circle of sky.',
-      "انہوں نے اس پر جھوٹا خون لگایا تھا۔ باپ نے قمیص کو دیکھا اور ان کی بات نہ مانوں گے۔ لیکن وہ کچھ کر بھی نہیں سکتے تھے۔ انہوں نے صرف کہا: اب صبر جمیل۔ اور اندھیرے میں، ایک کنویں میں، ایک لڑکے نے آسمان کے ایک چھوٹے سے ٹکڑے کی طرف دیکھا۔",
+      "انہوں نے اس پر جھوٹا خون لگایا تھا۔ باپ نے قمیص کو دیکھا اور ان کی بات نہ مانی۔ لیکن وہ کچھ کر بھی نہیں سکتے تھے۔ انہوں نے صرف کہا: اب صبر جمیل۔ اور اندھیرے میں، ایک کنویں میں، ایک لڑکے نے آسمان کے ایک چھوٹے سے ٹکڑے کی طرف دیکھا۔",
       [Q('12:18')],
       {
         ref: 'Qur’an 12:18',
-        arabic: 'فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ',
+        arabic: 'فَصَبۡرٞ جَمِيلٞۖ وَٱللَّهُ ٱلۡمُسۡتَعَانُ',
         english: '“So: beautiful patience. And God is the one whose help is sought.”',
       },
     ),
@@ -241,7 +241,7 @@ const net3: Chapter = {
       [Q('12:33'), Q('12:35')],
       {
         ref: 'Qur’an 12:33',
-        arabic: 'رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ مِمَّا يَدْعُونَنِي إِلَيْهِ',
+        arabic: 'رَبِّ ٱلسِّجۡنُ أَحَبُّ إِلَيَّ مِمَّا يَدۡعُونَنِيٓ إِلَيۡهِ',
         english: '“My Lord, prison is dearer to me than that to which they invite me.”',
       },
     ),
@@ -260,7 +260,7 @@ const net3: Chapter = {
       'The hall, lit from above',
       'The king’s dream',
       'At last a king dreamed seven thin cows devouring seven fat, and seven dry ears of corn, and no one in that kingdom could read it. The forgotten man was remembered. Seven years of plenty, then seven of want: store the grain. He gave the reading and asked for nothing.',
-      "آخر ایک بادشاہ نے خواب دیکھا: سات دبلے گائے سات موٹے گائے کھا رہے ہیں، اور سات سوکھی بالیاں۔ اس سلطنت میں کوئی اسے پڑھ نہ سکا۔ بھولے ہوئے آدمی کو یاد کیا گیا۔ سات سال فراوانی، پھر سات سال قحط۔ اناج جمع کرو۔ اس نے تعبیر دی اور بدلے میں کچھ نہیں مانگا۔",
+      "آخر ایک بادشاہ نے خواب دیکھا: سات دبلی گائیں سات موٹی گائیوں کو کھا رہی ہیں، اور سات سوکھی بالیاں۔ اس سلطنت میں کوئی اسے پڑھ نہ سکا۔ بھولے ہوئے آدمی کو یاد کیا گیا۔ سات سال فراوانی، پھر سات سال قحط۔ اناج جمع کرو۔ اس نے تعبیر دی اور بدلے میں کچھ نہیں مانگا۔",
       [Q('12:43'), Q('12:46'), Q('12:47'), Q('12:49')],
     ),
     scene(
@@ -327,10 +327,10 @@ const net4: Chapter = {
       'I am Yusuf',
       'And then Yusuf spoke, and everything they had believed about that day in the desert was set on its head. He said it without triumph. Do you know what you did to Yusuf and to his brother, when you were ignorant? They saw him. They said: are you truly Yusuf?',
       "اور پھر یوسف نے کلام کیا، اور صحرا کے اس دن کے بارے میں ان کا ہر گمان الٹ گیا۔ اس نے فتح کے لہجے میں نہیں کہا: تمہیں معلوم ہے کہ تم نے یوسف اور اس کے بھائی کے ساتھ کیا کیا، جب تم جاہل تھے۔ انہوں نے اسے دیکھا۔ انہوں نے کہا: کیا تم واقعی یوسف ہو۔",
-      [Q('12:89')],
+      [Q('12:89'), Q('12:90')],
       {
-        ref: 'Qur’an 12:89',
-        arabic: 'قَالَ أَنَا يُوسُفُ وَهَٰذَا أَخِي',
+        ref: 'Qur’an 12:90',
+        arabic: 'قَالَ أَنَا۠ يُوسُفُ وَهَٰذَآ أَخِي',
         english: '“I am Yusuf, and this is my brother.”',
       },
     ),
@@ -344,7 +344,7 @@ const net4: Chapter = {
       [Q('12:90'), Q('12:92')],
       {
         ref: 'Qur’an 12:92',
-        arabic: 'لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ',
+        arabic: 'لَا تَثۡرِيبَ عَلَيۡكُمُ ٱلۡيَوۡمَ',
         english: '“No blame upon you today. May God forgive you.”',
       },
     ),
@@ -384,7 +384,7 @@ const net5: Chapter = {
       [Q('12:96')],
       {
         ref: 'Qur’an 12:96',
-        arabic: 'فَلَمَّا أَن جَاءَ الْبَشِيرُ أَلْقَاهُ عَلَىٰ وَجْهِهِ فَارْتَدَّ بَصِيرًا',
+        arabic: 'فَلَمَّآ أَن جَآءَ ٱلۡبَشِيرُ أَلۡقَىٰهُ عَلَىٰ وَجۡهِهِۦ فَٱرۡتَدَّ بَصِيرٗا',
         english: '“Then, when the bearer of good news arrived, he cast it over his face, and his sight returned.”',
       },
     ),
@@ -393,8 +393,8 @@ const net5: Chapter = {
       'cover.png',
       'A monumental dark desert under a heavy sky',
       'The interpretation',
-      'And they all came, and bowed, and the dream from the desert made sense at last. The sun and the moon and the eleven, forty years late. He said: my Lord has made it true. Not: I have arrived.',
-      "اور وہ سب آئے، اور جھکے، اور صحرا کا خواب آخر معنی پا گیا: سورج اور چاند اور وہ گیارہ، چالیس برس بعد۔ انہوں نے کہا: میرے رب نے اسے سچ کر دیا۔ یہ نہیں کہا: میں پہنچ گیا۔",
+      'And they all came, and bowed, and the dream from the desert made sense at last. The sun and the moon and the eleven, after all the years of waiting. He said: my Lord has made it true. Not: I have arrived.',
+      "اور وہ سب آئے، اور جھکے، اور صحرا کا خواب آخر معنی پا گیا: سورج اور چاند اور وہ گیارہ، برسوں کے انتظار کے بعد۔ انہوں نے کہا: میرے رب نے اسے سچ کر دیا۔ یہ نہیں کہا: میں پہنچ گیا۔",
       [Q('12:99'), Q('12:100')],
     ),
     scene(
@@ -407,7 +407,7 @@ const net5: Chapter = {
       [Q('12:101')],
       {
         ref: 'Qur’an 12:101',
-        arabic: 'تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ',
+        arabic: 'تَوَفَّنِي مُسۡلِمٗا وَأَلۡحِقۡنِي بِٱلصَّـٰلِحِينَ',
         english: '“Take my soul in the fold of those who surrendered, and join me with the righteous.”',
       },
     ),
@@ -452,7 +452,7 @@ const net6: Chapter = {
       [Q('12:103'), Q('12:104'), Q('12:108')],
       {
         ref: 'Qur’an 12:108',
-        arabic: 'قُلۡ هَٰذِهِۦ سَبِيلِيٓ أَدۡعُوٓاْ إِلَى ٱللَّهِۚ عَلَىٰ بَصِيرَةٍ',
+        arabic: 'قُلۡ هَٰذِهِۦ سَبِيلِيٓ أَدۡعُوٓاْ إِلَى ٱللَّهِۚ عَلَىٰ بَصِيرَةٍ',
         english: '“Say: this is my way. I invite to God with clear insight.”',
       },
     ),
@@ -471,12 +471,12 @@ const net6: Chapter = {
       'A ruined stone shelter open to a thin band of light',
       'Until it seemed lost',
       'And then the verse that keeps every long thing honest. When the messengers had nearly given up, and thought that they themselves had been lied to, Our help came. Not earlier. When everything had run out first.',
-      "اور پھر وہ آیت جو ہر طویل انتظار کو سچا رکھتی ہے۔ جب قاصد گھبرا گئے اور سمجھ بیٹھے کہ انہیں جھٹلایا گیا، تو ان کے پاس ہماری مدد آئی۔ پہلے نہیں۔ جب سب کچھ پہلے ختم ہو چکا تھا۔",
+      "اور پھر وہ آیت جو ہر طویل انتظار کو سچا رکھتی ہے۔ جب رسول ناامید ہونے لگے اور سمجھ بیٹھے کہ انہیں جھٹلایا گیا، تو ان کے پاس ہماری مدد آئی۔ پہلے نہیں۔ جب سب کچھ پہلے ختم ہو چکا تھا۔",
       [Q('12:110')],
       {
         ref: 'Qur’an 12:110',
-        arabic: 'حَتَّىٰٓ إِذَا ٱسۡتَيۡـَٔسَ ٱلرُّسُلُ جَآءَهُمۡ نَصۡرُنَا',
-        english: '“Until, when the messengers had despaired, Our help came to them.”',
+        arabic: 'حَتَّىٰٓ إِذَا ٱسۡتَيۡـَٔسَ ٱلرُّسُلُ وَظَنُّوٓاْ أَنَّهُمۡ قَدۡ كُذِبُواْ جَآءَهُمۡ نَصۡرُنَا',
+        english: '“Until, when the messengers despaired and thought that they had been lied to, Our help came to them.”',
       },
     ),
     scene(
@@ -532,8 +532,8 @@ const adam1: Chapter = {
       'adam-choir.png',
       'Ranks of pale luminous columns rising from a dark plain toward a black sky',
       'The ones who were already there',
-      'The angels were not being asked for advice and they did not think they were. But they had been on the earth before this, and they had seen what a creature with a choice does when the choice is given to it. So they said the thing that a careful witness says. They raised it plainly, and then they said what they themselves were doing.',
-      "فرشتوں سے مشورہ نہیں مانگا جا رہا تھا اور انہوں نے بھی یہ نہیں سمجھا۔ لیکن وہ اس زمین پر اس سے پہلے رہ چکے تھے، اور انہوں نے دیکھا تھا کہ جب کسی مخلوق کو چننے کا اختیار ملے تو وہ کیا کرتی ہے۔ تو انہوں نے وہی کہا جو ایک چوکس گواہ کہتا ہے۔ صاف کہا، اور پھر بتایا کہ وہ خود کیا کر رہے ہیں۔",
+      'The angels were not being asked for advice and they did not think they were. They spoke from knowledge of what a creature with a choice does when the choice is given to it. So they said the thing that a careful witness says. They raised it plainly, and then they said what they themselves were doing.',
+      "فرشتوں سے مشورہ نہیں مانگا جا رہا تھا اور انہوں نے بھی یہ نہیں سمجھا۔ وہ اس علم کی بنیاد پر بولے کہ جب کسی مخلوق کو چننے کا اختیار ملے تو وہ کیا کرتی ہے۔ تو انہوں نے وہی کہا جو ایک چوکس گواہ کہتا ہے۔ صاف کہا، اور پھر بتایا کہ وہ خود کیا کر رہے ہیں۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
         ref: 'Qur’an 2:30',
@@ -598,10 +598,10 @@ const adam2: Chapter = {
       'What He took',
       'The Qur’an never says only one thing about what he was made from. It says dust, and it says clay, and it says a clay that has been changed and left to stand, and it says a clay that rings when it is struck. Four words, and a process underneath them. It began with a handful taken from the earth itself.',
       "قرآن اس کے بارے میں صرف ایک بات نہیں کہتا کہ وہ کس چیز سے بنایا گیا۔ یہ کہتا ہے مٹی، اور کہتا ہے چکنی مٹی، اور کہتا ہے ایسی مٹی جو بدلی جائے اور پڑی رہے، اور کہتا ہے ایسی مٹی جو ٹھوکر لگنے پر آواز دے۔ چار لفظ، اور ان کے نیچے ایک عمل۔ آغاز ایک مٹھی سے ہوا جو خود زمین سے لی گئی۔",
-      [{ work: 'Ṣaḥīḥ Muslim', loc: '2789, on the handful', degree: 'sahih' }, Q('32:7')],
+      [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }, Q('32:7')],
       {
         ref: 'Qur’an 32:7',
-        arabic: 'ٱلَّذِيٓ أَحۡسَنَ كُلَّ شَيۡءٍ خَلَقَهُۥۖ وَبَدَأَ خَلۡقَ ٱلۡإِنسَٰنِ مِن طِينٖ',
+        arabic: 'ٱلَّذِيٓ أَحۡسَنَ كُلَّ شَيۡءٍ خَلَقَهُۥۖ وَبَدَأَ خَلۡقَ ٱلۡإِنسَٰنِ مِن طِينٖ',
         english: '“He who made everything He created good, and began the creation of man from clay.”',
       },
     ),
@@ -611,11 +611,11 @@ const adam2: Chapter = {
       'The cut face of a bank of raw wet clay, lit along its upper ridge',
       'The clay that rings',
       'Then the clay was left. It stood, and dried, and changed, until it was not wet earth any more but a hollow form of it, and when it was struck it rang like a fired pot. That is the Qur’an’s own image, and it is a strange one to give a man: that he began as something that made a sound because there was nothing inside him yet.',
-      "پھر وہ مٹی چھوڑ دی گئی۔ وہ پڑی رہی، سوکھی، بدلی، یہاں تک کہ وہ گیلی زمین نہ رہی بلکہ اس کی کھوکھلی صورت بن گئی، اور جب اس پر ہاتھ لگا تو وہ پکی ہوئی ہانڈی جیسی آواز دی۔ یہ قرآن کی اپنی تشبیہ ہے، اور انسان کے لیے عجیب ہے: کہ اس کا آغاز ایک ایسی چیز سے ہوا جو صرف اس لیے آواز دیتی تھی کہ اندر ابھی کچھ نہ تھا۔",
+      "پھر وہ مٹی چھوڑ دی گئی۔ وہ پڑی رہی، سوکھی، بدلی، یہاں تک کہ وہ گیلی زمین نہ رہی بلکہ اس کی کھوکھلی صورت بن گئی، اور جب اس پر ہاتھ لگا تو اس نے پکی ہوئی ہانڈی جیسی آواز دی۔ یہ قرآن کی اپنی تشبیہ ہے، اور انسان کے لیے عجیب ہے: کہ اس کا آغاز ایک ایسی چیز سے ہوا جو صرف اس لیے آواز دیتی تھی کہ اندر ابھی کچھ نہ تھا۔",
       [Q('55:14'), Q('15:26')],
       {
         ref: 'Qur’an 55:14',
-        arabic: 'خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ',
+        arabic: 'خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ',
         english: '“He created man from a clay that rings, like pottery.”',
       },
     ),
@@ -638,7 +638,7 @@ const adam2: Chapter = {
       [Q('15:29'), Q('38:72'), Q('17:61')],
       {
         ref: 'Qur’an 15:29',
-        arabic: 'فَإِذَا سَوَّيۡتُهُۥ وَنَفَخۡتُ فِيهِ مِن رُّوحِي فَقَعُواْ لَهُۥ سَٰجِدِينَ',
+        arabic: 'فَإِذَا سَوَّيۡتُهُۥ وَنَفَخۡتُ فِيهِ مِن رُّوحِي فَقَعُواْ لَهُۥ سَٰجِدِينَ',
         english: '“So when I have shaped him and breathed into him of My spirit, fall down before him prostrate.”',
       },
     ),
@@ -649,7 +649,7 @@ const adam2: Chapter = {
       'Why the children differ',
       'And this is why the evening had to say all four words. Dust, because he came from the surface of the earth. Clay, because it was bound with water. Clay changed and left standing, because it was not used at once. Clay that rings, because it was dried until it held a shape. And a handful from all of it, taken from every kind of ground: which is why his children came out red and white and black and between, soft and hard, good and bad, as the earth they were taken from was varied. Nobody is a copy. Everyone is a different part of the same ground.',
       "اور یہی وجہ ہے کہ اس شام کو چاروں لفظ کہنے لازم تھے۔ خاک، کیونکہ وہ زمین کی سطح سے آیا۔ چکنی مٹی، کیونکہ وہ پانی سے ملی۔ بدلی ہوئی اور پڑی رہی، کیونکہ وہ فوراً استعمال نہیں ہوئی۔ آواز دینے والی، کیونکہ وہ سوکھی یہاں تک کہ شکل سمیٹ کر رکھ سکی۔ اور ایک مٹھی، زمین کے ہر حصے سے لی گئی: اسی لیے اس کی اولاد سرخ، سفید، سیاہ اور درمیان کے، نرم اور سخت، اچھے اور برے بن کر آئی، جیسے وہ زمین جہاں سے لی گئی تھی الگ الگ تھی۔ کوئی نقل نہیں ہے۔ ہر شخص اسی زمین کا ایک الگ حصہ ہے۔",
-      [{ work: 'Ṣaḥīḥ Muslim', loc: '2789', degree: 'sahih' }, { work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }],
+      [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }],
     ),
   ],
   leftOut: [
@@ -663,11 +663,11 @@ const adam2: Chapter = {
     },
     {
       claim: 'That Adam sneezed on waking and said al-ḥamdu lillāh.',
-      reason: 'In Tirmidhī 3368, graded ḥasan ṣaḥīḥ by al-Albānī but ḥasan gharīb by Tirmidhī himself, and in no Ṣaḥīḥ. It is a lovely scene and it belongs to the next night, if we can carry it as ḥasan.',
+      reason: 'In Tirmidhī 3368, graded ḥasan ṣaḥīḥ by al-Albānī but ḥasan gharīb by Tirmidhī himself, and in no Ṣaḥīḥ. Left out to stay within the Qur’an and the Two Ṣaḥīḥs.',
     },
     {
       claim: 'Which day, or which part of the earth, or that the clay was gathered by the angel of death.',
-      reason: 'Friday is in Muslim, but the angel of death, and the specific grounds, are later narrative. Not narrated further.',
+      reason: 'Friday is in Muslim 2789, but the angel of death, and the specific grounds, are later narrative. Not narrated further.',
     },
   ],
 }
@@ -689,7 +689,7 @@ const adam3: Chapter = {
       [Q('2:31')],
       {
         ref: 'Qur’an 2:31',
-        arabic: 'وَعَلَّمَ ءَادَمَ ٱلۡأَسۡمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمۡ عَلَى ٱلۡمَلَٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِي بِأَسۡمَآءِ هَٰٓؤُلَآءِ إِن كُنتُمۡ صَٰدِقِينَ',
+        arabic: 'وَعَلَّمَ ءَادَمَ ٱلۡأَسۡمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمۡ عَلَى ٱلۡمَلَـٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِي بِأَسۡمَآءِ هَـٰٓؤُلَآءِ إِن كُنتُمۡ صَٰدِقِينَ',
         english: '“And He taught Adam the names, all of them, then set them before the angels and said: tell Me the names of these, if you are truthful.”',
       },
     ),
@@ -703,7 +703,7 @@ const adam3: Chapter = {
       [Q('2:32')],
       {
         ref: 'Qur’an 2:32',
-        arabic: 'قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ',
+        arabic: 'قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ',
         english: '“They said: glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise.”',
       },
     ),
@@ -717,8 +717,8 @@ const adam3: Chapter = {
       [Q('2:33')],
       {
         ref: 'Qur’an 2:33',
-        arabic: 'قَالَ يَٰٓـَٔادَمُ أَنبِئۡهُم بِأَسۡمَآئِهِمۡۖ ... قَالَ أَلَمۡ أَقُل لَّكُمۡ إِنِّيٓ أَعۡلَمُ غَيۡبَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَأَعۡلَمُ مَا تُبۡدُونَ وَمَا كُنتُمۡ تَكۡتُمُونَ',
-        english: '“O Adam, tell them their names. ... Did I not tell you: I know the unseen of the heavens and the earth, and I know what you disclose and what you concealed.”',
+        arabic: 'قَالَ يَـٰٓـَٔادَمُ أَنۢبِئۡهُم بِأَسۡمَآئِهِمۡۖ فَلَمَّآ أَنۢبَأَهُم بِأَسۡمَآئِهِمۡ قَالَ أَلَمۡ أَقُل لَّكُمۡ إِنِّيٓ أَعۡلَمُ غَيۡبَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَأَعۡلَمُ مَا تُبۡدُونَ وَمَا كُنتُمۡ تَكۡتُمُونَ',
+        english: '“He said: O Adam, tell them their names. And when he had told them their names, He said: did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you concealed?”',
       },
     ),
     scene(
@@ -740,7 +740,7 @@ const adam3: Chapter = {
       [Q('18:50'), { work: 'Ṣaḥīḥ Muslim', loc: '2996', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: 'on the three creations', degree: 'hasan' }],
       {
         ref: 'Qur’an 18:50',
-        arabic: 'إِلَّآ إِبۡلِيسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦ',
+        arabic: 'إِلَّآ إِبۡلِيسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦٓ',
         english: '“Except Iblīs: he was of the jinn, and he broke away from the command of his Lord.”',
       },
     ),
@@ -782,7 +782,7 @@ const adam4: Chapter = {
       [Q('7:12'), Q('38:75'), Q('15:32')],
       {
         ref: 'Qur’an 38:75',
-        arabic: 'قَالَ يَٰٓإِبۡلِيسُ مَا مَنَعَكَ أَن تَسۡجُدَ لِمَا خَلَقۡتُ بِيَدَىَّۖ أَسۡتَكۡبَرۡتَ أَمۡ كُنتَ مِنَ ٱلۡعَالِينَ',
+        arabic: 'قَالَ يَـٰٓإِبۡلِيسُ مَا مَنَعَكَ أَن تَسۡجُدَ لِمَا خَلَقۡتُ بِيَدَيَّۖ أَسۡتَكۡبَرۡتَ أَمۡ كُنتَ مِنَ ٱلۡعَالِينَ',
         english: '“Iblīs, what prevented you from bowing to what I created with My own two hands? Were you proud, or were you of the high ones?”',
       },
     ),
@@ -796,7 +796,7 @@ const adam4: Chapter = {
       [Q('7:12'), Q('38:76'), Q('15:33'), Q('17:61')],
       {
         ref: 'Qur’an 7:12',
-        arabic: 'قَالَ أَنَا۠ خَيۡرٞ مِّنۡهُ خَلَقۡتَنِي مِن نَّارٖ وَخَلَقۡتَهُۥ مِن طِينٖ',
+        arabic: 'قَالَ أَنَا۠ خَيۡرٞ مِّنۡهُ خَلَقۡتَنِي مِن نَّارٖ وَخَلَقۡتَهُۥ مِن طِينٖ',
         english: '“I am better than him. You created me from fire, and You created him from clay.”',
       },
     ),
@@ -810,7 +810,7 @@ const adam4: Chapter = {
       [Q('7:13'), Q('15:34'), Q('38:77'), Q('7:18')],
       {
         ref: 'Qur’an 7:13',
-        arabic: 'قَالَ فَٱهۡبِطۡ مِنۡهَا فَمَا يَكُونُ لَكَ أَن تَتَكَبَّرَ فِيهَا فَٱخۡرُجۡ إِنَّكَ مِنَ ٱلصَّٰغِرِينَ',
+        arabic: 'قَالَ فَٱهۡبِطۡ مِنۡهَا فَمَا يَكُونُ لَكَ أَن تَتَكَبَّرَ فِيهَا فَٱخۡرُجۡ إِنَّكَ مِنَ ٱلصَّـٰغِرِينَ',
         english: '“Get down from here. It is not for you to be proud in it. So get out: you are among the humiliated.”',
       },
     ),
@@ -824,7 +824,7 @@ const adam4: Chapter = {
       [Q('7:14'), Q('7:15'), Q('15:36'), Q('15:37'), Q('15:38'), Q('38:79'), Q('38:80')],
       {
         ref: 'Qur’an 15:36',
-        arabic: 'قَالَ رَبِّ فَأَنظِرۡنِيٓ إِلَىٰ يَوۡمِ يُبۡعَثُونَ',
+        arabic: 'قَالَ رَبِّ فَأَنظِرۡنِيٓ إِلَىٰ يَوۡمِ يُبۡعَثُونَ',
         english: '“My Lord, give me respite until the day they are raised.”',
       },
     ),
@@ -838,7 +838,7 @@ const adam4: Chapter = {
       [Q('7:16'), Q('7:17'), Q('15:39'), Q('15:40'), Q('38:82'), Q('38:83')],
       {
         ref: 'Qur’an 7:16',
-        arabic: 'قَالَ فَبِمَآ أَغۡوَيۡتَنِي لَأَقۡعُدَنَّ لَهُمۡ صِرَٰطَكَ ٱلۡمُسۡتَقِيمَ',
+        arabic: 'قَالَ فَبِمَآ أَغۡوَيۡتَنِي لَأَقۡعُدَنَّ لَهُمۡ صِرَٰطَكَ ٱلۡمُسۡتَقِيمَ',
         english: '“Because You have led me astray, I will sit in wait for them on Your straight path.”',
       },
     ),
@@ -848,11 +848,11 @@ const adam4: Chapter = {
       'Dark wet earth stretching to a low horizon, with one shallow hollow prepared in it',
       'No authority',
       'And the answer to that speech is not a threat. It is a limit, and it is the most important sentence in the season. You have no authority over My servants, except those who follow you of their own choosing. He was given time, not power. Every whisper he will ever make has to be accepted by someone before it can act. The road stays straight. What he can do is stand beside it and talk.',
-      "اور اس تقریر کا جواب کوئی دھمکی نہیں۔ یہ ایک حد ہے، اور یہ سیزن کا سب سے اہم جملہ ہے۔ میرے بندوں پر تیرا کوئی اختیار نہیں، سوائے ان کے جو اپنی مرضی سے تیری پیروی کریں۔ اسے وقت دیا گیا، طاقت نہیں۔ اس کی ہر وسوسہ کسی نہ کسی نے قبول کرنا ہے تب ہی وہ کام کر سکتا ہے۔ راستہ سیدھا ہی رہتا ہے۔ وہ صرف اتنا کر سکتا ہے کہ کنارے پر کھڑا ہو کر بات کرے۔",
+      "اور اس تقریر کا جواب کوئی دھمکی نہیں۔ یہ ایک حد ہے، اور یہ سیزن کا سب سے اہم جملہ ہے۔ میرے بندوں پر تیرا کوئی اختیار نہیں، سوائے ان کے جو اپنی مرضی سے تیری پیروی کریں۔ اسے وقت دیا گیا، طاقت نہیں۔ اس کا ہر وسوسہ کسی نہ کسی نے قبول کرنا ہے تب ہی وہ کام کر سکتا ہے۔ راستہ سیدھا ہی رہتا ہے۔ وہ صرف اتنا کر سکتا ہے کہ کنارے پر کھڑا ہو کر بات کرے۔",
       [Q('15:42'), Q('17:65'), Q('7:27')],
       {
         ref: 'Qur’an 15:42',
-        arabic: 'إِنَّ عِبَادِي لَيۡسَ لَكَ عَلَيۡهِمۡ سُلۡطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلۡغَاوِينَ',
+        arabic: 'إِنَّ عِبَادِي لَيۡسَ لَكَ عَلَيۡهِمۡ سُلۡطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلۡغَاوِينَ',
         english: '“Over My servants you have no authority, except those who follow you, of the astray.”',
       },
     ),
@@ -894,7 +894,7 @@ const adam5: Chapter = {
       [Q('2:35'), Q('7:19')],
       {
         ref: 'Qur’an 2:35',
-        arabic: 'وَقُلۡنَا يَٰٓـَٔادَمُ ٱسۡكُنۡ أَنتَ وَزَوۡجُكَ ٱلۡجَنَّةَ وَكُلَا مِنۡهَا رَغَدًا حَيۡثُ شِئۡتُمَا وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ',
+        arabic: 'وَقُلۡنَا يَـٰٓـَٔادَمُ ٱسۡكُنۡ أَنتَ وَزَوۡجُكَ ٱلۡجَنَّةَ وَكُلَا مِنۡهَا رَغَدًا حَيۡثُ شِئۡتُمَا وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“Dwell, you and your wife, in the garden, and eat from it freely wherever you wish. But do not come near this tree, or you will be of the wrongdoers.”',
       },
     ),
@@ -908,7 +908,7 @@ const adam5: Chapter = {
       [Q('2:35'), Q('7:19')],
       {
         ref: 'Qur’an 7:19',
-        arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ',
+        arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
       },
     ),
@@ -917,12 +917,12 @@ const adam5: Chapter = {
       'adam-threshold.png',
       'A bare dark tree trunk at the edge of the frame, no leaves and no fruit, with empty ground beside it',
       'The tree is not named',
-      'Notice what the Qur an refuses to tell us. The most consequential object in this story is never identified. Not wheat, not a vine, not a fig. This tree, and no more. And the refusal is not an oversight, because the command is drawn around a margin rather than around a fruit. What matters is not what was on it but what was said about it, and the text keeps our eyes there by leaving everything else out.',
+      'Notice what the Qur’an refuses to tell us. The most consequential object in this story is never identified. Not wheat, not a vine, not a fig. This tree, and no more. And the refusal is not an oversight, because the command is drawn around a margin rather than around a fruit. What matters is not what was on it but what was said about it, and the text keeps our eyes there by leaving everything else out.',
       "غور کریں کہ قرآن ہمیں کیا بتانے سے انکار کرتا ہے۔ اس کہانی کی سب سے اہم چیز کا نام کبھی نہیں بتایا جاتا۔ نہ گندم، نہ انگور، نہ انجیر۔ یہ درخت، بس۔ اور یہ انکار کوئی کوتاہی نہیں، کیونکہ حکم کسی پھل کے گرد نہیں بلکہ ایک فاصلے کے گرد کھینچا گیا ہے۔ اہم یہ نہیں کہ اس پر کیا تھا، اہم یہ ہے کہ اس کے بارے میں کیا کہا گیا، اور متن باقی سب چھوڑ کر ہماری نظریں وہیں رکھتا ہے۔",
       [Q('2:35'), Q('7:19'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:35', degree: 'tafsir' }],
       {
         ref: 'Qur’an 7:19',
-        arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ',
+        arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
       },
     ),
@@ -936,7 +936,7 @@ const adam5: Chapter = {
       [Q('20:117'), Q('7:22'), Q('2:36')],
       {
         ref: 'Qur’an 20:117',
-        arabic: 'فَقُلۡنَا يَٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوّٞ لَّكَ وَلِزَوۡجِكَ فَلَا يُخۡرِجَنَّكُمَا مِنَ ٱلۡجَنَّةِ فَتَشۡقَىٰٓ',
+        arabic: 'فَقُلۡنَا يَـٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوّٞ لَّكَ وَلِزَوۡجِكَ فَلَا يُخۡرِجَنَّكُمَا مِنَ ٱلۡجَنَّةِ فَتَشۡقَىٰٓ',
         english: '“So We said: Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable.”',
       },
     ),
@@ -950,7 +950,7 @@ const adam5: Chapter = {
       [Q('20:118'), Q('20:119'), Q('15:40')],
       {
         ref: 'Qur’an 20:118',
-        arabic: 'إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعۡرَىٰ',
+        arabic: 'إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعۡرَىٰ',
         english: '“You have in it that you neither hunger nor become naked.”',
       },
     ),
@@ -992,7 +992,7 @@ const adam6: Chapter = {
       [Q('7:20'), Q('7:21'), Q('20:120')],
       {
         ref: 'Qur’an 7:21',
-        arabic: 'وَقَاسَمَهُمَآ إِنِّي لَكُمَا لَمِنَ ٱلنَّٰصِحِينَ',
+        arabic: 'وَقَاسَمَهُمَآ إِنِّي لَكُمَا لَمِنَ ٱلنَّـٰصِحِينَ',
         english: '“And he swore to them both: I am, to you, among the sincere advisers.”',
       },
     ),
@@ -1006,7 +1006,7 @@ const adam6: Chapter = {
       [Q('7:20'), Q('20:120'), Q('7:27')],
       {
         ref: 'Qur’an 20:120',
-        arabic: 'فَوَسۡوَسَ إِلَيۡهِ ٱلشَّيۡطَٰنُ قَالَ يَٰٓـَٔادَمُ هَلۡ أَدُلُّكَ عَلَىٰ شَجَرَةِ ٱلۡخُلۡدِ وَمُلۡكٖ لَّا يَبۡلَىٰ',
+        arabic: 'فَوَسۡوَسَ إِلَيۡهِ ٱلشَّيۡطَٰنُ قَالَ يَـٰٓـَٔادَمُ هَلۡ أَدُلُّكَ عَلَىٰ شَجَرَةِ ٱلۡخُلۡدِ وَمُلۡكٖ لَّا يَبۡلَىٰ',
         english: '“Then Shayṭān whispered to him: Adam, shall I show you the tree of immortality, and a kingdom that does not decay?”',
       },
     ),
@@ -1020,7 +1020,7 @@ const adam6: Chapter = {
       [Q('2:36'), Q('7:22'), Q('20:121')],
       {
         ref: 'Qur’an 2:36',
-        arabic: 'فَأَزَلَّهُمَا ٱلشَّيۡطَٰنُ عَنۡهَا فَأَخۡرَجَهُمَا مِمَّا كَانَا فِيهِ',
+        arabic: 'فَأَزَلَّهُمَا ٱلشَّيۡطَٰنُ عَنۡهَا فَأَخۡرَجَهُمَا مِمَّا كَانَا فِيهِ',
         english: '“So Shayṭān caused them both to slip from it, and brought them out of what they had been in.”',
       },
     ),
@@ -1034,7 +1034,7 @@ const adam6: Chapter = {
       [Q('7:22'), Q('20:121'), Q('7:27')],
       {
         ref: 'Qur’an 7:22',
-        arabic: 'فَلَمَّا ذَاقَا ٱلشَّجَرَةَ بَدَتۡ لَهُمَا سَوۡءَٰتُهُمَا وَطَفِقَا يَخۡصِفَانِ عَلَيۡهِمَا مِن وَرَقِ ٱلۡجَنَّةِ',
+        arabic: 'فَلَمَّا ذَاقَا ٱلشَّجَرَةَ بَدَتۡ لَهُمَا سَوۡءَٰتُهُمَا وَطَفِقَا يَخۡصِفَانِ عَلَيۡهِمَا مِن وَرَقِ ٱلۡجَنَّةِ',
         english: '“When they tasted the tree, their shame became visible to them, and they began to cover themselves with leaves of the garden.”',
       },
     ),
@@ -1048,7 +1048,7 @@ const adam6: Chapter = {
       [Q('7:22'), Q('2:37'), Q('20:122')],
       {
         ref: 'Qur’an 7:22',
-        arabic: 'وَنَادَىٰهُمَا رَبُّهُمَآ أَلَمۡ أَنۡهَكُمَا عَن تِلۡكُمَا ٱلشَّجَرَةِ وَأَقُل لَّكُمَآ إِنَّ ٱلشَّيۡطَٰنَ لَكُمَا عَدُوّٞ مُّبِينٞ',
+        arabic: 'وَنَادَىٰهُمَا رَبُّهُمَآ أَلَمۡ أَنۡهَكُمَا عَن تِلۡكُمَا ٱلشَّجَرَةِ وَأَقُل لَّكُمَآ إِنَّ ٱلشَّيۡطَٰنَ لَكُمَا عَدُوّٞ مُّبِينٞ',
         english: '“And their Lord called to them: did I not forbid you that tree, and did I not say to you that Shayṭān is a clear enemy to you?”',
       },
     ),
@@ -1090,7 +1090,7 @@ const adam7: Chapter = {
       [Q('2:37')],
       {
         ref: 'Qur’an 2:37',
-        arabic: 'فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتٖ فَتَابَ عَلَيۡهِۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ',
+        arabic: 'فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتٖ فَتَابَ عَلَيۡهِۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ',
         english: '“Then Adam received words from his Lord, and He turned to him in mercy. He is the Ever Returning, the Merciful.”',
       },
     ),
@@ -1104,7 +1104,7 @@ const adam7: Chapter = {
       [Q('7:23'), Q('2:37')],
       {
         ref: 'Qur’an 7:23',
-        arabic: 'قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ',
+        arabic: 'قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ',
         english: '“They both said: our Lord, we have wronged ourselves, and if You do not forgive us and have mercy on us, we will surely be among the losers.”',
       },
     ),
@@ -1118,7 +1118,7 @@ const adam7: Chapter = {
       [Q('7:23'), Q('2:37')],
       {
         ref: 'Qur’an 7:23',
-        arabic: 'رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا',
+        arabic: 'رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا',
         english: '“Our Lord, we have wronged ourselves.”',
       },
     ),
@@ -1132,7 +1132,7 @@ const adam7: Chapter = {
       [Q('20:122'), Q('2:37')],
       {
         ref: 'Qur’an 20:122',
-        arabic: 'ثُمَّ ٱجۡتَبَٰهُ رَبُّهُۥ فَتَابَ عَلَيۡهِ وَهَدَىٰ',
+        arabic: 'ثُمَّ ٱجۡتَبَٰهُ رَبُّهُۥ فَتَابَ عَلَيۡهِ وَهَدَىٰ',
         english: '“Then his Lord chose him, and turned to him in mercy, and guided him.”',
       },
     ),
@@ -1146,7 +1146,7 @@ const adam7: Chapter = {
       [Q('2:38'), Q('2:39'), Q('20:123'), Q('20:124')],
       {
         ref: 'Qur’an 2:38',
-        arabic: 'فَإِمَّا يَأۡتِيَنَّكُم مِّنِّي هُدٗى فَمَن تَبِعَ هُدَايَ فَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ',
+        arabic: 'فَإِمَّا يَأۡتِيَنَّكُم مِّنِّي هُدٗى فَمَن تَبِعَ هُدَايَ فَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ',
         english: '“If guidance comes to you from Me, whoever follows My guidance, no fear will be upon them, nor will they grieve.”',
       },
     ),
@@ -1230,7 +1230,7 @@ const nuh1: Chapter = {
       [Q('11:27')],
       {
         ref: 'Qur’an 11:27',
-        arabic: 'مَا نَرَىٰكَ إِلَّا بَشَرٗا مِّثۡلَنَا وَمَا نَرَىٰكَ ٱتَّبَعَكَ إِلَّا ٱلَّذِينَ هُمۡ أَرَاذِلُنَا بَادِيَ ٱلرَّأۡي',
+        arabic: 'مَا نَرَىٰكَ إِلَّا بَشَرٗا مِّثۡلَنَا وَمَا نَرَىٰكَ ٱتَّبَعَكَ إِلَّا ٱلَّذِينَ هُمۡ أَرَاذِلُنَا بَادِيَ ٱلرَّأۡيِ',
         english: '“We see you as only a man like us, and only the lowest of us, acting on impulse, have followed you.”',
       },
     ),
@@ -1239,12 +1239,12 @@ const nuh1: Chapter = {
       'nuh-surge.png',
       'Vast dark swells rising toward the frame, one far swell taller than the rest',
       'I will not drive them away',
-      'And this is where the night turns, because the wazir of a people is offered a bargain and refuses it on the one point that cannot be conceded. He does not ask for a wage. He does not claim to hold the treasures of God, or to know the unseen, or to be an angel. And the people you want me to drive away, he says, the ones your eyes despise: I will not drive them out. Their Lord knows what is in them. If I did that, I would be among the wrongdoers.',
-      "اور یہیں رات کا رخ بدلتا ہے، کیونکہ قوم کا یہ داعی ایک سودا پیش کیا جاتا ہے اور اسے اس ایک نکتے پر ٹھکرا دیتا ہے جہاں جھکنا ممکن نہیں۔ وہ اجر نہیں مانگتا۔ وہ نہ یہ کہتا ہے کہ اللہ کے خزانے اس کے پاس ہیں، نہ غیب کا علم، نہ یہ کہ وہ فرشتہ ہے۔ اور جنہیں تم نکلوا دینا چاہتے ہو، کہتا ہے، جنہیں تمہاری آنکھیں حقیر سمجھتی ہیں: میں انہیں نکالوں گا نہیں۔ ان کے رب کو معلوم ہے جو ان کے اندر ہے۔ اگر میں ایسا کرتا تو ظالموں میں سے ہوتا۔",
+      'And this is where the night turns, because the warner of a people is offered a bargain and refuses it on the one point that cannot be conceded. He does not ask for a wage. He does not claim to hold the treasures of God, or to know the unseen, or to be an angel. And the people you want me to drive away, he says, the ones your eyes despise: I will not drive them out. Their Lord knows what is in them. If I did that, I would be among the wrongdoers.',
+      "اور یہیں رات کا رخ بدلتا ہے، کیونکہ قوم کے اس داعی کو ایک سودا پیش کیا جاتا ہے اور اسے اس ایک نکتے پر ٹھکرا دیتا ہے جہاں جھکنا ممکن نہیں۔ وہ اجر نہیں مانگتا۔ وہ نہ یہ کہتا ہے کہ اللہ کے خزانے اس کے پاس ہیں، نہ غیب کا علم، نہ یہ کہ وہ فرشتہ ہے۔ اور جنہیں تم نکلوا دینا چاہتے ہو، کہتا ہے، جنہیں تمہاری آنکھیں حقیر سمجھتی ہیں: میں انہیں نکالوں گا نہیں۔ ان کے رب کو معلوم ہے جو ان کے اندر ہے۔ اگر میں ایسا کرتا تو ظالموں میں سے ہوتا۔",
       [Q('11:29'), Q('11:30'), Q('11:31')],
       {
         ref: 'Qur’an 11:29',
-        arabic: 'وَمَآ أَنَا۠ بِطَارِدِ ٱلَّذِينَ ءَامَنُوٓاْۚ إِنَّهُم مُّلَٰقُواْ رَبِّهِم',
+        arabic: 'وَمَآ أَنَا۠ بِطَارِدِ ٱلَّذِينَ ءَامَنُوٓاْۚ إِنَّهُم مُّلَٰقُواْ رَبِّهِمۡ',
         english: '“And I will not drive away those who believe. They are going to meet their Lord.”',
       },
     ),
@@ -1258,7 +1258,7 @@ const nuh1: Chapter = {
       [Q('11:32'), Q('11:33'), Q('11:35')],
       {
         ref: 'Qur’an 11:32',
-        arabic: 'قَالُواْ يَٰنُوحُ قَدۡ جَٰدَلۡتَنَا فَأَكۡثَرۡتَ جِدَٰلَنَا فَأۡتِنَا بِمَا تَعِدُنَآ إِن كُنتَ مِنَ ٱلصَّـٰدِقِين',
+        arabic: 'قَالُواْ يَٰنُوحُ قَدۡ جَٰدَلۡتَنَا فَأَكۡثَرۡتَ جِدَٰلَنَا فَأۡتِنَا بِمَا تَعِدُنَآ إِن كُنتَ مِنَ ٱلصَّـٰدِقِينَ',
         english: '“They said: Nūḥ, you have argued with us and argued at length, so bring us what you threaten us with, if you are truthful.”',
       },
     ),
@@ -1310,7 +1310,7 @@ const nuh2: Chapter = {
       'Heavy rain falling through darkness onto already flooded ground',
       'Fingers in their ears',
       'Then the sentence that makes the whole night. Every time I called them, that You might forgive them, they put their fingers in their ears, wrapped themselves in their clothes, persisted, and grew more arrogant. Picture it. Not a debate being lost. A man speaking to people who have physically blocked the sound of him. There is no answer to a closed ear, and he kept speaking anyway for nine hundred and fifty years.',
-      "پھر وہ جملہ جو پوری رات بنا دیتا ہے۔ جب بھی میں نے انہیں بلایا کہ تو انہیں معاف کر دے، انہوں نے اپنے کانوں میں انگلیاں ٹھونس لیں، اپنے کپڑوں میں لپٹ گئے، اپنی بات پر اڑے رہے، اور اور زیادہ تکبر کیا۔ اسے دیکھیں۔ کوئی بحث ہارتی ہوئی نہیں۔ ایک شخص کچھ کہہ رہا ہے اور سننے والوں نے اس کی آواز کو جسمانی طور پر بند کر لیا ہے۔ بند کان کا کوئی جواب نہیں ہوتا، اور اس نے پھر بھی نو سو پچاس سال تک کہتے رہے۔",
+      "پھر وہ جملہ جو پوری رات بنا دیتا ہے۔ جب بھی میں نے انہیں بلایا کہ تو انہیں معاف کر دے، انہوں نے اپنے کانوں میں انگلیاں ٹھونس لیں، اپنے کپڑوں میں لپٹ گئے، اپنی بات پر اڑے رہے، اور اور زیادہ تکبر کیا۔ اسے دیکھیں۔ کوئی بحث ہارتی ہوئی نہیں۔ ایک شخص کچھ کہہ رہا ہے اور سننے والوں نے اس کی آواز کو جسمانی طور پر بند کر لیا ہے۔ بند کان کا کوئی جواب نہیں ہوتا، اور وہ پھر بھی نو سو پچاس سال تک کہتے رہے۔",
       [Q('71:7')],
       {
         ref: 'Qur’an 71:7',
@@ -1323,8 +1323,8 @@ const nuh2: Chapter = {
       'adam-light.png',
       'A wide field of soft light falling across dark ground',
       'Then the argument changed',
-      'And here is the move that separates him from every angry preacher. He does not raise his voice. He changes his approach, five times over, and the Qur’an gives each door a name: openly, then in secret, then by night, then by day, then in a way that lets them reflect on what they were given. Not one method, repeated for a thousand years. Five, and he records the whole sequence as his own record of effort.',
-      "اور یہاں وہ بات ہے جو انہیں ہر غصے میں آکر وعظ کرنے والے سے الگ کرتی ہے۔ وہ آواز نہیں اٹھاتے۔ وہ اپنا طریقہ بدلتے ہیں، پانچ بار، اور قرآن ہر دروازے کو نام دیتا ہے: علی الاعلان، پھر چپکے سے، پھر رات، پھر دن، پھر ایک ایسے انداز میں کہ وہ غور کریں کہ انہیں کیا دیا گیا ہے۔ ایک طریقہ ہزار سال دہرانے کے بجائے پانچ۔ اور وہ پورا تسلسل اپنی محنت کے ریکارڈ کے طور پر بیان کرواتا ہے۔",
+      'And here is the move that separates him from every angry preacher. He does not raise his voice. He changes his approach, turning every door he can find: by night and by day, openly, then publicly and in secret, and then calling them to seek forgiveness.',
+      "اور یہاں وہ بات ہے جو انہیں ہر غصے میں آکر وعظ کرنے والے سے الگ کرتی ہے۔ وہ آواز نہیں اٹھاتے۔ وہ اپنا طریقہ بدلتے ہیں اور ہر ممکن دروازہ کھٹکھٹاتے ہیں: رات اور دن، علی الاعلان، پھر سب کے سامنے اور چپکے سے، اور پھر انہیں استغفار کی طرف بلاتے ہیں۔",
       [Q('71:8'), Q('71:9'), Q('71:10')],
       {
         ref: 'Qur’an 71:9',
@@ -1365,8 +1365,8 @@ const nuh2: Chapter = {
       'nuh-judiyy.png',
       'A dark mountain ridge across still black water, its summit lost in cloud',
       'How much is left',
-      'And the answer to that prayer is not a rebuke, and it is not a consolation either. It is an instruction. Build the ark, under Our eyes and by Our revelation, and do not speak to Me about those who have done wrong, for they are to be drowned. That is what nine hundred and fifty years of refusal had come to, and the verse that carries it says something easy to miss: he was told this because no one else was going to believe.',
-      "اور اس دعا کا جواب کوئی ڈانٹ نہیں، اور کوئی تسلی بھی نہیں۔ یہ ایک ہدایت ہے۔ کشتی بنا، ہماری آنکھوں کے سامنے اور ہمارے وحی سے، اور ظلم کرنے والوں کے بارے میں مجھ سے بات نہ کر، کیونکہ وہ ڈوبنے والے ہیں۔ نو سو پچاس سال کے انکار کا انجام یہی نکلا، اور آیت نے جو بات اتنی آسان لگتی ہے وہ یہ کہی گئی، ساتھ ایک ایسی وجہ سے جو چھوٹ جانے کے قابل ہے: اب تمہاری قوم میں سے کوئی ایمان نہیں لائے گا، جو لے آئے ہیں وہی بس ہیں۔",
+      'And what followed their persistence was not a rebuke, and it was not a consolation either. It was an instruction. Build the ark, under Our eyes and by Our revelation, and do not speak to Me about those who have done wrong, for they are to be drowned. That is what nine hundred and fifty years of refusal had come to, and the verse that carries it says something easy to miss: he was told this because no one else was going to believe.',
+      "اور ان کے اصرار کے بعد جو حکم آیا وہ کوئی ڈانٹ نہیں، اور کوئی تسلی بھی نہیں۔ یہ ایک ہدایت ہے۔ کشتی بنا، ہماری آنکھوں کے سامنے اور ہماری وحی سے، اور ظلم کرنے والوں کے بارے میں مجھ سے بات نہ کر، کیونکہ وہ ڈوبنے والے ہیں۔ نو سو پچاس سال کے انکار کا انجام یہی نکلا، اور آیت اس کے ساتھ ایک ایسی بات کہتی ہے جو آسانی سے چھوٹ جاتی ہے: اب تمہاری قوم میں سے کوئی ایمان نہیں لائے گا، جو لے آئے ہیں وہی بس ہیں۔",
       [Q('11:36'), Q('11:37')],
       {
         ref: 'Qur’an 11:37',
@@ -1426,7 +1426,7 @@ const nuh3: Chapter = {
       [Q('11:38'), Q('11:39')],
       {
         ref: 'Qur’an 11:38',
-        arabic: 'وَيَصۡنَعُ ٱلۡفُلۡكَ وَكُلَّمَا مَرَّ عَلَيۡهِ مَلَأٞ مِّن قَوۡمِهِۦ سَخِرُواْ مِنۡه',
+        arabic: 'وَيَصۡنَعُ ٱلۡفُلۡكَ وَكُلَّمَا مَرَّ عَلَيۡهِ مَلَأٞ مِّن قَوۡمِهِۦ سَخِرُواْ مِنۡهُ',
         english: '“And he built the ark, and every time a group of his people passed by they mocked him.”',
       },
     ),
@@ -1440,7 +1440,7 @@ const nuh3: Chapter = {
       [Q('11:40'), Q('23:27')],
       {
         ref: 'Qur’an 11:40',
-        arabic: 'حَتَّىٰٓ إِذَا جَآءَ أَمۡرُنَا وَفَارَ ٱلتَّنُّورُ قُلۡنَا ٱحۡمِلۡ فِيهَا مِن كُلّٖ زَوۡجَيۡنِ ٱثۡنَيۡن',
+        arabic: 'حَتَّىٰٓ إِذَا جَآءَ أَمۡرُنَا وَفَارَ ٱلتَّنُّورُ قُلۡنَا ٱحۡمِلۡ فِيهَا مِن كُلّٖ زَوۡجَيۡنِ ٱثۡنَيۡنِ',
         english: '“Until, when Our command came and the oven boiled over, We said: load it with two of every kind.”',
       },
     ),
@@ -1468,7 +1468,7 @@ const nuh3: Chapter = {
       [Q('11:40'), Q('23:27'), Q('11:41')],
       {
         ref: 'Qur’an 11:41',
-        arabic: 'وَقَالَ ٱرۡكَبُواْ فِيهَا بِسۡمِ ٱللَّهِ مَجۡرٜىٰهَا وَمُرۡسَىٰهَا',
+        arabic: 'وَقَالَ ٱرۡكَبُواْ فِيهَا بِسۡمِ ٱللَّهِ مَجۡرٜىٰهَا وَمُرۡسَىٰهَآ',
         english: '“And he said: embark in it, in the name of God, in its course and its coming to rest.”',
       },
     ),
@@ -1510,7 +1510,7 @@ const nuh4: Chapter = {
       [Q('54:11'), Q('54:12')],
       {
         ref: 'Qur’an 54:11',
-        arabic: 'فَفَتَحۡنَآ أَبۡوَٰبَ ٱلسَّمَآءِ بِمَآءٖ مُّنۡهَمِر',
+        arabic: 'فَفَتَحۡنَآ أَبۡوَٰبَ ٱلسَّمَآءِ بِمَآءٖ مُّنۡهَمِرٖ',
         english: '“So We opened the gates of the sky with water pouring down.”',
       },
     ),
@@ -1519,12 +1519,12 @@ const nuh4: Chapter = {
       'nuh-ark.png',
       'The dark flank of a wooden hull seen close, heavy wet planks',
       'Planks and pegs',
-      'And the vessel itself is described in four words, and they are all you get: boards and pegs. Dhuwāti alwāḥin wa dusur. No cabin, no rudder, no sail, no figurehead, no painted name. A thing nailed together out of planks, which is what a ship is before it becomes a symbol. And the Qur’an adds the line that turns it from an object into a claim: it sails under Our eyes, a recompense for the one who was denied.',
+      'And the vessel itself is described in four words, and they are all you get: boards and pegs. Dhāti alwāḥin wa dusur. No cabin, no rudder, no sail, no figurehead, no painted name. A thing nailed together out of planks, which is what a ship is before it becomes a symbol. And the Qur’an adds the line that turns it from an object into a claim: it sails under Our eyes, a recompense for the one who was denied.',
       "اور خود کشتی چار لفظوں میں بیان ہوتی ہے، اور بس اتنا ہی ملتا ہے: تختے اور میخیں۔ ذَاتِ أَلْوَاحٍ وَدُسُرٍ۔ کوئی کیبن نہیں، کوئی پتوار نہیں، کوئی بادبان نہیں، کوئی مجسمہ نہیں، کوئی رنگا ہوا نام نہیں۔ تختوں سے جوڑی ہوئی ایک چیز، اور کشتی علامت بننے سے پہلے یہی ہوتی ہے۔ اور قرآن وہ جملہ جوڑتا ہے جو اسے چیز سے دعویٰ بنا دیتا ہے: وہ ہماری آنکھوں کے سامنے چلتی ہے، اس کا بدلہ جس کا انکار کیا گیا۔",
       [Q('54:13'), Q('54:14')],
       {
         ref: 'Qur’an 54:13',
-        arabic: 'وَحَمَلۡنَٰهُ عَلَىٰ ذَاتِ أَلۡوَٰحٖ وَدُسُر',
+        arabic: 'وَحَمَلۡنَٰهُ عَلَىٰ ذَاتِ أَلۡوَٰحٖ وَدُسُرٖ',
         english: '“And We carried him on a vessel of boards and pegs.”',
       },
     ),
@@ -1538,7 +1538,7 @@ const nuh4: Chapter = {
       [Q('11:42'), Q('54:14')],
       {
         ref: 'Qur’an 11:42',
-        arabic: 'وَهِيَ تَجۡرِي بِهِمۡ فِي مَوۡجٖ كَٱلۡجِبَال',
+        arabic: 'وَهِيَ تَجۡرِي بِهِمۡ فِي مَوۡجٖ كَٱلۡجِبَالِ',
         english: '“And it sailed with them among waves like mountains.”',
       },
     ),
@@ -1552,7 +1552,7 @@ const nuh4: Chapter = {
       [Q('69:11'), Q('69:12')],
       {
         ref: 'Qur’an 69:11',
-        arabic: 'إِنَّا لَمَّا طَغَا ٱلۡمَآءُ حَمَلۡنَٰكُمۡ فِي ٱلۡجَارِيَة',
+        arabic: 'إِنَّا لَمَّا طَغَا ٱلۡمَآءُ حَمَلۡنَٰكُمۡ فِي ٱلۡجَارِيَةِ',
         english: '“When the water overflowed, We carried you in the running ship.”',
       },
     ),
@@ -1566,7 +1566,7 @@ const nuh4: Chapter = {
       [Q('54:15'), Q('69:12')],
       {
         ref: 'Qur’an 54:15',
-        arabic: 'وَلَقَد تَّرَكۡنَٰهَآ ءَايَةٗ فَهَلۡ مِن مُّدَّكِر',
+        arabic: 'وَلَقَد تَّرَكۡنَٰهَآ ءَايَةٗ فَهَلۡ مِن مُّدَّكِرٖ',
         english: '“And We left it as a sign, so is there any who will take heed?”',
       },
     ),
@@ -1604,11 +1604,11 @@ const nuh5: Chapter = {
       'Vast dark water rising, one far swell taller than the rest',
       'He called across the water',
       'In the middle of everything, with the ark moving on waves like mountains, Nūḥ calls out to his son, and the Qur’an records exactly what he says, which is not a sermon and not a rebuke. My son, come aboard with us, and do not be with the disbelievers. That is all. No argument, no reminder of what he had been told for decades, no appeal to the years. A father shouting one plain instruction across water, at the last possible moment.',
-      "سب کچھ چلتے ہوئے، کشتی پہاڑوں جیسی موجوں پر چل رہی ہے، نوح اپنے بیٹے کو پکارتے ہیں، اور قرآن بالکل وہی الفاظ لکھتا ہے، جو نہ کوئی وعظ ہے نہ کوئی طعنہ۔ اے میرے بیٹے، ہمارے ساتھ سوار ہو جاؤ، اور کافروں کے ساتھ نہ رہو۔ بس۔ کوئی دلیل نہیں، کسی ایسی بات کی یاد نہیں جو عشرے تک اسے بتائی گئی، سالوں کی کوئی اپیل نہیں۔ ایک باپ آخری لمحے میں پانی کے پار ایک سادہ ہدایت پکار رہا ہے۔",
+      "سب کچھ چلتے ہوئے، کشتی پہاڑوں جیسی موجوں پر چل رہی ہے، نوح اپنے بیٹے کو پکارتے ہیں، اور قرآن بالکل وہی الفاظ لکھتا ہے، جو نہ کوئی وعظ ہے نہ کوئی طعنہ۔ اے میرے بیٹے، ہمارے ساتھ سوار ہو جاؤ، اور کافروں کے ساتھ نہ رہو۔ بس۔ کوئی دلیل نہیں، کسی ایسی بات کی یاد نہیں جو عشروں تک اسے بتائی گئی، سالوں کی کوئی اپیل نہیں۔ ایک باپ آخری لمحے میں پانی کے پار ایک سادہ ہدایت پکار رہا ہے۔",
       [Q('11:42')],
       {
         ref: 'Qur’an 11:42',
-        arabic: 'وَنَادَىٰ نُوحٌ ٱبۡنَهُۥ وَكَانَ فِي مَعۡزِلٖ يَٰبُنَيَّ ٱرۡكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلۡكَٰفِرِين',
+        arabic: 'وَنَادَىٰ نُوحٌ ٱبۡنَهُۥ وَكَانَ فِي مَعۡزِلٖ يَٰبُنَيَّ ٱرۡكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلۡكَٰفِرِينَ',
         english: '“And Nūḥ called to his son, who was standing apart: my son, embark with us, and do not be with the disbelievers.”',
       },
     ),
@@ -1622,7 +1622,7 @@ const nuh5: Chapter = {
       [Q('11:43')],
       {
         ref: 'Qur’an 11:43',
-        arabic: 'قَالَ سَـَٔاوِيٓ إِلَىٰ جَبَلٖ يَعۡصِمُنِي مِنَ ٱلۡمَآءِۚ قَالَ لَا عَاصِمَ ٱلۡيَوۡمَ مِنۡ أَمۡرِ ٱللَّهِ إِلَّا مَن رَّحِم',
+        arabic: 'قَالَ سَـَٔاوِيٓ إِلَىٰ جَبَلٖ يَعۡصِمُنِي مِنَ ٱلۡمَآءِۚ قَالَ لَا عَاصِمَ ٱلۡيَوۡمَ مِنۡ أَمۡرِ ٱللَّهِ إِلَّا مَن رَّحِمَ',
         english: '“He said: I will take refuge on a mountain that will protect me from the water. He said: there is no protector today from the command of God, except one upon whom He has mercy.”',
       },
     ),
@@ -1636,7 +1636,7 @@ const nuh5: Chapter = {
       [Q('11:43')],
       {
         ref: 'Qur’an 11:43',
-        arabic: 'وَحَالَ بَيۡنَهُمَا ٱلۡمَوۡجُ فَكَانَ مِنَ ٱلۡمُغۡرَقِين',
+        arabic: 'وَحَالَ بَيۡنَهُمَا ٱلۡمَوۡجُ فَكَانَ مِنَ ٱلۡمُغۡرَقِينَ',
         english: '“And the wave came between them, and he was among the drowned.”',
       },
     ),
@@ -1650,7 +1650,7 @@ const nuh5: Chapter = {
       [Q('11:45'), Q('11:46')],
       {
         ref: 'Qur’an 11:46',
-        arabic: 'قَالَ يَٰنُوحُ إِنَّهُۥ لَيۡسَ مِنۡ أَهۡلِكَۖ إِنَّهُۥ عَمَلٌ غَيۡرُ صَٰلِح',
+        arabic: 'قَالَ يَٰنُوحُ إِنَّهُۥ لَيۡسَ مِنۡ أَهۡلِكَۖ إِنَّهُۥ عَمَلٌ غَيۡرُ صَٰلِحٖ',
         english: '“He said: Nūḥ, he is not of your family. It is an act that was not righteous.”',
       },
     ),
@@ -1678,7 +1678,7 @@ const nuh5: Chapter = {
       [Q('66:10'), Q('11:46')],
       {
         ref: 'Qur’an 66:10',
-        arabic: 'ضَرَبَ ٱللَّهُ مَثَلٗا لِّلَّذِينَ كَفَرُواْ ٱمۡرَأَتَ نُوحٖ وَٱمۡرَأَتَ لُوط',
+        arabic: 'ضَرَبَ ٱللَّهُ مَثَلٗا لِّلَّذِينَ كَفَرُواْ ٱمۡرَأَتَ نُوحٖ وَٱمۡرَأَتَ لُوطٖ',
         english: '“God gives an example for those who disbelieve: the wife of Nūḥ and the wife of Lūṭ.”',
       },
     ),
@@ -1720,7 +1720,7 @@ const nuh6: Chapter = {
       [Q('11:44')],
       {
         ref: 'Qur’an 11:44',
-        arabic: 'وَقِيلَ يَـٰٓأَرۡضُ ٱبۡلَعِي مَآءَكِ وَيَٰسَمَآءُ أَقۡلِعِي وَغِيضَ ٱلۡمَآءُ وَقُضِيَ ٱلۡأَمۡرُ وَٱسۡتَوَتۡ عَلَى ٱلۡجُودِي',
+        arabic: 'وَقِيلَ يَـٰٓأَرۡضُ ٱبۡلَعِي مَآءَكِ وَيَٰسَمَآءُ أَقۡلِعِي وَغِيضَ ٱلۡمَآءُ وَقُضِيَ ٱلۡأَمۡرُ وَٱسۡتَوَتۡ عَلَى ٱلۡجُودِيِّ',
         english: '“And it was said: earth, swallow your water; sky, hold back. And the water receded, and the matter was decided, and it came to rest on al-Jūdī.”',
       },
     ),
@@ -1734,7 +1734,7 @@ const nuh6: Chapter = {
       [Q('11:44')],
       {
         ref: 'Qur’an 11:44',
-        arabic: 'وَقِيلَ بُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِين',
+        arabic: 'وَقِيلَ بُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِينَ',
         english: '“And it was said: away with the wrongdoing people.”',
       },
     ),
@@ -1748,7 +1748,7 @@ const nuh6: Chapter = {
       [Q('11:48')],
       {
         ref: 'Qur’an 11:48',
-        arabic: 'قِيلَ يَٰنُوحُ ٱهۡبِطۡ بِسَلَٰمٖ مِّنَّا وَبَرَكَٰتٍ عَلَيۡكَ وَعَلَىٰٓ أُمَمٖ مِّمَّن مَّعَك',
+        arabic: 'قِيلَ يَٰنُوحُ ٱهۡبِطۡ بِسَلَٰمٖ مِّنَّا وَبَرَكَٰتٍ عَلَيۡكَ وَعَلَىٰٓ أُمَمٖ مِّمَّن مَّعَكَ',
         english: '“It was said: Nūḥ, go down in peace from Us, and blessings upon you and upon communities from those with you.”',
       },
     ),
@@ -1776,7 +1776,7 @@ const nuh6: Chapter = {
       [Q('71:28')],
       {
         ref: 'Qur’an 71:28',
-        arabic: 'رَّبِّ ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِمَن دَخَلَ بَيۡتِيَ مُؤۡمِنٗا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰت',
+        arabic: 'رَّبِّ ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِمَن دَخَلَ بَيۡتِيَ مُؤۡمِنٗا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِ',
         english: '“My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women.”',
       },
     ),
@@ -1790,7 +1790,7 @@ const nuh6: Chapter = {
       [Q('11:49')],
       {
         ref: 'Qur’an 11:49',
-        arabic: 'تِلۡكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهَآ إِلَيۡكَۖ مَا كُنتَ تَعۡلَمُهَآ أَنتَ وَلَا قَوۡمُكَ مِن قَبۡلِ هَٰذَاۖ فَٱصۡبِر',
+        arabic: 'تِلۡكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهَآ إِلَيۡكَۖ مَا كُنتَ تَعۡلَمُهَآ أَنتَ وَلَا قَوۡمُكَ مِن قَبۡلِ هَٰذَاۖ فَٱصۡبِرۡ',
         english: '“These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient.”',
       },
     ),
@@ -2190,7 +2190,7 @@ const maryam4: Chapter = {
     },
     {
       claim: 'That the palm tree was dry, dead winter wood that instantly sprouted green leaves, blossoms, and ripe dates.',
-      reason: 'Reported in later narrative commentary, not stated in Qur’an 19:2 to 5 or in the Two Ṣaḥīḥs.',
+      reason: 'Reported in later narrative commentary, not stated in Qur’an 19:23 to 25 or in the Two Ṣaḥīḥs.',
     },
     {
       claim: 'A definitive identification of whether the speaker in 19:24 (“from beneath her”) was Jibrīl or the infant ʿĪsā.',
@@ -2380,7 +2380,7 @@ const maryam6: Chapter = {
   leftOut: [
     {
       claim: 'Whether ʿĪsā returned to normal infant silence after speaking in the cradle until ordinary speech age.',
-      reason: 'Not stated in Qur’an 19:3 to 4 or the Two Ṣaḥīḥs.',
+      reason: 'Not stated in Qur’an 19:30 to 34 or the Two Ṣaḥīḥs.',
     },
     {
       claim: 'Narratives of the flight to Egypt, how many years they stayed there, and childhood miracles outside his later prophetic ministry.',
@@ -2490,7 +2490,7 @@ export const stories: Story[] = [
     prophet: 'Yūsuf',
     arabic: 'يوسف',
     categories: ['betrayal', 'exile', 'endurance', 'mercy'],
-    blurb: 'A boy, a dream, a well, and forty years of what it cost.',
+    blurb: 'A boy, a dream, a well, and the long years of what it cost.',
     cover: 'cover.png',
     accent: '#A8823F',
     status: 'ready',
@@ -2546,7 +2546,6 @@ export const stories: Story[] = [
   },
 ]
 
-export const storyById = (id: string) => stories.find((s) => s.id === id)
 export const readyStories = stories.filter((s) => s.chapters.length > 0)
 
 export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index: number }

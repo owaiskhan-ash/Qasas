@@ -37,15 +37,25 @@ function normalise(s: string) {
 
 /** A window of words around the match, so the result reads like a line of the story. */
 function snippetFor(text: string, query: string) {
-  const lower = normalise(text)
-  const at = lower.indexOf(query)
+  let norm = ''
+  const map: number[] = []
+  for (let i = 0; i < text.length; i++) {
+    const ch = normalise(text[i])
+    for (let j = 0; j < ch.length; j++) {
+      norm += ch[j]
+      map.push(i)
+    }
+  }
+  const at = norm.indexOf(query)
   if (at < 0) return text.slice(0, 110)
-  const start = Math.max(0, at - 42)
-  const end = Math.min(text.length, at + query.length + 68)
+  const rawStart = map[at] ?? 0
+  const rawEnd = (map[at + query.length - 1] ?? rawStart) + 1
+  const start = Math.max(0, rawStart - 42)
+  const end = Math.min(text.length, rawEnd + 68)
   return `${start > 0 ? '… ' : ''}${text.slice(start, end).trim()}${end < text.length ? ' …' : ''}`
 }
 
-export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => void }) {
+export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef, sceneIndex?: number) => void }) {
   const [q, setQ] = useState('')
   const query = normalise(q.trim())
 
@@ -137,7 +147,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef) => vo
         {hits.map((h, i) => (
           <button
             key={`${h.chapter.id}-${h.sceneIndex}-${i}`}
-            onClick={() => onOpenChapter(h.chapter)}
+            onClick={() => onOpenChapter(h.chapter, h.sceneIndex)}
             style={{
               display: 'flex',
               gap: 14,

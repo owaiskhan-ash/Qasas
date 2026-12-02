@@ -9,7 +9,7 @@
  * serif that stands in for Amiri, the reference in small caps beneath.
  */
 
-export type VerseCard = {
+type VerseCard = {
   loc: string
   arabic: string
   /** Translation, when we have one for this reference. */
@@ -65,7 +65,7 @@ async function ensureFonts() {
   }
 }
 
-export async function renderVerseCard(card: VerseCard): Promise<Blob> {
+async function renderVerseCard(card: VerseCard): Promise<Blob> {
   await ensureFonts()
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -101,21 +101,41 @@ export async function renderVerseCard(card: VerseCard): Promise<Blob> {
   ctx.fillText('QASAS', cx, 176)
   ctx.letterSpacing = '0px'
 
-  // the verse
+  // the verse + optional translation, sized to fit cleanly between wordmark and footer
+  let fontSize = 62
+  let lineH = 108
+  ctx.direction = 'rtl'
+  ctx.font = `400 ${fontSize}px 'Amiri Quran', 'Amiri', Georgia, serif`
+  let lines = wrap(ctx, card.arabic, maxW)
+
+  ctx.direction = 'ltr'
+  ctx.font = "300 30px 'Nunito Sans', system-ui, sans-serif"
+  const en = card.english ? wrap(ctx, card.english, maxW).slice(0, 4) : []
+  const enHeight = en.length ? 46 + 74 + (en.length - 1) * 46 + 24 : 46
+
+  while (lines.length * lineH + enHeight > 860 && fontSize > 40) {
+    fontSize -= 6
+    lineH = Math.round(fontSize * 1.72)
+    ctx.direction = 'rtl'
+    ctx.font = `400 ${fontSize}px 'Amiri Quran', 'Amiri', Georgia, serif`
+    lines = wrap(ctx, card.arabic, maxW)
+  }
+
+  const totalH = lines.length * lineH + enHeight
+  const topBound = 260
+  const bottomBound = H - 220
+  let y = Math.max(topBound, topBound + (bottomBound - topBound - totalH) / 2 + fontSize * 0.65)
+
   ctx.direction = 'rtl'
   ctx.fillStyle = BONE
-  ctx.font = "400 62px 'Amiri Quran', 'Amiri', Georgia, serif"
-  const lines = wrap(ctx, card.arabic, maxW)
-  const lineH = 108
-  const blockH = lines.length * lineH
-  let y = H / 2 - blockH / 2 + 60
+  ctx.font = `400 ${fontSize}px 'Amiri Quran', 'Amiri', Georgia, serif`
   for (const line of lines) {
     ctx.fillText(line, cx, y)
     y += lineH
   }
 
   // ember rule
-  const ruleY = y + 46
+  const ruleY = y + 26
   ctx.strokeStyle = 'rgba(201,162,39,0.55)'
   ctx.lineWidth = 2
   ctx.beginPath()
@@ -125,12 +145,11 @@ export async function renderVerseCard(card: VerseCard): Promise<Blob> {
 
   // translation, when we have one
   ctx.direction = 'ltr'
-  if (card.english) {
+  if (en.length) {
     ctx.fillStyle = ASH
     ctx.font = "300 30px 'Nunito Sans', system-ui, sans-serif"
-    const en = wrap(ctx, card.english, maxW)
-    let ty = ruleY + 74
-    for (const l of en.slice(0, 4)) {
+    let ty = ruleY + 68
+    for (const l of en) {
       ctx.fillText(l, cx, ty)
       ty += 46
     }
@@ -148,7 +167,7 @@ export async function renderVerseCard(card: VerseCard): Promise<Blob> {
   })
 }
 
-export type ShareResult = 'shared' | 'downloaded' | 'cancelled' | 'failed'
+type ShareResult = 'shared' | 'downloaded' | 'cancelled' | 'failed'
 
 /**
  * Share the card. Uses the system sheet where the platform has one, and falls

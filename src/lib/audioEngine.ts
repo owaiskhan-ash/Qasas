@@ -11,7 +11,7 @@ import { attachMediaSession, detachMediaSession, setPlaying } from './mediaSessi
 import { langStore } from './lang'
 import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
 
-export type Clip = { file: string; scene: string | number; duration: number }
+type Clip = { file: string; scene: string | number; duration: number }
 export type Snapshot = {
   chapterId: string | null
   sceneIndex: number
@@ -63,7 +63,7 @@ class AudioEngine {
    * into it they had got.
    */
   private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
-  private scenesCache: { id: string; text: string; image?: string }[] = []
+  private scenesCache: { id: string; text: string; textUr?: string; image?: string }[] = []
   /** The scene texts, for the notification and the widget. Indexed by scene. */
   private sceneTexts: string[] = []
   private sessionBound = false
@@ -149,12 +149,13 @@ class AudioEngine {
   /** Load a chapter and prepare its clips. Safe to call repeatedly. */
   async load(
     chapterId: string,
-    scenes: { id: string; text: string; image?: string }[],
+    scenes: { id: string; text: string; textUr?: string; image?: string }[],
     meta?: { title: string; album: string; cover?: string },
   ) {
     const lang = langStore.get()
     if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
+    this.el?.pause()
     this.ensureElement()
     // Two loads can overlap: the player and the mini player both mount, and a
     // language switch starts another. The one that started last must win, so
@@ -167,8 +168,8 @@ class AudioEngine {
     if (ticket !== this.loadTicket) return
 
     this.scenesCache = scenes
-    this.sceneTexts = scenes.map((s) => s.text)
     this.loadedLang = langStore.get()
+    this.sceneTexts = scenes.map((s) => (this.loadedLang === 'ur' && s.textUr ? s.textUr : s.text))
     const found = (this.clipsByChapter[`${this.loadedLang}/${chapterId}`] ??
       this.clipsByChapter[chapterId] ??
       []) as Clip[]
@@ -316,6 +317,7 @@ class AudioEngine {
     const wasPlaying = this.snap.playing
     this.stopGap()
     this.set({ sceneIndex: i, elapsed: target, started: true })
+    this.publish(wasPlaying)
 
     const clip = this.clips[i]
     if (clip?.file) {
@@ -374,7 +376,12 @@ class AudioEngine {
         // Pausing the media element is a consequence of pause(), not a request
         // for it. Calling pause() from here stopped gaps and re-entered the
         // event, so a single pause or a track swap restarted the audio.
-        onPause: () => this.set({ playing: false }),
+        onPause: () => {
+          this.stopGap()
+          this.el?.pause()
+          this.set({ playing: false })
+          this.publish(false)
+        },
         onNext: () => this.jumpToScene(this.snap.sceneIndex + 1),
         onPrev: () => this.jumpToScene(this.snap.sceneIndex - 1),
         onSeek: (sec) => this.seek(this.snap.duration ? sec / this.snap.duration : 0),
@@ -486,6 +493,7 @@ class AudioEngine {
       }
     } else {
       this.set({ playing: false, elapsed: this.snap.duration })
+      this.publish(false)
     }
   }
 
@@ -496,6 +504,7 @@ class AudioEngine {
       const next = index + 1
       if (next < this.clips.length) {
         this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
+        this.publish()
         const clip = this.clips[next]
         if (clip?.file) {
           const el = this.cue(clip, 0)
@@ -505,6 +514,7 @@ class AudioEngine {
         }
       } else {
         this.set({ playing: false, elapsed: this.snap.duration })
+        this.publish(false)
       }
     }, seconds * 1000)
   }

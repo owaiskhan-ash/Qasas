@@ -25,7 +25,7 @@ const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString(
  */
 function readingIndex(text: string, elapsed: number, duration: number) {
   if (duration <= 0) return 0
-  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  const parts = text.split(/(?<=[.!?۔؟])\s+/).filter(Boolean)
   if (parts.length < 2) return 0
   const total = parts.reduce((n, p) => n + p.length, 0)
   const target = Math.max(0, Math.min(1, elapsed / duration)) * total
@@ -39,21 +39,23 @@ function readingIndex(text: string, elapsed: number, duration: number) {
 
 export function Player({
   chapter,
+  initialScene,
   onClose,
   onOpenChapter,
 }: {
   chapter: ChapterRef
+  initialScene?: number
   onClose: () => void
   onOpenChapter: (id: string) => void
 }) {
-  const player = usePlayer(chapter)
+  const player = usePlayer(chapter, initialScene)
   const { lang, setLang } = useLang()
   const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
   const [cast, setCast] = useState(false)
   const [sheet, setSheet] = useState(false)
-  const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string } | null>(null)
+  const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string; english?: string } | null>(null)
   const [share, setShare] = useState<'idle' | 'working' | 'shared' | 'downloaded' | 'failed'>('idle')
   const lastScene = useRef(-1)
   const textRef = useRef<HTMLDivElement>(null)
@@ -120,10 +122,10 @@ export function Player({
     prefsStore.set('autoplay', !autoPlay)
   }
 
-  const revealVerse = (loc: string, arabic: string) => {
+  const revealVerse = (loc: string, arabic: string, english?: string) => {
     void press()
     setShare('idle')
-    setOpenVerse({ loc, arabic })
+    setOpenVerse({ loc, arabic, english })
   }
 
   const keptHere = openVerse ? keptList.some((k) => k.loc === openVerse.loc) : false
@@ -266,7 +268,7 @@ export function Player({
             <br />
             {chapter.storyTitle} · <span style={{ color: t.bone }}>{chapter.kicker}</span>
             <br />
-            Recitation · <span style={{ color: t.ember }}>human reciter</span>
+            Verses · <span style={{ color: t.ember }}>Uthmani script</span>
             <br />
             Language · <span style={{ color: t.bone }}>{lang === 'ur' ? 'Urdu' : 'English'}</span>
           </div>
@@ -315,7 +317,7 @@ export function Player({
                         key={r.loc}
                         onClick={(e) => {
                           e.stopPropagation()
-                          revealVerse(r.loc, arabic)
+                          revealVerse(r.loc, arabic, isSeeded ? s.verse?.english : undefined)
                         }}
                         style={{
                           marginTop: 10,
@@ -475,9 +477,7 @@ export function Player({
               maxWidth: 320,
             }}
           >
-            {scene?.verse && scene.verse.ref.replace('Qur’an ', '') === openVerse.loc
-              ? scene.verse.english
-              : 'The verse as it stands in the Uthmanic text.'}
+            {openVerse.english ?? 'The verse as it stands in the Uthmanic text.'}
           </div>
           <div className="vrs vrs-4" style={{ marginTop: 26, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
             Qur’an {openVerse.loc}
@@ -509,11 +509,11 @@ export function Player({
               onClick={async (e) => {
                 e.stopPropagation()
                 setShare('working')
-                const english =
-                  scene?.verse && scene.verse.ref.replace('Qur’an ', '') === openVerse.loc
-                    ? scene.verse.english
-                    : undefined
-                const result = await shareVerseCard({ loc: openVerse.loc, arabic: openVerse.arabic, english })
+                const result = await shareVerseCard({
+                  loc: openVerse.loc,
+                  arabic: openVerse.arabic,
+                  english: openVerse.english,
+                })
                 // Dismissing the sheet is not a failure, so it just resets.
                 setShare(result === 'cancelled' ? 'idle' : result)
               }}
@@ -836,7 +836,7 @@ function SceneText({
 }) {
   const urdu = lang === 'ur' && !!scene.textUr
   const text = shownText(scene, lang)
-  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  const parts = text.split(/(?<=[.!?۔؟])\s+/).filter(Boolean)
 
   const base: React.CSSProperties = {
     fontFamily: urdu ? font.urdu : font.body,
