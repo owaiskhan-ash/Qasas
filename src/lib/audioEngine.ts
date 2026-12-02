@@ -51,8 +51,15 @@ class AudioEngine {
   private manifestLoaded: Promise<void> | null = null
   private chapterMeta: { id: string; title: string; album: string } | null = null
   private loadedLang: 'en' | 'ur' = 'en'
-  /** Set by a language switch so load() can hold the reader's scene. */
-  private resumeAfterLoad: { scene: number; playing: boolean } | null = null
+  /**
+   * Set by a language switch so load() can hold the reader's place.
+   *
+   * `offset` is seconds into the scene, not just the scene number. Keeping only
+   * the scene meant a switch (or anything else that reloaded the track) put the
+   * reader back at the start of the section they were in, losing however far
+   * into it they had got.
+   */
+  private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
   private scenesCache: { id: string; text: string; image?: string }[] = []
   private sessionBound = false
   private gapTimer: number | null = null
@@ -173,11 +180,15 @@ class AudioEngine {
     const resume = this.resumeAfterLoad
     this.resumeAfterLoad = null
     const startScene = resume ? Math.max(0, Math.min(resume.scene, this.clips.length - 1)) : 0
+    // Resume inside the scene, clamped to the new track: the other language's
+    // reading of the same scene can be a different length.
+    const sceneLen = this.clips[startScene]?.duration ?? 0
+    const offset = resume ? Math.max(0, Math.min(resume.offset, Math.max(0, sceneLen - 0.5))) : 0
     this.set({
       duration: acc,
       ready: true,
       sceneIndex: startScene,
-      elapsed: this.offsets[startScene] ?? 0,
+      elapsed: (this.offsets[startScene] ?? 0) + offset,
       offsets: [...this.offsets],
     })
 
@@ -343,10 +354,19 @@ class AudioEngine {
     if (!this.snap.chapterId || !this.scenesCache.length) return
     const wasPlaying = this.snap.playing
     const scene = this.snap.sceneIndex
-    this.resumeAfterLoad = { scene, playing: wasPlaying }
+    // Seconds into the current scene, so the switch resumes mid-sentence
+    // rather than at the top of the section.
+    const offset = this.snap.elapsed - (this.offsets[scene] ?? 0)
+    this.resumeAfterLoad = { scene, offset, playing: wasPlaying }
     void this.load(this.snap.chapterId, this.scenesCache, this.chapterMeta ?? undefined).then(() => {
-      // keep the reader's place by scene, which is stable across languages
-      this.jumpToScene(scene)
+      // load() already restored the scene and the offset within it; seeking to
+      // the scene here again would throw that offset away.
+      if (!this.snap.ready) return
+      const el = this.el
+      const clip = this.clips[this.snap.sceneIndex]
+      if (el && clip?.file) {
+        this.cue(clip, Math.max(0, this.snap.elapsed - (this.offsets[this.snap.sceneIndex] ?? 0)))
+      }
       if (wasPlaying) void this.play()
     })
   }

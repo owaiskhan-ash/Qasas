@@ -120,7 +120,10 @@ ok('a remembered scene past the end is clamped', sceneAfterLangSwitch(9, 5) === 
 const engineSrc = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
 ok(
   'the engine records a pending resume on language switch',
-  /reloadForLanguage\(\)[\s\S]{0,400}?this\.resumeAfterLoad = \{ scene, playing: wasPlaying \}/.test(engineSrc),
+  // The pending resume now carries the offset into the scene as well, so a
+  // switch does not drop the reader back to the top of the section. Checked
+  // behaviourally in check 26; this only guards the shape.
+  /reloadForLanguage\(\)[\s\S]{0,400}?this\.resumeAfterLoad = \{ scene, offset, playing: wasPlaying \}/.test(engineSrc),
 )
 ok(
   'load() applies the pending resume instead of scene zero',
@@ -289,6 +292,86 @@ ok('cueScene refuses to move a night that is under way', /cueScene\(index: numbe
 ok('the engine tracks whether a night has started', /started: boolean/.test(engineSrc2) && /set\(\{ started: true \}\)/.test(engineSrc2))
 ok('the resume effect bails once a night is under way', /if \(snap\.started\) return/.test(hookSrc))
 ok('load() resets started only for a new night', /ready: false, playing: false, started: false/.test(engineSrc2))
+
+
+// 26. remounting the player must not move the playhead.
+//
+// Maximising the player mounts a second usePlayer, and minimising remounts the
+// mini player's. A mount-time effect called reloadForLanguage(), which reloads
+// the same track and jumps to the start of the current scene, so every
+// maximise or minimise replayed the section from its beginning.
+//
+// This drives the real engine with a fake <audio> element and asserts the
+// elapsed time is untouched, because the bug was invisible in the source.
+{
+  const g = globalThis as unknown as Record<string, unknown>
+  const saved = {
+    window: g.window,
+    fetch: g.fetch,
+    Audio: g.Audio,
+  }
+  const track = (lang: string, dur: number) =>
+    [0, 1, 2].map((i) => ({ scene: i, file: `${lang}${i}.mp3`, duration: dur }))
+  g.window = { setTimeout: (f: () => void, t: number) => setTimeout(f, t), clearTimeout }
+  g.fetch = async () => ({ ok: true, json: async () => ({ 'en/y': track('en', 60), 'ur/y': track('ur', 70) }) })
+  class FakeAudio {
+    src = ''
+    currentTime = 0
+    paused = true
+    playbackRate = 1
+    volume = 1
+    private listeners: Record<string, (() => void)[]> = {}
+    addEventListener(k: string, f: () => void) {
+      ;(this.listeners[k] ||= []).push(f)
+    }
+    play() {
+      this.paused = false
+      return Promise.resolve()
+    }
+    pause() {
+      this.paused = true
+    }
+  }
+  g.Audio = FakeAudio
+
+  const { audio: engine } = await import('../src/lib/audioEngine')
+  const scenes = [
+    { id: 'a', text: 'one' },
+    { id: 'b', text: 'two' },
+    { id: 'c', text: 'three' },
+  ]
+  await engine.load('y', scenes, { title: 't', album: 'a' })
+  await engine.play()
+  engine.seek(94 / engine.getSnapshot().duration) // 34s into the second of three 60s scenes
+  const before = engine.getSnapshot()
+
+  // What a mount does now: load() early-returns on the same chapter and
+  // language, and no reload is requested.
+  await engine.load('y', scenes, { title: 't', album: 'a' })
+  await new Promise((r) => setTimeout(r, 20))
+
+  const held = engine.getSnapshot()
+  ok(
+    'remounting the player leaves the playhead alone',
+    held.sceneIndex === before.sceneIndex && Math.abs(held.elapsed - before.elapsed) < 0.25,
+    `${before.elapsed.toFixed(1)}s to ${held.elapsed.toFixed(1)}s`,
+  )
+
+  // A real language switch still has to work, and must keep the offset into
+  // the section rather than snapping to its start.
+  const { langStore } = await import('../src/lib/lang')
+  langStore.set('ur')
+  engine.reloadForLanguage()
+  await new Promise((r) => setTimeout(r, 80))
+  const switched = engine.getSnapshot()
+  const intoScene = switched.elapsed - (switched.offsets[switched.sceneIndex] ?? 0)
+  ok('language switch keeps the scene', switched.sceneIndex === before.sceneIndex, `scene ${switched.sceneIndex}`)
+  ok('language switch keeps the offset inside the scene', intoScene > 30, `${intoScene.toFixed(1)}s in`)
+
+  g.window = saved.window
+  g.fetch = saved.fetch
+  g.Audio = saved.Audio
+}
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)
