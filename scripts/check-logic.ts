@@ -594,68 +594,98 @@ ok(
 const pluginSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/QasasNativePlugin.java', 'utf8')
 ok('widget state is committed before the redraw', !/\.apply\(\)/.test(pluginSrc) && /\.commit\(\)/.test(pluginSrc))
 
-// 32. the landing page shows every prophet in one section.
+// 32. the landing page carries no seasons section.
 //
-// The seasons used to be three separate bands with three h2s, which read as
-// three different pages. They are now one band with a season heading for each
-// prophet, and the anchors moved with them.
+// The section was asked to be removed outright, so the checks below are the
+// opposite of what they were: the page must NOT show prophets, nights, or a
+// shelf, nothing may link to the anchors that used to hold them, and no CSS
+// may be left behind for a component that is no longer on the page.
 const siteHtml = fsMod.readFileSync('site/index.html', 'utf8')
 
-const seasonBands = (siteHtml.match(/<section class="band" id="season"/g) || []).length
-ok('the seasons share one section', seasonBands === 1, `${seasonBands} season bands`)
+ok('the seasons section is gone', !/id="season"/.test(siteHtml))
+ok('no prophet cards', !/class="prophet/.test(siteHtml))
+ok('no night cards', !/class="night"/.test(siteHtml))
+ok('no shelf', !/class="shelf"|class="vol/.test(siteHtml))
+ok('nothing links to a removed anchor', !/#season/.test(siteHtml))
 
-const seasonHeadings = (siteHtml.match(/class="season-head reveal"/g) || []).length
-ok('each prophet has a heading inside it', seasonHeadings === 3, `${seasonHeadings} heads`)
-
-// All 19 nights, across all three seasons, must still be on the page.
-const cards = (siteHtml.match(/<article class="night">/g) || []).length
-ok('every night is still listed', cards === 19, `${cards} cards`)
-
-// The old separate anchors are gone, so nothing may still link to them.
-ok('no link points at a removed season anchor', !/href="#(adam|nuh)"/.test(siteHtml))
+// The old links went with the section, so the live ones are the rest of the page.
 const ids = new Set((siteHtml.match(/id="([^"]+)"/g) || []).map((m) => m.slice(4, -1)))
 const hrefs = (siteHtml.match(/href="#([^"]+)"/g) || []).map((m) => m.slice(7, -1))
-ok('every in-page link resolves', hrefs.every((h) => ids.has(h)), `${hrefs.filter((h) => !ids.has(h)).join(' ') || 'all resolve'}`)
+ok('every in-page link resolves', hrefs.every((h) => ids.has(h)), hrefs.filter((h) => !ids.has(h)).join(' ') || 'all resolve')
 
-// The heading must agree with the app's own count, or the page lies.
-const totalNights = readyStories.reduce((n, st) => n + st.chapters.length, 0)
-const totalScenes = readyStories.reduce((n, st) => n + st.chapters.reduce((m, c) => m + c.scenes.length, 0), 0)
-ok('the section heading matches the app data', siteHtml.includes(`${totalNights} nights`), `${totalNights} nights`)
-ok('the closing note matches the app data', siteHtml.includes(`${totalScenes} scenes`), `${totalScenes} scenes`)
+// The policies share the same nav, so they must not point at the section either.
+for (const page of ['privacy.html', 'terms.html']) {
+  ok(`${page} has no dead season link`, !/#season/.test(fsMod.readFileSync(`site/${page}`, 'utf8')))
+}
 
+// The outline now runs hero h1 -> one h2 per band, with no chapter level under it.
+const outline = (siteHtml.match(/<h([1-6])[^>]*>/g) || []).map((m) => Number(m.slice(2, 3)))
+ok('the page has exactly one h1', outline.filter((t) => t === 1).length === 1)
 
-// The outline must not flatten: a season heading has to outrank the nights
-// beneath it, or a screen reader reads 22 sibling h3s with no structure.
-const seasonTags = (siteHtml.match(/<(h[1-6]) class="display season-title"/g) || []).map((m) => m.slice(1, 3))
-ok('season headings outrank the night titles', seasonTags.length === 3 && seasonTags.every((t) => t === 'h2'), seasonTags.join(' '))
+let previous = 0
+const skips: string[] = []
+for (const level of outline) {
+  if (previous && level > previous + 1) skips.push(`h${previous}->h${level}`)
+  previous = level
+}
+ok('no heading level is skipped', skips.length === 0, skips.join(' ') || 'none')
 
-// 33. the landing page must scroll, and the seasons must read as one thing.
+// The page must not still promise a seasons section in its own metadata.
+ok('the description does not promise a seasons section', !/Three seasons|Three prophets|Nineteen nights, every line/i.test(siteHtml))
+
+// 33. the landing page must scroll cleanly.
 //
-// Two faults. Every revealed element carried will-change, which promoted all
-// eighteen to their own GPU layer including the three night grids: thousands
-// of pixels tall each, so the compositor rasterised tens of megabytes and
-// scrolling stuck. And the season headings carried a hairline plus a large
-// top margin, which made each one look like the start of a NEW section and
-// undid the point of gathering them together.
+// The faults, all of which showed up as "the scrolling has errors": a transform
+// and a 1.1s transition on every revealed block, one of which was a night grid
+// thousands of pixels tall; a blurred fixed nav whose padding changed as you
+// scrolled; an eight second zoom on a full bleed hero image under a parallax
+// transform; and grain overlays double the viewport size, animated forever.
 const siteCss = fsMod.readFileSync('site/assets/site.css', 'utf8')
+const siteJs = fsMod.readFileSync('site/assets/site.js', 'utf8')
 
-ok('no element is pinned to its own GPU layer for the whole page', !/will-change:\s*opacity,\s*transform/.test(siteCss))
+// Nothing is hidden until it is scrolled to. Any block the observer could not
+// reach stayed at opacity 0 and read as the end of the page.
+// An observer may pause an animation off screen. It may not decide whether
+// content exists: anything that starts at opacity 0 and waits for it was the
+// fault that made a blank stretch of page read as the end of the document.
 ok(
-  'the reveal stops transitioning once it has played',
-  /\.reveal\.in \{[^}]*transition:\s*none/.test(siteCss),
+  'no element waits for an observer to become visible',
+  !/class="[^"]*\breveal\b/.test(siteHtml) &&
+    !/\.reveal\b/.test(siteCss) &&
+    !/opacity: 0[^}]*IntersectionObserver/s.test(siteJs),
 )
 
-// The heading must sit closer to its own grid than to the previous one, or it
-// reads as a new section rather than a chapter of this one.
-const headMargin = siteCss.match(/\.season-head \{\s*margin-top:\s*clamp\((\d+)px/)
-const gridMargin = siteCss.match(/\.season-head \+ \.nights \{\s*margin-top:\s*clamp\((\d+)px/)
-ok(
-  'a season heading belongs to the grid below it',
-  !!headMargin && !!gridMargin && Number(headMargin[1]) > Number(gridMargin[1]),
-  headMargin && gridMargin ? `${headMargin[1]}px above, ${gridMargin[1]}px below` : 'missing',
-)
+// Nothing may take control of the page's own scrolling. `scroll-behavior:
+// smooth` on the root turns every wheel notch and thumb drag into an animation
+// that outlives the gesture; `overflow-x: hidden` on <html> makes the root a
+// scroll container, which is how a page ends up with a scrollbar that cannot
+// move. The clip belongs on <body>.
+ok('nothing sets smooth scrolling', !/scroll-behavior:\s*smooth/.test(siteCss))
+ok('the root is not turned into a scroll container', !/html\s*\{[^}]*overflow-x/.test(siteCss) && !/html,\s*body \{[^}]*overflow-x/.test(siteCss))
+ok('the horizontal clip lives on the body', /body \{[^}]*overflow-x: clip/.test(siteCss))
 
-ok('no hairline splits the seasons into separate sections', !/\.season-head \{[^}]*border-top/.test(siteCss))
+// The two loops that swap images must not run while their section is off
+// screen: decoding a full bleed frame for something nobody can see is work
+// taken straight out of the scroll.
+ok('the hero reel pauses when off screen', /whileVisible\(\s*heroArt/.test(siteJs))
+ok('the player mock pauses when off screen', /whileVisible\(\s*screenArt/.test(siteJs))
+
+ok('the fixed nav does not blur the page behind it', !/backdrop-filter/.test(siteCss))
+ok('the nav does not change size as you scroll', !/\.nav\.settled \{[^}]*padding/.test(siteCss))
+ok('the nav only touches the class when the state flips', /if \(next === settled\) return/.test(siteJs))
+
+ok('the hero art crossfades without an eight second zoom', !/transition: opacity 1800ms ease-in-out, transform/.test(siteCss))
+ok('there is no scroll parallax on the hero art', !/heroArt\.style\.transform/.test(siteJs))
+
+ok('the grain covers its own box, not twice the viewport', /\.grain::after \{[^}]*inset: 0;/.test(siteCss))
+ok('the grain moves by background position, not by a layer transform', /@keyframes grainShift \{\s*0% \{ background-position/.test(siteCss))
+ok('reduced motion stops the grain', /\.grain::after \{\s*animation: none/.test(siteCss))
+
+// Dead CSS is how a page gets slow to reason about: nothing may keep rules for
+// a component that is no longer on the page.
+ok('no rules for the removed section', !/\.prophet|\.prophets|mono-note/.test(siteCss))
+ok('no rules for the removed night cards', !/\.night\b/.test(siteCss))
+ok('no rules for the removed shelf', !/\.vol\b/.test(siteCss))
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

@@ -1,8 +1,8 @@
 /* Qasas, web.
  *
  * Everything here is optional. With scripting off, the page is fully readable:
- * reveals stay visible, the first hero frame is shown, and the player keeps its
- * opening scene. Nothing here is needed to reach the download or the policies.
+ * the first hero frame is shown and the player keeps its opening scene. Nothing
+ * here is needed to reach the download or the policies.
  *
  * Motion rules, taken from the app:
  *   slow fades, long crossfades, at most a few pixels of drift
@@ -14,65 +14,23 @@
   'use strict';
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
 
   /* ── current year, so the footer does not go stale ───────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ── scroll reveals ──────────────────────────────────────────────────── */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && !reduced) {
-    var seen = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          e.target.classList.add('in');
-          seen.unobserve(e.target);
-        });
-      },
-      // threshold 0, not 0.08.
-      //
-      // The three night grids are thousands of pixels tall. Eight percent of
-      // a grid that size is more than the viewport can ever show at once, so
-      // it never crossed the threshold, never got .in, and stayed at opacity
-      // 0. Scrolling past it looked like the page had ended.
-      { rootMargin: '0px 0px -12% 0px', threshold: 0 },
-    );
-    reveals.forEach(function (el) { seen.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
   /* ── the nav settles once you leave the hero ─────────────────────────── */
   var nav = document.getElementById('nav');
-  if (nav && document.querySelector('.hero')) {
+  if (nav) {
+    var settled = false;
     var onScroll = function () {
-      nav.classList.toggle('settled', window.scrollY > 40);
+      var next = window.scrollY > 40;
+      if (next === settled) return;
+      settled = next;
+      nav.classList.toggle('settled', next);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  /* ── a very slight parallax on the hero art ──────────────────────────── */
-  var heroArt = document.querySelector('.hero-art');
-  if (heroArt && !reduced) {
-    var ticking = false;
-    var drift = function () {
-      ticking = false;
-      var y = window.scrollY;
-      if (y > window.innerHeight * 1.2) return;
-      heroArt.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(2) + 'px,0)';
-    };
-    window.addEventListener(
-      'scroll',
-      function () {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(drift);
-      },
-      { passive: true },
-    );
   }
 
   /*
@@ -84,20 +42,58 @@
     navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var savingData = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
 
-  /* ── the hero reel: 6.4s hold, 1.8s crossfade ────────────────────────── */
-  function reel(container, hold) {
-    if (!container) return;
-    var frames = Array.prototype.slice.call(container.querySelectorAll('img'));
-    if (frames.length < 2 || reduced || savingData) return;
-    var i = 0;
-    window.setInterval(function () {
-      frames[i].classList.remove('on');
-      i = (i + 1) % frames.length;
-      frames[i].classList.add('on');
-    }, hold);
+  /*
+   * Run a repeating job only while its element is on screen.
+   *
+   * Both animations on this page swap full bleed images and rewrite text, so
+   * running them while their section is scrolled away decoded bitmaps and did
+   * layout for something nobody could see, which is work stolen from the scroll.
+   * Paused when off screen, resumed when back. If the observer is missing the
+   * job simply runs as it always did.
+   */
+  function whileVisible(el, start, stop) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      start();
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) start();
+          else stop();
+        });
+      },
+      { threshold: 0 },
+    );
+    io.observe(el);
   }
 
-  reel(document.querySelector('.hero-art'), 6400);
+  /* ── the hero reel: 6.4s hold, 1.8s crossfade ────────────────────────── */
+  var heroArt = document.querySelector('.hero-art');
+  if (heroArt) {
+    var frames = Array.prototype.slice.call(heroArt.querySelectorAll('img'));
+    if (frames.length > 1 && !reduced && !savingData) {
+      var frame = 0;
+      var reelTimer = null;
+      var step = function () {
+        frames[frame].classList.remove('on');
+        frame = (frame + 1) % frames.length;
+        frames[frame].classList.add('on');
+      };
+      whileVisible(
+        heroArt,
+        function () {
+          if (reelTimer) return;
+          reelTimer = window.setInterval(step, 6400);
+        },
+        function () {
+          window.clearInterval(reelTimer);
+          reelTimer = null;
+        },
+      );
+    }
+  }
 
   /* ── the player mock: scene, caption, line and tags all change together ─ */
   var screenArt = document.querySelector('.screen-art');
@@ -149,16 +145,16 @@
   var tagsRow = document.querySelector('.tags');
 
   if (screenArt && sceneTitle && sceneLine && !reduced && !savingData) {
-    var frames = Array.prototype.slice.call(screenArt.querySelectorAll('img'));
+    var shot = Array.prototype.slice.call(screenArt.querySelectorAll('img'));
     var k = 0;
 
-    window.setInterval(function () {
+    var next = function () {
       k = (k + 1) % scenes.length;
       var s = scenes[k];
 
-      if (frames.length) {
-        frames.forEach(function (f) { f.classList.remove('on'); });
-        frames[k % frames.length].classList.add('on');
+      if (shot.length) {
+        shot.forEach(function (f) { f.classList.remove('on'); });
+        shot[k % shot.length].classList.add('on');
       }
 
       sceneCaption.textContent = s.caption;
@@ -171,11 +167,22 @@
           .map(function (t) { return '<span class="tag">' + t + '</span>'; })
           .join('');
       }
-    }, 7200);
+    };
+
+    var mockTimer = null;
+    whileVisible(
+      screenArt,
+      function () {
+        if (mockTimer) return;
+        mockTimer = window.setInterval(next, 7200);
+      },
+      function () {
+        window.clearInterval(mockTimer);
+        mockTimer = null;
+      },
+    );
 
     if (sceneBar) sceneBar.style.width = scenes[0].fill + '%';
   }
 
-  /* ── anchors inside the docs should not hide under the fixed nav ─────── */
-  root.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 64) + 'px');
 })();

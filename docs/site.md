@@ -19,6 +19,44 @@ Both also answer at `/privacy.html` and `/terms.html` for hosts that do not
 rewrite extensionless paths, and both carry a canonical, so the two addresses
 do not compete in search.
 
+## No seasons section
+
+The landing page does not list the prophets. The section that held them was
+removed outright at the product's request, along with the nav item, the hero
+button, the four footer links, and the shelf that repeated the same three
+seasons. `npm run check` asserts the removal: no `id="season"`, no prophet or
+night cards, and no `#season` link on any page.
+
+The page now runs: hero, the verse, the player, sourcing, two languages,
+download. The app's own seasons are unchanged; only the landing page stopped
+listing them.
+
+### Scrolling
+
+The landing page has no scroll effects. Measured with headless Chromium at
+1440x900, five wheel notches on the committed `main` moved the page
+`[0, 0, 500, 500, 1000]`: the first two notches did nothing at all. On this
+branch the same input moves it `[500, 1000, 1500, 2000, 2500]`, one pixel of
+page per pixel of wheel.
+
+The cause was not one rule but the combination. Each of these is checked by
+`npm run check`, so none can come back:
+
+| Cause | Why it broke the scroll |
+|---|---|
+| `scroll-behavior: smooth` on `html` | Every wheel notch became an animation on the main thread, which the next notch retargeted. Animated scrolls are starved by any sustained main thread work, so the wheel appeared dead while the keyboard still worked. Removed: the page scrolls natively, with no `scroll-behavior` anywhere. |
+| Four `.grain::after` overlays at `inset: -50%`, each 200% of its section, each animated forever | Two viewport-sized layers repainted four times per second per section. They now cover their own box and shift by `background-position` instead of by a transform. |
+| A 1.1s transition on every `.reveal`, cleared by an `IntersectionObserver` | Every revealed block got its own compositing layer, one of them thousands of pixels tall, and re-rasterised while the page scrolled. Any block the observer could not reach stayed at opacity 0. Removed entirely: nothing is hidden until it is scrolled to. |
+| An eight second zoom on the hero image | Kept a transform animating on a full-bleed layer for eight seconds at a time. |
+| Hero parallax on the same layer | Moved it on every scroll frame, on top of the zoom. Removed. |
+| `backdrop-filter` on the fixed nav, plus a padding change on scroll | Re-read the page behind the nav and reflowed the fixed bar on every scroll state change. |
+| Hero reel and player mock timers | Swapped full-bleed frames and rewrote text for the whole life of the page, including while off screen. They now pause when their section is out of view. |
+| `overflow-x: hidden` on `html` | Made the root element a scroll container. The horizontal clip now lives on `body` only. |
+
+If scrolling ever looks wrong again, the cheapest diagnosis is to open the page
+at 1440x900, and check `getComputedStyle(document.documentElement).scrollBehavior`
+is `auto` and that one wheel notch moves `window.scrollY` by the same amount.
+
 ## Why a custom domain and not the vercel.app one
 
 This Vercel account has SSO protection set to "all except custom domains" at
