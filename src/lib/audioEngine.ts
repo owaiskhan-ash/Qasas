@@ -24,7 +24,7 @@ import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
 import { prefsStore } from './prefs'
 import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
-import { findSilences, silenceEndingNear, silenceStartingNear } from './silences'
+import { findSilences, lineUp } from './silences'
 
 type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
@@ -35,7 +35,7 @@ type SceneInput = { id: string; text: string; textUr?: string; textHi?: string; 
  * `exact` means the start was lined up with a real silence in the audio, so
  * the beat before it can be held without cutting into a word.
  */
-type Mark = { start: number; end: number; exact: boolean; held: boolean }
+type Mark = { start: number; end: number; exact: boolean; held: boolean; lead: number }
 export type Snapshot = {
   chapterId: string | null
   sceneIndex: number
@@ -221,14 +221,14 @@ class AudioEngine {
       const silences = findSilences(decoded.getChannelData(0), decoded.sampleRate)
       if (ticket !== this.loadTicket) return
       for (const m of marks) {
-        const start = silenceEndingNear(silences, m.start, 0.45)
+        const real = lineUp(silences, m.start, m.end)
+        m.end = real.end
         // Only a start backed by a real pause may be cut at.
-        if (start !== null) {
-          m.start = start
+        if (real.start !== null) {
+          m.start = real.start
+          m.lead = real.lead
           m.exact = true
         }
-        const end = silenceStartingNear(silences, m.end, 1, 0.3)
-        if (end !== null) m.end = end
       }
     } catch {
       /* the estimate stands */
@@ -273,7 +273,7 @@ class AudioEngine {
         m.held = true
         continue
       }
-      if (t >= m.start - 0.05) {
+      if (t >= m.start - m.lead) {
         m.held = true
         void this.hold()
         return
@@ -510,7 +510,7 @@ class AudioEngine {
       const lines = speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text))
       return lines.map((span) => {
         const [start, end] = estimateSpan(t, span, dur)
-        return { start, end, exact: false, held: false }
+        return { start, end, exact: false, held: false, lead: 0.05 }
       })
     })
 

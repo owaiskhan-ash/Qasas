@@ -2,7 +2,7 @@
 import { verseText, NUH_VERSES } from '../src/data/verses'
 import { allChapters, readyStories, stories } from '../src/data/stories'
 import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
-import { findSilences, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
+import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
@@ -1448,17 +1448,51 @@ const twoTones = (() => {
 const foundSilences = findSilences(twoTones.out, twoTones.sr)
 ok('a quiet stretch between two tones is found', foundSilences.length === 1 && Math.abs(foundSilences[0].from - 1) < 0.03 && Math.abs(foundSilences[0].to - 1.4) < 0.03, JSON.stringify(foundSilences))
 ok('a soft consonant is not a pause', findSilences(tone(8000, 1, 0.5), 8000).length === 0)
+ok('a gap as short as 50 ms is found, so a colon can be a pause', (() => {
+  const sr = 8000
+  const out = new Float32Array(2 * sr + Math.floor(sr * 0.05))
+  out.set(tone(sr, 1), 0)
+  out.set(tone(sr, 1), sr + Math.floor(sr * 0.05))
+  const found = findSilences(out, sr)
+  return found.length === 1 && found[0].from >= 1 && found[0].to <= 1.06
+})())
 ok('silence shorter than the minimum is not a pause', (() => {
   const sr = 8000
-  const out = new Float32Array(Math.floor(sr * 2.1))
+  const out = new Float32Array(2 * sr + Math.floor(sr * 0.03))
   out.set(tone(sr, 1), 0)
   out.set(tone(sr, 1), sr + Math.floor(sr * 0.03))
   return findSilences(out, sr).length === 0
 })())
-ok('a line starts where the nearest silence ends', silenceEndingNear(foundSilences, 1.3, 0.45) === foundSilences[0].to)
+ok('a line starts where the nearest silence ends', silenceEndingNear(foundSilences, 1.3, 0.45)?.to === foundSilences[0].to)
 ok('an estimate with no silence near it is not trusted', silenceEndingNear(foundSilences, 2.5, 0.45) === null)
 ok('a line ends where the nearest silence starts', silenceStartingNear(foundSilences, 1.1, 1, 0.3) === foundSilences[0].from)
 ok('the search for the end reaches back a second but forward only a little', silenceStartingNear(foundSilences, 1.8, 1, 0.3) === foundSilences[0].from && silenceStartingNear(foundSilences, 0.5, 1, 0.3) === null)
+
+// Lining a line up with the audio: the estimate from the text, against the
+// silences that are really there.
+const sil = (from: number, to: number) => ({ from, to })
+ok('a line with a clear pause before it is taken at the estimate', (() => {
+  const r = lineUp([sil(2.2, 2.6), sil(8.6, 9.3)], 2.7, 9.4)
+  return r.start === 2.6 && r.end === 8.6 && r.lead > 0 && r.lead <= 0.05
+})())
+ok('a line whose estimate drifted is found by measuring back from its end', (() => {
+  // the text put the start a second late, and the nearest pause to its end is
+  // the one after the next sentence; the pause that fits the line's own
+  // length is the earlier one
+  const r = lineUp([sil(0.96, 1.01), sil(3.59, 4.01), sil(4.67, 5.2)], 1.99, 4.4)
+  return r.start === 1.01 && r.end === 3.59 && r.lead > 0 && r.lead <= 0.031
+})())
+ok('the beat begins inside the silence, however short it is', (() => {
+  const short = lineUp([sil(2.2, 2.25), sil(8.6, 9.3)], 2.3, 8.6)
+  const long = lineUp([sil(2.2, 2.9), sil(8.6, 9.3)], 2.95, 8.6)
+  return short.start === 2.25 && short.lead > 0 && short.lead < 0.031 && long.start === 2.9 && long.lead === 0.05
+})())
+ok('a line with no pause before it is not given a start', lineUp([sil(8.6, 9.3)], 2.7, 9.4).start === null)
+ok('a line with no silence anywhere keeps the text estimate', (() => {
+  const r = lineUp([], 2.7, 9.4)
+  return r.start === null && r.end === 9.4
+})())
+ok('a short gap far from both estimates is not trusted', lineUp([sil(0.3, 0.35), sil(8.6, 9.3)], 2.7, 9.4).start === null)
 
 // The engine: the beat is 0.3 s, and it is only ever held where a real silence
 // backs the estimate.
