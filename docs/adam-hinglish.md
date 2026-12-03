@@ -139,7 +139,7 @@ Phir Qur'an baat ko seedha rakhta hai: "Shaitaan ne un dono ko phisla diya." Na 
 
 ### 4. They covered themselves
 
-Girne ke baad pehla ehsaas baghawat nahi tha. Sharm thi. Phir unhone kuch karna shuru kiya. Parda chala gaya tha, toh baagh ke patte ek ke upar ek rakh kar apne aap ko dhakne lage. Ek doosre se chhupne ke liye nahi, apne badan ko dhakne ke liye. Ghalti ke baad pehla kaam ek insaani sharaafat thi.
+Girne ke baad pehla ehsaas baghawat nahi tha. Sharm thi. Dono ne baagh ke patte uthaye aur ek ke upar ek rakh kar khud ko dhak liya. Yeh ek doosre se chhupna nahi tha; bas apne badan ko dhakna tha. Ghalti ke baad unka pehla qadam ek insaani sharaafat thi.
 
 ### 5. And He called to them
 
