@@ -19,9 +19,33 @@ Both are derived from the same source hierarchy:
 
 `src/lib/audioEngine.ts` owns one shared `<audio>` element and builds chapter offsets from `public/audio/manifest.json` (`offsets[]`). Each scene plays its clip in sequence; when a clip ends, the next scene and painting cut at the exact boundary. Highlighting inside a scene is estimated proportionally across sentences from the clip's real duration.
 
+### Spoken lines (Reverence)
+
+Quoted speech, the words someone in the story says, is given a 0.3 s beat of
+silence before it and a long hall reverb while it is spoken. The player finds
+those lines from the quotation marks in the scene text. A scene may also carry
+`recited`: Qur'anic wording it reads as plain narration, without quotation
+marks, each entry `{ loc, text }` with `text` copied exactly from `text`. Those
+lines get the same beat and the same hall. `npm run check` fails if a `recited`
+line is not in the scene's text or cites a verse the scene does not.
+
+The position of a line in the clip is estimated from the text and then lined up
+with the real silences in the audio (`src/lib/quotes.ts`, `src/lib/silences.ts`).
+The beat is only held where a real silence backs the estimate, so it never
+cuts into a word. Settings → Listening → Reverence (Off / Subtle / Full)
+controls the hall; the beat is always there.
+
 ## Audio build
 
 `scripts/build-audio.mjs` reads real MP3 durations from `public/audio/en/` and `public/audio/ur/` via `music-metadata` and writes `public/audio/manifest.json`.
+
+### Performance tags (English)
+
+A scene may carry `audioEn`: the English narration with performance tags in
+square brackets, the way ElevenLabs takes them (`[reverent]`, `[long pause]`,
+`[slowly]`). The generator reads `audioEn` when it exists and `text` when it
+does not. The reader only ever sees `text`, and `npm run check` fails if the
+tagged copy, with its tags removed, is not exactly the displayed words.
 
 ## Voices
 

@@ -13,6 +13,10 @@ export type Speed = (typeof SPEEDS)[number]
 const SIZES = [0, 1, 2] as const
 type Size = (typeof SIZES)[number]
 
+/** How much room the quoted lines are given. 0 = off, 1 = subtle, 2 = full. */
+export const REVERENCE = [0, 1, 2] as const
+export type Reverence = (typeof REVERENCE)[number]
+
 type Prefs = {
   speed: Speed
   size: Size
@@ -30,6 +34,8 @@ type Prefs = {
   echo: boolean
   /** Decorrelated stereo room width tuned for earphones. */
   stereo: boolean
+  /** Hall reverb, and a little low-end weight, under quoted lines only. */
+  reverence: Reverence
   /** Keep the night being read, and the ones after it, on the device. */
   autoDownload: boolean
   /** Hold those downloads until the phone is on Wi-Fi. */
@@ -50,6 +56,7 @@ const fallback: Prefs = {
   fade: true,
   echo: true,
   stereo: true,
+  reverence: 1,
   autoDownload: true,
   wifiOnly: false,
 }
@@ -76,6 +83,7 @@ function load(): Prefs {
       for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo', 'autoDownload', 'wifiOnly'] as const) {
         if (typeof parsed[k] === 'boolean') out[k] = parsed[k] as boolean
       }
+      if (REVERENCE.includes(parsed.reverence as Reverence)) out.reverence = parsed.reverence as Reverence
     }
   } catch {
     /* storage unavailable: defaults apply */
