@@ -413,6 +413,9 @@ export function Home({
               <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 2, fontWeight: 300 }}>
                 Scene {(progress[resume.id]?.scene ?? 0) + 1} of {resume.scenes.length}
               </div>
+              <div role="progressbar" aria-label={`${resume.title} scene progress`} aria-valuemin={0} aria-valuemax={resume.scenes.length} aria-valuenow={Math.min(progress[resume.id]?.scene ?? 0, resume.scenes.length)} style={{ height: 2, background: '#211F1B', marginTop: 8, maxWidth: 170 }}>
+                <div style={{ height: '100%', width: `${Math.min(100, ((progress[resume.id]?.scene ?? 0) / resume.scenes.length) * 100)}%`, background: t.ember }} />
+              </div>
             </div>
             <ChevronRight size={16} color={t.ash} />
           </button>

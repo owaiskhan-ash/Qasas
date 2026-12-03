@@ -7,6 +7,8 @@ import { audio } from '../lib/audioEngine'
 import { downloads, useDownloads, useImageUrl, useImageUrls, type ChapterDownload } from '../lib/downloads'
 import { useLang } from '../lib/lang'
 import { loadProgress, usePlayback } from '../lib/store'
+import { momentsStore, useMoments } from '../lib/moments'
+import { queueStore, useQueue } from '../lib/queue'
 
 
 export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void }) {
@@ -172,6 +174,7 @@ export function StoryDetail({
   const { lang } = useLang()
   const dl = useDownloads()
   const { chapterId: openId } = usePlayback()
+  const queue = useQueue()
   const progress = loadProgress()
 
   // Opening a prophet's page saves their nights in the background, so whichever
@@ -189,6 +192,8 @@ export function StoryDetail({
     { total: 0, done: 0 },
   )
   const allReady = totals.total > 0 && totals.done >= totals.total
+  const finishedChapters = story.chapters.filter((c) => progress[c.id]?.done).length
+  const startedChapters = story.chapters.filter((c) => progress[c.id] && !progress[c.id].done).length
   const saving = story.chapters.some((c) => dl.chapters[c.id]?.state === 'saving')
   const saveAll = () => story.chapters.forEach((c) => downloads.requestChapter(c.id))
   // Paintings already on the device are shown from there, so the page still
@@ -240,6 +245,13 @@ export function StoryDetail({
 
         <div style={{ height: 30 }} />
         <SectionLabel>The Chapters</SectionLabel>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, margin: '8px 0 14px', fontFamily: font.body, fontSize: 11, color: t.muted, fontWeight: 300 }}>
+          <span>{finishedChapters} of {story.chapters.length} finished{startedChapters ? ` · ${startedChapters} in progress` : ''}</span>
+          <span>{story.chapters.length ? Math.round((finishedChapters / story.chapters.length) * 100) : 0}%</span>
+        </div>
+        <div role="progressbar" aria-label={`${story.prophet} story progress`} aria-valuemin={0} aria-valuemax={story.chapters.length} aria-valuenow={finishedChapters} style={{ height: 2, background: '#211F1B', marginBottom: 10 }}>
+          <div style={{ width: `${story.chapters.length ? (finishedChapters / story.chapters.length) * 100 : 0}%`, height: '100%', background: t.ember, transition: 'width 300ms ease' }} />
+        </div>
 
         {/* Whether these nights are on the device, in one line. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 40, margin: '8px 0 6px' }}>
@@ -310,6 +322,7 @@ export function StoryDetail({
             // starts over. Either way it plays, rather than waiting on a tap.
             const resume = saved && !saved.done ? saved.scene : 0
             const open = openId === c.id
+            const queued = queue.includes(c.id)
             const where = saved?.done
               ? 'Finished'
               : saved
@@ -354,6 +367,11 @@ export function StoryDetail({
                     <div style={{ fontFamily: font.body, fontSize: 11, color: open ? t.ember : t.muted, marginTop: 5, fontWeight: 300 }}>
                       {open ? 'Open now' : where}
                     </div>
+                    {saved && (
+                      <div role="progressbar" aria-label={`${c.title}: ${saved.done ? c.scenes.length : Math.min(saved.scene, c.scenes.length)} of ${c.scenes.length} scenes completed`} aria-valuemin={0} aria-valuemax={c.scenes.length} aria-valuenow={saved.done ? c.scenes.length : Math.min(saved.scene, c.scenes.length)} style={{ height: 2, background: '#211F1B', marginTop: 8, maxWidth: 190 }}>
+                        <div style={{ width: `${saved.done ? 100 : Math.min(100, (saved.scene / c.scenes.length) * 100)}%`, height: '100%', background: saved.done ? t.ember : `${t.ember}9A` }} />
+                      </div>
+                    )}
                     {dl.ready && <SavedLine state={state} />}
                   </div>
                   <img
@@ -361,6 +379,13 @@ export function StoryDetail({
                     alt=""
                     style={{ width: 58, height: 44, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.9)', flex: '0 0 auto' }}
                   />
+                </button>
+                <button
+                  onClick={() => queued ? queueStore.remove(c.id) : queueStore.add(c.id)}
+                  aria-label={queued ? `Remove ${c.title} from queue` : `Add ${c.title} to queue`}
+                  style={{ flex: '0 0 44px', border: 'none', borderTop: `1px solid ${t.smoke}`, background: queued ? `${t.ember}10` : 'transparent', color: queued ? t.ember : t.muted, fontFamily: font.mono, fontSize: 8, letterSpacing: 1.2, textTransform: 'uppercase', cursor: 'pointer' }}
+                >
+                  {queued ? 'Queued' : '+ Queue'}
                 </button>
                 <SaveControl state={state} title={c.title} onSave={() => downloads.requestChapter(c.id)} />
               </div>
