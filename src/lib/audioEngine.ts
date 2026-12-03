@@ -210,7 +210,7 @@ class AudioEngine {
     // rests on the text estimate alone gets a generous one, because the
     // estimate is about half a second out and a tail that is slightly
     // generous never sounds wrong.
-    sanctuary.setQuote(!!marks?.some((m) => t >= m.start - (m.exact ? 0.2 : 0.6) && t <= m.end + (m.exact ? 0.4 : 0.5)))
+    sanctuary.setQuote(!!marks?.some((m) => t >= m.start - (m.exact ? 0.65 : 0.85) && t <= m.end + (m.exact ? 0.4 : 0.5)))
   }
 
   /**

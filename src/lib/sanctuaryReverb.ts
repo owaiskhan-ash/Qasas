@@ -363,10 +363,12 @@ class SanctuaryAudioGraph {
       dryShelf.gain.value = targetLift
       return
     }
-    // Opens with the first syllable and lets go slowly, so the tail falls away
-    // under the next line instead of being cut off.
-    hallGain.gain.setTargetAtTime(targetSend, now, open ? 0.2 : 0.6)
-    dryShelf.gain.setTargetAtTime(targetLift, now, open ? 0.3 : 0.5)
+    // Begin easing in during the lead-in before a line, not on its first
+    // syllable. The extra pre-roll in audioEngine gives this curve time to
+    // settle, so the voice does not suddenly jump into the room. Let the tail
+    // go slowly under the next line rather than cutting it off.
+    hallGain.gain.setTargetAtTime(targetSend, now, open ? 0.32 : 0.6)
+    dryShelf.gain.setTargetAtTime(targetLift, now, open ? 0.4 : 0.5)
   }
 }
 

@@ -1396,6 +1396,16 @@ h1.hero-title {
 }
 
 /* ── footer ────────────────────────────────────────────────────────────── */
+.audio-facts {
+  margin: 22px 0 -12px;
+  color: #ada79a;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  line-height: 1.9;
+  text-transform: uppercase;
+}
+
 .story-lines {
   list-style: none;
   margin: 34px 0 0;
