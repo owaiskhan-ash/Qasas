@@ -3,6 +3,7 @@ import { allChapters, asset, readyStories, roman, stories, type ChapterRef } fro
 import { font, t } from '../lib/theme'
 import { ChevronRight, LockIcon, ShuffleIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
+import { useImageUrl, useImageUrls } from '../lib/downloads'
 import { verseText } from '../data/verses'
 import { useKept } from '../lib/kept'
 
@@ -32,17 +33,23 @@ function lastTouchedStory(progress: Record<string, { at?: number; done?: boolean
 
 export function Home({
   onOpenChapter,
+  onOpenStory,
 }: {
   onOpenChapter: (c: ChapterRef) => void
+  /** Open a prophet's page of nights, rather than a night itself. */
+  onOpenStory: (id: string) => void
 }) {
   const progress = loadProgress()
 
-  // Which prophet the page is currently showing. Every ready season is on the
-  // shelf, so the page opens on whichever one the reader was last inside, and
-  // falls back to the first only when there is nothing to go on. Without this
-  // the whole screen was pinned to one season and the other two were reachable
-  // only by leaving it.
-  const [selected, setSelected] = useState(() => lastTouchedStory(progress))
+  // Which prophet the page opens on. Every ready season is on the shelf, so the
+  // page opens on whichever one the reader was last inside, and falls back to
+  // the first only when there is nothing to go on. Without this the whole
+  // screen was pinned to one season and the other two were reachable only by
+  // leaving it.
+  //
+  // Tapping a prophet no longer swaps the hero in place: it opens that
+  // prophet's nights, so the reader chooses the night before the player does.
+  const selected = lastTouchedStory(progress)
   // fall back to whatever the shelf offers first, without assuming an index
   const featured = readyStories.find((s) => s.id === selected) ?? readyStories.at(0) ?? readyStories[0]
   const seasonIndex = Math.max(0, readyStories.findIndex((s) => s.id === featured.id))
@@ -53,6 +60,10 @@ export function Home({
     () => [...featured.chapters.map((c) => c.scenes[0].image), featured.cover],
     [featured],
   )
+
+  // Paintings already on the device are shown from there, so the shelf and the
+  // reel still look like themselves with no signal.
+  const covers = useImageUrls(readyStories.map((s) => s.cover))
 
   // Resume spans every season, not just the shown one, so "continue" means the
   // thing you were actually listening to.
@@ -71,12 +82,12 @@ export function Home({
     }
     return best
   }, [progress])
+  const resumeImage = useImageUrl(resume?.scenes[0].image)
 
   return (
     <div style={{ paddingBottom: 150 }}>
       {/* ── hero: the season poster ── */}
-      <div style={{ position: 'relative', height: 430, overflow: 'hidden' }}>
-        <HeroReel key={featured.id} scenes={reel} />
+      <div style={{ position: 'relative', height: 430, overflow: 'hidden' }}>        <HeroReel key={featured.id} scenes={reel} />
         <div
           style={{
             position: 'absolute',
@@ -97,35 +108,50 @@ export function Home({
               marginBottom: 14,
             }}
           >
-            Season {roman[seasonIndex]} · {featured.chapters.length} Nights
+            Season {roman[seasonIndex]} · {featured.chapters.length} Chapters
           </div>
-          <h1
-            className="rise rise-2"
+          {/* The prophet's name is the door to their nights. */}
+          <button
+            onClick={() => onOpenStory(featured.id)}
+            aria-label={`Open the chapters of ${featured.prophet}`}
             style={{
-              fontFamily: font.display,
-              fontSize: 62,
-              lineHeight: 0.94,
-              fontWeight: 400,
-              color: t.bone,
-              margin: 0,
-              letterSpacing: -1.5,
+              display: 'block',
+              width: '100%',
+              textAlign: 'left',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
             }}
           >
-            {featured.prophet}
-          </h1>
-          <div
-            className="rise rise-3"
-            style={{
-              fontFamily: font.arabic,
-              fontSize: 30,
-              color: t.ember,
-              opacity: 0.72,
-              marginTop: 6,
-              direction: 'rtl',
-            }}
-          >
-            {featured.arabic}
-          </div>
+            <h1
+              className="rise rise-2"
+              style={{
+                fontFamily: font.display,
+                fontSize: 62,
+                lineHeight: 0.94,
+                fontWeight: 400,
+                color: t.bone,
+                margin: 0,
+                letterSpacing: -1.5,
+              }}
+            >
+              {featured.prophet}
+            </h1>
+            <div
+              className="rise rise-3"
+              style={{
+                fontFamily: font.arabic,
+                fontSize: 30,
+                color: t.ember,
+                opacity: 0.72,
+                marginTop: 6,
+                direction: 'rtl',
+              }}
+            >
+              {featured.arabic}
+            </div>
+          </button>
           <p
             className="rise rise-4"
             style={{
@@ -140,42 +166,61 @@ export function Home({
           >
             {featured.blurb}
           </p>
-          <button
-            className="rise rise-5"
-            onClick={() => {
-              const mine = featured.chapters
-                .map((c, i) => ({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }))
-                .filter((c) => progress[c.id] && !progress[c.id].done)
-                .pop()
-              const target = mine ?? {
-                ...featured.chapters[0],
-                storyId: featured.id,
-                storyTitle: featured.prophet,
-                index: 0,
-              }
-              onOpenChapter(target)
-            }}
-            style={{
-              border: `1px solid ${t.ember}70`,
-              background: 'transparent',
-              color: t.ember,
-              padding: '12px 22px',
-              borderRadius: 2,
-              fontFamily: font.mono,
-              fontSize: 10.5,
-              letterSpacing: 2.6,
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-            }}
-          >
-            {featured.chapters.some((c) => progress[c.id] && !progress[c.id].done)
-              ? 'Continue the thread'
-              : 'Begin with Night I'}
-            <ChevronRight size={13} color={t.ember} />
-          </button>
+          <div className="rise rise-5" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              onClick={() => {
+                const mine = featured.chapters
+                  .map((c, i) => ({ ...c, storyId: featured.id, storyTitle: featured.prophet, index: i }))
+                  .filter((c) => progress[c.id] && !progress[c.id].done)
+                  .pop()
+                const target = mine ?? {
+                  ...featured.chapters[0],
+                  storyId: featured.id,
+                  storyTitle: featured.prophet,
+                  index: 0,
+                }
+                onOpenChapter(target)
+              }}
+              style={{
+                border: `1px solid ${t.ember}70`,
+                background: 'transparent',
+                color: t.ember,
+                padding: '12px 22px',
+                borderRadius: 2,
+                fontFamily: font.mono,
+                fontSize: 10.5,
+                letterSpacing: 2.6,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+              }}
+            >
+              {featured.chapters.some((c) => progress[c.id] && !progress[c.id].done)
+                ? 'Continue the thread'
+                : 'Begin with Chapter I'}
+              <ChevronRight size={13} color={t.ember} />
+            </button>
+            {/* The other way in: choose the night first. */}
+            <button
+              onClick={() => onOpenStory(featured.id)}
+              style={{
+                border: `1px solid ${t.smoke}`,
+                background: 'transparent',
+                color: t.ash,
+                padding: '12px 16px',
+                borderRadius: 2,
+                fontFamily: font.mono,
+                fontSize: 10.5,
+                letterSpacing: 2.6,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              Choose a chapter
+            </button>
+          </div>
         </div>
       </div>
 
@@ -184,7 +229,9 @@ export function Home({
             The page used to open on a single season with the others only
             reachable from inside the library. This puts all of them on the
             first screen, each with the fraction of it that has been heard,
-            so the shape of the whole collection is visible before any tap. */}
+            so the shape of the whole collection is visible before any tap.
+            A tap opens that prophet's nights; it used to swap the hero in
+            place, which left no way to choose a night from here. */}
         <div
           style={{
             display: 'flex',
@@ -206,9 +253,8 @@ export function Home({
             return (
               <button
                 key={s.id}
-                onClick={() => setSelected(s.id)}
-                aria-pressed={on}
-                aria-label={`${s.prophet}, ${total} nights, ${done} finished`}
+                onClick={() => onOpenStory(s.id)}
+                aria-label={`${s.prophet}, ${total} chapters, ${done} finished. Open the chapters.`}
                 style={{
                   position: 'relative',
                   flex: '1 0 0',
@@ -224,7 +270,7 @@ export function Home({
                 }}
               >
                 <img
-                  src={asset(s.cover)}
+                  src={covers[i]}
                   alt=""
                   style={{
                     position: 'absolute',
@@ -318,7 +364,7 @@ export function Home({
                       textTransform: 'uppercase',
                     }}
                   >
-                    {total} nights
+                    {total} chapters
                   </span>
                 </span>
               </button>
@@ -345,7 +391,7 @@ export function Home({
             }}
           >
             <img
-              src={asset(resume.scenes[0].image)}
+              src={resumeImage}
               alt=""
               style={{ width: 52, height: 52, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
             />
@@ -491,7 +537,7 @@ function ArcWidget({
           The whole arc
         </span>
         <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 1.4, color: t.muted }}>
-          {done} of {all.length} nights
+          {done} of {all.length} chapters
         </span>
       </div>
 
@@ -675,6 +721,7 @@ function KeptWidget() {
 
 function HeroReel({ scenes }: { scenes: string[] }) {
   const [frame, setFrame] = useState(0)
+  const urls = useImageUrls(scenes)
 
   useEffect(() => {
     if (scenes.length < 2) return
@@ -689,7 +736,7 @@ function HeroReel({ scenes }: { scenes: string[] }) {
       {scenes.map((src, i) => (
         <img
           key={src + i}
-          src={asset(src)}
+          src={urls[i]}
           alt={i === 0 ? 'A monumental desert at night' : ''}
           aria-hidden={i !== 0}
           style={{

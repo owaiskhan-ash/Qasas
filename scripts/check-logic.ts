@@ -261,7 +261,7 @@ ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(ho
 // 18. the removed sections must stay removed, and the widgets must exist.
 // These were asked for by name, so a later edit that quietly restores a
 // season-long nights list on the home screen is a regression, not a choice.
-ok('home has no per-season nights list', !/\{featured\.prophet\} · The Nights/.test(homeSrc))
+ok('home has no per-season chapters list', !/\{featured\.prophet\} · The Chapters/.test(homeSrc))
 ok('home has no themes grid', !/categories\.map\(/.test(homeSrc))
 ok('home has no per-season arc map', !/function SeasonMap/.test(homeSrc))
 for (const w of ['ArcWidget', 'VerseWidget', 'ShuffleWidget']) {
@@ -347,6 +347,284 @@ ok('cueScene refuses to move a night that is under way', /cueScene\(index: numbe
 ok('the engine tracks whether a night has started', /started: boolean/.test(engineSrc2) && /set\(\{ started: true \}\)/.test(engineSrc2))
 ok('the resume effect bails once a night is under way', /if \(snap\.started\) return/.test(hookSrc))
 ok('load() resets started only for a new night', /ready: false, playing: false, started: false/.test(engineSrc2))
+
+
+// 25b. a night must not stop at the seam between two scenes.
+//
+// This is the failure that was reported: audio "getting stuck and stopping
+// after scenes". Every scene used to be streamed at the moment it was needed,
+// so each scene change was a fresh request, and a request that failed, or an
+// element that stalled, ended the night with nothing to recover it.
+//
+// This drives the real engine and the real download store against a fake
+// browser: clips come back as blobs, Cache Storage is a Map keyed by absolute
+// URL, and the element can be told to run out, to refuse to start, to fail to
+// load, or to stop advancing. It runs before anything else imports the engine,
+// so the store's "what is already on the device" pass is exercised too.
+{
+  const g = globalThis as unknown as Record<string, unknown>
+  const saved = {
+    window: g.window,
+    document: g.document,
+    fetch: g.fetch,
+    Audio: g.Audio,
+    caches: g.caches,
+    localStorage: g.localStorage,
+  }
+  const realSetTimeout = setTimeout
+  const pause = (ms: number) => new Promise((r) => realSetTimeout(r, ms))
+  // The engine's watchdog registers here; the test calls the ticks by hand so
+  // "four seconds without the playhead moving" takes no four seconds.
+  const ticks: (() => void)[] = []
+
+  g.window = {
+    setTimeout: (f: () => void, t: number) => realSetTimeout(f, t),
+    clearTimeout,
+    setInterval: (f: () => void) => {
+      ticks.push(f)
+      return ticks.length
+    },
+    clearInterval: () => {},
+    addEventListener: () => {},
+  }
+  g.document = { baseURI: 'https://app.test/', addEventListener: () => {}, visibilityState: 'visible' }
+  g.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+
+  const stores = new Map<string, Map<string, Response>>()
+  const absolute = (p: string) => new URL(p, 'https://app.test/').href
+  g.caches = {
+    open: async (name: string) => {
+      const store = stores.get(name) ?? new Map<string, Response>()
+      stores.set(name, store)
+      return {
+        put: async (p: string, res: Response) => {
+          store.set(absolute(p), res)
+        },
+        // A browser hands back a fresh Response every time, so clone here too.
+        match: async (p: string) => store.get(absolute(p))?.clone(),
+        keys: async () => [...store.keys()].map((url) => ({ url })),
+        delete: async (p: string) => store.delete(absolute(p)),
+      }
+    },
+    delete: async (name: string) => stores.delete(name),
+  }
+
+  const clips = (chapter: string, n: number) =>
+    Array.from({ length: n }, (_, i) => ({ scene: i, file: `${chapter}-${i}.mp3`, duration: 10 }))
+  const manifest: Record<string, { scene: number; file: string; duration: number }[]> = {}
+  for (const c of allChapters) manifest[`en/${c.id}`] = clips(c.id, c.scenes.length)
+  const fetched: string[] = []
+  g.fetch = async (path: string) => {
+    if (String(path).includes('manifest.json')) return { ok: true, json: async () => manifest }
+    fetched.push(String(path))
+    return new Response(new Blob([`clip:${path}`], { type: 'audio/mpeg' }), { status: 200 })
+  }
+
+  class ClipAudio {
+    paused = true
+    playbackRate = 1
+    volume = 1
+    duration = 10
+    ended = false
+    playCalls = 0
+    srcAssignments = 0
+    /** The next N play() calls are refused, as a browser refuses a clip it cannot start. */
+    refuseNext = 0
+    /** The next N src assignments fail to load, and raise error. */
+    failLoads = 0
+    private source = ''
+    private clock = 0
+    private ready = false
+    private pendingMeta = false
+    private listeners: Record<string, (() => void)[]> = {}
+    addEventListener(k: string, f: () => void) {
+      ;(this.listeners[k] ||= []).push(f)
+    }
+    private fire(k: string) {
+      ;(this.listeners[k] || []).forEach((f) => f())
+    }
+    get src() {
+      return this.source
+    }
+    set src(v: string) {
+      this.source = v
+      this.srcAssignments++
+      this.clock = 0
+      this.ready = false
+      this.pendingMeta = true
+      this.ended = false
+      if (this.failLoads > 0) {
+        this.failLoads--
+        realSetTimeout(() => this.fire('error'), 1)
+      }
+    }
+    get currentTime() {
+      return this.clock
+    }
+    set currentTime(v: number) {
+      if (this.ready) this.clock = v
+    }
+    async play() {
+      this.playCalls++
+      if (this.refuseNext > 0) {
+        this.refuseNext--
+        this.paused = true
+        throw new Error('NotSupportedError')
+      }
+      this.paused = false
+      if (this.pendingMeta) {
+        this.pendingMeta = false
+        realSetTimeout(() => {
+          this.ready = true
+          this.fire('loadedmetadata')
+        }, 2)
+      }
+    }
+    pause() {
+      this.paused = true
+    }
+    /** What a real element does when its clip runs out. */
+    finish() {
+      this.ended = true
+      this.fire('ended')
+    }
+  }
+  g.Audio = ClipAudio
+
+  const { audio: shared } = await import('../src/lib/audioEngine')
+  const { downloads } = await import('../src/lib/downloads')
+  const { prefsStore } = await import('../src/lib/prefs')
+  const Engine = shared.constructor as new () => typeof shared
+  const scenes = [
+    { id: 'a', text: 'one' },
+    { id: 'b', text: 'two' },
+    { id: 'c', text: 'three' },
+    { id: 'd', text: 'four' },
+  ]
+  const elOf = (e: typeof shared) => (e as unknown as { el: ClipAudio }).el
+  const tickNow = () => ticks[ticks.length - 1]()
+  /** Wait until the download queue has nothing left in it. */
+  const idle = async () => {
+    for (let i = 0; i < 200; i++) {
+      const s = downloads.getSnapshot()
+      if (s.active === 0 && s.queued === 0) return
+      await pause(20)
+    }
+  }
+
+  await downloads.clear()
+  const engine = new Engine()
+  await engine.load('yusuf-1', scenes, { title: 't', album: 'a' })
+  await idle()
+
+  const first = downloads.getSnapshot()
+  ok('the night being read is saved to the device', first.chapters['yusuf-1'].state === 'ready',
+    `${first.chapters['yusuf-1'].done}/${first.chapters['yusuf-1'].total} files`)
+  ok('the two nights after it are saved too',
+    first.chapters['yusuf-2'].state === 'ready' && first.chapters['yusuf-3'].state === 'ready')
+  // A night further ahead may already have its paintings (artwork is shared
+  // between nights), so its audio is what must not have been fetched.
+  ok('nights further ahead are not fetched',
+    first.chapters['yusuf-4'].state !== 'saving' && !fetched.some((p) => p.includes('/yusuf-4-')))
+
+  await engine.play()
+  await pause(20)
+  const el = elOf(engine)
+  ok('the first clip plays from the device, not the network', el.src.startsWith('blob:'), el.src.slice(0, 28))
+  ok('the engine is playing', engine.getSnapshot().playing && !el.paused)
+
+  let assigns = el.srcAssignments
+  el.finish()
+  await pause(30)
+  ok('a scene change starts the next clip at once',
+    engine.getSnapshot().sceneIndex === 1 && engine.getSnapshot().playing && !el.paused)
+  ok('the next clip was already in memory', el.src.startsWith('blob:') && el.srcAssignments === assigns + 1)
+
+  // The seam fails the way it used to: the next clip will not start.
+  el.refuseNext = 2
+  assigns = el.srcAssignments
+  el.finish()
+  await pause(1500)
+  ok('a clip that refuses to start is retried, not dropped',
+    engine.getSnapshot().sceneIndex === 2 && engine.getSnapshot().playing && !el.paused,
+    `${el.playCalls} play attempts`)
+
+  // The seam fails the other way: the next clip will not load.
+  el.failLoads = 1
+  assigns = el.srcAssignments
+  el.finish()
+  await pause(60)
+  ok('a clip that fails to load is fetched again, not left hanging',
+    engine.getSnapshot().sceneIndex === 3 && engine.getSnapshot().playing && el.srcAssignments === assigns + 2,
+    `${el.srcAssignments - assigns} loads for one scene`)
+
+  // Nothing is wrong with the element, but the playhead has stopped moving:
+  // a suspended audio context, or a stall, leaves exactly this.
+  assigns = el.srcAssignments
+  for (let i = 0; i < 5; i++) tickNow()
+  await pause(40)
+  ok('audio that stops advancing is re-pointed, not left silent',
+    el.srcAssignments > assigns && engine.getSnapshot().playing && !el.paused)
+
+  // The element is paused behind the engine's back, as the system does when
+  // something else takes the audio.
+  el.pause()
+  ok('the engine still believes it is playing', engine.getSnapshot().playing)
+  for (let i = 0; i < 3; i++) tickNow()
+  await pause(40)
+  ok('an element paused behind the engine is started again', !el.paused && engine.getSnapshot().playing)
+
+  // A clip that never plays must not hold the night for ever.
+  el.refuseNext = 99
+  el.failLoads = 99
+  engine.jumpToScene(1)
+  await pause(60)
+  for (let i = 0; i < 30 && engine.getSnapshot().sceneIndex === 1; i++) {
+    tickNow()
+    await pause(40)
+  }
+  ok('a clip that will never play is stepped over', engine.getSnapshot().sceneIndex > 1,
+    `now on scene ${engine.getSnapshot().sceneIndex + 1}`)
+  el.refuseNext = 0
+  el.failLoads = 0
+  engine.pause()
+
+  // The look-ahead is a preference, and must actually turn off.
+  prefsStore.set('autoDownload', false)
+  await downloads.clear()
+  const quiet = new Engine()
+  await quiet.load('yusuf-2', scenes, { title: 't', album: 'a' })
+  await idle()
+  const held = downloads.getSnapshot()
+  ok('with saving switched off only the open night is fetched',
+    held.chapters['yusuf-2'].state === 'ready' && held.chapters['yusuf-3'].state === 'idle')
+  prefsStore.set('autoDownload', true)
+  await idle()
+
+  // Opening a prophet's page saves every night of that season, so whichever
+  // night the reader picks starts at once.
+  await downloads.clear()
+  downloads.planStory('nuh')
+  await idle()
+  const planned = downloads.getSnapshot()
+  const nuh = allChapters.filter((c) => c.storyId === 'nuh')
+  ok('opening a prophet saves every one of their nights',
+    nuh.every((c) => planned.chapters[c.id].state === 'ready'),
+    nuh.map((c) => `${c.id}:${planned.chapters[c.id].state}`).join(' '))
+  // Nuh's paintings include one that is also Ādam's, so it is the narration
+  // that must not have been fetched for a season nobody opened.
+  ok('a season nobody opened is left alone',
+    allChapters.filter((c) => c.storyId === 'adam').every((c) => planned.chapters[c.id].state !== 'saving') &&
+      !fetched.some((p) => p.includes('audio/en/adam-')))
+
+  await downloads.clear()
+  g.window = saved.window
+  g.document = saved.document
+  g.fetch = saved.fetch
+  g.Audio = saved.Audio
+  g.caches = saved.caches
+  g.localStorage = saved.localStorage
+}
 
 
 // 26. remounting the player must not move the playhead.
@@ -564,10 +842,13 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
 // 28. going back must restore the screen you came from.
 //
 // The popstate handler always routed to the Season tab, so opening a night
-// from Search and pressing back quietly moved you to a different tab.
+// from Search and pressing back quietly moved you to a different tab. Storing
+// only the route that was left then skipped a page once two moves had been
+// made (prophet -> nights -> player -> back went to home), because the browser
+// reports the state of the entry it lands on.
 const appSrc = fsMod.readFileSync('src/App.tsx', 'utf8')
-ok('history entries record the route you left', /pushState\(\{[^}]*from: previous/.test(appSrc))
-ok('back restores that route', /setRoute\(from \?\?/.test(appSrc))
+ok('history entries record the route they stand for', /pushState\(\{[^}]*route: r[^}]*from: previous/.test(appSrc))
+ok('back restores that route', /setRoute\(state\?\.route \?\? state\?\.from/.test(appSrc))
 ok(
   'nothing routes every back press to the home tab',
   !/onPop[\s\S]{0,240}?setRoute\(\{ name: 'tabs', tab: 'home' \}\)/.test(appSrc),
@@ -987,6 +1268,47 @@ const langSrc = fsMod.readFileSync('src/lib/lang.ts', 'utf8')
 ok('narration language reads persisted localStorage on init', /localStorage\.getItem\(KEY\)/.test(langSrc))
 ok('engine publishes paused state when the final scene finishes', /this\.set\(\{ playing: false, elapsed: this\.snap\.duration \}\)\s*\n\s*this\.publish\(false\)/.test(engineSrc))
 ok('usePlayer subscribes night sleep timer to audio updates', /audio\.subscribe\(apply\)/.test(hookSrc))
+
+// 36. a prophet on the home screen opens their nights, and a night opens the
+// player. Tapping a prophet used to swap the hero in place, so there was no
+// way to choose a night from the front door.
+const homeSrc2 = fsMod.readFileSync('src/screens/Home.tsx', 'utf8')
+const appSrc2 = fsMod.readFileSync('src/App.tsx', 'utf8')
+const storySrc = fsMod.readFileSync('src/screens/Library.tsx', 'utf8')
+const settingsSrc2 = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
+const playerSrc2 = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
+const hookSrc2 = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
+const engineSrc4 = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
+const downloadsSrc = fsMod.readFileSync('src/lib/downloads.ts', 'utf8')
+
+ok('tapping a prophet on the shelf opens their nights',
+  /onClick=\{\(\) => onOpenStory\(s\.id\)\}/.test(homeSrc2) && !/setSelected/.test(homeSrc2))
+ok('the home screen hands the prophet to the nights page',
+  /onOpenStory=\{\(id\) => push\(route, \{ name: 'story', id \}\)\}/.test(appSrc2))
+ok('the prophet in the hero opens their nights too', /onOpenStory\(featured\.id\)/.test(homeSrc2))
+ok('the nights page saves the season it shows', /downloads\.planStory\(story\.id\)/.test(storySrc))
+ok('choosing a night opens the player where it was left', /onOpenChapter\(ref, resume\)/.test(storySrc))
+ok('choosing a night that is already open does not move the playhead',
+  /snap\.started && snap\.sceneIndex === initialScene/.test(hookSrc2) && /if \(!inside\) audio\.jumpToScene/.test(hookSrc2))
+ok('the player says when the next chapter is being saved', /Saving next chapter/.test(playerSrc2))
+ok('Settings can switch the saving off, hold it to Wi-Fi, and clear it',
+  /autoDownload/.test(settingsSrc2) && /wifiOnly/.test(settingsSrc2) && /downloads\.clear\(\)/.test(settingsSrc2))
+
+// 37. the engine must be able to recover from a scene that will not play, and
+// the store must keep nights on the device. Checked in behaviour by 25b; these
+// guard the shape so the behaviour cannot be quietly dropped.
+ok('the engine plays clips through the download store',
+  /downloads\.urlFor\(path\)/.test(engineSrc4) && /downloads\.warm\(/.test(engineSrc4))
+ok('the engine recovers from a clip that fails to load',
+  /addEventListener\('error'/.test(engineSrc4) && /private onError\(\)/.test(engineSrc4))
+ok('the engine watches for audio that has stopped advancing',
+  /private startWatchdog\(\)/.test(engineSrc4) && /private recover\(/.test(engineSrc4))
+ok('a play that is refused is retried rather than ending the night',
+  /private async attemptPlay\(/.test(engineSrc4) && /private giveUp\(\)/.test(engineSrc4))
+ok('the store keeps nights in Cache Storage',
+  /caches\.open\(CACHE\)/.test(downloadsSrc) && /cache\.put\(path/.test(downloadsSrc))
+ok('the store looks two nights ahead of the one being read',
+  /const LOOKAHEAD = 2/.test(downloadsSrc) && /nightsAfter\(focus\.chapterId, LOOKAHEAD\)/.test(downloadsSrc))
 
 // Ghost-asset checks: every shipped image in public/assets/scenes and
 // site/assets/scenes must actually be referenced by stories.ts or site/.

@@ -1,8 +1,9 @@
 import type { ChapterRef } from '../data/stories'
-import { asset, roman } from '../data/stories'
+import { roman } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { PauseIcon, PlayIcon, ChevronRight } from './Icons'
 import { usePlayer } from '../lib/usePlayer'
+import { useImageUrl } from '../lib/downloads'
 
 
 export function MiniPlayer({
@@ -16,6 +17,7 @@ export function MiniPlayer({
 }) {
   const player = usePlayer(chapter)
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
+  const image = useImageUrl(scene.image)
 
   return (
     <div style={{ position: 'absolute', left: 10, right: 10, bottom: withTabBar ? 82 : 16, zIndex: 30 }}>
@@ -32,14 +34,14 @@ export function MiniPlayer({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px' }}>
           <img
-            src={asset(scene.image)}
+            src={image}
             alt=""
             onClick={onOpen}
             style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 2, cursor: 'pointer', filter: 'saturate(0.8)', flex: '0 0 auto' }}
           />
           <div onClick={onOpen} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}>
             <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>
-              Night {roman[chapter.index]}
+              Chapter {roman[chapter.index]}
             </div>
             <div
               style={{

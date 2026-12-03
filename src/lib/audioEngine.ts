@@ -5,9 +5,20 @@
  * play at the same time. It owns a single <audio> element and advances
  * scene-by-scene: each scene is one clip, and the image changes at the
  * exact moment the previous clip ends.
+ *
+ * A night used to stop at the seam between two scenes, because that seam was
+ * a fresh network request. Three things now keep it moving:
+ *
+ *   - clips are played through the download store, so the next scene is
+ *     already in memory rather than fetched at the moment it is needed
+ *   - a play() that fails is retried, and a clip that will not load is
+ *     stepped over instead of hanging the night
+ *   - a watchdog notices audio that has stopped advancing while the player
+ *     still says it is playing, and re-points the element
  */
 
 import { attachMediaSession, detachMediaSession, setPlaying } from './mediaSession'
+import { downloads } from './downloads'
 import { langStore, type Lang } from './lang'
 import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
 import { prefsStore } from './prefs'
@@ -46,6 +57,44 @@ const initial: Snapshot = {
   offsets: [],
 }
 
+/** How long a cue waits on the download store before streaming the clip itself. */
+const RESOLVE_TIMEOUT_MS = 4000
+/** Seconds without the playhead moving before the watchdog acts. */
+const STALL_TICKS = 4
+/** Seconds the element may sit paused while the engine thinks it is playing. */
+const PAUSED_TICKS = 3
+/** Times one clip may be recovered before the night steps over it. */
+const MAX_RECOVERIES = 3
+/** A play() that has not settled by now is waiting on data that is not coming. */
+const START_TIMEOUT_MS = 8000
+/** Progress, in seconds, that proves a clip has recovered. */
+const HEALTHY_SECONDS = 5
+
+const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
+
+/** Resolve a promise, or fall back if it is taking too long. Never rejects. */
+function settleWithin<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    let settled = false
+    const done = (v: T) => {
+      if (settled) return
+      settled = true
+      window.clearTimeout(timer)
+      resolve(v)
+    }
+    const timer = window.setTimeout(() => done(fallback), ms)
+    p.then(done, () => done(fallback))
+  })
+}
+
+function offline() {
+  try {
+    return typeof navigator !== 'undefined' && navigator.onLine === false
+  } catch {
+    return false
+  }
+}
+
 class AudioEngine {
   private el: HTMLAudioElement | null = null
   private clips: Clip[] = []
@@ -75,6 +124,37 @@ class AudioEngine {
   private rate = 1
   private gain = 1
   private audioFxWired = false
+
+  /** Increments on every cue(); a cue that resolves late compares and bails. */
+  private cueTicket = 0
+  /** The clip the element is pointed at, and the URL it was given. */
+  private loadedPath: string | null = null
+  private loadedUrl: string | null = null
+  /** True while a cue is still resolving its URL, so nothing else touches the element. */
+  private loading = false
+  /** True while play() is being attempted and retried. */
+  private starting = false
+  private startingAt = 0
+  /** Set by play() while a cue is in flight: start playing the moment it lands. */
+  private wantPlaying = false
+  /** The element could not load what it was pointed at. The next cue re-points it. */
+  private errored = false
+  /** Has metadata arrived for the current src? A seek before that has to wait. */
+  private metaReady = false
+  /** The offset cue() could not apply yet, held until the clip is ready. */
+  private pendingOffset = 0
+  /** Consecutive failures to start the current clip. */
+  private retries = 0
+  /** Watchdog: the playhead position at the last check, and how long it has been still. */
+  private watchdog: number | null = null
+  private lastTime = -1
+  private lastPath: string | null = null
+  private stallTicks = 0
+  private recoveries = 0
+  /** Where the night was when a clip last had to be recovered. */
+  private recoveryAt = -1
+  /** Playback was stopped by the network, not by the reader: resume when it returns. */
+  private resumeWhenOnline = false
 
   private syncFx() {
     const p = prefsStore.get()
@@ -118,8 +198,18 @@ class AudioEngine {
       const i = this.snap.sceneIndex
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
+      // Five seconds of real progress means the clip is healthy again. The
+      // counters are not cleared merely because the element reported that it
+      // started: a clip that plays for a moment and jams again must still be
+      // stepped over after a few tries, not retried for ever.
+      if (this.snap.elapsed - this.recoveryAt > HEALTHY_SECONDS) {
+        this.retries = 0
+        this.recoveries = 0
+      }
     })
     el.addEventListener('loadedmetadata', () => {
+      this.metaReady = true
+      this.errored = false
       // Apply a seek that arrived before the element could accept it.
       if (this.pendingOffset > 0) {
         const offset = Math.min(this.pendingOffset, Math.max(0, (el.duration || this.pendingOffset) - 0.25))
@@ -134,7 +224,36 @@ class AudioEngine {
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
     })
-    el.addEventListener('ended', () => this.advance())
+    el.addEventListener('ended', () => {
+      // A clip we have already moved off can still have an ended queued. Only
+      // the element actually sitting at the end of its clip may advance.
+      if (el.ended === false) return
+      this.advance()
+    })
+    // Nothing listened for this before, so a clip that failed to load left the
+    // player saying it was playing over silence, for good.
+    el.addEventListener('error', () => this.onError())
+    el.addEventListener('playing', () => {
+      this.stallTicks = 0
+      this.lastTime = -1
+    })
+
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('online', () => {
+        if (!this.resumeWhenOnline) return
+        this.resumeWhenOnline = false
+        void this.play()
+      })
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        // Coming back from the background, check at once rather than waiting
+        // for the next tick: a suspended audio context stalls the element.
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible' || !this.snap.playing) return
+          void sanctuary.resume(true)
+          this.tick()
+        })
+      }
+    }
 
     el.playbackRate = this.rate
     this.el = el
@@ -161,6 +280,17 @@ class AudioEngine {
 
   /* ── public API ── */
 
+  /**
+   * Read the clip list without opening a night.
+   *
+   * The download store plans from it, so a page that offers to save nights can
+   * do so before anything has been played.
+   */
+  async prepare() {
+    await this.ensureManifest()
+    await downloads.useManifest(this.clipsByChapter)
+  }
+
   /** Load a chapter and prepare its clips. Safe to call repeatedly. */
   async load(
     chapterId: string,
@@ -170,6 +300,9 @@ class AudioEngine {
     const lang = langStore.get()
     if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
+    this.cancelCue()
+    this.stopWatchdog()
+    this.resumeWhenOnline = false
     this.el?.pause()
     this.ensureElement()
     // Two loads can overlap: the player and the mini player both mount, and a
@@ -249,6 +382,14 @@ class AudioEngine {
     }
     // The notification and the widget both start on the scene we just opened.
     this.publish(false)
+
+    // Keep this night, and the ones after it, on the device so the next scene
+    // and the next night start from memory instead of from the network. The
+    // store first reads what is already here, so a cold start does not fetch
+    // files the device already holds.
+    await downloads.useManifest(this.clipsByChapter)
+    if (ticket !== this.loadTicket) return
+    downloads.focus(chapterId, trackLang, startScene, this.loadedPath)
   }
 
   /** Reading speed. Applies to the current clip and every clip after it. */
@@ -266,53 +407,39 @@ class AudioEngine {
   async play() {
     if (!this.clips.length || !this.snap.ready) return
     this.stopGap()
+    this.resumeWhenOnline = false
     this.set({ playing: true })
     this.publish(true)
     const el = this.ensureElement()
     this.ensureFx()
     sanctuary.ensure(el)
     void sanctuary.resume(true)
-    if (!el.src || el.paused) {
-      const clip = this.clips[this.snap.sceneIndex]
-      if (clip?.file) {
-        // Where inside this clip the playhead should be. Without this the
-        // element kept whatever it was last pointed at: pausing, tapping a
-        // later scene, then pressing play resumed the OLD clip, so the picture
-        // and the section header disagreed with what was being narrated.
-        const offset = Math.max(0, this.snap.elapsed - (this.offsets[this.snap.sceneIndex] ?? 0))
-        if (!el.src.endsWith(this.fileFor(clip))) this.cue(clip, offset)
-        else if (offset > 0.25 || this.pendingOffset > 0) {
-          // Same clip, but the playhead may have moved since it was cued.
-          const drift = Math.abs((el.currentTime || 0) - offset)
-          if (drift > 0.75) {
-            this.pendingOffset = offset
-            try {
-              el.currentTime = offset
-            } catch {
-              /* applied on loadedmetadata instead */
-            }
-          }
-          el.playbackRate = this.rate
-          el.volume = this.gain
-        } else {
-          el.playbackRate = this.rate
-          el.volume = this.gain
-        }
-        try {
-          await el.play()
-          if (!this.snap.started) this.set({ started: true })
-        } catch {
-          this.set({ playing: false })
-        }
-      } else {
-        // No audio yet for this scene; hold it for its estimated length.
-        this.startGap(this.snap.sceneIndex, clip?.duration ?? 4)
-      }
+    this.startWatchdog()
+    const i = this.snap.sceneIndex
+    const clip = this.clips[i]
+    if (!clip?.file) {
+      // No audio yet for this scene; hold it for its estimated length.
+      this.startGap(i, clip?.duration ?? 4)
+      return
     }
+    // Where inside this clip the playhead should be. Without this the element
+    // kept whatever it was last pointed at: pausing, tapping a later scene,
+    // then pressing play resumed the OLD clip, so the picture and the section
+    // header disagreed with what was being narrated.
+    const offset = Math.max(0, this.snap.elapsed - (this.offsets[i] ?? 0))
+    if (this.loading) {
+      // A cue is already on its way for this clip; let it start the audio.
+      this.wantPlaying = true
+      return
+    }
+    await this.start(i, offset, true)
   }
 
   pause() {
     this.stopGap()
+    // A cue still resolving must not start audio after the reader has paused.
+    this.cancelCue()
+    this.stopWatchdog()
     this.el?.pause()
     void sanctuary.resume(false)
     this.set({ playing: false })
@@ -346,13 +473,7 @@ class AudioEngine {
     this.set({ sceneIndex: i, elapsed: target, started: true })
     this.publish(wasPlaying)
 
-    const clip = this.clips[i]
-    if (clip?.file) {
-      const el = this.cue(clip, target - this.offsets[i])
-      if (wasPlaying) void el.play().catch(() => {})
-    } else if (wasPlaying) {
-      this.startGap(i, clip?.duration ?? 4)
-    }
+    void this.start(i, target - (this.offsets[i] ?? 0), wasPlaying)
   }
 
   /** Move by seconds, crossing scene boundaries if needed. */
@@ -368,7 +489,6 @@ class AudioEngine {
     this.seek(Math.max(0, Math.min(this.snap.duration, seconds)) / this.snap.duration)
   }
 
-  /** Start at a scene without starting playback. */
   /**
    * Put the playhead on a scene without starting it.
    *
@@ -405,6 +525,8 @@ class AudioEngine {
         // event, so a single pause or a track swap restarted the audio.
         onPause: () => {
           this.stopGap()
+          this.cancelCue()
+          this.stopWatchdog()
           this.el?.pause()
           this.set({ playing: false })
           this.publish(false)
@@ -455,29 +577,303 @@ class AudioEngine {
     return `audio/${clip.lang ?? this.loadedLang}/${clip.file}`
   }
 
-  /** Point the element at a clip and carry the listener's speed and gain over. */
-  private cue(clip: Clip, offset: number) {
-    const el = this.ensureElement()
-    el.src = this.fileFor(clip)
-    // Seek after the metadata arrives, not before.
-    //
-    // Assigning src resets currentTime and the element will not accept a new
-    // one until it knows the duration, so setting it straight away was
-    // silently dropped and every mid-scene seek played from the top of the
-    // clip. Scrubbing to 0:25 of a scene played from 0:00 of it, and so did
-    // resuming, because both go through here.
-    // Overwrite any offset a previous cue was still holding. A seek that has
-    // not been applied yet belongs to the clip it was meant for; carrying it
-    // into the next clip put the playhead at the wrong place in the new one.
-    this.pendingOffset = Math.max(0, offset)
-    if (this.pendingOffset === 0) el.currentTime = 0
-    el.playbackRate = this.rate
-    el.volume = this.gain
-    return el
+  /** Is the element streaming from the network, rather than reading the store? */
+  private streaming() {
+    return this.loadedPath !== null && this.loadedUrl === this.loadedPath
   }
 
-  /** The offset cue() could not apply yet, held until the clip is ready. */
-  private pendingOffset = 0
+  /** Abandon whatever cue is resolving. The element is left as it is. */
+  private cancelCue() {
+    this.cueTicket++
+    this.loading = false
+    this.wantPlaying = false
+  }
+
+  /**
+   * Point the element at a clip and, if asked, start it.
+   *
+   * The URL comes from the download store, so a clip already on the device is
+   * read from memory and a clip still arriving is waited for briefly rather
+   * than fetched twice. Every caller takes a ticket: cues overlap (a scene tap
+   * during a scene change, play pressed while a seek resolves) and the one
+   * that started last must win.
+   */
+  private async start(index: number, offset: number, wantPlaying: boolean, force = false) {
+    const clip = this.clips[index]
+    if (!clip?.file) {
+      if (wantPlaying) this.startGap(index, clip?.duration ?? 4)
+      return
+    }
+    const path = this.fileFor(clip)
+    const el = this.ensureElement()
+    const ticket = ++this.cueTicket
+    this.loading = true
+    this.wantPlaying = wantPlaying
+    this.stallTicks = 0
+
+    // The common case by far: the clip is already in memory, so the element is
+    // pointed at it in this same tick and play() stays inside the tap.
+    let url = downloads.readyUrl(path)
+    if (!url) {
+      try {
+        url = await settleWithin(downloads.urlFor(path), RESOLVE_TIMEOUT_MS, path)
+      } catch {
+        url = path
+      }
+    }
+    if (ticket !== this.cueTicket) return
+
+    if (!force && !this.errored && this.loadedPath === path) {
+      // Same clip. Leave the element alone and only move the playhead, so
+      // resuming or scrubbing inside a scene does not reload it.
+      const drift = Math.abs((el.currentTime || 0) - offset)
+      if (drift > 0.75 || !this.metaReady) {
+        this.pendingOffset = offset
+        if (this.metaReady) {
+          try {
+            el.currentTime = offset
+          } catch {
+            /* applied on loadedmetadata instead */
+          }
+        }
+      } else {
+        this.pendingOffset = 0
+      }
+    } else {
+      if (this.loadedPath && this.loadedPath !== path) downloads.unpin(this.loadedPath)
+      downloads.pin(path)
+      this.loadedPath = path
+      this.loadedUrl = url
+      this.metaReady = false
+      this.errored = false
+      // Seek after the metadata arrives, not before.
+      //
+      // Assigning src resets currentTime and the element will not accept a new
+      // one until it knows the duration, so setting it straight away was
+      // silently dropped and every mid-scene seek played from the top of the
+      // clip. Scrubbing to 0:25 of a scene played 0:00 of it, and so did
+      // resuming, because both go through here.
+      // Overwrite any offset a previous cue was still holding. A seek that has
+      // not been applied yet belongs to the clip it was meant for; carrying it
+      // into the next clip put the playhead at the wrong place in the new one.
+      this.pendingOffset = Math.max(0, offset)
+      el.src = url
+      if (this.pendingOffset === 0) el.currentTime = 0
+    }
+    el.playbackRate = this.rate
+    el.volume = this.gain
+    this.loading = false
+
+    // Have the next clip's bytes ready as a blob URL, so the scene change is a
+    // memory read. This is what removes the gap between two scenes.
+    const after = this.clips[index + 1]
+    if (after?.file) downloads.warm(this.fileFor(after))
+
+    if (this.wantPlaying) await this.attemptPlay(ticket)
+  }
+
+  /**
+   * Start the element, and keep trying if it refuses.
+   *
+   * A rejected play() used to end the night: the scene changed, the next clip
+   * did not start, and the reader was left with a paused player. A refusal
+   * that is really a newer cue, or the reader pausing, is not a failure and is
+   * left to whoever superseded this call.
+   */
+  private async attemptPlay(ticket: number) {
+    const el = this.el
+    if (!el) return
+    this.starting = true
+    this.startingAt = Date.now()
+    try {
+      for (let attempt = 0; attempt < 4; attempt++) {
+        if (ticket !== this.cueTicket || !this.wantPlaying) return
+        try {
+          el.playbackRate = this.rate
+          el.volume = this.gain
+          void sanctuary.resume(true)
+          await el.play()
+          if (ticket !== this.cueTicket) return
+          if (!this.snap.started) this.set({ started: true })
+          this.startWatchdog()
+          return
+        } catch {
+          if (ticket !== this.cueTicket || !this.wantPlaying) return
+          if (offline()) {
+            this.stopForNetwork()
+            return
+          }
+          await wait(250 * (attempt + 1))
+          if (ticket !== this.cueTicket || !this.wantPlaying) return
+          // An element that refused once can be left wedged. Point it at the
+          // clip again, from where the playhead should be, and try once more.
+          if (attempt >= 1) {
+            const i = this.snap.sceneIndex
+            const clip = this.clips[i]
+            if (clip?.file) {
+              this.errored = true
+              this.starting = false
+              await this.start(i, Math.max(0, this.snap.elapsed - (this.offsets[i] ?? 0)), true)
+              return
+            }
+          }
+        }
+      }
+      // Nothing would start it. Do not leave the reader looking at a play
+      // button that claims to be playing.
+      this.giveUp()
+    } finally {
+      // A superseded attempt must not clear the flag the newer one owns.
+      if (ticket === this.cueTicket) this.starting = false
+    }
+  }
+
+  /** The element could not load the clip it was pointed at. */
+  private onError() {
+    this.errored = true
+    this.metaReady = false
+    if (this.loading || !this.snap.playing) return
+    const i = this.snap.sceneIndex
+    const clip = this.clips[i]
+    if (!clip?.file) return
+    const path = this.fileFor(clip)
+    // A stored copy that will not decode is worse than none: drop it, so the
+    // retry streams the original.
+    if (this.loadedPath === path && !this.streaming()) downloads.forget(path)
+    if (offline() && this.streaming()) {
+      this.stopForNetwork()
+      return
+    }
+    this.retries++
+    if (this.retries > MAX_RECOVERIES) {
+      // Do not hold the night on a clip that will not play.
+      this.retries = 0
+      if (i + 1 < this.clips.length) this.advance()
+      else this.giveUp()
+      return
+    }
+    void this.start(i, Math.max(0, this.snap.elapsed - (this.offsets[i] ?? 0)), true)
+  }
+
+  /**
+   * Stop without pretending the night is over.
+   *
+   * Used when a clip cannot be played at all: the reader gets a paused player
+   * they can try again later, and the night is not marked finished by a clip
+   * that never actually played.
+   */
+  private giveUp() {
+    this.wantPlaying = false
+    this.stopWatchdog()
+    this.set({ playing: false })
+    this.publish(false)
+  }
+
+  /** Out of signal: stop honestly, and pick up again when the network returns. */
+  private stopForNetwork() {
+    this.resumeWhenOnline = true
+    this.cancelCue()
+    this.stopWatchdog()
+    this.el?.pause()
+    this.set({ playing: false })
+    this.publish(false)
+  }
+
+  /* ── the watchdog ── */
+
+  private startWatchdog() {
+    if (this.watchdog !== null) return
+    if (typeof window === 'undefined' || typeof window.setInterval !== 'function') return
+    this.lastTime = -1
+    this.lastPath = null
+    this.stallTicks = 0
+    this.watchdog = window.setInterval(() => this.tick(), 1000)
+  }
+
+  private stopWatchdog() {
+    if (this.watchdog === null) return
+    clearInterval(this.watchdog)
+    this.watchdog = null
+  }
+
+  /**
+   * Once a second, check that "playing" is true: the element is running and
+   * the playhead is moving. Anything else is the state the reader was left in
+   * when a clip failed to start, and it is recoverable.
+   */
+  private tick() {
+    if (!this.snap.playing) {
+      this.stopWatchdog()
+      return
+    }
+    // A silent scene is on a timer, and a cue is still resolving. Neither is a
+    // stall. A play() still being attempted is not one either, until it has
+    // been pending so long that the element is plainly waiting on data that is
+    // never going to arrive.
+    if (this.gapTimer !== null || this.loading) {
+      this.stallTicks = 0
+      return
+    }
+    if (this.starting) {
+      if (Date.now() - this.startingAt < START_TIMEOUT_MS) {
+        this.stallTicks = 0
+        return
+      }
+      this.stallTicks = 0
+      this.recover(true)
+      return
+    }
+    const el = this.el
+    if (!el) return
+    if (el.paused) {
+      if (++this.stallTicks >= PAUSED_TICKS) {
+        this.stallTicks = 0
+        this.recover(false)
+      }
+      return
+    }
+    const now = el.currentTime || 0
+    if (this.lastPath !== this.loadedPath || now > this.lastTime + 0.05) {
+      this.lastPath = this.loadedPath
+      this.lastTime = now
+      this.stallTicks = 0
+      return
+    }
+    if (++this.stallTicks >= STALL_TICKS) {
+      this.stallTicks = 0
+      this.recover(true)
+    }
+  }
+
+  private recover(stalled: boolean) {
+    if (!this.snap.playing) return
+    const i = this.snap.sceneIndex
+    const clip = this.clips[i]
+    if (!clip?.file) return
+    this.recoveries++
+    this.recoveryAt = this.snap.elapsed
+    if (this.recoveries > MAX_RECOVERIES) {
+      // This clip will not play. Move on rather than leave the night silent.
+      this.recoveries = 0
+      if (i + 1 < this.clips.length) this.advance()
+      else this.giveUp()
+      return
+    }
+    if (offline() && this.streaming()) {
+      this.stopForNetwork()
+      return
+    }
+    // A suspended audio context holds the element still even though it is
+    // unpaused, which is what a locked screen leaves behind.
+    void sanctuary.resume(true)
+    if (stalled) {
+      const offset = Math.max(0, this.snap.elapsed - (this.offsets[i] ?? 0))
+      void this.start(i, offset, true, true)
+    } else {
+      this.wantPlaying = true
+      void this.attemptPlay(this.cueTicket)
+    }
+  }
 
   /** Re-load the current chapter in a new narration language. */
   reloadForLanguage() {
@@ -492,10 +888,9 @@ class AudioEngine {
       // load() already restored the scene and the offset within it; seeking to
       // the scene here again would throw that offset away.
       if (!this.snap.ready) return
-      const el = this.el
       const clip = this.clips[this.snap.sceneIndex]
-      if (el && clip?.file) {
-        this.cue(clip, Math.max(0, this.snap.elapsed - (this.offsets[this.snap.sceneIndex] ?? 0)))
+      if (clip?.file) {
+        void this.start(this.snap.sceneIndex, Math.max(0, this.snap.elapsed - (this.offsets[this.snap.sceneIndex] ?? 0)), false)
       }
       if (wasPlaying) void this.play()
     })
@@ -505,45 +900,44 @@ class AudioEngine {
 
   private advance() {
     this.pendingOffset = 0
+    this.retries = 0
+    this.recoveries = 0
     const next = this.snap.sceneIndex + 1
     if (next < this.clips.length) {
       this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
       this.publish()
       if (this.snap.playing) {
         const clip = this.clips[next]
-        if (clip?.file) {
-          const el = this.cue(clip, 0)
-          void el.play().catch(() => this.set({ playing: false }))
-        } else {
-          this.startGap(next, clip?.duration ?? 4)
-        }
+        if (clip?.file) void this.start(next, 0, true)
+        else this.startGap(next, clip?.duration ?? 4)
       }
     } else {
-      this.set({ playing: false, elapsed: this.snap.duration })
-      this.publish(false)
+      this.endOfNight()
     }
+  }
+
+  private endOfNight() {
+    this.set({ playing: false, elapsed: this.snap.duration })
+    this.publish(false)
+    this.stopWatchdog()
   }
 
   private startGap(index: number, seconds: number) {
     this.stopGap()
     this.gapTimer = window.setTimeout(() => {
+      this.gapTimer = null
       if (!this.snap.playing) return
       const next = index + 1
       if (next < this.clips.length) {
         this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
         this.publish()
         const clip = this.clips[next]
-        if (clip?.file) {
-          const el = this.cue(clip, 0)
-          void el.play().catch(() => this.set({ playing: false }))
-        } else {
-          this.startGap(next, clip?.duration ?? 4)
-        }
+        if (clip?.file) void this.start(next, 0, true)
+        else this.startGap(next, clip?.duration ?? 4)
       } else {
-        this.set({ playing: false, elapsed: this.snap.duration })
-        this.publish(false)
+        this.endOfNight()
       }
-    }, seconds * 1000)
+    }, (seconds * 1000) / this.rate)
   }
 
   private stopGap() {

@@ -64,7 +64,11 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
       const targetKey = `${chapter.id}#${initialScene}`
       if (resumed.current === targetKey) return
       resumed.current = targetKey
-      audio.jumpToScene(initialScene)
+      // Already inside this night, on the scene that was asked for: the reader
+      // chose it from the list, not from a cold start, so the playhead stays
+      // where it is rather than being thrown back to the top of the scene.
+      const inside = snap.chapterId === chapter.id && snap.started && snap.sceneIndex === initialScene
+      if (!inside) audio.jumpToScene(initialScene)
       if (!live.current.playing) void audio.play()
       return
     }

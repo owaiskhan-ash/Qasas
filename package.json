@@ -1,7 +1,7 @@
 {
   "name": "qasas",
   "private": true,
-  "version": "1.9.0",
+  "version": "1.10.0",
   "type": "module",
   "description": "Qasas: stories of the prophets, read aloud.",
   "scripts": {

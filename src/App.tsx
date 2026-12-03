@@ -42,11 +42,16 @@ export default function App() {
   const push = useCallback(
     (previous: Route, r: Route) => {
       depth.current += 1
-      // The route being left is stored with the entry, so going back can
-      // restore it. The old handler always routed to the Season tab, so
-      // opening a night from Search and pressing back silently moved you to a
-      // different tab.
-      window.history.pushState({ qasas: depth.current, from: previous }, '')
+      // Each entry carries the route it stands for, and the one before it.
+      // The old handler always routed to the Season tab, so opening a night
+      // from Search and pressing back silently moved you to a different tab.
+      //
+      // The route itself has to be on the entry: going back lands on the entry
+      // that was left, and the browser reports that entry's state. Storing
+      // only "from" meant every back press skipped a page once two moves had
+      // been made: prophet -> nights -> player -> back went to home, not to
+      // the nights.
+      window.history.pushState({ qasas: depth.current, route: r, from: previous }, '')
       setRoute(r)
     },
     [],
@@ -102,8 +107,10 @@ export default function App() {
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       depth.current = Math.max(0, depth.current - 1)
-      const from = (e.state as { from?: Route } | null)?.from
-      setRoute(from ?? { name: 'tabs', tab: 'home' })
+      const state = e.state as { route?: Route; from?: Route } | null
+      // The entry being landed on is the page that was left. `from` is only a
+      // fallback for an entry written before the route was stored.
+      setRoute(state?.route ?? state?.from ?? { name: 'tabs', tab: 'home' })
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -221,7 +228,10 @@ export default function App() {
           }}
         >
           {route.name === 'tabs' && route.tab === 'home' && (
-            <Home onOpenChapter={openChapter} />
+            <Home
+              onOpenChapter={openChapter}
+              onOpenStory={(id) => push(route, { name: 'story', id })}
+            />
           )}
           {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push(route, { name: 'story', id })} />}
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
@@ -318,7 +328,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) =
     <div style={{ padding: '4px 24px 150px' }}>
       <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: '0 0 6px', letterSpacing: -0.8 }}>Kept</h1>
       <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, fontWeight: 300, marginBottom: 18 }}>
-        Nights you have opened, and verses you have held on to.
+        Chapters you have opened, and verses you have held on to.
       </div>
 
       <div style={{ display: 'flex', gap: 7, marginBottom: 24 }}>
@@ -342,7 +352,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) =
                 cursor: 'pointer',
               }}
             >
-              {m === 'nights' ? `Nights ${count}` : `Verses ${count}`}
+              {m === 'nights' ? `Chapters ${count}` : `Verses ${count}`}
             </button>
           )
         })}
@@ -382,7 +392,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) =
               >
                 <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>
                   Qur’an {k.loc}
-                  {chapter ? ` · Night ${roman[chapter.index]}` : ''}
+                  {chapter ? ` · Chapter ${roman[chapter.index]}` : ''}
                 </div>
                 <div dir="rtl" style={{ fontFamily: font.arabic, fontSize: 19, lineHeight: 2, color: t.bone, marginTop: 8 }}>
                   {arabic}
