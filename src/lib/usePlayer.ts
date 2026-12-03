@@ -29,7 +29,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     if (!chapter) return
     void audio.load(
       chapter.id,
-      chapter.scenes.map((s) => ({ id: s.id, text: s.text, textUr: s.textUr, textHi: s.textHi, image: s.image, recited: s.recited })),
+      chapter.scenes.map((s) => ({ id: s.id, text: s.text, textHi: s.textHi, image: s.image, recited: s.recited })),
       {
         title: `${chapter.kicker}: ${chapter.title}`,
         album: `${(chapter as ChapterRef).storyTitle ?? 'Qasas'} · Qasas`,

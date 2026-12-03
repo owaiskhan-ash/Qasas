@@ -9,7 +9,7 @@ import { parseFile } from 'music-metadata'
  * read real durations from the files, so nothing can fall out of sync.
  */
 
-const LANGS = ['en', 'ur', 'hi']
+const LANGS = ['en', 'hi']
 
 /**
  * The chapter list and each chapter's scene count are read from the script
@@ -62,7 +62,7 @@ for (const ch of chapters) {
   }
   // Optional language tracks like 'hi' only publish chapters that have audio
   // so chapters still pending generation fall back cleanly in the player.
-  if (lang === 'en' || lang === 'ur' || list.some((x) => x.duration > 0)) {
+  if (lang === 'en' || list.some((x) => x.duration > 0)) {
     manifest[`${lang}/${ch}`] = list
   }
 }

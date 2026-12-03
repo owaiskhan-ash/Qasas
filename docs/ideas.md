@@ -125,7 +125,7 @@ Generate in **pairs**: the shirt new / the shirt grey and thin. The well full of
 **4. The object turntable.** Generate 8,12 angles of one object via image-to-image, then scrub with a finger. Turning the shirt reveals the tear; the narration responds to the angle. The gesture *is* the storytelling. This is the one interaction that makes people hand the phone to a friend.
 
 **5. One voice, two languages, same night.** 
-Lock a narrator voice as a brand asset, then produce every season in **English and Urdu from the same performance**: matched cadence, matched warmth, matched pacing. Generation makes this near-free; recording it twice would be prohibitive. In your market that's not a nice-to-have, it's the wedge: and almost nobody does it with this level of craft.
+Lock a narrator voice as a brand asset, then produce every season in **English and Roman Hinglish with consistent pacing**: matched cadence, matched warmth, matched pacing. Generation makes this near-free; recording it twice would be prohibitive. In your market that's not a nice-to-have, it's the wedge: and almost nobody does it with this level of craft.
 
 **6. A sonic signature per prophet.**
 A 60-second ambient "portrait": wind and stone for Musa, water and rope-creak for Yusuf, timber and rain for Nuh. It becomes the season's sonic logo, the transition sting, and the notification sound. Seven portraits = an instantly recognisable audio brand, built entirely from ambience. No music required.
@@ -209,7 +209,7 @@ Small, cheap, unforgettable. These are the ideas people will describe to a frien
 ## Two questions worth answering before anything else
 
 1. **Voice**: record a human narrator for Night 02, or use a strong synthesized voice to prototype the format fast? (Qur'an and hadith stay human either way.)
-2. **Language**: English first, or bilingual English/Urdu from day one? Given the audience, Urdu may be the wedge rather than the afterthought.
+2. **Language**: English first, or English and conversational Hinglish from day one? Given the audience, Roman Hinglish may be the bridge rather than an afterthought.
 
 ---
 

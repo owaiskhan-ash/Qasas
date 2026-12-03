@@ -90,6 +90,18 @@ export function silenceStartingNear(silences: Silence[], t: number, before: numb
 }
 
 /**
+ * How long a line may be, in seconds, for a gap shorter than a clear pause to
+ * be taken as the pause before it when the estimate has drifted.
+ *
+ * A gap of 40 to 80 ms is two things at once: the breath a fast reader leaves
+ * at a colon, and the closure of a stop consonant. Inside a short line there
+ * is room for only one of them, and the pause is the likelier one. Inside a
+ * long line there are a dozen closures, and a beat held on one of them lands
+ * in the middle of a sentence.
+ */
+const SHORT_LINE = 3.5
+
+/**
  * Where a spoken line really is, given where the text estimates it.
  *
  * A clear pause (80 ms or more) at the estimated start is taken as it is, and
@@ -98,37 +110,59 @@ export function silenceStartingNear(silences: Silence[], t: number, before: numb
  * than the model expects. The end of a line is easier to find, because a real
  * pause follows it, so each candidate end is tried and the start is looked for
  * by measuring back from it by the length the text gives the line. The end
- * that puts a pause where that length says the line began wins.
+ * that puts a pause where that length says the line began wins. The end
+ * window is wider than the start window: the text estimate can drift by more
+ * than a second at a quote boundary, while the paired start pause keeps the
+ * candidate from landing on an unrelated breath.
  *
  * `start` is null when no pause backs it, and nothing may be cut there.
  * `lead` is how long before the line the beat may begin: the pause has to
  * start inside the silence, however short that silence is.
+ * `tail` says a beat may be held after the line as well. That needs a clear
+ * pause at the end, and it needs the pause to be far enough in to be the end
+ * of the line rather than a breath inside it: the estimate counts the breath
+ * that follows, so a line that really ended is at least three fifths of its
+ * estimated length. A shorter one was cut at a comma.
+ *
+ * `end` is the lined-up end where `tail` is true. Where it is not, `end` is
+ * the caller's own estimate: the pause that was found may be a breath inside
+ * the line, and the hall is better left open too long than shut too early.
  */
 export function lineUp(
   silences: Silence[],
   start: number,
   end: number,
-): { start: number | null; end: number; lead: number } {
+): { start: number | null; end: number; tail: boolean; lead: number } {
   const length = end - start
-  // A line ends where the voice next stops for breath. The estimate runs late
-  // there, so the search reaches back a second and forward only a little.
+  // The estimate can miss the end of a quote by over a second in either
+  // direction. A paired start pause (or a long enough span) distinguishes the
+  // real boundary from a breath inside the line.
   const ends = silences
     .filter((s) => s.to - s.from >= 0.08)
     .map((s) => s.from)
-    .filter((from) => from >= end - 1 && from <= end + 0.3)
+    .filter((from) => from >= end - 1.5 && from <= end + 0.6)
   const nearestEnd = ends.length ? ends.reduce((a, b) => (Math.abs(b - end) < Math.abs(a - end) ? b : a)) : end
   const leadOf = (s: Silence) => Math.max(0, Math.min(0.05, s.to - s.from - 0.02))
+  const tailOf = (e: number, from: number) => ends.length > 0 && e - from >= 0.6 * length
 
-  const direct = silenceEndingNear(silences, start, 0.45, 0.08)
-  if (direct) return { start: direct.to, end: nearestEnd, lead: leadOf(direct) }
+  const direct = silenceEndingNear(silences, start, 0.6, 0.08)
+  if (direct) {
+    const tail = tailOf(nearestEnd, direct.to)
+    return { start: direct.to, end: tail ? nearestEnd : end, tail, lead: leadOf(direct) }
+  }
 
+  const floor = length <= SHORT_LINE ? 0.04 : 0.08
   let best: { s: Silence; e: number; miss: number } | null = null
   for (const e of ends) {
-    const s = silenceEndingNear(silences, e - length, 0.3, 0.04)
+    const s = silenceEndingNear(silences, e - length, 0.6, floor)
     if (!s) continue
     const miss = Math.abs(s.to - (e - length))
     if (!best || miss < best.miss) best = { s, e, miss }
   }
-  if (best) return { start: best.s.to, end: best.e, lead: leadOf(best.s) }
-  return { start: null, end: nearestEnd, lead: 0 }
+  if (best) {
+    const tail = tailOf(best.e, best.s.to)
+    return { start: best.s.to, end: tail ? best.e : end, tail, lead: leadOf(best.s) }
+  }
+  const tail = tailOf(nearestEnd, start)
+  return { start: null, end: tail ? nearestEnd : end, tail, lead: 0 }
 }

@@ -22,7 +22,6 @@ export const font = {
   body: "'Nunito Sans', system-ui, sans-serif",
   mono: "'JetBrains Mono', ui-monospace, monospace",
   arabic: "'Amiri Quran', 'Amiri', serif",
-  urdu: "'Noto Nastaliq Urdu', 'Amiri', serif",
 } as const
 
 export const space = (n: number) => n * 4

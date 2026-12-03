@@ -28,14 +28,27 @@ import { findSilences, lineUp } from './silences'
 
 type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
-type SceneInput = { id: string; text: string; textUr?: string; textHi?: string; image?: string; recited?: { loc: string; text: string }[] }
+type SceneInput = { id: string; text: string; textHi?: string; image?: string; recited?: { loc: string; text: string }[] }
 /**
  * Where a spoken line sits in a clip, in seconds.
  *
  * `exact` means the start was lined up with a real silence in the audio, so
- * the beat before it can be held without cutting into a word.
+ * the beat before it can be held without cutting into a word. `tail` means
+ * the same of the end, for the beat after it.
  */
-type Mark = { start: number; end: number; exact: boolean; held: boolean; lead: number }
+type Mark = {
+  start: number
+  end: number
+  /** The start is lined up with a real silence, so a beat may be held before it. */
+  exact: boolean
+  /** A clear pause follows the line, so a beat may be held after it too. */
+  tail: boolean
+  /** The beat before the line has been held, or passed over. */
+  held: boolean
+  /** The beat after the line has been held, or passed over. */
+  rested: boolean
+  lead: number
+}
 export type Snapshot = {
   chapterId: string | null
   sceneIndex: number
@@ -134,7 +147,9 @@ class AudioEngine {
   private sceneTexts: string[] = []
   /** The spoken lines in each scene, in clip seconds. Indexed by scene. */
   private marks: Mark[][] = []
-  /** A hold is in progress: the element is paused for the beat before a line. */
+  /** Which clips have been lined up with their real silences. Indexed by scene. */
+  private lined: boolean[] = []
+  /** A hold is in progress: the element is paused for a beat around a line. */
   private holding = false
   /** Watches the playhead for the next hold. Runs only while one is pending. */
   private holdTicker: number | null = null
@@ -209,7 +224,7 @@ class AudioEngine {
   private async analyse(index: number) {
     const clip = this.clips[index]
     const marks = this.marks[index]
-    if (!clip?.file || !marks?.length || marks.every((m) => m.exact)) return
+    if (!clip?.file || !marks?.length || this.lined[index]) return
     const ticket = this.loadTicket
     const path = this.fileFor(clip)
     try {
@@ -223,6 +238,7 @@ class AudioEngine {
       for (const m of marks) {
         const real = lineUp(silences, m.start, m.end)
         m.end = real.end
+        m.tail = real.tail
         // Only a start backed by a real pause may be cut at.
         if (real.start !== null) {
           m.start = real.start
@@ -230,6 +246,7 @@ class AudioEngine {
           m.exact = true
         }
       }
+      this.lined[index] = true
     } catch {
       /* the estimate stands */
     }
@@ -237,7 +254,7 @@ class AudioEngine {
   }
 
   private pendingHold() {
-    return !!this.marks[this.snap.sceneIndex]?.some((m) => m.exact && !m.held)
+    return !!this.marks[this.snap.sceneIndex]?.some((m) => (m.exact && !m.held) || (m.tail && !m.rested))
   }
 
   private armHolds() {
@@ -266,15 +283,28 @@ class AudioEngine {
     // being watched for, the hall follows the playhead exactly.
     this.syncQuote()
     for (const m of marks) {
-      if (!m.exact || m.held) continue
-      if (t > m.start + 0.25) {
-        // The reader arrived inside the line. A pause now would land in the
-        // middle of it, so this one is spent.
-        m.held = true
+      if (m.exact && !m.held) {
+        if (t > m.start + 0.25) {
+          // The reader arrived inside the line. A pause now would land in the
+          // middle of it, so this one is spent.
+          m.held = true
+        } else if (t >= m.start - m.lead) {
+          m.held = true
+          void this.hold()
+          return
+        } else {
+          continue
+        }
+      }
+      if (!m.tail || m.rested) continue
+      if (t > m.end + 0.1) {
+        // The reader is already past the line, or the watch fell behind the
+        // voice. A pause now would land in the narration after it.
+        m.rested = true
         continue
       }
-      if (t >= m.start - m.lead) {
-        m.held = true
+      if (t >= m.end) {
+        m.rested = true
         void this.hold()
         return
       }
@@ -282,7 +312,7 @@ class AudioEngine {
     if (!this.pendingHold()) this.disarmHolds()
   }
 
-  /** Hold the voice for a beat, just before a spoken line begins. */
+  /** Hold the voice for a beat: just before a spoken line begins, or just after it ends. */
   private async hold() {
     const el = this.el
     if (!el) return
@@ -486,7 +516,7 @@ class AudioEngine {
     const trackLang: Lang = !hasLangAudio && this.loadedLang === 'hi' ? 'en' : this.loadedLang
     const found = trackLang === this.loadedLang ? rawFound : ((this.clipsByChapter[`en/${chapterId}`] ?? []) as Clip[])
     this.sceneTexts = scenes.map((s) =>
-      trackLang === 'hi' && s.textHi ? s.textHi : trackLang === 'ur' && s.textUr ? s.textUr : s.text,
+      trackLang === 'hi' && s.textHi ? s.textHi : s.text,
     )
     // Index by the manifest's own scene number, not array position, so a
     // missing clip can never make a picture play against the wrong narration.
@@ -510,9 +540,10 @@ class AudioEngine {
       const lines = speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text))
       return lines.map((span) => {
         const [start, end] = estimateSpan(t, span, dur)
-        return { start, end, exact: false, held: false, lead: 0.05 }
+        return { start, end, exact: false, tail: false, held: false, rested: false, lead: 0.05 }
       })
     })
+    this.lined = scenes.map(() => false)
 
     this.offsets = []
     let acc = 0
@@ -844,7 +875,10 @@ class AudioEngine {
     // A fresh pass over this clip's spoken lines: every beat that is still
     // ahead of the playhead may be held again, and the lines are lined up
     // with the clip's real silences.
-    for (const m of this.marks[index] ?? []) m.held = false
+    for (const m of this.marks[index] ?? []) {
+      m.held = false
+      m.rested = false
+    }
     this.armHolds()
     void this.analyse(index)
 

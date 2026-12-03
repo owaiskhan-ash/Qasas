@@ -7,7 +7,7 @@ import { useSyncExternalStore } from 'react'
  * Nothing on the settings screen is decoration.
  */
 
-export const SPEEDS = [0.75, 0.9, 1, 1.15] as const
+export const SPEEDS = [0.75, 0.8, 0.9, 1, 1.15] as const
 export type Speed = (typeof SPEEDS)[number]
 
 const SIZES = [0, 1, 2] as const
@@ -42,12 +42,13 @@ type Prefs = {
   wifiOnly: boolean
 }
 
-const KEY = 'qasas.prefs.v2'
+const KEY = 'qasas.prefs.v3'
+const PREV = 'qasas.prefs.v2'
 const LEGACY_SPEED = 'qasas.prefs.v1'
 const LEGACY_AUTOPLAY = 'qasas.autoplay'
 
 const fallback: Prefs = {
-  speed: 1,
+  speed: 0.8,
   size: 1,
   highlight: true,
   crossfade: true,
@@ -61,6 +62,27 @@ const fallback: Prefs = {
   wifiOnly: false,
 }
 
+/**
+ * The speed an earlier build saved, as a speed of this one.
+ *
+ * 0.8 replaced 1 as the speed a reader starts at. A saved 1 is the old default
+ * rather than a choice, so it moves to the new one; any other saved speed was
+ * picked by hand and is kept. Null when nothing usable was saved.
+ */
+export function liftSpeed(saved: unknown): Speed | null {
+  if (!SPEEDS.includes(saved as Speed)) return null
+  return saved === 1 ? fallback.speed : (saved as Speed)
+}
+
+/** Everything a saved object carries, except the speed, which is lifted on its own. */
+function liftRest(parsed: Partial<Prefs>, out: Prefs) {
+  if (SIZES.includes(parsed.size as Size)) out.size = parsed.size as Size
+  for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo', 'autoDownload', 'wifiOnly'] as const) {
+    if (typeof parsed[k] === 'boolean') out[k] = parsed[k] as boolean
+  }
+  if (REVERENCE.includes(parsed.reverence as Reverence)) out.reverence = parsed.reverence as Reverence
+}
+
 function load(): Prefs {
   const out: Prefs = { ...fallback }
   try {
@@ -68,7 +90,8 @@ function load(): Prefs {
     const legacy = localStorage.getItem(LEGACY_SPEED)
     if (legacy) {
       const parsed = JSON.parse(legacy) as Partial<Prefs>
-      if (SPEEDS.includes(parsed.speed as Speed)) out.speed = parsed.speed as Speed
+      const speed = liftSpeed(parsed.speed)
+      if (speed !== null) out.speed = speed
       if (SIZES.includes(parsed.size as Size)) out.size = parsed.size as Size
     }
     // The autoplay switch used to live on its own, upside down ('0' meant off).
@@ -77,13 +100,19 @@ function load(): Prefs {
 
     const raw = localStorage.getItem(KEY)
     if (raw) {
+      // This build's own save: a speed of 1 here was chosen, and stands.
       const parsed = JSON.parse(raw) as Partial<Prefs>
       if (SPEEDS.includes(parsed.speed as Speed)) out.speed = parsed.speed as Speed
-      if (SIZES.includes(parsed.size as Size)) out.size = parsed.size as Size
-      for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo', 'autoDownload', 'wifiOnly'] as const) {
-        if (typeof parsed[k] === 'boolean') out[k] = parsed[k] as boolean
+      liftRest(parsed, out)
+    } else {
+      // The build before this one. Its speed of 1 was the default, not a pick.
+      const prev = localStorage.getItem(PREV)
+      if (prev) {
+        const parsed = JSON.parse(prev) as Partial<Prefs>
+        const speed = liftSpeed(parsed.speed)
+        if (speed !== null) out.speed = speed
+        liftRest(parsed, out)
       }
-      if (REVERENCE.includes(parsed.reverence as Reverence)) out.reverence = parsed.reverence as Reverence
     }
   } catch {
     /* storage unavailable: defaults apply */
