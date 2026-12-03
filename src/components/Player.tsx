@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef, Scene } from '../data/stories'
-import { asset, nextChapter, roman } from '../data/stories'
+import { asset, chapterById, nextChapter, roman } from '../data/stories'
 import { verseText } from '../data/verses'
 import { usePlayer } from '../lib/usePlayer'
 import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
@@ -9,10 +9,12 @@ import { font, t } from '../lib/theme'
 import { useSleep, sleepStore } from '../lib/sleep'
 import { usePrefs, prefsStore, scaleFor } from '../lib/prefs'
 import { keptStore, useKept } from '../lib/kept'
+import { momentsStore, useMoments } from '../lib/moments'
+import { queueStore, useQueue } from '../lib/queue'
 import { tick, press } from '../lib/haptics'
 import { shareVerseCard } from '../lib/verseCard'
 import { RefRow } from './RefTag'
-import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon } from './Icons'
+import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon, BookmarkIcon } from './Icons'
 
 const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`
 
@@ -55,6 +57,8 @@ export function Player({
   const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
+  const moments = useMoments()
+  const queue = useQueue()
   const [sheet, setSheet] = useState(false)
   const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string; english?: string } | null>(null)
   const [share, setShare] = useState<'idle' | 'working' | 'shared' | 'downloaded' | 'failed'>('idle')
@@ -62,14 +66,17 @@ export function Player({
   const textRef = useRef<HTMLDivElement>(null)
 
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
+  const momentSaved = moments.some((m) => m.chapterId === chapter.id && m.scene === player.sceneIndex)
   // Paintings already on the device are shown from there, so the night keeps
   // its pictures with no signal.
   const paintings = useImageUrls(chapter.scenes.map((s) => s.image))
   const sceneImage = useImageUrl(scene?.image ?? 'stars.png')
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
-  // The night after this one, and whether it is already on the device. It is
-  // fetched ahead while this one plays, so the hand-over has nothing to wait for.
-  const nextSaved = next ? downloads.chapters[next.id] : undefined
+  const queuedNext = queue.length ? chapterById(queue[0]) : undefined
+  const upNext = queuedNext ?? next
+  // The next queued night (or the following story night), and whether it is
+  // already on the device. It is fetched ahead while this one plays.
+  const nextSaved = upNext ? downloads.chapters[upNext.id] : undefined
   const savingNext = nextSaved?.state === 'saving' ? nextSaved : null
 
   // Keep the spoken scene in view by scrolling ONLY the script panel.
@@ -123,10 +130,13 @@ export function Player({
   // cleared, so if you left and came back to the same night it would never
   // roll again. Keying on the chapter re-arms it naturally.
   useEffect(() => {
-    if (!finished || !next || !autoPlay || sleepNight) return
-    const timer = setTimeout(() => onOpenChapter(next.id), 2200)
+    if (!finished || !upNext || !autoPlay || sleepNight) return
+    const timer = setTimeout(() => {
+      if (queuedNext?.id === upNext.id) queueStore.take(upNext.id)
+      onOpenChapter(upNext.id)
+    }, 2200)
     return () => clearTimeout(timer)
-  }, [finished, next, autoPlay, sleepNight, onOpenChapter])
+  }, [finished, upNext, queuedNext, autoPlay, sleepNight, onOpenChapter])
 
   const toggleAutoPlay = () => {
     void tick()
@@ -380,7 +390,7 @@ export function Player({
           </div>
         )}
 
-        {isLast && next && autoPlay && !sleepNight && (
+        {isLast && upNext && autoPlay && !sleepNight && (
           <div
             style={{
               fontFamily: font.mono,
@@ -393,13 +403,13 @@ export function Player({
             }}
           >
             {nextSaved?.state === 'ready'
-              ? 'Next chapter saved · continues automatically'
+              ? `${queuedNext ? 'Queued chapter' : 'Next chapter'} saved · continues automatically`
               : nextSaved?.state === 'saving'
-                ? `Saving the next chapter · ${nextSaved.done} of ${nextSaved.total}`
-                : 'Continues automatically'}
+                ? `Saving ${queuedNext ? 'queued' : 'next'} chapter · ${nextSaved.done} of ${nextSaved.total}`
+                : queuedNext ? `Queue continues with ${queuedNext.title}` : 'Continues automatically'}
           </div>
         )}
-        {next && (
+        {upNext && (
           <button
             onClick={toggleAutoPlay}
             style={{
@@ -418,9 +428,12 @@ export function Player({
             Autoplay next chapter: {autoPlay ? 'on' : 'off'}
           </button>
         )}
-        {isLast && next && (
+        {isLast && upNext && (
           <button
-            onClick={() => onOpenChapter(next.id)}
+            onClick={() => {
+              if (queuedNext?.id === upNext.id) queueStore.take(upNext.id)
+              onOpenChapter(upNext.id)
+            }}
             style={{
               width: '100%',
               border: `1px solid ${t.ember}55`,
@@ -439,7 +452,7 @@ export function Player({
               marginBottom: 26,
             }}
           >
-            <span>Chapter {roman[next.index]} · {next.title}</span>
+            <span>{queuedNext ? 'Queued next' : 'Next chapter'} · {upNext.title}</span>
             <NextIcon size={13} color={t.ember} />
           </button>
         )}
@@ -781,6 +794,16 @@ export function Player({
             <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.muted, textTransform: 'uppercase' }}>
               {player.sceneIndex + 1} / {chapter.scenes.length}
             </div>
+            <button
+              onClick={() => momentsStore.toggle(chapter.id, player.sceneIndex)}
+              aria-label={momentSaved ? 'Remove saved moment' : 'Save this scene as a moment'}
+              aria-pressed={momentSaved}
+              title={momentSaved ? 'Saved moment' : 'Save moment'}
+              style={{ border: 'none', background: 'transparent', color: momentSaved ? t.ember : t.ash, padding: 4, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', fontFamily: font.mono, fontSize: 7.5, letterSpacing: 0.8, textTransform: 'uppercase', whiteSpace: 'nowrap' }}
+            >
+              <BookmarkIcon size={15} color={momentSaved ? t.ember : t.ash} />
+              {momentSaved ? 'Saved' : 'Save'}
+            </button>
             <button
               onClick={() => setSheet(true)}
               aria-label="Listening settings"

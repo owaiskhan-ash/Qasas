@@ -15,6 +15,8 @@ import { sleepStore } from './lib/sleep'
 import { consumeLaunchChapter } from './lib/nativeBridge'
 import { verseText } from './data/verses'
 import { roman } from './data/stories'
+import { momentsStore, useMoments } from './lib/moments'
+import { queueStore, useQueue } from './lib/queue'
 
 type Tab = 'home' | 'themes' | 'library' | 'search'
 type Route =
@@ -317,7 +319,9 @@ function TabBtn({ icon, label, active, onClick }: { icon: React.ReactNode; label
 function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) => void }) {
   const progress = loadProgress()
   const kept = useKept()
-  const [mode, setMode] = useState<'nights' | 'verses'>('nights')
+  const moments = useMoments()
+  const queue = useQueue()
+  const [mode, setMode] = useState<'nights' | 'verses' | 'moments' | 'queue'>('nights')
 
   const entries = Object.entries(progress)
     .map(([id, v]) => ({ chapter: chapterById(id), v }))
@@ -328,13 +332,13 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) =
     <div style={{ padding: '4px 24px 150px' }}>
       <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: '0 0 6px', letterSpacing: -0.8 }}>Kept</h1>
       <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.ash, fontWeight: 300, marginBottom: 18 }}>
-        Chapters you have opened, and verses you have held on to.
+        Resume chapters, revisit saved scenes and verses, and choose what plays next.
       </div>
 
       <div style={{ display: 'flex', gap: 7, marginBottom: 24 }}>
-        {(['nights', 'verses'] as const).map((m) => {
+        {(['nights', 'verses', 'moments', 'queue'] as const).map((m) => {
           const on = mode === m
-          const count = m === 'nights' ? entries.length : kept.length
+          const count = m === 'nights' ? entries.length : m === 'verses' ? kept.length : m === 'moments' ? moments.length : queue.length
           return (
             <button
               key={m}
@@ -352,7 +356,7 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) =
                 cursor: 'pointer',
               }}
             >
-              {m === 'nights' ? `Chapters ${count}` : `Verses ${count}`}
+              {m === 'nights' ? `Ch. ${count}` : m === 'verses' ? `Verses ${count}` : m === 'moments' ? `Moments ${count}` : `Queue ${count}`}
             </button>
           )
         })}
@@ -445,6 +449,56 @@ function LibraryTab({ onOpen }: { onOpen: (c: ChapterRef, sceneIndex?: number) =
           </div>
         </>
       )}
+
+      {mode === 'moments' && (
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {moments.length === 0 && <EmptySaved title="No moments saved yet." detail="While listening, tap Save moment to return to a scene here." />}
+          {moments.map((moment) => {
+            const chapter = chapterById(moment.chapterId)
+            const scene = chapter?.scenes[moment.scene]
+            if (!chapter || !scene) return null
+            return (
+              <div key={`${moment.chapterId}:${moment.scene}`} style={{ display: 'flex', alignItems: 'center', gap: 8, borderTop: `1px solid ${t.smoke}` }}>
+                <button onClick={() => onOpen(chapter, moment.scene)} style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', padding: '15px 0', cursor: 'pointer' }}>
+                  <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.8, color: t.ember, textTransform: 'uppercase' }}>{chapter.kicker} · Scene {moment.scene + 1}</div>
+                  <div style={{ fontFamily: font.display, fontSize: 18, color: t.bone, marginTop: 3 }}>{scene.caption}</div>
+                  <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 2 }}>{chapter.title}</div>
+                </button>
+                <button onClick={() => momentsStore.remove(moment.chapterId, moment.scene)} aria-label={`Remove saved moment ${scene.caption}`} style={{ border: `1px solid ${t.smoke}`, background: 'transparent', color: t.muted, padding: '8px 10px', fontFamily: font.mono, fontSize: 8, textTransform: 'uppercase', cursor: 'pointer' }}>Remove</button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {mode === 'queue' && (
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {queue.length === 0 && <EmptySaved title="Your queue is empty." detail="Add chapters from a story page to build what plays next." />}
+          {queue.map((id, index) => {
+            const chapter = chapterById(id)
+            if (!chapter) return null
+            return (
+              <div key={id} style={{ display: 'flex', alignItems: 'center', gap: 10, borderTop: `1px solid ${t.smoke}`, padding: '13px 0' }}>
+                <button onClick={() => { queueStore.take(id); onOpen(chapter) }} style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
+                  <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.8, color: t.ember, textTransform: 'uppercase' }}>Up next · {index + 1} · {chapter.kicker}</div>
+                  <div style={{ fontFamily: font.display, fontSize: 18, color: t.bone, marginTop: 3 }}>{chapter.title}</div>
+                  <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 2 }}>{chapter.storyTitle}</div>
+                </button>
+                <button onClick={() => queueStore.remove(id)} aria-label={`Remove ${chapter.title} from queue`} style={{ border: `1px solid ${t.smoke}`, background: 'transparent', color: t.muted, padding: '8px 10px', fontFamily: font.mono, fontSize: 8, textTransform: 'uppercase', cursor: 'pointer' }}>Remove</button>
+              </div>
+            )
+          })}
+          {queue.length > 0 && <button onClick={() => queueStore.clear()} style={{ alignSelf: 'flex-start', marginTop: 16, border: `1px solid ${t.smoke}`, background: 'transparent', color: t.muted, padding: '9px 12px', fontFamily: font.mono, fontSize: 8, letterSpacing: 1.4, textTransform: 'uppercase', cursor: 'pointer' }}>Clear queue</button>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function EmptySaved({ title, detail }: { title: string; detail: string }) {
+  return (
+    <div style={{ borderTop: `1px solid ${t.smoke}`, paddingTop: 28, fontFamily: font.body, fontSize: 13, color: t.muted, lineHeight: 1.8 }}>
+      {title}<br /><span style={{ color: t.ash }}>{detail}</span>
     </div>
   )
 }
