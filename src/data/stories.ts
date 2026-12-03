@@ -28,6 +28,12 @@ export type Scene = {
   textHi?: string
   refs: Ref[]
   verse?: { ref: string; arabic: string; english: string }
+  /**
+   * Qur'anic wording this scene reads as plain narration, without quotation
+   * marks. `text` must be copied exactly from `text`. The audio engine holds
+   * a beat before these lines and gives them the hall, as it does for quotes.
+   */
+  recited?: { loc: string; text: string }[]
 }
 
 export type Chapter = {
@@ -64,7 +70,21 @@ const scene = (
   refs: Ref[],
   verse?: Scene['verse'],
   textHi?: string,
-): Scene => ({ id, image, alt, caption, text, textUr, ...(textHi ? { textHi } : {}), refs, verse })
+  audioEn?: string,
+  recited?: Scene['recited'],
+): Scene => ({
+  id,
+  image,
+  alt,
+  caption,
+  text,
+  textUr,
+  ...(textHi ? { textHi } : {}),
+  ...(audioEn ? { audioEn } : {}),
+  ...(recited ? { recited } : {}),
+  refs,
+  verse,
+})
 
 const Q = (loc: string): Ref => ({ work: 'Qur’an', loc, degree: 'quran' })
 
@@ -560,18 +580,19 @@ const adam1: Chapter = {
       'adam-c1-ground.png',
       'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
       'Before there was anyone to watch',
-      'Before there was a name to call, or a house to return to, there was only ground. Wide, dark, and carrying nothing yet. Over that quiet earth the heavens held a question no one had asked out loud. Then your Lord spoke to the angels: I am placing in the earth a successor. And the story of all of us began as a single sentence.',
+      'Before there was anyone to watch, the earth was already here. Wide, dark, wet. Picture it: no name on any part of it, and no one to give one. And in the unseen, the angels stood in their ranks. They praised, and they declared His holiness. That was their work. Then the stillness broke. The first words ever spoken about the one who would walk this ground were spoken there, over the dust.',
       "اس سے پہلے کہ کوئی نام ہوتا، کوئی گھر ہوتا جس کی طرف لوٹا جائے، صرف زمین تھی۔ چوڑی، تاریک، اور ابھی کچھ اٹھائے بغیر۔ اس خاموش زمین کے اوپر آسمانوں میں ایک سوال تھا جو کسی نے بلند آواز سے نہیں پوچھا تھا۔ پھر تیرے رب نے فرشتوں سے کہا: میں زمین میں ایک جانشین رکھنے والا ہوں۔ اور ہم سب کی کہانی ایک جملے سے شروع ہوئی۔",
       [Q('2:30')],
       undefined,
       'Isse pehle ki koi naam hota, ya koi ghar hota jiski taraf laut kar aaya jaaye, sirf zameen thi. Chaudi, andheri, aur abhi kuch bhi dhoaye hue bina. Us shaant zameen ke upar aasmaanon mein ek sawaal tha jo kisi ne buland awaaz se nahi poocha tha. Phir aap ke Rabb ne farishton se kaha: Main zameen mein ek jaanasheen rakhne wala hoon. Aur hum sabki kahani ek hi jumle se shuru hui.',
+      '[hushed] Before there was anyone to watch, the earth was already here. [long pause] Wide, dark, wet. [pause] Picture it: no name on any part of it, and no one to give one. [pause] And in the unseen, the angels stood in their ranks. They praised, and they declared His holiness. That was their work. [long pause] Then the stillness broke. [slowly] The first words ever spoken about the one who would walk this ground were spoken there, over the dust.',
     ),
     scene(
       'adam-c1-decree',
       'adam-c1-decree.png',
       'A single blade of amber light falling from a black sky onto one bare patch of earth',
       'I am placing',
-      'Not a king over the earth, and not a guest upon it. A khalīfah: one who comes after, who stands in a place, and who answers for what he does with it. God did not describe a crown. He described a trust, laid on bare ground before the one who would carry it even existed.',
+      'Then your Lord spoke to the angels: "I am placing in the earth a successor." A khalīfah. One who comes after, who stands in a place, and who answers for what he does with it. God did not describe a crown. He described a trust, laid on bare ground before the one who would carry it had been made. And the word has not changed. Someone is answerable for this earth. That someone is you.',
       "نہ اس پر کوئی بادشاہ، اور نہ اس پر کوئی مہمان۔ خلیفہ: جو بعد میں آئے، جو کسی جگہ پر کھڑا ہو، اور جو اس کے ساتھ کیے گئے اپنے کام کا جواب دے۔ اللہ نے کسی تاج کی توصیف نہیں کی۔ اس نے ایک امانت کی توصیف کی، جو سونی زمین پر رکھی گئی، اس سے پہلے کہ اسے اٹھانے والا موجود ہو۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
@@ -580,13 +601,14 @@ const adam1: Chapter = {
         english: '“And when your Lord said to the angels: I am placing in the earth a successor.”',
       },
       'Na us par koi raja, aur na us par koi mehmaan. Khalīfah: jo baad mein aaye, jo kisi jagah par khada ho, aur jo uske saath kiye gaye apne kaam ka hisaab de. Allah ne kisi taaj ki baat nahi ki. Unhone ek amaanat ki baat ki, jo soonghi zameen par rakhi gayi, usse pehle ki use uthane wala maujood ho.',
+      '[calm] Then your Lord spoke to the angels: [pause] "I am placing in the earth a successor." [long pause] [serious] A khalīfah. One who comes after, who stands in a place, and who answers for what he does with it. [pause] God did not describe a crown. He described a trust, laid on bare ground before the one who would carry it had been made. [long pause] [slowly] And the word has not changed. Someone is answerable for this earth. [pause] That someone is you.',
     ),
     scene(
       'adam-c1-ranks',
       'adam-c1-ranks.png',
       'Ranks of pale luminous columns standing in ordered rows on a dark plain',
       'The ones who were already there',
-      'The angels did not argue. They asked the way a careful witness asks, from what they knew of a creature given a choice. Will You place in it one who corrupts and sheds blood, while we glorify You with praise and declare Your holiness? They spoke their question plainly. And they kept standing at their posts.',
+      'The angels did not argue. They asked. "Will You place in it one who corrupts it and sheds blood, while we glorify You with praise and declare Your holiness?" It is an honest question. They knew what a creature with a choice can do. They were not refusing, and they were not jealous. They asked, plainly, and then they kept standing at their posts. A question is not a rebellion. They knew the difference.',
       "فرشتوں نے جھگڑا نہیں کیا۔ انہوں نے ایک محتاط گواہ کی طرح سوال کیا، اس علم سے جو انہیں اختیار والی مخلوق کے بارے میں تھا۔ کیا تو اس میں ایسے کوئی رکھے گا جو فساد کرے اور خون بہائے، حالانکہ ہم تیری حمد کے ساتھ تسبیح کرتے ہیں اور تیری پاکی بیان کرتے ہیں؟ انہوں نے اپنا سوال صاف کہا۔ اور اپنے مقاموں پر کھڑے رہے۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
@@ -595,13 +617,14 @@ const adam1: Chapter = {
         english: '“Will You place in it one who will corrupt it and shed blood, while we glorify You with praise and declare Your holiness?”',
       },
       'Farishton ne jhagda nahi kiya. Unhone ek samajhdaar gawaah ki tarah sawaal kiya, us samajh se jo unhein ikhtiyaar wali makhlooq ke baare mein thi. Kya Aap ismein aise kisi ko rakhein ge jo fasaad kare aur khoon bahaye, halanki hum Aapki hamd ke saath tasbeeh karte hain aur Aapki paaki bayaan karte hain? Unhone apna sawaal saaf kaha. Aur apne apne maqamon par khade rahe.',
+      '[calm] The angels did not argue. They asked. [pause] [curious] "Will You place in it one who corrupts it and sheds blood, while we glorify You with praise and declare Your holiness?" [long pause] [calm] It is an honest question. They knew what a creature with a choice can do. They were not refusing, and they were not jealous. They asked, plainly, and then they kept standing at their posts. [pause] [serious] A question is not a rebellion. They knew the difference.',
     ),
     scene(
       'adam-c1-cloud',
       'adam-c1-cloud.png',
       'A wall of black cloud over a thin lit horizon, one point of light held behind the dark',
-      'Six words',
-      'The reply was six words, and it corrected no one. He said: I know what you do not know. Not a promise that blood would never be shed. Only a knowledge they had not been given, held behind the dark. Everything that follows is those six words, opening.',
+      'What He knew',
+      'The answer came back short. "I know what you do not know." No rebuke in it, and no promise that blood would never be shed. Only a knowledge the angels had not been given, held somewhere behind the dark. And that is where this story lives: in what God knew and they did not. Everything that follows, the clay, the names, the garden, the fall, is that one sentence opening.',
       "جواب چھ لفظ تھا، اور اس نے کسی کی تصحیح نہیں کی۔ اس نے کہا: میں جو کچھ جانتا ہوں تم نہیں جانتے۔ نہ یہ وعدہ کہ خون کبھی نہیں بہے گا۔ صرف ایک ایسا علم جو انہیں نہیں دیا گیا تھا، تاریکی کے پیچھے چھپا ہوا۔ اس کے بعد جو کچھ آتا ہے وہ انہی چھ لفظوں کا کھلنا ہے۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
@@ -610,17 +633,20 @@ const adam1: Chapter = {
         english: '“He said: I know what you do not know.”',
       },
       'Jawaab chhe lafz tha, aur usne kisi ki durusti nahi ki. Usne kaha: Main jo kuch jaanta hoon tum nahi jaante. Na yeh waada ki khoon kabhi nahi bahega. Sirf ek aisa ilm jo unhein nahi diya gaya tha, andhere ke peeche chhupa hua. Iske baad jo kuch aata hai woh inhi chhe lafzon ka khulna hai.',
+      '[serious] The answer came back short. [pause] [reverent] "I know what you do not know." [long pause] [calm] No rebuke in it, and no promise that blood would never be shed. Only a knowledge the angels had not been given, held somewhere behind the dark. [pause] And that is where this story lives: in what God knew and they did not. [long pause] [slowly] Everything that follows, the clay, the names, the garden, the fall, is that one sentence opening.',
     ),
     scene(
       'adam-c1-clay',
       'adam-c1-clay.png',
       'The cut face of a bank of raw wet clay, a handful-shaped hollow taken from it',
       'The shape of the answer',
-      'Then the answer took a shape. Clay, and water, and a length of time the Qur’an does not number. Until that moment the successor had existed only as a sentence spoken to angels. Now the earth itself was asked to give something. And the story bent down to the dust.',
+      'Then the answer began to take a shape. The Qur’an says it plainly: He created him from dust. Clay, and water, and a length of time the Qur’an does not count. Until that moment the successor had existed only as a sentence spoken to angels. Now the earth itself was asked to give something. And the story bent down to the dust, where you and I begin.',
       "پھر جواب نے شکل اختیار کی۔ مٹی، اور پانی، اور ایک مدت جسے قرآن گنتی میں نہیں بتاتا۔ اس لمحے تک جانشین صرف ایک جملے کی صورت میں تھا جو فرشتوں سے کہا گیا تھا۔ اب خود زمین سے کہا گیا کہ وہ کچھ دے۔ اور کہانی جھک کر خاک سے جا ملی۔",
       [Q('2:30'), Q('3:59')],
       undefined,
       'Phir jawaab ne shakl le li. Mitti, aur paani, aur ek waqt jiski ginti Qur’an nahi batata. Us lamhe tak jaanasheen sirf ek jumle ki soorat tha jo farishton se kaha gaya tha. Ab khud zameen se kaha gaya ki woh kuch de. Aur kahani jhuk kar khaak se ja mili.',
+      '[calm] Then the answer began to take a shape. [pause] [reverent] The Qur’an says it plainly: He created him from dust. [long pause] [hushed] Clay, and water, and a length of time the Qur’an does not count. Until that moment the successor had existed only as a sentence spoken to angels. Now the earth itself was asked to give something. [pause] [slowly] And the story bent down to the dust, where you and I begin.',
+      [{ loc: '3:59', text: 'He created him from dust.' }],
     ),
   ],
   leftOut: [
@@ -704,6 +730,8 @@ const adam2: Chapter = {
         english: '“So when I have shaped him and breathed into him of My spirit, fall down before him prostrate.”',
       },
       'Phir hukm aaya, apni tay shuda tarteeb ke saath. Toh jab Main use poori shakl de doon aur usmein apni rooh se phoonk doon, toh uske aage sajde mein gir jaana. Pehle banaya gaya aur phir rooh baad mein di gayi, aisa nahi tha. Pehle soorat, phir saans, aur sirf uske baad sajda. Jo kuch sajde ke laayak hai woh saans ke saath aaya.',
+      undefined,
+      [{ loc: '15:29', text: 'So when I have shaped him, and breathed into him of My spirit, fall down before him prostrate.' }],
     ),
     scene(
       'adam-c2-hollow',
@@ -758,6 +786,8 @@ const adam3: Chapter = {
         english: '“And He taught Adam the names, all of them, then set them before the angels and said: tell Me the names of these, if you are truthful.”',
       },
       'Yeh sawaal taaqat se nahi balki ek sabq se tay hua. Allah ne us insaan ko cheezon ke naam sikhaye, saare ke saare. Phir un naam wali cheezon ko farishton ke saamne rakha aur poocha: agar tum sacche ho toh inke naam batao. Agar yeh nayi makhlooq waqai kamtar hoti toh yeh chhota sa imtehaan hota. Yeh chhota imtehaan nahi tha.',
+      undefined,
+      [{ loc: '2:31', text: 'God taught the man the names of things, all of them. Then He set the named things before the angels and asked: tell Me their names, if you are truthful.' }],
     ),
     scene(
       'adam-c1-decree',
@@ -773,6 +803,8 @@ const adam3: Chapter = {
         english: '“They said: glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise.”',
       },
       'Farishton ne tukka nahi lagaya aur jhagda nahi kiya. Unhone behtareen jawaab diya jo koi bhi de sakta hai jise ilm nahi diya gaya: Paak hain Aap. Hamare paas koi ilm nahi siwaye uske jo Aapne hamein sikhaya. Aap hi Sab kuch Jaanne wale, Hikmat wale hain. Unhone apni had keh di, aur use Uski hikmat kaha.',
+      undefined,
+      [{ loc: '2:32', text: 'Glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise.' }],
     ),
     scene(
       'adam-c1-ground',
@@ -788,6 +820,8 @@ const adam3: Chapter = {
         english: '“He said: O Adam, tell them their names. And when he had told them their names, He said: did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you concealed?”',
       },
       'Phir hukm us insaan ki taraf muda. Ae Adam, unhein unke naam batao. Aur usne unhein ek ek kar ke, bilkul sahi, sabke saamne bata diya jinhone poocha tha. Phir Usne kaha: kya Mainne tumse nahi kaha tha ki Main aasmaanon aur zameen ka chhupa hua jaanta hoon, aur jo tum zaahir karte ho aur jo chhupate ho woh bhi jaanta hoon?',
+      undefined,
+      [{ loc: '2:33', text: 'O Adam, tell them their names.' }, { loc: '2:33', text: 'did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you conceal?' }],
     ),
     scene(
       'adam-c3-bow',
@@ -799,6 +833,8 @@ const adam3: Chapter = {
       [Q('2:34'), Q('15:30'), Q('15:31'), Q('7:11')],
       undefined,
       'Phir woh hukm aaya jis ki taraf poori kahani badh rahi thi. Isko sajda karo. Aur unhone sajda kiya, sab ne milkar, noor ki makhlooq ek saath jhuk gayi. Siwaye ek ke. Na isliye ki hukm saaf nahi tha, aur na isliye ki uske paas koi sawaal tha. Isliye ki uske paas apna jawaab tha: Main is se behtar hoon.',
+      undefined,
+      [{ loc: '2:34', text: 'Bow to him. And they bowed, all together' }],
     ),
     scene(
       'adam-c3-fire',
@@ -814,6 +850,8 @@ const adam3: Chapter = {
         english: '“Except Iblīs: he was of the jinn, and he broke away from the command of his Lord.”',
       },
       'Qur’an uske baare mein bilkul saaf hai, aur chookna aasaan hai. Woh koi naafarmaan farishta nahi tha. Woh jinnon mein se tha, bina dhuen ki aag se bana, noor ki safon mein khada jab hukm aaya. Woh jinnon mein se tha, aur usne apne Rabb ke hukm se inheraf kiya.',
+      undefined,
+      [{ loc: '18:50', text: 'He was of the jinn, and he broke away from the command of his Lord.' }],
     ),
   ],
   leftOut: [
@@ -857,6 +895,8 @@ const adam4: Chapter = {
         english: '“Iblīs, what prevented you from bowing to what I created with My own two hands? Were you proud, or were you of the high ones?”',
       },
       'Sawaal teen tareeqon se aaya, aur har tareeqe ne bahaane ka ek darwaza band kiya. Tujhe kis cheez ne sajde se roka? Kya tune takabbur kiya, ya tu buland martabon mein se tha? Aur doosri jagah: jise Maine apne dono haathon se banaya use sajda karne se tujhe kya cheez roki? Inmein se koi sawaal kahaani nahi maangta. Yeh jawaab maangte hain.',
+      undefined,
+      [{ loc: '38:75', text: 'What prevented you from bowing? Were you proud, or were you of the high ones?' }, { loc: '38:75', text: 'what kept you from bowing to what I made with My own two hands?' }],
     ),
     scene(
       'adam-c4-made',
@@ -872,6 +912,8 @@ const adam4: Chapter = {
         english: '“I am better than him. You created me from fire, and You created him from clay.”',
       },
       'Aur uska jawaab kahani ki pehli daleel hai. Main is se behtar hoon. Tune mujhe aag se banaya, aur use mitti se banaya. Usne ek hukm ka jawaab muqabile se diya. Aur kisi ne usse nahi poocha ki yeh dono kiske banaye hue hain. Dono ek hi haathon se bane hain. Iske baad ki har galti isi chhote kadam se shuru hoti hai.',
+      undefined,
+      [{ loc: '38:76', text: 'I am better than him. You created me from fire, and You created him from clay.' }],
     ),
     scene(
       'adam-c4-fall',
@@ -887,6 +929,8 @@ const adam4: Chapter = {
         english: '“Get down from here. It is not for you to be proud in it. So get out: you are among the humiliated.”',
       },
       'Jawaab koi behas nahi thi. Woh nikaal diya jaana tha, teen baar, aise lafzon mein jo chhote aur bhaari hote gaye. Yahan se utar, kyunki yahan tere liye takabbur karna nahi hai. Nikal ja: tu zaleel logon mein se hai. Yahan se nikal ja, kyunki tu dutkaara hua hai. Yeh girna tha, uthaya jaana nahi.',
+      undefined,
+      [{ loc: '7:13', text: 'Get down from here, for it is not for you to be proud in it.' }, { loc: '7:13', text: 'Get out: you are among the humiliated.' }, { loc: '15:34', text: 'Get out from here, for you are outcast.' }],
     ),
     scene(
       'adam-c4-road',
@@ -902,6 +946,8 @@ const adam4: Chapter = {
         english: '“My Lord, give me respite until the day they are raised.”',
       },
       'Phir usne woh kaam kiya jisne use sirf galat ke bajaye khatarnaak bana diya. Usne gaali nahi di aur munh nahi phulaya. Usne waqt maanga. Ae mere Rabb, mujhe mohlat de jis din woh uthaye jayenge. Aur use de di gayi, ek tay shuda waqt tak jo use bataya nahi gaya. Use maaf nahi kiya gaya. Use ijazat di gayi. Yeh dono ek cheez nahi hain.',
+      undefined,
+      [{ loc: '15:36', text: 'My Lord, give me respite until the day they are raised.' }],
     ),
     scene(
       'adam-c4-watch',
@@ -917,6 +963,8 @@ const adam4: Chapter = {
         english: '“Because You have led me astray, I will sit in wait for them on Your straight path.”',
       },
       'Phir usne kaha ki is waqt ke saath woh kya karega, aur isi sacchai se baat khaufnaak hai. Chunke Tune mujhe gumrah kiya, main Tere seedhe raaste par unke liye ghaat laga kar baithunga. Unke aage se, unke peeche se, unke daayein se aur unke baayein se. Raasta rokne ke liye nahi. Uske kinaare khade hokar use gair-yaqeeni dikhane ke liye. Aur usi saans mein: siwaye Tere khaalis bandon ke.',
+      undefined,
+      [{ loc: '7:16', text: 'Because You have led me astray, I will sit in wait for them on Your straight path.' }, { loc: '7:17', text: 'From before them, behind them, on their right and on their left.' }, { loc: '15:40', text: 'except Your sincere servants.' }],
     ),
     scene(
       'adam-c1-ground',
@@ -932,6 +980,8 @@ const adam4: Chapter = {
         english: '“Over My servants you have no authority, except those who follow you, of the astray.”',
       },
       'Aur is taqreer ka jawaab koi dhamki nahi hai. Woh ek had hai. Mere bandon par tera koi ikhtiyaar nahi, siwaye unke jo teri peiravi karein, apni marzi se. Use waqt diya gaya, taaqat nahi. Uska har behkaawa kisi ke qubool kiye bagair kuch nahi kar sakta. Raasta seedha rehta hai. Woh sirf kinaare khada hokar baatein kar sakta hai.',
+      undefined,
+      [{ loc: '15:42', text: 'Over My servants you have no authority, except those who follow you of their own choosing.' }],
     ),
   ],
   leftOut: [
@@ -975,6 +1025,8 @@ const adam5: Chapter = {
         english: '“Dwell, you and your wife, in the garden, and eat from it freely wherever you wish. But do not come near this tree, or you will be of the wrongdoers.”',
       },
       'Jo lafz baagh ka darwaza kholta hai woh warning nahi hai. Woh tohfa hai, khule dil se diya gaya: Ae Adam, tum aur tumhari biwi is baagh mein raho, aur jahan se chaho ismein se farakhi se khao. Kisi ko yeh nahi kaha gaya ki use kamaye. Is kahani ki pehli manaahi se pehle farakhi hai, aur yeh tarteeb zaroori hai.',
+      undefined,
+      [{ loc: '2:35', text: 'dwell, you and your wife, in the garden, and eat from it freely, wherever you wish.' }],
     ),
     scene(
       'adam-c1-decree',
@@ -990,6 +1042,8 @@ const adam5: Chapter = {
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
       },
       'Phir ek manaahi, aur woh phal se chaudi hai. Is ped ke qareeb mat jaana. Yeh nahi kaha ki mat khaana: kaha ki paas bhi mat jaana. Ek had jo insaan aur kinaare ke beech faasle ke saath kheenchi gayi, jis tarah Qur’an ka har baad ka hukm logon ko tabaahi se bachata hai. Aur yeh ek shaant lafz par khatam hoti hai: warna tum zaalimon mein se ho jaoge, yani apne upar zulm karne walon mein.',
+      undefined,
+      [{ loc: '7:19', text: 'Do not come near this tree.' }, { loc: '7:19', text: 'or you will be of the wrongdoers, those who wrong themselves.' }],
     ),
     scene(
       'adam-c5-tree',
@@ -1020,6 +1074,8 @@ const adam5: Chapter = {
         english: '“So We said: Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable.”',
       },
       'Kisi behkaawe ke bayaan hone se pehle, muqam bata diya gaya. Ae Adam, yeh tera aur teri biwi ka dushman hai, toh woh tum dono ko is baagh se hargiz nikalwa na de, warna tu mushaqqat mein pad jayega. Koi bhoot nahi, na andhere mein koi saanp. Ek dushman, pehle se elaan kiya hua, aur uski akeli chaal bhi bata di gayi: woh tum dono ko baahar dekhna chahta hai.',
+      undefined,
+      [{ loc: '20:117', text: 'Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable.' }],
     ),
     scene(
       'adam-c5-enough',
@@ -1035,6 +1091,8 @@ const adam5: Chapter = {
         english: '“You have in it that you neither hunger nor become naked.”',
       },
       'Phir aayatein ginti hain ki uske paas pehle se kya tha: ismein na bhookh, na be-pardagi, na pyaas, na jalti dhoop. Chaar zarooratein, sab poori, sab pehle se yaqeeni. Toh jab behkaawa aur zyada ki peshkash le kar aaya toh bharne ke liye koi kami thi hi nahi. Peshkash ko us kami ka jhooth banna pada, kyunki jo woh chahta tha uski sacchai toh pehle se uski thi.',
+      undefined,
+      [{ loc: '20:118', text: 'no hunger in it, and no nakedness, no thirst, and no burning sun.' }],
     ),
   ],
   leftOut: [
@@ -1078,6 +1136,8 @@ const adam6: Chapter = {
         english: '“And he swore to them both: I am, to you, among the sincere advisers.”',
       },
       'Behkaawa do jumlon mein aaya, aur dono jhoothe the. Is ped se khao toh farishte ban jaoge, ya hamesha rahoge. Phir woh tafseel jo kahani ko zameen par utaarti hai: usne un dono ko qasam khaayi. Mashwara nahi, qasam. Aur jab unhone use dekha toh koi darawni cheez nahi dikhi. Unhone ek khair-khwah dekha. Yahi poora tareeqa hai, aur tab se badla nahi hai.',
+      undefined,
+      [{ loc: '7:21', text: 'he swore to them.' }],
     ),
     scene(
       'adam-c5-garden',
@@ -1093,6 +1153,8 @@ const adam6: Chapter = {
         english: '“Then Shayṭān whispered to him: Adam, shall I show you the tree of immortality, and a kingdom that does not decay?”',
       },
       'Gaur se dekho ki usne kya pesh kiya, kyunki woh koi phal nahi tha. Kya main tujhe hameshagi ka ped aur aisi badshaahi dikhaun jo kabhi puraani nahi hoti? Hamesha ki zindagi, aur ek aisi hukoomat jo kabhi murjhaati nahi. Do cheezein jo pehle insaan se kabhi chahi nahi gayi thin. Pehla waswasa bura banne ka nahi tha. Usse zyada banne ka tha jis ke liye use banaya gaya tha.',
+      undefined,
+      [{ loc: '20:120', text: 'Shall I show you the tree of immortality, and a kingdom that does not decay?' }],
     ),
     scene(
       'adam-c2-hollow',
@@ -1108,6 +1170,8 @@ const adam6: Chapter = {
         english: '“So Shayṭān caused them both to slip from it, and brought them out of what they had been in.”',
       },
       'Aur phir aayat use drama banane se inkaar karti hai. Toh Shaitaan ne un dono ko phisla diya. Na jeeta, na jaadu kiya, na ghasita. Phislaya. Ek hi harkat, usi zameen par jahan woh pehle se khade the, usi jagah jahan woh pehle se mehfooz the. Qur’an girne par nahi rukti. Woh agle lafz ki taraf badhti hai: jab un dono ne uska swaad chakha.',
+      undefined,
+      [{ loc: '2:36', text: 'So Shayṭān caused them both to slip.' }, { loc: '7:22', text: 'when they tasted it.' }],
     ),
     scene(
       'adam-c6-leaves',
@@ -1123,6 +1187,8 @@ const adam6: Chapter = {
         english: '“When they tasted the tree, their shame became visible to them, and they began to cover themselves with leaves of the garden.”',
       },
       'Uske baad pehla jo hua woh baghawat nahi thi. Woh sharm thi, aur phir mehnat. Unka parda chala gaya, aur woh baagh ke patte apne upar rakhne lage, ek ke upar ek. Ek doosre se chhupna nahi. Dhanpna. Girne ke baad insaan ka pehla kaam gunaah nahi hai. Woh malbay mein utarti hui haya hai.',
+      undefined,
+      [{ loc: '7:22', text: 'Their covering was gone, and they began to lay the garden’s leaves over themselves, one over another.' }],
     ),
     scene(
       'adam-c1-ground',
@@ -1138,6 +1204,8 @@ const adam6: Chapter = {
         english: '“And their Lord called to them: did I not forbid you that tree, and did I not say to you that Shayṭān is a clear enemy to you?”',
       },
       'Phir unke Rabb ne unhein pukaara. Na kisi lambi khamoshi ke baad, na door se, na kisi likhe hue faisle ke saath. Pukaara. Aur jo pukaara woh ek sawaal tha jismein jawaab pehle se tha: kya Mainne tumhein us ped se mana nahi kiya tha, aur kya Mainne tumse nahi kaha tha ki Shaitaan tumhara khula dushman hai? Woh unse yeh khud bulwa raha tha.',
+      undefined,
+      [{ loc: '7:22', text: 'did I not forbid you that tree, and did I not tell you that Shayṭān is your clear enemy?' }],
     ),
   ],
   leftOut: [
@@ -1181,6 +1249,8 @@ const adam7: Chapter = {
         english: '“Then Adam received words from his Lord, and He turned to him in mercy. He is the Ever Returning, the Merciful.”',
       },
       'Aayat yeh nahi kehti ki Adam ne alfaaz dhoonde, ya ghade. Yeh kehti hai ki unhein mile. Phir Adam ko apne Rabb ki taraf se kuch kalme mile. Unki zindagi ke badtareen lamhe mein unke saamne rakhe gaye, usi zaat ne jinki abhi naafarmani hui thi. Is kahani mein tauba ek tohfe ke taur par shuru hoti hai. Girne ke baad pehli cheez taleem hai.',
+      undefined,
+      [{ loc: '2:37', text: 'Then Adam received words from his Lord.' }],
     ),
     scene(
       'adam-c7-dawn',
@@ -1196,6 +1266,8 @@ const adam7: Chapter = {
         english: '“They both said: our Lord, we have wronged ourselves, and if You do not forgive us and have mercy on us, we will surely be among the losers.”',
       },
       'Aur woh alfaaz hamein de diye gaye hain, kahani ka sabse chhota aur sabse bhaari jumla. Ae hamare Rabb, humne apni jaanon par zulm kiya. Aur agar Tune hamein maaf na kiya aur hum par reham na kiya toh hum yaqeenan nuksaan uthane walon mein se ho jayenge. Dekho kaun bol raha hai: na ek doosre par ilzaam. Dono, saath saath, bojh apne beech mein uthaye hue.',
+      undefined,
+      [{ loc: '7:23', text: 'Our Lord, we have wronged ourselves. And if You do not forgive us and have mercy on us, we will surely be among the losers.' }],
     ),
     scene(
       'adam-c7-open',
@@ -1226,6 +1298,8 @@ const adam7: Chapter = {
         english: '“Then his Lord chose him, and turned to him in mercy, and guided him.”',
       },
       'Ab woh aayat jo nateeja batati hai, aur uski tarteeb dekho. Phir uske Rabb ne use chun liya, aur uski tauba qubool ki, aur hidayat di. Teen cheezein, aur pehli maafi nahi balki chunaaw hai: sabse neechle muqam par use chun liya gaya, usse pehle ki woh kuch naya karta. Girna is kahani ka anjaam nahi hai. Yeh iska markaz bhi nahi hai.',
+      undefined,
+      [{ loc: '20:122', text: 'Then his Lord chose him, and turned to him in mercy, and guided him.' }],
     ),
     scene(
       'adam-c7-road',
@@ -1241,6 +1315,8 @@ const adam7: Chapter = {
         english: '“If guidance comes to you from Me, whoever follows My guidance, no fear will be upon them, nor will they grieve.”',
       },
       'Kahani baagh ke baahar khatam hoti hai, aur ek waade par khatam hoti hai. Tum sab yahan se utar jao. Aur usi saans mein: agar Meri taraf se tumhare paas hidayat aaye toh jo Meri hidayat ki peiravi karega us par na koi khauf hoga aur na woh ghamgeen honge. Darwaza band hua. Raasta band nahi hua. Aur jo us par chalega woh be-khauf aur be-gham chalega.',
+      undefined,
+      [{ loc: '2:38', text: 'Go down, all of you, from here.' }, { loc: '2:38', text: 'if guidance comes to you from Me, whoever follows My guidance will have no fear, and they will not grieve.' }],
     ),
   ],
   leftOut: [

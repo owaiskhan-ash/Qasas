@@ -32,6 +32,7 @@ keys/
 
 # Working scratch
 art/style-candidates/
+art/audio-drafts/
 
 # Installed agent skills: local tooling, not part of the site or the app. The
 # skill kits carry tens of megabytes of assets, so they stay out of the repo.

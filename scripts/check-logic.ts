@@ -1,6 +1,8 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
 import { allChapters, readyStories, stories } from '../src/data/stories'
+import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
+import { findSilences, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
@@ -1329,6 +1331,140 @@ const siteHtmlAll = fsMod
 const shippedSiteScenes = fsMod.readdirSync('site/assets/scenes')
 const unusedSiteScenes = shippedSiteScenes.filter((f) => !siteHtmlAll.includes(`assets/scenes/${f}`))
 ok('no unused scene thumbnails ship in site/assets/scenes', unusedSiteScenes.length === 0, unusedSiteScenes.join(', '))
+
+// 38. the audio generator may be given a performance-tagged copy of a scene's
+// English narration, in the ElevenLabs style ([reverent], [long pause]).
+//
+// It must be the same words. Strip the tags and the result has to be the text
+// the reader sees, or the voice would be saying something the screen does not,
+// which is the one thing the one-clip-per-scene design exists to prevent. And
+// no tag may ever reach the reader, in any language.
+const stripTags = (s: string) => s.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()
+const collapse = (s: string) => s.replace(/\s+/g, ' ').trim()
+const tagged = allChapters.flatMap((c) =>
+  c.scenes.filter((s) => s.audioEn).map((s) => ({ id: `${c.id}/${s.id}`, same: stripTags(s.audioEn!) === collapse(s.text) })),
+)
+ok(
+  'every tagged audio script reads back as the text the reader sees',
+  tagged.length > 0 && tagged.every((t) => t.same),
+  tagged.filter((t) => !t.same).map((t) => t.id).join(' ') || `${tagged.length} tagged`,
+)
+ok(
+  'a tagged audio script carries at least one tag',
+  tagged.length > 0 &&
+    allChapters.every((c) => c.scenes.every((s) => !s.audioEn || /\[[^\]]+\]/.test(s.audioEn))),
+)
+const leaked = allChapters.flatMap((c) =>
+  c.scenes
+    .filter((s) => [s.text, s.textUr ?? '', s.textHi ?? '', s.caption].some((t) => /\[[a-z][^\]]*\]/.test(t)))
+    .map((s) => `${c.id}/${s.id}`),
+)
+ok('no performance tag reaches the reader', leaked.length === 0, leaked.join(' '))
+
+// 39. Reverence: a beat is held, and the hall opens, only for spoken lines.
+//
+// The audio engine finds those lines in the scene text (quotation marks, plus
+// the Qur'anic wording a scene lists in `recited`) and lines them up with the
+// real silences in the clip. An unbalanced quote would leave the hall open for
+// the rest of the scene, and a listed line that no longer matches the text
+// would be silently ignored, so both are checked here rather than by ear.
+const oddQuotes = allChapters.flatMap((c) =>
+  c.scenes.filter((s) => (s.text.match(/"/g)?.length ?? 0) % 2 !== 0).map((s) => `${c.id}/${s.id}`),
+)
+ok('every scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
+
+const adam1 = allChapters.find((c) => c.id === 'adam-1')
+const adam1Quotes = adam1 ? adam1.scenes.map((s) => quoteSpans(s.text).length) : []
+ok('the first night has quotes in scenes 2, 3 and 4 only', adam1Quotes.join(',') === '0,1,1,1,0', adam1Quotes.join(','))
+ok('an unquoted scene yields no span', quoteSpans('No one speaks here.').length === 0)
+ok('a quote yields one span between 0 and 1', (() => {
+  const [q] = quoteSpans('Before. "I am placing in the earth a successor." After.')
+  return !!q && q.f0 > 0 && q.f0 < q.f1 && q.f1 < 1
+})())
+ok('curly quotes are found too', quoteSpans('He said, “I know what you do not know.”').length === 1)
+
+// Qur'anic wording read as narration, without quotation marks.
+const recited = allChapters.flatMap((c) =>
+  c.scenes.flatMap((s) => (s.recited ?? []).map((r) => ({ id: `${c.id}/${s.id}`, r, s }))),
+)
+ok(
+  'every recited line is copied exactly from its scene',
+  recited.length > 0 && recited.every((x) => x.s.text.includes(x.r.text)),
+  recited.filter((x) => !x.s.text.includes(x.r.text)).map((x) => x.id).join(' ') || `${recited.length} recited`,
+)
+ok(
+  'every recited line cites a Qur an verse its scene already cites',
+  recited.every((x) => x.s.refs.some((ref) => ref.degree === 'quran' && ref.loc === x.r.loc)),
+  recited.filter((x) => !x.s.refs.some((ref) => ref.degree === 'quran' && ref.loc === x.r.loc)).map((x) => `${x.id} ${x.r.loc}`).join(' '),
+)
+const probeText = 'The Qur’an says it plainly: He created him from dust. Clay, and water.'
+ok('a recited line is found in the text', (() => {
+  const spans = speechSpans(probeText, ['He created him from dust.'])
+  return spans.length === 1 && probeText.slice(spans[0].f0 * probeText.length, spans[0].f1 * probeText.length) === 'He created him from dust.'
+})())
+ok('a recited line that is not in this language is skipped', speechSpans(probeText, ['not this one']).length === 0)
+ok('a recited line already inside quotation marks is not counted twice', (() => {
+  const t = 'He said: "I know what you do not know." Then silence.'
+  return speechSpans(t, ['I know what you do not know.']).length === 1
+})())
+ok('a recited line after a quote is ordered after it', (() => {
+  const t = 'He said: "Be." And it was. Then the earth.'
+  const spans = speechSpans(t, ['And it was.'])
+  return spans.length === 2 && spans[0].f0 < spans[1].f0 && spans[1].f0 < spans[1].f1
+})())
+
+// The estimate: where a line falls in a clip, from the text alone.
+ok('the estimate puts a line inside the clip, in order', (() => {
+  const t = 'Before there was anyone to watch, the earth was already here. "I am placing in the earth a successor." A khalifah, one who answers for what he does with it.'
+  const [q] = quoteSpans(t)
+  const [a, b] = estimateSpan(t, q, 20)
+  return a > 0 && a < b && b < 20
+})())
+ok('a longer line is given more time', (() => {
+  const short = 'He said: "Be." Then the earth.'
+  const long = 'He said: "Be, and it is, and every thing is as He wills it to be." Then the earth.'
+  const qs = quoteSpans(short)
+  const ql = quoteSpans(long)
+  return estimateSpan(short, qs[0], 10)[1] - estimateSpan(short, qs[0], 10)[0] < estimateSpan(long, ql[0], 10)[1] - estimateSpan(long, ql[0], 10)[0]
+})())
+ok('an empty clip or text estimates nothing', estimateSpan('', quoteSpans('"x"')[0], 0).join() === '0,0' && estimateSpan('"x"', quoteSpans('"x"')[0], 0).join() === '0,0')
+
+// Silences: what the beat before a line is lined up with.
+const tone = (sr: number, seconds: number, amp = 0.5) => {
+  const out = new Float32Array(Math.floor(sr * seconds))
+  for (let i = 0; i < out.length; i++) out[i] = amp * Math.sin((2 * Math.PI * 220 * i) / sr)
+  return out
+}
+const twoTones = (() => {
+  const sr = 8000
+  const a = tone(sr, 1)
+  const gap = new Float32Array(Math.floor(sr * 0.4))
+  const b = tone(sr, 1)
+  const out = new Float32Array(a.length + gap.length + b.length)
+  out.set(a, 0)
+  out.set(b, a.length + gap.length)
+  return { sr, out }
+})()
+const foundSilences = findSilences(twoTones.out, twoTones.sr)
+ok('a quiet stretch between two tones is found', foundSilences.length === 1 && Math.abs(foundSilences[0].from - 1) < 0.03 && Math.abs(foundSilences[0].to - 1.4) < 0.03, JSON.stringify(foundSilences))
+ok('a soft consonant is not a pause', findSilences(tone(8000, 1, 0.5), 8000).length === 0)
+ok('silence shorter than the minimum is not a pause', (() => {
+  const sr = 8000
+  const out = new Float32Array(Math.floor(sr * 2.1))
+  out.set(tone(sr, 1), 0)
+  out.set(tone(sr, 1), sr + Math.floor(sr * 0.03))
+  return findSilences(out, sr).length === 0
+})())
+ok('a line starts where the nearest silence ends', silenceEndingNear(foundSilences, 1.3, 0.45) === foundSilences[0].to)
+ok('an estimate with no silence near it is not trusted', silenceEndingNear(foundSilences, 2.5, 0.45) === null)
+ok('a line ends where the nearest silence starts', silenceStartingNear(foundSilences, 1.1, 1, 0.3) === foundSilences[0].from)
+ok('the search for the end reaches back a second but forward only a little', silenceStartingNear(foundSilences, 1.8, 1, 0.3) === foundSilences[0].from && silenceStartingNear(foundSilences, 0.5, 1, 0.3) === null)
+
+// The engine: the beat is 0.3 s, and it is only ever held where a real silence
+// backs the estimate.
+ok('the engine holds a beat of 0.3 seconds', /const HOLD_MS = 300\b/.test(engineSrc4))
+ok('the engine holds only at a line backed by a real silence', /m\.exact && !m\.held/.test(engineSrc4) && /m\.exact = true/.test(engineSrc4))
+ok('a beat that would land inside a line is spent, not held', /t > m\.start \+ 0\.25/.test(engineSrc4))
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

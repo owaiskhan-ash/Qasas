@@ -10,8 +10,12 @@
 type Matrix = {
   ctx: AudioContext
   dryGain: GainNode
+  /** Low shelf on the dry voice, lifted while a quoted line is spoken. */
+  dryShelf: BiquadFilterNode
   echoGain: GainNode
   airGain: GainNode
+  /** The hall send, opened only while a quoted line is spoken. */
+  hallGain: GainNode
   ll: GainNode
   rr: GainNode
   lr: GainNode
@@ -29,7 +33,14 @@ function mulberry32(seed: number) {
   }
 }
 
-function buildIrChannel(sr: number, duration: number, includeTail: boolean, taps: [number, number][], seed: number) {
+function buildIrChannel(
+  sr: number,
+  duration: number,
+  includeTail: boolean,
+  taps: [number, number][],
+  seed: number,
+  tauSeconds = 0.125,
+) {
   const n = Math.max(1, Math.floor(sr * duration))
   const ch = new Float32Array(n)
   const rng = mulberry32(seed)
@@ -41,7 +52,7 @@ function buildIrChannel(sr: number, duration: number, includeTail: boolean, taps
 
   if (includeTail) {
     const start = Math.floor(0.034 * sr)
-    const tau = 0.125 * sr
+    const tau = tauSeconds * sr
     for (let i = start; i < n; i++) {
       const env = Math.exp(-(i - start) / tau)
       if (rng() < 0.36) {
@@ -117,12 +128,55 @@ function createIrBuffer(ctx: AudioContext, duration: number, includeTail: boolea
   return buf
 }
 
+/**
+ * The hall: a long, dark, diffuse tail that starts late and carries no early
+ * taps, so the voice keeps its consonants while the words leave the room.
+ * The tail is built from noise through a low-pass, because a long tail of
+ * bright noise sounds like hiss, not like a hall.
+ */
+function createHallIrBuffer(ctx: AudioContext, duration: number): AudioBuffer {
+  const sr = ctx.sampleRate
+  const n = Math.max(1, Math.floor(sr * duration))
+  const buf = ctx.createBuffer(2, n, sr)
+  const make = (seed: number) => {
+    const ch = new Float32Array(n)
+    const rng = mulberry32(seed)
+    const pre = Math.floor(0.045 * sr)
+    const tau = 0.62 * sr
+    for (let i = pre; i < n; i++) {
+      const t = i - pre
+      const env = Math.exp(-t / tau) * (1 - Math.exp(-t / (0.05 * sr)))
+      ch[i] = (rng() + rng() + rng() - 1.5) * 0.5 * env
+    }
+    const alpha = Math.exp((-2 * Math.PI * 1500) / sr)
+    for (let pass = 0; pass < 2; pass++) {
+      let prev = 0
+      for (let i = 0; i < n; i++) {
+        prev = (1 - alpha) * ch[i] + alpha * prev
+        ch[i] = prev
+      }
+    }
+    const fade = Math.max(1, Math.floor(n * 0.25))
+    for (let k = 0; k < fade; k++) ch[n - 1 - k] *= k / fade
+    let energy = 0
+    for (let i = 0; i < n; i++) energy += ch[i] * ch[i]
+    const scale = 1 / (Math.sqrt(energy) || 1)
+    for (let i = 0; i < n; i++) ch[i] *= scale
+    return ch
+  }
+  buf.copyToChannel(make(303), 0)
+  buf.copyToChannel(make(404), 1)
+  return buf
+}
+
 class SanctuaryAudioGraph {
   private graph: Matrix | null = null
   private attached = new WeakSet<HTMLAudioElement>()
   private failed = false
   private echo = true
   private stereo = true
+  private reverence: 0 | 1 | 2 = 1
+  private quoting = false
   private activePlayback = false
 
   /** Attach an <audio> element once inside a user-initiated playback path. */
@@ -140,6 +194,19 @@ class SanctuaryAudioGraph {
 
       const dryGain = ctx.createGain()
       dryGain.gain.value = 1
+
+      // Flat (0 dB) except while a quoted line is spoken; see syncQuote().
+      const dryShelf = ctx.createBiquadFilter()
+      dryShelf.type = 'lowshelf'
+      dryShelf.frequency.value = 150
+      dryShelf.gain.value = 0
+
+      const hallConvolver = ctx.createConvolver()
+      hallConvolver.normalize = false
+      hallConvolver.buffer = createHallIrBuffer(ctx, 2.8)
+
+      const hallGain = ctx.createGain()
+      hallGain.gain.value = 0
 
       const tailConvolver = ctx.createConvolver()
       tailConvolver.normalize = false
@@ -159,12 +226,17 @@ class SanctuaryAudioGraph {
       const lr = ctx.createGain()
       const rl = ctx.createGain()
 
-      source.connect(dryGain)
+      source.connect(dryShelf)
+      dryShelf.connect(dryGain)
       dryGain.connect(ctx.destination)
 
       source.connect(tailConvolver)
       tailConvolver.connect(echoGain)
       echoGain.connect(splitter)
+
+      source.connect(hallConvolver)
+      hallConvolver.connect(hallGain)
+      hallGain.connect(splitter)
 
       source.connect(airConvolver)
       airConvolver.connect(airGain)
@@ -189,8 +261,9 @@ class SanctuaryAudioGraph {
       })
 
       this.attached.add(el)
-      this.graph = { ctx, dryGain, echoGain, airGain, ll, rr, lr, rl }
+      this.graph = { ctx, dryGain, dryShelf, echoGain, airGain, hallGain, ll, rr, lr, rl }
       this.syncGains(true)
+      this.syncQuote(true)
     } catch {
       this.failed = true
     }
@@ -209,11 +282,34 @@ class SanctuaryAudioGraph {
     }
   }
 
-  /** Update echo & earphone stereo width smoothly without clicks. */
-  apply(echo: boolean, stereo: boolean) {
+  /** Update echo, earphone stereo width & reverence level smoothly without clicks. */
+  apply(echo: boolean, stereo: boolean, reverence: 0 | 1 | 2) {
     this.echo = echo
     this.stereo = stereo
+    this.reverence = reverence
     this.syncGains(false)
+    this.syncQuote(false)
+  }
+
+  /**
+   * Open or close the hall for a quoted line. Call on every time update; it is
+   * cheap and only touches the audio graph when the state actually changes.
+   */
+  setQuote(active: boolean) {
+    if (active === this.quoting) return
+    this.quoting = active
+    this.syncQuote(false)
+  }
+
+  /**
+   * Fade the dry voice out and back in over a few milliseconds, so a held
+   * beat never ends on a click. The room keeps ringing through the silence.
+   */
+  hush(on: boolean) {
+    if (!this.graph) return
+    const { ctx, dryGain } = this.graph
+    dryGain.gain.cancelScheduledValues(ctx.currentTime)
+    dryGain.gain.setTargetAtTime(on ? 0 : 1, ctx.currentTime, on ? 0.004 : 0.008)
   }
 
   private syncGains(immediate: boolean) {
@@ -244,6 +340,33 @@ class SanctuaryAudioGraph {
       lr.gain.setTargetAtTime(cross, now, tau)
       rl.gain.setTargetAtTime(cross, now, tau)
     }
+  }
+
+  private syncQuote(immediate: boolean) {
+    if (!this.graph) return
+    const { ctx, hallGain, dryShelf } = this.graph
+    const now = ctx.currentTime
+    const open = this.quoting && this.reverence > 0
+    // Off / Subtle / Full: hall send, then a little weight under the voice.
+    // The hall's response is concentrated below 1.5 kHz, where the voice keeps
+    // most of its energy, so it comes out louder than its send suggests.
+    // Convolved against the first night's narration: 0.08 sits 14 dB under the
+    // voice (the same depth as the sanctuary echo, but with a 2.8 s tail) and
+    // 0.14 sits 9 dB under it.
+    const send = this.reverence === 2 ? 0.14 : this.reverence === 1 ? 0.08 : 0
+    const liftDb = this.reverence === 2 ? 3 : this.reverence === 1 ? 1.5 : 0
+    const targetSend = open ? send : 0
+    const targetLift = open ? liftDb : 0
+
+    if (immediate) {
+      hallGain.gain.value = targetSend
+      dryShelf.gain.value = targetLift
+      return
+    }
+    // Opens with the first syllable and lets go slowly, so the tail falls away
+    // under the next line instead of being cut off.
+    hallGain.gain.setTargetAtTime(targetSend, now, open ? 0.2 : 0.6)
+    dryShelf.gain.setTargetAtTime(targetLift, now, open ? 0.3 : 0.5)
   }
 }
 

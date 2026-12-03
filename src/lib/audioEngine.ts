@@ -23,8 +23,19 @@ import { langStore, type Lang } from './lang'
 import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
 import { prefsStore } from './prefs'
 import { sanctuary } from './sanctuaryReverb'
+import { estimateSpan, speechSpans } from './quotes'
+import { findSilences, silenceEndingNear, silenceStartingNear } from './silences'
 
 type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
+/** A scene as the engine is handed it: enough to find the spoken lines. */
+type SceneInput = { id: string; text: string; textUr?: string; textHi?: string; image?: string; recited?: { loc: string; text: string }[] }
+/**
+ * Where a spoken line sits in a clip, in seconds.
+ *
+ * `exact` means the start was lined up with a real silence in the audio, so
+ * the beat before it can be held without cutting into a word.
+ */
+type Mark = { start: number; end: number; exact: boolean; held: boolean }
 export type Snapshot = {
   chapterId: string | null
   sceneIndex: number
@@ -69,6 +80,10 @@ const MAX_RECOVERIES = 3
 const START_TIMEOUT_MS = 8000
 /** Progress, in seconds, that proves a clip has recovered. */
 const HEALTHY_SECONDS = 5
+/** The beat held before a spoken line, in milliseconds. */
+const HOLD_MS = 300
+/** How often the playhead is watched for the next hold, in milliseconds. */
+const HOLD_POLL_MS = 20
 
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
 
@@ -114,9 +129,15 @@ class AudioEngine {
    * into it they had got.
    */
   private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
-  private scenesCache: { id: string; text: string; textUr?: string; textHi?: string; image?: string }[] = []
+  private scenesCache: SceneInput[] = []
   /** The scene texts, for the notification and the widget. Indexed by scene. */
   private sceneTexts: string[] = []
+  /** The spoken lines in each scene, in clip seconds. Indexed by scene. */
+  private marks: Mark[][] = []
+  /** A hold is in progress: the element is paused for the beat before a line. */
+  private holding = false
+  /** Watches the playhead for the next hold. Runs only while one is pending. */
+  private holdTicker: number | null = null
   private sessionBound = false
   private gapTimer: number | null = null
   private snap: Snapshot = initial
@@ -158,7 +179,142 @@ class AudioEngine {
 
   private syncFx() {
     const p = prefsStore.get()
-    sanctuary.apply(p.echo, p.stereo)
+    sanctuary.apply(p.echo, p.stereo, p.reverence)
+  }
+
+  /**
+   * Open the hall while the playhead is inside a spoken line, and close it
+   * otherwise. Safe to call as often as the element reports its time.
+   */
+  private syncQuote() {
+    const el = this.el
+    if (!el) return
+    const marks = this.marks[this.snap.sceneIndex]
+    const t = el.currentTime || 0
+    // A line that is lined up with the audio needs almost no margin. One that
+    // rests on the text estimate alone gets a generous one, because the
+    // estimate is about half a second out and a tail that is slightly
+    // generous never sounds wrong.
+    sanctuary.setQuote(!!marks?.some((m) => t >= m.start - (m.exact ? 0.2 : 0.6) && t <= m.end + (m.exact ? 0.4 : 0.5)))
+  }
+
+  /**
+   * Line the spoken lines of a clip up with its real silences.
+   *
+   * The text says where a line is; the audio says where the voice actually
+   * stops. Decoding the clip once, off the main thread, turns the estimate
+   * into a position that can be trusted with a pause. A failure is harmless:
+   * the estimate stands and no beat is held.
+   */
+  private async analyse(index: number) {
+    const clip = this.clips[index]
+    const marks = this.marks[index]
+    if (!clip?.file || !marks?.length || marks.every((m) => m.exact)) return
+    const ticket = this.loadTicket
+    const path = this.fileFor(clip)
+    try {
+      const url = downloads.readyUrl(path) ?? (this.loadedPath === path && this.loadedUrl ? this.loadedUrl : path)
+      const res = await fetch(url)
+      if (!res.ok) return
+      const bytes = await res.arrayBuffer()
+      const decoded = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes)
+      const silences = findSilences(decoded.getChannelData(0), decoded.sampleRate)
+      if (ticket !== this.loadTicket) return
+      for (const m of marks) {
+        const start = silenceEndingNear(silences, m.start, 0.45)
+        // Only a start backed by a real pause may be cut at.
+        if (start !== null) {
+          m.start = start
+          m.exact = true
+        }
+        const end = silenceStartingNear(silences, m.end, 1, 0.3)
+        if (end !== null) m.end = end
+      }
+    } catch {
+      /* the estimate stands */
+    }
+    if (ticket === this.loadTicket) this.armHolds()
+  }
+
+  private pendingHold() {
+    return !!this.marks[this.snap.sceneIndex]?.some((m) => m.exact && !m.held)
+  }
+
+  private armHolds() {
+    if (this.holdTicker !== null || !this.snap.playing || !this.pendingHold()) return
+    if (typeof window === 'undefined' || typeof window.setInterval !== 'function') return
+    this.holdTicker = window.setInterval(() => this.pulse(), HOLD_POLL_MS)
+  }
+
+  private disarmHolds() {
+    if (this.holdTicker === null) return
+    clearInterval(this.holdTicker)
+    this.holdTicker = null
+  }
+
+  /** Watch the playhead for the next beat to hold. */
+  private pulse() {
+    const el = this.el
+    if (!el || this.holding || !this.snap.playing || this.loading || this.gapTimer !== null) return
+    const marks = this.marks[this.snap.sceneIndex]
+    if (!marks) {
+      this.disarmHolds()
+      return
+    }
+    const t = el.currentTime || 0
+    // The element reports its time only a few times a second; while a beat is
+    // being watched for, the hall follows the playhead exactly.
+    this.syncQuote()
+    for (const m of marks) {
+      if (!m.exact || m.held) continue
+      if (t > m.start + 0.25) {
+        // The reader arrived inside the line. A pause now would land in the
+        // middle of it, so this one is spent.
+        m.held = true
+        continue
+      }
+      if (t >= m.start - 0.05) {
+        m.held = true
+        void this.hold()
+        return
+      }
+    }
+    if (!this.pendingHold()) this.disarmHolds()
+  }
+
+  /** Hold the voice for a beat, just before a spoken line begins. */
+  private async hold() {
+    const el = this.el
+    if (!el) return
+    const ticket = this.cueTicket
+    this.holding = true
+    sanctuary.hush(true)
+    await wait(14)
+    if (!this.holding || ticket !== this.cueTicket) {
+      sanctuary.hush(false)
+      return
+    }
+    el.pause()
+    await wait(HOLD_MS)
+    if (!this.holding || ticket !== this.cueTicket) {
+      sanctuary.hush(false)
+      return
+    }
+    this.holding = false
+    sanctuary.hush(false)
+    try {
+      await el.play()
+    } catch {
+      /* the reader paused, or the element refused: the watchdog takes over */
+    }
+    this.syncQuote()
+  }
+
+  /** Drop a hold in progress, because the reader or the engine moved on. */
+  private cancelHold() {
+    if (!this.holding) return
+    this.holding = false
+    sanctuary.hush(false)
   }
 
   private ensureFx() {
@@ -198,6 +354,7 @@ class AudioEngine {
       const i = this.snap.sceneIndex
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
+      this.syncQuote()
       // Five seconds of real progress means the clip is healthy again. The
       // counters are not cleared merely because the element reported that it
       // started: a clip that plays for a moment and jams again must still be
@@ -223,6 +380,7 @@ class AudioEngine {
       const i = this.snap.sceneIndex
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
+      this.syncQuote()
     })
     el.addEventListener('ended', () => {
       // A clip we have already moved off can still have an ended queued. Only
@@ -294,13 +452,15 @@ class AudioEngine {
   /** Load a chapter and prepare its clips. Safe to call repeatedly. */
   async load(
     chapterId: string,
-    scenes: { id: string; text: string; textUr?: string; textHi?: string; image?: string }[],
+    scenes: SceneInput[],
     meta?: { title: string; album: string; cover?: string },
   ) {
     const lang = langStore.get()
     if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
     this.cancelCue()
+    this.cancelHold()
+    this.disarmHolds()
     this.stopWatchdog()
     this.resumeWhenOnline = false
     this.el?.pause()
@@ -342,6 +502,16 @@ class AudioEngine {
         // held for a reading-time estimate instead.
         duration: hasAudio ? meta!.duration : Math.max(3, s.text.split(/\s+/).length / 2.5),
       }
+    })
+    // Where each spoken line falls, by the text alone. analyse() refines the
+    // clip that is actually played against its real silences.
+    this.marks = this.sceneTexts.map((t, i) => {
+      const dur = this.clips[i]?.duration ?? 0
+      const lines = speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text))
+      return lines.map((span) => {
+        const [start, end] = estimateSpan(t, span, dur)
+        return { start, end, exact: false, held: false }
+      })
     })
 
     this.offsets = []
@@ -439,8 +609,12 @@ class AudioEngine {
     this.stopGap()
     // A cue still resolving must not start audio after the reader has paused.
     this.cancelCue()
+    this.cancelHold()
+    this.disarmHolds()
     this.stopWatchdog()
     this.el?.pause()
+    // Let the hall ring out instead of holding its send open on a paused voice.
+    sanctuary.setQuote(false)
     void sanctuary.resume(false)
     this.set({ playing: false })
     this.publish(false)
@@ -470,6 +644,9 @@ class AudioEngine {
 
     const wasPlaying = this.snap.playing
     this.stopGap()
+    this.cancelHold()
+    // The new position is not known until the element reports it again.
+    sanctuary.setQuote(false)
     this.set({ sceneIndex: i, elapsed: target, started: true })
     this.publish(wasPlaying)
 
@@ -664,6 +841,13 @@ class AudioEngine {
     el.volume = this.gain
     this.loading = false
 
+    // A fresh pass over this clip's spoken lines: every beat that is still
+    // ahead of the playhead may be held again, and the lines are lined up
+    // with the clip's real silences.
+    for (const m of this.marks[index] ?? []) m.held = false
+    this.armHolds()
+    void this.analyse(index)
+
     // Have the next clip's bytes ready as a blob URL, so the scene change is a
     // memory read. This is what removes the gap between two scenes.
     const after = this.clips[index + 1]
@@ -696,6 +880,7 @@ class AudioEngine {
           if (ticket !== this.cueTicket) return
           if (!this.snap.started) this.set({ started: true })
           this.startWatchdog()
+          this.armHolds()
           return
         } catch {
           if (ticket !== this.cueTicket || !this.wantPlaying) return
@@ -733,6 +918,8 @@ class AudioEngine {
     this.errored = true
     this.metaReady = false
     if (this.loading || !this.snap.playing) return
+    this.cancelHold()
+    this.disarmHolds()
     const i = this.snap.sceneIndex
     const clip = this.clips[i]
     if (!clip?.file) return
@@ -764,6 +951,8 @@ class AudioEngine {
    */
   private giveUp() {
     this.wantPlaying = false
+    this.cancelHold()
+    this.disarmHolds()
     this.stopWatchdog()
     this.set({ playing: false })
     this.publish(false)
@@ -773,6 +962,8 @@ class AudioEngine {
   private stopForNetwork() {
     this.resumeWhenOnline = true
     this.cancelCue()
+    this.cancelHold()
+    this.disarmHolds()
     this.stopWatchdog()
     this.el?.pause()
     this.set({ playing: false })
@@ -811,6 +1002,12 @@ class AudioEngine {
     // been pending so long that the element is plainly waiting on data that is
     // never going to arrive.
     if (this.gapTimer !== null || this.loading) {
+      this.stallTicks = 0
+      return
+    }
+    // A beat is being held before a spoken line. The element is paused on
+    // purpose and will be playing again in a moment.
+    if (this.holding) {
       this.stallTicks = 0
       return
     }
@@ -902,6 +1099,8 @@ class AudioEngine {
     this.pendingOffset = 0
     this.retries = 0
     this.recoveries = 0
+    this.cancelHold()
+    this.disarmHolds()
     const next = this.snap.sceneIndex + 1
     if (next < this.clips.length) {
       this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
@@ -919,6 +1118,8 @@ class AudioEngine {
   private endOfNight() {
     this.set({ playing: false, elapsed: this.snap.duration })
     this.publish(false)
+    this.cancelHold()
+    this.disarmHolds()
     this.stopWatchdog()
   }
 

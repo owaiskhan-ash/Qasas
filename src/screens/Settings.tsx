@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { font, t } from '../lib/theme'
 import { useLang, type Lang } from '../lib/lang'
-import { usePrefs, prefsStore, SPEEDS, type Speed } from '../lib/prefs'
+import { usePrefs, prefsStore, SPEEDS, type Reverence, type Speed } from '../lib/prefs'
 import { useSleep, sleepStore } from '../lib/sleep'
 import { keptStore, useKept } from '../lib/kept'
 import { loadProgress, clearProgress } from '../lib/store'
@@ -164,6 +164,34 @@ export function Settings({ onClose }: { onClose: () => void }) {
             on={prefs.stereo}
             onChange={(v) => prefsStore.set('stereo', v)}
           />
+          <div style={{ padding: '12px 0 4px' }}>
+            <div style={{ fontFamily: font.body, fontSize: 14, color: t.bone, fontWeight: 400 }}>Reverence</div>
+            <div
+              style={{
+                fontFamily: font.body,
+                fontSize: 11.5,
+                color: t.muted,
+                lineHeight: 1.55,
+                margin: '3px 0 10px',
+                fontWeight: 300,
+              }}
+            >
+              Gives the quoted lines, the words spoken in the story, a larger and darker room than the narration around
+              them. The voice itself does not change.
+            </div>
+            <Choice
+              options={[
+                { id: 0, label: 'Off' },
+                { id: 1, label: 'Subtle' },
+                { id: 2, label: 'Full' },
+              ]}
+              value={prefs.reverence}
+              onPick={(v) => {
+                prefsStore.set('reverence', v as Reverence)
+                void tick()
+              }}
+            />
+          </div>
         </Group>
 
         {/* ── downloads ── */}
