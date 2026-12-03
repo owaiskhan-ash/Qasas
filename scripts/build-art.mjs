@@ -179,7 +179,7 @@ async function feature() {
   ctx.font = '14px JBMono'
   ctx.save()
   ctx.letterSpacing = '2.6px'
-  ctx.fillText('ENGLISH · اردو', x, 412)
+  ctx.fillText('ENGLISH · HINGLISH', x, 412)
   ctx.restore()
 
   const png = canvas.toBuffer('image/png')

@@ -231,7 +231,7 @@ export function Player({
               <button
                 key={alt}
                 onClick={() => setLang(alt)}
-                aria-label={`Switch to ${alt === 'ur' ? 'Urdu' : alt === 'hi' ? 'Hinglish' : 'English'}`}
+                aria-label={`Switch to ${alt === 'hi' ? 'Hinglish' : 'English'}`}
                 style={{
                   ...iconBtn,
                   padding: '0 13px',
@@ -241,14 +241,14 @@ export function Player({
               >
                 <span
                   style={{
-                    fontFamily: alt === 'ur' ? font.urdu : font.mono,
-                    fontSize: alt === 'ur' ? 11 : 8.5,
-                    letterSpacing: alt === 'ur' ? 0 : 1.4,
+                    fontFamily: font.mono,
+                    fontSize: 8.5,
+                    letterSpacing: 1.4,
                     color: t.ash,
                     textTransform: 'uppercase',
                   }}
                 >
-                  {alt === 'ur' ? 'اردو' : alt === 'hi' ? 'HI' : 'EN'}
+                  {alt === 'hi' ? 'HI' : 'EN'}
                 </span>
               </button>
             ))}
@@ -810,7 +810,6 @@ export function Player({
 
 function shownText(scene: Scene, lang: Lang) {
   if (lang === 'hi' && scene.textHi) return scene.textHi
-  if (lang === 'ur' && scene.textUr) return scene.textUr
   return scene.text
 }
 
@@ -851,32 +850,31 @@ function SceneText({
   /** Whether the spoken sentence should be picked out. */
   live: boolean
 }) {
-  const urdu = lang === 'ur' && !!scene.textUr
   const text = shownText(scene, lang)
-  const parts = text.split(/(?<=[.!?۔؟])\s+/).filter(Boolean)
+  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
 
   const base: React.CSSProperties = {
-    fontFamily: urdu ? font.urdu : font.body,
-    fontSize: (urdu ? (active ? 19 : 17) : active ? 16.5 : 15) * scale,
-    lineHeight: urdu ? 2.35 : 1.92,
+    fontFamily: font.body,
+    fontSize: (active ? 16.5 : 15) * scale,
+    lineHeight: 1.92,
     fontWeight: active ? 400 : 300,
     margin: 0,
     transition: 'color 600ms ease',
-    textAlign: urdu ? 'right' : 'left',
+    textAlign: 'left',
   }
 
   // A single sentence is just a paragraph, and with the highlight off every
   // scene reads as one plain block.
   if (parts.length < 2 || !live) {
     return (
-      <p dir={urdu ? 'rtl' : 'ltr'} style={{ ...base, color: active ? t.bone : past ? t.muted : '#332F2A' }}>
+      <p dir="ltr" style={{ ...base, color: active ? t.bone : past ? t.muted : '#332F2A' }}>
         {text}
       </p>
     )
   }
 
   return (
-    <p dir={urdu ? 'rtl' : 'ltr'} style={base}>
+    <p dir="ltr" style={base}>
       {parts.map((part, i) => (
         <span
           key={i}

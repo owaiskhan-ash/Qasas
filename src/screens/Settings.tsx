@@ -77,7 +77,6 @@ export function Settings({ onClose }: { onClose: () => void }) {
             options={[
               { id: 'en', label: 'English' },
               { id: 'hi', label: 'Hinglish' },
-              { id: 'ur', label: 'اردو' },
             ]}
             value={lang}
             onPick={(v) => {
@@ -94,7 +93,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
         {/* ── reading ── */}
         <Group label="Speed">
           <Choice
-            options={SPEEDS.map((s) => ({ id: s, label: s === 1 ? 'Normal' : `${s}x` }))}
+            options={SPEEDS.map((s) => ({ id: s, label: `${s}x` }))}
             value={prefs.speed}
             onPick={(v) => prefsStore.setSpeed(v as Speed)}
           />
@@ -111,7 +110,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             value={prefs.size}
             onPick={(v) => prefsStore.setSize(v as 0 | 1 | 2)}
           />
-          <Note>Urdu in Nastaliq needs more room than English. Large is worth trying.</Note>
+          <Note>Choose the size that feels comfortable for a long listen or read.</Note>
         </Group>
 
         <Group label="Reading">
@@ -332,7 +331,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               marginTop: 12,
             }}
           >
-            Every chapter is narrated in English, Hinglish, or Urdu, and the script follows the voice, so nothing
+            Every chapter is narrated in English or Hinglish, and the script follows the voice, so nothing
             drifts out of step. Each image changes at the sample where its narration ends, not on a guess.
           </div>
 
@@ -348,8 +347,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
           >
             Nothing is invented. Every line is sourced from the Qur’an first, then the Two Ṣaḥīḥs, then Tafsīr Ibn
             Kathīr. Where the sources are silent, the app says so rather than filling the gap. Qur’anic quotations
-            are displayed in Uthmani script and never synthesised; the story prose is narrated in English, Hinglish,
-            and Urdu.
+            are displayed in Uthmani script and never synthesised; the story prose is narrated in English and
+            conversational Roman Hinglish.
           </div>
 
           <div

@@ -8,7 +8,7 @@ Stories of the prophets, told slowly: a cinematic audio reader for Android.
 
 ## What's in it
 
-Four seasons, twenty-six narrated nights, in English and Urdu. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Ādam**, from the announcement to the words he was taught; **Nūḥ**, from a call of nine hundred and fifty years to the mountain of rest; and **Maryam**, pledged before her birth, spoken to in solitude, and vindicated from a cradle.
+Four seasons, twenty-six narrated nights, in English and conversational Roman Hinglish. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Ādam**, from the announcement to the words he was taught; **Nūḥ**, from a call of nine hundred and fifty years to the mountain of rest; and **Maryam**, pledged before her birth, spoken to in solitude, and vindicated from a cradle.
 
 Yusuf, six nights:
 
@@ -122,7 +122,7 @@ workflow do it. **Note:** `npx cap sync android` must run before a native build,
 
 ## Roadmap
 
-- [x] Six nights of Yūsuf, English and Urdu
+- [x] Six nights of Yūsuf, English and Roman Hinglish
 - [x] Seven nights of Ādam, six nights of Nūḥ, seven nights of Maryam
 - [x] Background audio + lock-screen controls
 - [x] Sleep timer, skip, speed, resume, search, kept verses
@@ -133,4 +133,4 @@ workflow do it. **Note:** `npx cap sync android` must run before a native build,
 ## Credits
 
 Illustrations generated for this project in a consistent chiaroscuro style.
-Story narration is synthesised in English and Urdu; **Qur'anic quotations are always displayed in Uthmani script**, never synthesised.
+Story narration is synthesised in English and Roman Hinglish; **Qur'anic quotations are always displayed in Uthmani script**, never synthesised.

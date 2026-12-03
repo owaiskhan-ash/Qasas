@@ -22,9 +22,6 @@ button { font-family: inherit; transition: opacity 160ms ease; }
 
 input { font-family: inherit; }
 
-/* Urdu reads right-to-left and needs a touch more leading. */
-[dir='rtl'] { direction: rtl; }
-
 /* Keyboard and d-pad focus.
  *
  * Nothing in the app defined a focus style, so an Android user on a keyboard

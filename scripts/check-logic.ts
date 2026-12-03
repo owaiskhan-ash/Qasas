@@ -79,9 +79,9 @@ const opens = allChapters.map((c) => c.scenes[0].image)
 ok('every night has an opening image', opens.every(Boolean), opens.length + ' nights')
 ok('no night reuses another night opening', new Set(opens).size === opens.length, opens.join(' '))
 
-// 7. no scene ships without Urdu, since the language switch swaps the script
-const noUrdu = allChapters.flatMap((c) => c.scenes.filter((s) => !s.textUr).map((s) => `${c.id}/${s.id}`))
-ok('every scene has Urdu script', noUrdu.length === 0, noUrdu.join(', '))
+// 7. Hinglish is a complete Roman-script narration, parallel to English.
+const noHinglish = allChapters.flatMap((c) => c.scenes.filter((s) => !s.textHi).map((s) => `${c.id}/${s.id}`))
+ok('every scene has Hinglish script', noHinglish.length === 0, noHinglish.join(', '))
 
 // 8. the reader must never be handed a night that answers to nothing
 ok('every chapter id is unique', new Set(allChapters.map((c) => c.id)).size === allChapters.length)
@@ -211,7 +211,7 @@ const manifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'ut
   Record<string, { file: string; scene: number; duration: number }[]>
 const silent: string[] = []
 for (const c of allChapters) {
-  for (const lang of ['en', 'ur']) {
+  for (const lang of ['en', 'hi']) {
     const list = manifest[`${lang}/${c.id}`]
     for (let i = 0; i < c.scenes.length; i++) {
       const clip = list?.find((x) => x.scene === i)
@@ -221,7 +221,7 @@ for (const c of allChapters) {
 }
 ok('every shipped scene has narration in both languages', silent.length === 0,
   silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
-ok('the manifest covers every night', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`ur/${c.id}`]))
+ok('the manifest covers every night in both narration languages', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`hi/${c.id}`]))
 const hiIncomplete: string[] = []
 for (const c of allChapters) {
   const list = manifest[`hi/${c.id}`]
@@ -232,7 +232,7 @@ for (const c of allChapters) {
     else if (/[\u0600-\u06FF\u0900-\u097F]/.test(c.scenes[i].textHi!)) hiIncomplete.push(`script:${c.id}/${i}`)
   }
 }
-ok('all 26 nights (134 scenes) ship complete Roman Hinglish text and audio', hiIncomplete.length === 0, hiIncomplete.join(', '))
+ok('all 26 nights ship Roman Hinglish text and a Hinglish audio clip', hiIncomplete.length === 0, hiIncomplete.join(', '))
 ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
 const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 ok('Player frame clips scaled Ken Burns painting inside 44vh', /height:\s*'44vh'[^}]*overflow:\s*'hidden'/.test(playerUiSrc))
@@ -240,7 +240,7 @@ const settingsSrc = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
 ok('Settings exposes Sanctuary echo and Stereo earphones toggles', /Sanctuary echo/.test(settingsSrc) && /Stereo earphones/.test(settingsSrc))
 ok('Player removes Cast drawer and exposes direct alternative language switches', !/Season Cast/.test(playerUiSrc) && /LANGS\.filter/.test(playerUiSrc))
 ok('sanctuaryReverb uses decorrelated stereo ConvolverNode with normalize disabled', /normalize\s*=\s*false/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')))
-ok('Search indexes Hinglish textHi alongside English and Urdu', /scene\.textHi/.test(fsMod.readFileSync('src/screens/Search.tsx', 'utf8')))
+ok('Search indexes Hinglish textHi alongside English', /scene\.textHi/.test(fsMod.readFileSync('src/screens/Search.tsx', 'utf8')))
 
 
 // 17. the home screen must offer every ready season, not just the first.
@@ -372,6 +372,7 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
     Audio: g.Audio,
     caches: g.caches,
     localStorage: g.localStorage,
+    OfflineAudioContext: g.OfflineAudioContext,
   }
   const realSetTimeout = setTimeout
   const pause = (ms: number) => new Promise((r) => realSetTimeout(r, ms))
@@ -429,6 +430,7 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
     duration = 10
     ended = false
     playCalls = 0
+    pauseCalls = 0
     srcAssignments = 0
     /** The next N play() calls are refused, as a browser refuses a clip it cannot start. */
     refuseNext = 0
@@ -484,6 +486,7 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
     }
     pause() {
       this.paused = true
+      this.pauseCalls++
     }
     /** What a real element does when its clip runs out. */
     finish() {
@@ -626,6 +629,7 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
   g.Audio = saved.Audio
   g.caches = saved.caches
   g.localStorage = saved.localStorage
+  g.OfflineAudioContext = saved.OfflineAudioContext
 }
 
 
@@ -648,7 +652,7 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
   const track = (lang: string, dur: number) =>
     [0, 1, 2].map((i) => ({ scene: i, file: `${lang}${i}.mp3`, duration: dur }))
   g.window = { setTimeout: (f: () => void, t: number) => setTimeout(f, t), clearTimeout }
-  g.fetch = async () => ({ ok: true, json: async () => ({ 'en/y': track('en', 60), 'ur/y': track('ur', 70) }) })
+  g.fetch = async () => ({ ok: true, json: async () => ({ 'en/y': track('en', 60), 'hi/y': track('hi', 70) }) })
   class FakeAudio {
     src = ''
     currentTime = 0
@@ -699,29 +703,19 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
   // A real language switch still has to work, and must keep the offset into
   // the section rather than snapping to its start.
   const { langStore, nextLang } = await import('../src/lib/lang')
-  ok('nextLang cycles en -> hi -> ur -> en', nextLang('en') === 'hi' && nextLang('hi') === 'ur' && nextLang('ur') === 'en')
+  ok('nextLang switches between en and hi', nextLang('en') === 'hi' && nextLang('hi') === 'en')
 
   langStore.set('hi')
   engine.reloadForLanguage()
   await new Promise((r) => setTimeout(r, 80))
-  const hiFallback = engine.getSnapshot()
-  ok(
-    'Hinglish falls back cleanly to English on chapters without Hinglish audio',
-    hiFallback.duration === 180 && hiFallback.sceneIndex === before.sceneIndex,
-    `duration=${hiFallback.duration}, scene=${hiFallback.sceneIndex}`,
-  )
-
-  langStore.set('ur')
-  engine.reloadForLanguage()
-  await new Promise((r) => setTimeout(r, 80))
   const switched = engine.getSnapshot()
   const intoScene = switched.elapsed - (switched.offsets[switched.sceneIndex] ?? 0)
-  ok('language switch keeps the scene', switched.sceneIndex === before.sceneIndex, `scene ${switched.sceneIndex}`)
+  ok('language switch keeps the scene', switched.duration === 210 && switched.sceneIndex === before.sceneIndex, `duration=${switched.duration}, scene=${switched.sceneIndex}`)
   ok('language switch keeps the offset inside the scene', intoScene > 30, `${intoScene.toFixed(1)}s in`)
 
   // Leave the shared stores as we found them. The engine and the language
   // store are singletons: reload before restoring the language, so the engine
-  // is not left holding Urdu clips under an English label.
+  // is not left holding Hinglish clips under an English label.
   langStore.set('en')
   engine.reloadForLanguage()
   await new Promise((r) => setTimeout(r, 60))
@@ -1090,10 +1084,10 @@ ok('landing page includes subtle splash screen with logo and tagline',
     /qasas\.splash\.v1/.test(siteJs),
 )
 ok('hero includes Season one Released tiny tag', /class="hero-tag[^"]*"[\s\S]*?Season one Released/.test(siteHtml))
-ok('landing page reflects all three narration languages and sanctuary audio',
-  /English · Hinglish · اردو/.test(siteHtml) &&
+ok('landing page reflects English and Hinglish narration plus sanctuary audio',
+  /English · Hinglish/.test(siteHtml) &&
     /Sanctuary echo/.test(siteHtml) &&
-    /Three Languages, One Script/.test(siteHtml),
+    /Two Languages, One Story/.test(siteHtml),
 )
 
 
@@ -1106,7 +1100,6 @@ ok('landing page reflects all three narration languages and sanctuary audio',
 const SITE_PAGES = [
   'index.html',
   'stories/index.html',
-  'urdu/index.html',
   'night/index.html',
   ...readyStories.map((s) => `stories/${s.id}/index.html`),
 ]
@@ -1246,18 +1239,10 @@ for (const line of [...llms.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map((m) => m
   ok(`llms.txt link resolves to a page: ${path}`, resolves)
 }
 
-// The Urdu page is an RTL document, or its punctuation and headings lay out
-// left to right around right to left words.
-const urduPage = readPage('urdu/index.html')
-ok('the Urdu page declares Urdu', /<html lang="ur"/.test(urduPage))
-ok('the Urdu page is right to left', /<html lang="ur" dir="rtl"/.test(urduPage))
 
-// The skip link must not be parked off-canvas with a negative offset: in an RTL
-// document that extends the scrollable area instead of hiding the link, which is
-// how the Urdu page came to be 11439px wide.
+// The skip link must not be parked off-canvas with a negative offset: that
+// would extend the scrollable area and make the page horizontally oversized.
 ok('the skip link is parked on a transform, not an offset', !/\.skip \{[^}]*left: -9999px/.test(siteCss))
-ok('the right to left page keeps its chrome in English order', /html\[dir='rtl'\] \.nav,\s*\nhtml\[dir='rtl'\] \.foot \{\s*\n\s*direction: ltr/.test(siteCss))
-
 // The doc layout sets block padding only. As a shorthand it reset the rail's
 // horizontal gutter, which put the copy against the screen edge on a phone and
 // left the wide table overhanging it.
@@ -1356,7 +1341,7 @@ ok(
 )
 const leaked = allChapters.flatMap((c) =>
   c.scenes
-    .filter((s) => [s.text, s.textUr ?? '', s.textHi ?? '', s.caption].some((t) => /\[[a-z][^\]]*\]/.test(t)))
+    .filter((s) => [s.text, s.textHi ?? '', s.caption].some((t) => /\[[a-z][^\]]*\]/.test(t)))
     .map((s) => `${c.id}/${s.id}`),
 )
 ok('no performance tag reaches the reader', leaked.length === 0, leaked.join(' '))
@@ -1371,7 +1356,13 @@ ok('no performance tag reaches the reader', leaked.length === 0, leaked.join(' '
 const oddQuotes = allChapters.flatMap((c) =>
   c.scenes.filter((s) => (s.text.match(/"/g)?.length ?? 0) % 2 !== 0).map((s) => `${c.id}/${s.id}`),
 )
-ok('every scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
+ok('every English scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
+const adamChapters = allChapters.filter((c) => c.id.startsWith('adam-'))
+const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
+  quoteSpans(s.text).length === quoteSpans(s.textHi ?? '').length ? [] : [`${c.id}/${i}`],
+))
+ok('all 36 Adam Hinglish scenes preserve the spoken quote breaks', adamChapters.reduce((n, c) => n + c.scenes.length, 0) === 36 && adamQuoteDrift.length === 0, adamQuoteDrift.join(' '))
+ok('Adam Hinglish is a fresh script, not an English text duplicate', adamChapters.every((c) => c.scenes.every((s) => s.textHi && s.textHi !== s.text)))
 
 const adam1 = allChapters.find((c) => c.id === 'adam-1')
 const adam1Quotes = adam1 ? adam1.scenes.map((s) => quoteSpans(s.text).length) : []
@@ -1482,9 +1473,24 @@ ok('a line whose estimate drifted is found by measuring back from its end', (() 
   const r = lineUp([sil(0.96, 1.01), sil(3.59, 4.01), sil(4.67, 5.2)], 1.99, 4.4)
   return r.start === 1.01 && r.end === 3.59 && r.lead > 0 && r.lead <= 0.031
 })())
+ok('a quote boundary over a second early is still found', (() => {
+  const r = lineUp([sil(2, 2.15), sil(8.2, 8.8)], 2.7, 9.4)
+  return r.start === 2.15 && r.end === 8.2 && r.tail
+})())
+ok('a drifted start and end can be paired across the wider window', (() => {
+  const r = lineUp([sil(1.5, 1.8), sil(6.21, 6.9)], 2.42, 7.42)
+  return r.start === 1.8 && r.end === 6.21 && r.tail
+})())
+ok('a short gap is a pause only inside a short line', (() => {
+  // the same gap, in a line of two seconds and in a line of six: a long line
+  // has a dozen consonant closures that look just like it
+  const short = lineUp([sil(2.2, 2.25), sil(4.2, 4.7)], 2.3, 4.3)
+  const long = lineUp([sil(2.2, 2.25), sil(8.2, 8.7)], 2.3, 8.3)
+  return short.start === 2.25 && long.start === null
+})())
 ok('the beat begins inside the silence, however short it is', (() => {
-  const short = lineUp([sil(2.2, 2.25), sil(8.6, 9.3)], 2.3, 8.6)
-  const long = lineUp([sil(2.2, 2.9), sil(8.6, 9.3)], 2.95, 8.6)
+  const short = lineUp([sil(2.2, 2.25), sil(4.6, 5.3)], 2.3, 4.7)
+  const long = lineUp([sil(2.2, 2.9), sil(4.6, 5.3)], 2.95, 4.7)
   return short.start === 2.25 && short.lead > 0 && short.lead < 0.031 && long.start === 2.9 && long.lead === 0.05
 })())
 ok('a line with no pause before it is not given a start', lineUp([sil(8.6, 9.3)], 2.7, 9.4).start === null)
@@ -1494,11 +1500,327 @@ ok('a line with no silence anywhere keeps the text estimate', (() => {
 })())
 ok('a short gap far from both estimates is not trusted', lineUp([sil(0.3, 0.35), sil(8.6, 9.3)], 2.7, 9.4).start === null)
 
+// The beat after a line: only where a clear pause follows it, and only where
+// that pause is far enough in to be the end of the line.
+ok('a line that ends on a clear pause may be followed by a beat', (() => {
+  const r = lineUp([sil(2.2, 2.6), sil(8.6, 9.3)], 2.7, 9.4)
+  return r.tail === true && r.end === 8.6
+})())
+ok('a line the voice runs on from is not followed by a beat', lineUp([sil(2.2, 2.6)], 2.7, 9.4).tail === false)
+ok('a pause too close to the start is a breath inside the line, not its end', (() => {
+  // the estimate gives the line 1.8 seconds; the nearest pause is one second
+  // in, which is where a comma would be, so the estimate stands
+  const r = lineUp([sil(2.2, 2.6), sil(3.6, 4.1), sil(9.6, 10.2)], 2.7, 4.5)
+  return r.tail === false && r.end === 4.5
+})())
+ok('a line with no pause before it can still be followed by a beat', (() => {
+  const r = lineUp([sil(8.6, 9.3)], 2.7, 9.4)
+  return r.start === null && r.tail === true
+})())
+
 // The engine: the beat is 0.3 s, and it is only ever held where a real silence
 // backs the estimate.
 ok('the engine holds a beat of 0.3 seconds', /const HOLD_MS = 300\b/.test(engineSrc4))
 ok('the engine holds only at a line backed by a real silence', /m\.exact && !m\.held/.test(engineSrc4) && /m\.exact = true/.test(engineSrc4))
 ok('a beat that would land inside a line is spent, not held', /t > m\.start \+ 0\.25/.test(engineSrc4))
+ok('the engine holds a beat after a line too', /m\.tail && !m\.rested/.test(engineSrc4) && /t >= m\.end/.test(engineSrc4))
+ok('a beat that would land in the narration is spent, not held', /t > m\.end \+ 0\.1/.test(engineSrc4))
+
+// Reading speed: a reader starts at 0.8x.
+const { prefsStore, SPEEDS, liftSpeed } = await import('../src/lib/prefs')
+ok('the default speed is 0.8x', /speed: 0\.8,/.test(fsMod.readFileSync('src/lib/prefs.ts', 'utf8')) && prefsStore.get().speed === 0.8)
+ok('0.8x is one of the speeds on offer', SPEEDS.includes(0.8))
+ok('a speed of 1 saved by the build before this one becomes the new default', liftSpeed(1) === 0.8)
+ok('a speed picked by hand is kept', liftSpeed(0.75) === 0.75 && liftSpeed(0.9) === 0.9 && liftSpeed(1.15) === 1.15)
+ok('a speed this build does not offer is not lifted', liftSpeed(2) === null && liftSpeed(undefined) === null && liftSpeed('fast') === null)
+
+// 28. the engine really holds both beats, and only where a silence backs them.
+//
+// The checks above prove lineUp's arithmetic on lists of silences. This drives
+// the real engine: a fake <audio> element, and a fake decoder that hands back
+// a waveform with gaps where the voice is said to pause. What is asserted is
+// the element being paused, which is the part the reader hears.
+{
+  const g = globalThis as unknown as Record<string, unknown>
+  const saved = {
+    window: g.window,
+    document: g.document,
+    fetch: g.fetch,
+    Audio: g.Audio,
+    caches: g.caches,
+    localStorage: g.localStorage,
+    clearInterval: g.clearInterval,
+    OfflineAudioContext: g.OfflineAudioContext,
+  }
+  const realSetTimeout = setTimeout
+  const realClearTimeout = clearTimeout
+  const nap = (ms: number) => new Promise<void>((r) => realSetTimeout(r, ms))
+  const until = async (cond: () => boolean, ms = 1500) => {
+    const end = Date.now() + ms
+    while (!cond() && Date.now() < end) await nap(5)
+    return cond()
+  }
+
+  // Timeouts are real, because a held beat is one. Intervals are only ever run
+  // by hand, so the watchdog cannot fire in the middle of a measurement.
+  const intervals = new Map<number, () => void>()
+  let nextInterval = 1
+  g.window = {
+    setTimeout: (f: () => void, t: number) => realSetTimeout(f, t),
+    clearTimeout: realClearTimeout,
+    setInterval: (f: () => void) => {
+      const id = nextInterval++
+      intervals.set(id, f)
+      return id
+    },
+    clearInterval: (id: number) => { intervals.delete(id) },
+    addEventListener: () => {},
+  }
+  // The engine clears its intervals through the global, not through window.
+  g.clearInterval = (id: number) => { intervals.delete(id) }
+  g.document = { baseURI: 'https://app.test/', addEventListener: () => {}, visibilityState: 'visible' }
+  g.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+
+  const stores = new Map<string, Map<string, Response>>()
+  const absolute = (p: string) => new URL(p, 'https://app.test/').href
+  g.caches = {
+    open: async (name: string) => {
+      const store = stores.get(name) ?? new Map<string, Response>()
+      stores.set(name, store)
+      return {
+        put: async (p: string, res: Response) => { store.set(absolute(p), res) },
+        match: async (p: string) => store.get(absolute(p))?.clone(),
+        keys: async () => [...store.keys()].map((url) => ({ url })),
+        delete: async (p: string) => store.delete(absolute(p)),
+      }
+    },
+    delete: async (name: string) => stores.delete(name),
+  }
+
+  const text = 'He looked at the sky. "I know what you do not know." Then he was silent.'
+  const SECONDS = 10
+  const [estStart, estEnd] = estimateSpan(text, speechSpans(text)[0], SECONDS)
+  // The voice reads a little slower than the text model expects, so the real
+  // pauses are not where the estimate puts them.
+  const grid = (x: number) => Math.round(x * 100) / 100
+  const realStart = grid(estStart + 0.15)
+  const realEnd = grid(estEnd + 0.15)
+
+  /** A waveform: loud everywhere except inside the gaps. */
+  let wave: { sampleRate: number; getChannelData: () => Float32Array } = {
+    sampleRate: 8000,
+    getChannelData: () => new Float32Array(0),
+  }
+  const buildWave = (gaps: [number, number][]) => {
+    const rate = 8000
+    const perFrame = rate / 100
+    const out = new Float32Array(SECONDS * rate)
+    for (let i = 0; i < out.length; i++) {
+      const frame = Math.floor(i / perFrame)
+      const quiet = gaps.some(([a, b]) => frame >= Math.round(a * 100) && frame < Math.round(b * 100))
+      out[i] = quiet ? 0 : 0.5
+    }
+    wave = { sampleRate: rate, getChannelData: () => out }
+  }
+  class FakeDecoder {
+    decodeAudioData() {
+      return Promise.resolve(wave)
+    }
+  }
+  g.OfflineAudioContext = FakeDecoder
+
+  g.fetch = async (path: string) => {
+    if (String(path).includes('manifest.json')) {
+      return { ok: true, json: async () => ({ 'en/beat': [{ scene: 0, file: 'beat-0.mp3', duration: SECONDS }] }) }
+    }
+    return new Response(new Blob([`clip:${path}`], { type: 'audio/mpeg' }), { status: 200 })
+  }
+
+  class BeatAudio {
+    paused = true
+    playbackRate = 1
+    volume = 1
+    duration = SECONDS
+    playCalls = 0
+    pauseCalls = 0
+    /** When the element was last paused, and when it was started again. */
+    pausedAt = 0
+    resumedAt = 0
+    private source = ''
+    private clock = 0
+    private ready = false
+    private pendingMeta = false
+    private listeners: Record<string, (() => void)[]> = {}
+    constructor() {
+      made.push(this)
+    }
+    addEventListener(k: string, f: () => void) {
+      ;(this.listeners[k] ||= []).push(f)
+    }
+    private fire(k: string) {
+      ;(this.listeners[k] || []).forEach((f) => f())
+    }
+    get src() {
+      return this.source
+    }
+    set src(v: string) {
+      this.source = v
+      this.clock = 0
+      this.ready = false
+      this.pendingMeta = true
+    }
+    get currentTime() {
+      return this.clock
+    }
+    set currentTime(v: number) {
+      if (this.ready) this.clock = v
+    }
+    async play() {
+      if (this.paused && this.playCalls > 0) this.resumedAt = Date.now()
+      this.playCalls++
+      this.paused = false
+      if (this.pendingMeta) {
+        this.pendingMeta = false
+        realSetTimeout(() => {
+          this.ready = true
+          this.fire('loadedmetadata')
+        }, 2)
+      }
+    }
+    pause() {
+      if (!this.paused) this.pausedAt = Date.now()
+      this.paused = true
+      this.pauseCalls++
+    }
+  }
+  const made: BeatAudio[] = []
+  g.Audio = BeatAudio
+
+  const { audio: shared } = await import('../src/lib/audioEngine')
+  const Engine = shared.constructor as new () => typeof shared
+  type Mark = { start: number; end: number; exact: boolean; tail: boolean; held: boolean; rested: boolean; lead: number }
+  type Peek = { el: BeatAudio | null; marks: Mark[][]; lined: boolean[]; holdTicker: number | null }
+  const peek = (e: typeof shared) => e as unknown as Peek
+  const mark = (e: typeof shared) => peek(e).marks[0][0]
+  const el = (e: typeof shared) => peek(e).el as BeatAudio
+  /** Run the engine's watch for the next beat once, as its 20 ms timer would. */
+  const pulse = (e: typeof shared) => {
+    const id = peek(e).holdTicker
+    const f = id === null ? undefined : intervals.get(id)
+    f?.()
+    return !!f
+  }
+  const engines: (typeof shared)[] = []
+
+  /** Open the scene, start it, and wait for the clip to be lined up with its audio. */
+  const open = async (gaps: [number, number][]) => {
+    buildWave(gaps)
+    const eng = new Engine()
+    engines.push(eng)
+    await eng.load('beat', [{ id: 's0', text }], { title: 't', album: 'a' })
+    await eng.play()
+    await until(() => peek(eng).lined[0] === true)
+    return eng
+  }
+  const both = [[realStart - 0.4, realStart], [realEnd, realEnd + 0.5]] as [number, number][]
+
+  // A pause before the line and a pause after it: both beats are held.
+  const a = await open(both)
+  const am = mark(a)
+  ok(
+    'the engine moves a line to where the voice really pauses',
+    am.exact && am.tail && Math.abs(am.start - realStart) < 0.02 && Math.abs(am.end - realEnd) < 0.02,
+    `start ${am.start.toFixed(2)} (estimate ${estStart.toFixed(2)}), end ${am.end.toFixed(2)} (estimate ${estEnd.toFixed(2)})`,
+  )
+  el(a).currentTime = am.start - 0.5
+  pulse(a)
+  await nap(60)
+  ok('nothing is held while the narration before the line is running', el(a).pauseCalls === 0 && !el(a).paused)
+  // The beat begins a hair before the voice does, inside the silence.
+  el(a).currentTime = am.start - am.lead
+  pulse(a)
+  ok('the element is paused for the beat before the line', await until(() => el(a).paused && el(a).pauseCalls === 1))
+  ok('and plays again after it', await until(() => !el(a).paused && el(a).playCalls === 2) && am.held)
+  ok('the beat before the line lasts 0.3 seconds', el(a).resumedAt - el(a).pausedAt >= 295 && el(a).resumedAt - el(a).pausedAt < 700, `${el(a).resumedAt - el(a).pausedAt} ms`)
+  el(a).currentTime = am.end - 0.1
+  pulse(a)
+  await nap(60)
+  ok('nothing is held while the line is still being spoken', el(a).pauseCalls === 1 && !el(a).paused)
+  el(a).currentTime = am.end
+  pulse(a)
+  ok('the element is paused for the beat after the line', await until(() => el(a).paused && el(a).pauseCalls === 2))
+  ok('and plays again after it', await until(() => !el(a).paused && el(a).playCalls === 3) && am.rested)
+  ok('the beat after the line lasts 0.3 seconds', el(a).resumedAt - el(a).pausedAt >= 295 && el(a).resumedAt - el(a).pausedAt < 700, `${el(a).resumedAt - el(a).pausedAt} ms`)
+  // The timer that watches for beats runs on for one more tick, then stops.
+  pulse(a)
+  ok('the watch stops once both beats are spent', peek(a).holdTicker === null)
+
+  // A reader who lands inside the line, or who is already past it, gets no
+  // beat: a pause there would cut into a word.
+  const b = await open(both)
+  const bm = mark(b)
+  el(b).currentTime = bm.start + 0.6
+  pulse(b)
+  await nap(60)
+  ok('a reader who arrives inside the line gets no beat before it', el(b).pauseCalls === 0 && bm.held)
+  el(b).currentTime = bm.end + 0.4
+  pulse(b)
+  await nap(60)
+  ok('nor one after it, once the narration has moved on', el(b).pauseCalls === 0 && bm.rested && peek(b).holdTicker === null)
+  // Going back to the top of the clip puts both beats ahead of the playhead again.
+  b.seek(0)
+  await until(() => peek(b).holdTicker !== null)
+  ok('going back before the line offers both beats again', !bm.held && !bm.rested)
+  el(b).currentTime = bm.start - bm.lead
+  pulse(b)
+  ok('and the beat before it is held again', await until(() => el(b).paused && el(b).pauseCalls === 1))
+  await until(() => !el(b).paused)
+
+  // No pause anywhere in the clip: the estimate is not trusted with anything.
+  const c = await open([])
+  const cm = mark(c)
+  ok('a clip with no pause in it gets no beat at all', !cm.exact && !cm.tail && peek(c).holdTicker === null)
+  el(c).currentTime = estStart
+  pulse(c)
+  el(c).currentTime = estEnd
+  pulse(c)
+  await nap(60)
+  ok('and the voice is never paused', el(c).pauseCalls === 0)
+
+  // A pause before the line, and a breath in the middle of it: the breath is
+  // not the end of the line, so nothing is held after it.
+  const d = await open([[realStart - 0.4, realStart], [realStart + 1.5, realStart + 1.8]])
+  const dm = mark(d)
+  ok('a breath inside a line is not taken for its end', dm.exact && !dm.tail && Math.abs(dm.end - estEnd) < 0.001)
+  el(d).currentTime = dm.end
+  pulse(d)
+  await nap(60)
+  ok('so no beat is held after it', el(d).pauseCalls === 0)
+
+  // A pause after the line and none before it: the voice runs straight into
+  // the line and is held when it ends.
+  const e = await open([[realEnd, realEnd + 0.5]])
+  const em = mark(e)
+  ok('a line with no pause before it is still followed by a beat', !em.exact && em.tail && Math.abs(em.end - realEnd) < 0.02)
+  el(e).currentTime = em.start - em.lead
+  pulse(e)
+  await nap(60)
+  ok('the voice runs straight into the line', el(e).pauseCalls === 0)
+  el(e).currentTime = em.end
+  pulse(e)
+  ok('and is held when the line ends', await until(() => el(e).paused && el(e).pauseCalls === 1))
+  ok('then plays on', await until(() => !el(e).paused) && em.rested)
+
+  for (const eng of engines) eng.pause()
+  g.window = saved.window
+  g.document = saved.document
+  g.fetch = saved.fetch
+  g.Audio = saved.Audio
+  g.caches = saved.caches
+  g.localStorage = saved.localStorage
+  g.clearInterval = saved.clearInterval
+  g.OfflineAudioContext = saved.OfflineAudioContext
+}
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

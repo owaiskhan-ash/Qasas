@@ -68,14 +68,6 @@
     U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
     U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: 'Noto Nastaliq Urdu';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('fonts/noto-nastaliq-urdu-arabic-400.woff2') format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
-}
 
 :root {
   --ink: #07080a;
@@ -96,7 +88,6 @@
   --body: 'Nunito Sans', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --arabic: 'Amiri Quran', 'Amiri', serif;
-  --urdu: 'Noto Nastaliq Urdu', 'Amiri', serif;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --gut: clamp(20px, 5vw, 64px);
@@ -320,12 +311,6 @@ h3.display {
   line-height: 1.9;
 }
 
-.urdu {
-  font-family: var(--urdu);
-  direction: rtl;
-  line-height: 2.2;
-}
-
 .lede {
   font-size: clamp(15px, 1.8vw, 17.5px);
   line-height: 1.78;
@@ -380,7 +365,7 @@ section {
 
 /* ── skip link ─────────────────────────────────────────────────────────── */
 /* Parked on a transform, not at left: -9999px. A negative left in a
-   right-to-left document (the Urdu page) extends the scrollable area to the
+   right-to-left content extends the scrollable area to the
    left instead of hiding the link, which produced a 11439px wide page. */
 .skip {
   position: absolute;
@@ -1299,15 +1284,6 @@ h1.hero-title {
   margin-left: 3px;
 }
 
-.excerpt .ur {
-  font-size: 15px;
-  line-height: 2.3;
-  color: #a9a49b;
-  border-top: 1px solid var(--smoke);
-  padding-top: 18px;
-  margin: 0;
-}
-
 .excerpt .pulled {
   font-family: var(--mono);
   font-size: 8.5px;
@@ -1361,13 +1337,6 @@ h1.hero-title {
   font-family: var(--display);
   font-size: 18px;
   line-height: 1.62;
-  color: #b9b4ab;
-  margin: 0;
-}
-
-.lang-panel .ur {
-  font-size: 16px;
-  line-height: 2.4;
   color: #b9b4ab;
   margin: 0;
 }
@@ -1715,36 +1684,6 @@ h1.hero-title {
 
 .toc a:hover {
   color: var(--bone);
-}
-
-/* ── the Urdu page ──────────────────────────────────────────────────────
-   The document direction is RTL, so the two chrome pieces that are in English
-   keep their own direction rather than mirroring. The headings are set in
-   Nastaliq, which is what Urdu is set in, and given the leading that script
-   needs; Amiri would make an Urdu page look like an Arabic one. */
-html[dir='rtl'] .nav,
-html[dir='rtl'] .foot {
-  direction: ltr;
-}
-
-html[dir='rtl'] h1.display,
-html[dir='rtl'] h2.display,
-html[dir='rtl'] .doc-body h2 {
-  font-family: var(--urdu);
-  letter-spacing: 0;
-  line-height: 1.9;
-}
-
-html[dir='rtl'] h1.display {
-  font-size: clamp(30px, 5vw, 52px);
-}
-
-html[dir='rtl'] h2.display {
-  font-size: clamp(24px, 3.4vw, 34px);
-}
-
-html[dir='rtl'] .eyebrow::before {
-  background: linear-gradient(to right, transparent, var(--ember-dim));
 }
 
 .doc-body {
@@ -2260,18 +2199,13 @@ td b {
     line-height: 1.8;
   }
 
-  /* ── languages: stack the pair, Urdu needs the room ──────────────────── */
+  /* ── the two narration languages stack on narrow screens ─────────────── */
   .lang-pair {
     margin-top: 30px;
   }
 
   .lang-panel {
     padding: 22px 20px;
-  }
-
-  .lang-panel .ur {
-    font-size: 15px;
-    line-height: 2.3;
   }
 
   .lang-panel .en {

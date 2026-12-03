@@ -22,9 +22,7 @@ export type Scene = {
   caption: string
   /** Narration for this image (English). */
   text: string
-  /** The same narration in Urdu, matching the Urdu audio track. */
-  textUr?: string
-  /** The same narration in Roman Hinglish, matching the Hindi/Hinglish audio track. */
+  /** Roman Hindi/Hinglish narration, matching the Hinglish audio track. */
   textHi?: string
   refs: Ref[]
   verse?: { ref: string; arabic: string; english: string }
@@ -66,7 +64,6 @@ const scene = (
   alt: string,
   caption: string,
   text: string,
-  textUr: string,
   refs: Ref[],
   verse?: Scene['verse'],
   textHi?: string,
@@ -78,7 +75,6 @@ const scene = (
   alt,
   caption,
   text,
-  textUr,
   ...(textHi ? { textHi } : {}),
   ...(audioEn ? { audioEn } : {}),
   ...(recited ? { recited } : {}),
@@ -109,7 +105,6 @@ const net1: Chapter = {
       'Eleven faint stars burning unevenly in a heavy, oppressive night sky',
       'Canaan',
       'In Canaan a boy dreamed. He woke with it still burning in him, and he could not keep it to himself. He went to his father and told him plainly what he had seen: eleven stars, and the sun, and the moon, all of them bowed low before him.',
-      "کنعان میں ایک لڑکے نے خواب دیکھا۔ وہ جاگا تو خواب ابھی اندر جلتا رہا، اور وہ اسے دل میں رکھ نہ سکا۔ وہ اپنے باپ کے پاس گیا اور کھول کر کہہ دیا جو اس نے دیکھا تھا: گیارہ ستارے، اور سورج، اور چاند، سب اس کے آگے جھکے ہوئے۔",
       [Q('12:4')],
       {
         ref: 'Qur’an 12:4',
@@ -124,7 +119,6 @@ const net1: Chapter = {
       'Dark dunes receding into haze',
       'What the dream cost',
       'Yaqub understood what his son did not. His first word was not joy. It was a warning. Say nothing of this to your brothers, or they will plot against you; Shayṭān is to man a clear enemy. A father knew his own house well enough to be afraid of it.',
-      "یعقوب سمجھ گئے جو بیٹا نہیں سمجھا۔ ان کا پہلا لفظ خوشی نہیں، ڈر تھا۔ کہا: یہ خواب اپنے بھائیوں کو نہ بتانا، ورنہ وہ تمہارے خلاف کوئی چال چلیں گے۔ اور یقیناً شیطان انسان کا کھلا دشمن ہے۔ ایک باپ اپنے گھر کو اتنا جانتا تھا کہ اس سے ڈرے۔",
       [Q('12:5'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:5', degree: 'tafsir' }],
       undefined,
       'Ya’qub woh baat samajh gaye jo unka beta abhi nahi samajhta tha. Unka pehla lafz khushi ka nahi tha. Woh ek warning thi. Apne bhaiyon ko is khwaab ke baare mein kuch mat batana, warna woh tumhare khilaaf koi chaal chalenge; shaitaan insaan ka khula dushman hai. Ek baap apne hi ghar ko itna jaanta tha ki use apne ghar se darr lag gaya.',
@@ -135,7 +129,6 @@ const net1: Chapter = {
       'Collapsed mudbrick walls half buried in sand at dusk',
       'The house',
       'For the dream did not stay in that room. It became a splinter in the brothers’ hearts. They counted themselves many and him one; they counted that they were stronger, and therefore that they were owed. Envy rarely announces itself. It arrives disguised as a grievance.',
-      "کیونکہ خواب اس کمرے میں نہ رہا۔ وہ بھائیوں کے دلوں میں کانٹا بن گیا۔ انہوں نے خود کو بہت گنا اور اسے ایک، خود کو طاقتور گنا، اور پھر سمجھ بیٹھے کہ یہ حق انہی کا ہے۔ حسد کبھی اپنا تعارف نہیں کرواتا۔ وہ شکایت کا لباس پہن کر آتا ہے۔",
       [Q('12:8'), Q('12:9')],
       undefined,
       'Kyunki woh khwaab sirf us kamre ke andar nahi ruka. Woh bhaiyon ke dil mein ek kaante ki tarah chubh gaya. Unhone khud ko gina ki woh zyada hain aur woh akela hai; unhone hisaab lagaya ki woh zyada taaqatwar hain, isliye jo kuch hai unka haq banta hai. Hasad kabhi apna naam lekar saamne nahi aata. Woh hamesha kisi shikayat ka parda odh kar aata hai.',
@@ -146,7 +139,6 @@ const net1: Chapter = {
       'A torn linen garment on dark wet stone',
       'The pact',
       'And so it was settled among them: do not kill him, cast him into the depths of the well, some caravan will take him away. They said it to each other as though it were mercy. Then they came back to their father weeping with a shirt in their hands.',
-      "اور یوں ان کے درمیان طے ہو گیا کہ اس کی جان نہ لو، بلکہ اسے کنویں کی گہرائی میں ڈال دو، راستے کا کوئی قافلہ اسے ساتھ لے جائے گا۔ انہوں نے یہ جملہ ایک دوسرے کو مہربانی کی طرح کہا۔ پھر وہ شام کو باپ کے پاس روتے ہوئے واپس آئے، ہاتھ میں ایک قمیص لیے۔",
       [Q('12:10'), Q('12:16')],
       undefined,
       'Aur is tarah unke beech yeh tay ho gaya: use jaan se mat maaro, bas ek gehre kuen ke andar daal do, koi qafila guzrega toh use utha kar le jayega. Unhone aapas mein yeh baat is tarah ki jaise koi reham kar rahe hon. Aur phir shaam ko woh rote hue apne abbu ke paas laute, haath mein ek qameez liye.',
@@ -157,7 +149,6 @@ const net1: Chapter = {
       'Stars above a black horizon',
       'Beautiful patience',
       'They had stained it with false blood. Their father looked at it and would not believe them. Even the shirt did not fit the story they told. But he could do nothing against what had already happened. He said only: beautiful patience. And in the dark, in a well, a boy looked up at a circle of sky.',
-      "انہوں نے اس پر جھوٹا خون لگایا تھا۔ باپ نے قمیص کو دیکھا اور ان کی بات نہ مانی۔ لیکن وہ کچھ کر بھی نہیں سکتے تھے۔ انہوں نے صرف کہا: اب صبر جمیل۔ اور اندھیرے میں، ایک کنویں میں، ایک لڑکے نے آسمان کے ایک چھوٹے سے ٹکڑے کی طرف دیکھا۔",
       [Q('12:18')],
       {
         ref: 'Qur’an 12:18',
@@ -193,7 +184,6 @@ const net2: Chapter = {
       'A caravan reduced to faint silhouettes on vast dark dunes',
       'The depths',
       'They took him out past the last fields, to where the ground gives way. And they cast him into the depths of the well. The Qur’an gives no sound to it, no plea, no record of what he said. Only the well, and the boy inside it.',
-      "وہ اسے آخری کھیتوں سے آگے لے گئے، وہاں جہاں زمین اچانک کھل جاتی ہے۔ اور انہوں نے اسے کنویں کی گہرائی میں ڈال دیا۔ قرآن اس منظر میں کوئی آواز نہیں دیتا، کوئی التجا نہیں، اس کی بات کا کوئی ریکارڈ نہیں۔ صرف کنواں، اور اس میں ایک لڑکا۔",
       [Q('12:10')],
       undefined,
       'Woh use aakhri kheton se bhi door le gaye, wahan jahan zameen bilkul khul jaati hai. Aur unhone use kuen ki gehrai mein daal diya. Qur’an is manzar ko koi aawaz nahi deta, na koi faryaad, na is baat ka koi zikr ki usne kya kaha. Bas woh kuan tha, aur uske andar woh ladka.',
@@ -204,7 +194,6 @@ const net2: Chapter = {
       'Looking straight down into a black well mouth',
       'A circle of sky',
       'He sat below in the cool and the dark. What he had was a circle of sky and the few stars still burning in it, and the memory of a dream that now looked like a cruelty rather than a promise.',
-      "وہ نیچے ٹھنڈک اور اندھیرے میں بیٹھا رہا۔ اس کے پاس تھا آسمان کا ایک دائرہ، اور اس میں چند ستارے جو ابھی بجھے نہیں تھے، اور ایک خواب کی یاد جو اب وعدے کی طرح نہیں، سزا کی طرح لگ رہا تھا۔",
       [Q('12:10'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 12:10', degree: 'tafsir' }],
       undefined,
       'Woh neeche thandak aur andhere mein baitha raha. Uske paas bas upar aasmaan ka ek chhota sa daayra tha, aur usmein chamakte kuch sitare jo ab bhi baki the, aur us khwaab ki yaad jo ab kisi waade se zyada ek saza jaisi lag rahi thi.',
@@ -215,7 +204,6 @@ const net2: Chapter = {
       'A tattered, bloodstained shirt',
       'The lie',
       'Above, the brothers were already rehearsing it. They came to their father in the evening weeping, and they gave him the shirt. A wolf took him, they said. He looked at the tear and at the blood and knew the two did not agree. But grief is not always permitted to speak, so he kept it inside his chest.',
-      "اوپر بھائی پہلے سے اپنی بات تیار کر رہے تھے۔ وہ شام کو باپ کے پاس روتے ہوئے آئے اور قمیص ان کے ہاتھ میں تھی۔ کہا: بھیڑیا اسے کھا گیا۔ انہوں نے قمیص کے پھٹے کنارے دیکھے اور خون دیکھا، اور سمجھ گئے کہ یہ دونوں باتیں آپس میں نہیں ملتیں۔ لیکن غم کو ہر وقت بولنے کا حق نہیں ہوتا، اس لیے انہوں نے یہ سینے میں رکھ لیا۔",
       [Q('12:16'), Q('12:17'), Q('12:18')],
       undefined,
       'Upar, uske bhai pehle se hi apni kahani taiyaar kar rahe the. Woh shaam hote hi rote hue apne abbu ke paas aaye aur woh qameez unhein de di. Unhone kaha, ek bhediya use kha gaya. Abbu ne phati hui qameez aur us par lage khoon ko dekha, aur turant jaan liya ki yeh dono baatein aapas mein mel nahi khaati. Magar har gham ko bolne ki ijaazat nahi hoti, isliye unhone yeh baat apne seene mein hi dafan rakhi.',
@@ -226,7 +214,6 @@ const net2: Chapter = {
       'Dunes disappearing into dust haze',
       'A caravan',
       'Then a caravan passed, and their water-drawer let down his bucket, and the boy was drawn up out of the earth into the light. They did not see him as a deliverance. They saw merchandise. He was sold for a handful of dirhams, and taken away into a country he had never seen.',
-      "پھر ایک قافلہ گزرا، اور ان کے پانی بھرنے والے نے رسی نیچے ڈالی، اور لڑکا زمین سے باہر روشنی میں آ گیا۔ انہوں نے اسے رحمت نہیں سمجھا۔ انہوں نے اسے مال سمجھا۔ وہ چند درہموں میں بک گیا، اور اسے ایک ایسے ملک کی طرف لے جایا گیا جسے اس نے کبھی نہیں دیکھا تھا۔",
       [Q('12:19'), Q('12:20')],
       undefined,
       'Phir wahan se ek qafila guzra, aur unke paani bharne wale ne apni balti neeche daali, aur woh ladka zameen ki gehrai se baahar roshni mein nikal aaya. Un logon ne use koi najaat ya rehmat samajh kar nahi dekha. Unhein toh usmein sirf bikne wala maal nazar aaya. Woh sirf kuch chand dirham mein bech diya gaya, aur ek aise mulk mein le jaaya gaya jise usne pehle kabhi dekha hi nahi tha.',
@@ -237,7 +224,6 @@ const net2: Chapter = {
       'Ruin in the desert at dusk',
       'The one left behind',
       'What the story keeps in view is not the boy who rose. It is the old man who stayed, and aged, and lost his sight in the years that followed, and who told his sons that he knew from God what they did not know.',
-      "اس کہانی میں نظر میں رہنے والا لڑکا نہیں جو اوپر اٹھا۔ نظر میں رہتا ہے وہ بوڑھا باپ جو پیچھے رہ گیا، جو برسوں میں بڑھتا گیا، جو ان سالوں میں اپنی بینائی کھو بیٹھا، اور جس نے اپنے بیٹوں سے کہا کہ میں اللہ کی طرف سے وہ جانتا ہوں جو تم نہیں جانتے۔",
       [Q('12:86'), Q('12:96')],
       undefined,
       'Yeh kahani sirf us ladke par nazar nahi rakhti jo upar bulandi par pahuncha. Yeh us boodhe baap ko bhi saamne rakhti hai jo peeche reh gaye, jo guzarte saalon ke saath aur boodhe hote gaye, jinhone is intezar mein apni aankhon ki roshni tak kho di, aur jinhone apne beton se kaha ki main Allah ki taraf se woh jaanta hoon jo tum nahi jaante.',
@@ -269,7 +255,6 @@ const net3: Chapter = {
       'A bare stone cell with one high slit of cold light',
       'The accusation',
       'He grew up in a house that was not his, in a country that was not his. And then he was accused of a thing he had not done. He spoke the truth and it was not enough. The door closed anyway.',
-      "وہ ایک ایسے گھر میں بڑا ہوا جو اس کا نہ تھا، ایک ایسے ملک میں جو اس کا نہ تھا۔ اور پھر اس پر ایک ایسی بات کا الزام لگایا گیا جو اس نے نہیں کی تھی۔ اس نے سچ کہا اور سچ کافی نہ ہوا۔ دروازہ پھر بھی بند ہو گیا۔",
       [Q('12:21'), Q('12:23'), Q('12:25')],
       undefined,
       'Woh ek aise ghar mein bade hue jo unka apna nahi tha, ek aise mulk mein jo unka nahi tha. Aur phir un par ek aisi galti ka ilzaam lagaya gaya jo unhone kabhi ki hi nahi thi. Unhone sach kaha, magar sirf sach kehna bhi kaafi nahi hua. Darwaza phir bhi unke peeche band ho gaya.',
@@ -280,7 +265,6 @@ const net3: Chapter = {
       'The same cell, light fallen across flagstones',
       'The better of two roads',
       'He was offered a way out that would have cost him his integrity, and he refused it. He said plainly that he would rather be imprisoned than do what was asked of him. So they imprisoned him. And in the dark he did not accuse God of anything.',
-      "اسے ایک ایسا راستہ دیا گیا جس پر چلنے سے وہ بچ جاتا، مگر اس کی قیمت اس کی عزت ہوتی۔ اس نے صاف انکار کر دیا۔ اس نے کہا کہ قید اس بات سے بہتر ہے جس کی طرف وہ اسے بلا رہے ہیں۔ سو انہوں نے اسے قید کر دیا، اور اندھیرے میں اس نے اللہ سے کوئی شکایت نہ کی۔",
       [Q('12:33'), Q('12:35')],
       {
         ref: 'Qur’an 12:33',
@@ -295,7 +279,6 @@ const net3: Chapter = {
       'A vast dark hall, one shaft of light, a silver cup',
       'Two dreams',
       'Years, in a room. Then two prisoners came to him with dreams, and he read them truly. And he did not ask to be let out. He asked instead that his case be remembered. The one who should have remembered forgot, and the years went on.',
-      "برسوں، ایک کمرے میں۔ پھر دو قیدی اپنے خواب لے کر اس کے پاس آئے، اور اس نے وہ خواب سچے پڑھے۔ اور اس نے رہائی نہیں مانگی۔ اس نے صرف اتنا کہا کہ اس کا معاملہ یاد رکھا جائے۔ اور جسے یاد رکھنا تھا وہ بھول گیا، اور برس یونہی گزرتے رہے۔",
       [Q('12:36'), Q('12:41'), Q('12:42')],
       undefined,
       'Saal guzarte gaye, ek hi band kamre mein. Phir do qaidi apne khwaab lekar unke paas aaye, aur Yusuf ne dono ke khwaabon ka bilkul sach matlab bataya. Aur unhone apne liye rihai nahi maangi. Bas itna kaha ki baahar jaakar unke maamle ko yaad rakha jaaye. Magar jise yaad rakhna tha woh bhool gaya, aur saal yunhi aage guzarte chale gaye.',
@@ -306,7 +289,6 @@ const net3: Chapter = {
       'The hall, lit from above',
       'The king’s dream',
       'At last a king dreamed seven thin cows devouring seven fat, and seven dry ears of corn, and no one in that kingdom could read it. The forgotten man was remembered. Seven years of plenty, then seven of want: store the grain. He gave the reading and asked for nothing.',
-      "آخر ایک بادشاہ نے خواب دیکھا: سات دبلی گائیں سات موٹی گائیوں کو کھا رہی ہیں، اور سات سوکھی بالیاں۔ اس سلطنت میں کوئی اسے پڑھ نہ سکا۔ بھولے ہوئے آدمی کو یاد کیا گیا۔ سات سال فراوانی، پھر سات سال قحط۔ اناج جمع کرو۔ اس نے تعبیر دی اور بدلے میں کچھ نہیں مانگا۔",
       [Q('12:43'), Q('12:46'), Q('12:47'), Q('12:49')],
       undefined,
       'Aakhir ek din badshah ne khwaab dekha ki saat dubli gaayein saat moti gaayon ko kha rahi hain, aur saat sookhi baaliyan hain — aur us poori saltanat mein koi bhi use samajh nahi saka. Tab us bhoole hue insaan ko yaad kiya gaya. Saat saal khush-hali ke, phir saat saal qahat ke: anaaj sambhal kar jama karo. Unhone khwaab ka matlab bataya, aur badle mein kuch bhi nahi maanga.',
@@ -317,7 +299,6 @@ const net3: Chapter = {
       'A heavy grey sky breaking to a thin band of ember light',
       'Out of the prison',
       'And then he walked out of the prison into a palace in a single morning. But before he would take the keys, he asked a question: what became of the women whose case was the reason for all this? He would not accept a position on top of a reputation that had not been cleared.',
-      "اور پھر وہ ایک ہی صبح میں جیل سے نکل کر محل میں پہنچا۔ لیکن کنجیاں لینے سے پہلے اس نے ایک سوال کیا: ان عورتوں کا کیا ہوا جن کی وجہ سے یہ سب ہوا تھا۔ وہ ایسی جگہ نہیں بیٹھنا چاہتا تھا جس کے نیچے اس کی ناموس ابھی صاف نہ ہوئی ہو۔",
       [Q('12:51'), Q('12:54'), Q('12:55')],
       undefined,
       'Aur phir woh ek hi subah qaidkhane se nikal kar seedhe mahal mein aa gaye. Magar khazaane ki chaabiyan lene se pehle unhone ek sawaal poocha: un auraton ka kya maamla tha jiski wajah se yeh sab kuch hua? Woh aisi kisi izzat ya ohde par baithne ko taiyaar nahi the jahan unke naam par laga daagh pehle poori tarah saaf na hua ho.',
@@ -349,7 +330,6 @@ const net4: Chapter = {
       'A silver cup on a bare table in a dark hall',
       'Bring me your brother',
       'When the years of plenty had been gathered, he said to the men who came for grain: bring me a brother of yours, that I may see him. He asked for one thing only. It had been years since he had asked for anything.',
-      "جب فراوانی کے سال جمع ہو گئے، اس نے ان لوگوں سے کہا جو اناج لینے آتے تھے: اپنے ایک بھائی کو میرے پاس لے آؤ تاکہ میں اسے دیکھ سکوں۔ اس نے صرف ایک بات مانگی۔ برسوں میں پہلی بار اس نے کچھ مانگا تھا۔",
       [Q('12:59'), Q('12:68')],
       undefined,
       'Jab khush-hali ke saalon ka anaaj jama ho chuka, toh unhone un logon se kaha jo galla lene aate the: apna ek aur bhai bhi mere paas lekar aana, taaki main use dekh sakoon. Unhone bas ek hi cheez maangi. Guzre saalon mein yeh pehli baar tha jab unhone kisi se kuch maanga tha.',
@@ -360,7 +340,6 @@ const net4: Chapter = {
       'The dark hall, a single cold shaft of light',
       'What he did not say',
       'He did not say: I am your brother, the one you left at the bottom of a well. He fed them and gave them their measure, and then he placed the cup in the bag of the youngest. There was a purpose in it: a way to keep the boy close without naming the wound.',
-      "اس نے یہ نہیں کہا کہ میں تمہارا بھائی ہوں، وہی جسے تم نے کنویں کی تہہ میں چھوڑ دیا تھا۔ اس نے انہیں کھانا دیا اور ان کا ناپ پورا کیا، اور پھر سب سے چھوٹے کے تھیلے میں پیالہ رکھ دیا۔ اس میں ایک مقصد تھا: لڑکے کو اپنے قریب رکھنے کا ایک راستہ، بغیر زخم کا نام لیے۔",
       [Q('12:70'), Q('12:76')],
       undefined,
       'Unhone yeh nahi kaha: main tumhara wahi bhai hoon jise tum ek kuen ki gehrai mein chhod aaye the. Unhone unhein khana khilaya, unka poora anaaj naap kar diya, aur phir sabse chhote bhai ke saamaan mein woh chandi ka pyaala rakhwa diya. Iske peeche ek maqsad tha: us ladke ko apne paas rok lene ka ek tareeqa, bina us purane zakhm ka naam liye.',
@@ -371,7 +350,6 @@ const net4: Chapter = {
       'Cold light in a stone cell',
       'You are thieves',
       'The call went out before the caravan had gone far. They were brought back, and they protested, and then the cup was found, and their faces fell. One of them had lost a brother already and now had lost his place. None of them had been told the truth of what was happening to them.',
-      "قافلہ ابھی دور نہیں گیا تھا کہ پکار اٹھی۔ وہ واپس لائے گئے، انہوں نے انکار کیا، اور پھر پیالہ مل گیا، اور ان کے چہرے گر گئے۔ ان میں ایک بھائی پہلے ہی کھو چکا تھا اور اب اس نے اپنی جگہ بھی گنوا دی۔ ان میں سے کسی کو نہیں بتایا گیا تھا کہ ان کے ساتھ کیا ہو رہا ہے۔",
       [Q('12:70'), Q('12:77')],
       undefined,
       'Qafila abhi zyada door nahi gaya tha ki peeche se pukaar aa gayi. Sab ko waapas bulaya gaya, unhone saaf inkaar kiya, aur phir woh pyaala nikal aaya, aur sab ke chehre utar gaye. Unmein se ek bhai ko toh woh pehle hi kho chuke the, aur ab usne apna yeh bharosa bhi kho diya tha. Unmein se kisi ko bhi abhi yeh sach nahi bataya gaya tha ki unke saath kya ho raha hai.',
@@ -382,7 +360,6 @@ const net4: Chapter = {
       'A thin band of first light under heavy cloud',
       'I am Yusuf',
       'And then Yusuf spoke, and everything they had believed about that day in the desert was set on its head. He said it without triumph. Do you know what you did to Yusuf and to his brother, when you were ignorant? They saw him. They said: are you truly Yusuf?',
-      "اور پھر یوسف نے کلام کیا، اور صحرا کے اس دن کے بارے میں ان کا ہر گمان الٹ گیا۔ اس نے فتح کے لہجے میں نہیں کہا: تمہیں معلوم ہے کہ تم نے یوسف اور اس کے بھائی کے ساتھ کیا کیا، جب تم جاہل تھے۔ انہوں نے اسے دیکھا۔ انہوں نے کہا: کیا تم واقعی یوسف ہو۔",
       [Q('12:89'), Q('12:90')],
       {
         ref: 'Qur’an 12:90',
@@ -397,7 +374,6 @@ const net4: Chapter = {
       'Ruined walls at dusk',
       'No blame upon you',
       'He told them what had carried him through the dark: whoever is mindful of God and is patient, God does not waste the reward of those who do good. They said: God has preferred you over us. And he, with every right to be exact about what they owed him, said: no blame upon you today.',
-      "اس نے بتایا کہ اندھیرے میں اسے کس چیز نے پار کیا: جو اللہ سے ڈرے اور صبر کرے، اللہ نیکی کرنے والوں کا اجر ضائع نہیں کرتا۔ انہوں نے کہا: اللہ نے تمہیں ہم پر فضیلت دی ہے۔ اور اسے پورا حق تھا کہ وہ حساب مانگتا، مگر اس نے کہا: آج تم پر کوئی الزام نہیں۔",
       [Q('12:90'), Q('12:92')],
       {
         ref: 'Qur’an 12:92',
@@ -429,7 +405,6 @@ const net5: Chapter = {
       'A first, thin light over a black horizon',
       'The caravan left',
       'When the caravan left Egypt, their father said in Canaan: I can indeed smell Yusuf, if only you did not think me senile. His family told him he was lost in an old thought. He said: I know from God what you do not know.',
-      "جب قافلہ مصر سے نکلا، تو کنعان میں ان کے باپ نے کہا: میں یوسف کی خوشبو پا رہا ہوں، اگر تم مجھے سٹھیا ہوا نہ سمجھو۔ گھر والوں نے کہا کہ وہ پرانی باتوں میں کھو گئے ہیں۔ انہوں نے کہا: میں اللہ کی طرف سے وہ جانتا ہوں جو تم نہیں جانتے۔",
       [Q('12:94'), Q('12:95'), Q('12:96')],
       undefined,
       'Jab woh qafila Misr se rawana hua, toh Kana’an mein unke abbu ne kaha: mujhe waqayi Yusuf ki khushboo aa rahi hai, bas agar tum log mujhe sathiyaaya hua na samjho. Ghar walon ne kaha ki woh ab bhi apni purani baaton aur khayal mein khoye hue hain. Unhone jawaab diya: main Allah ki taraf se woh jaanta hoon jo tum nahi jaante.',
@@ -440,7 +415,6 @@ const net5: Chapter = {
       'A worn garment, lit by one low light',
       'Then his sight returned',
       'Then the bearer of good news arrived, and threw the shirt over his face, and his sight came back. He had waited through years in which nothing arrived. He had aged, gone blind, been told he was senile. And he had said, all that time, beautiful patience.',
-      "پھر خوشخبری لانے والا آیا، اور قمیص ان کے چہرے پر ڈالی، اور ان کی بینائی لوٹ آئی۔ وہ برسوں انتظار کرتے رہے جن میں کچھ نہ آیا۔ وہ بوڑھے ہوئے، نابینا ہوئے، انہیں سٹھیا ہوا کہا گیا۔ اور اس سارے عرصے میں انہوں نے یہی کہا: صبر جمیل۔",
       [Q('12:96')],
       {
         ref: 'Qur’an 12:96',
@@ -455,7 +429,6 @@ const net5: Chapter = {
       'A monumental dark desert under a heavy sky',
       'The interpretation',
       'And they all came, and bowed, and the dream from the desert made sense at last. The sun and the moon and the eleven, after all the years of waiting. He said: my Lord has made it true. Not: I have arrived.',
-      "اور وہ سب آئے، اور جھکے، اور صحرا کا خواب آخر معنی پا گیا: سورج اور چاند اور وہ گیارہ، برسوں کے انتظار کے بعد۔ انہوں نے کہا: میرے رب نے اسے سچ کر دیا۔ یہ نہیں کہا: میں پہنچ گیا۔",
       [Q('12:99'), Q('12:100')],
       undefined,
       'Aur phir woh sab aaye, aur jhuk gaye, aur sehra mein dekha gaya woh khwaab aakhirkaar poora maani paa gaya. Suraj, chaand, aur woh gyarah sitare, intezar ke in saare saalon ke baad. Yusuf ne kaha: mere Rabb ne mera woh khwaab sach kar dikhaya. Yeh nahi kaha ki main khud yahan tak pahuncha hoon.',
@@ -466,7 +439,6 @@ const net5: Chapter = {
       'A restrained band of light beneath cloud',
       'The prayer',
       'At the height of it he did not speak about himself. He asked to die upon the surrendering road he had kept, and to be joined to the righteous. And the story closes there, with a man who had come out of a well into a palace, asking that his ending be no grander than his patience.',
-      "اس بلندی پر اس نے اپنی بات نہ کی۔ اس نے مانگا کہ وہ اسی سپردگی کی راہ پر رہتے ہوئے مرے جو اس نے تھامی تھی، اور صالحین میں شامل کر دیا جائے۔ اور کہانی یہیں ختم ہوتی ہے: ایک آدمی جو کنویں سے نکلا اور محل تک پہنچا، اور جس نے مانگا کہ اس کا انجام اس کے صبر سے بڑا نہ ہو۔",
       [Q('12:101')],
       {
         ref: 'Qur’an 12:101',
@@ -498,7 +470,6 @@ const net6: Chapter = {
       'A vast dark landscape under a heavy sky',
       'The story itself',
       'It would be easy to remember only the ends and forget what lies between them. He began in a well and finished above a kingdom, yes. But there was a life in the middle, and the middle is where the patience was spent.',
-      "اس کہانی کو صرف دو سروں کی طرح یاد رکھنا آسان ہے۔ وہ کنویں سے نکلا اور سلطنت کے اوپر پہنچا، یہ سچ ہے۔ مگر درمیان میں ایک پوری زندگی تھی، اور صبر اسی درمیان میں خرچ ہوا تھا۔",
       [Q('12:102')],
       {
         ref: 'Qur’an 12:102',
@@ -513,7 +484,6 @@ const net6: Chapter = {
       'A single pale path cutting through dark dunes',
       'The straight road',
       'And He said of that story what no telling of it had said before: most people, however much you wish it, will not believe. So the telling was never a bargain to be struck. It was a road to be walked with clear sight, and then left in God’s hands.',
-      "اور اس کہانی کے بارے میں وہ بات کہی جو اس سے پہلے کسی نے نہ کہی تھی: لوگوں میں سے اکثر، تم کتنا ہی چاہو، ایمان نہیں لائیں گے۔ پس یہ کہانی کوئی سودا نہیں تھی۔ یہ ایک راستہ تھا، بصیرت کے ساتھ چلنے کے لیے، اور پھر اللہ کے سپرد۔",
       [Q('12:103'), Q('12:104'), Q('12:108')],
       {
         ref: 'Qur’an 12:108',
@@ -528,7 +498,6 @@ const net6: Chapter = {
       'Cracked earth and old foundations half buried in sand',
       'Passing the signs',
       'Walk the earth, and look at the end of those who came before you. That is what the close of the surah asks of a reader: not to admire the story, but to read the ground. There are signs in the heavens and the earth, and people pass them by with their faces turned away.',
-      "زمین میں چلو اور دیکھو کہ تم سے پہلے والوں کا انجام کیا ہوا۔ سورت کا اختتام قاری سے یہی مانگتا ہے: کہانی کی تعریف نہیں، زمین کو پڑھنا۔ آسمانوں اور زمین میں نشانیاں ہیں، اور لوگ ان سے منہ پھیر کر گزر جاتے ہیں۔",
       [Q('12:105'), Q('12:106'), Q('12:109')],
       undefined,
       'Zameen par chalo phiro, aur dekho ki jo log tumse pehle guzre unka anjaam kya hua. Surah ka aakhri hissa padhne wale se bas yahi maangta hai: kahani ki sirf taareef mat karo, balki zameen ki haqeeqat ko padho. Aasmaanon aur zameen mein kitni hi nishaniyan bikhri hain, aur log unse munh pher kar guzar jaate hain.',
@@ -539,7 +508,6 @@ const net6: Chapter = {
       'A ruined stone shelter open to a thin band of light',
       'Until it seemed lost',
       'And then the verse that keeps every long thing honest. When the messengers had nearly given up, and thought that they themselves had been lied to, Our help came. Not earlier. When everything had run out first.',
-      "اور پھر وہ آیت جو ہر طویل انتظار کو سچا رکھتی ہے۔ جب رسول ناامید ہونے لگے اور سمجھ بیٹھے کہ انہیں جھٹلایا گیا، تو ان کے پاس ہماری مدد آئی۔ پہلے نہیں۔ جب سب کچھ پہلے ختم ہو چکا تھا۔",
       [Q('12:110')],
       {
         ref: 'Qur’an 12:110',
@@ -554,7 +522,6 @@ const net6: Chapter = {
       'Eleven stars settling toward a lit horizon',
       'A lesson for those who reason',
       'In their stories there is a lesson for people of understanding. This was no invented tale. And so the season closes where it opened, on a boy under eleven stars, except that now we know what it cost him to stand beneath them again.',
-      "ان کے قصوں میں عقل والوں کے لیے عبرت ہے۔ یہ کوئی گھڑی ہوئی بات نہیں تھی۔ اور یوں یہ موسم وہیں ختم ہوتا ہے جہاں سے شروع ہوا تھا: گیارہ ستاروں کے نیچے ایک لڑکا، فرق صرف یہ ہے کہ اب ہم جانتے ہیں کہ ان کے نیچے کھڑے ہونے کی قیمت کیا تھی۔",
       [Q('12:111')],
       undefined,
       'Unke in qisson mein samajhne aur sochne walon ke liye ek gehri naseehat hai. Yeh koi man-ghadant kahani nahi thi. Aur is tarah yeh hissa wahin khatam hota hai jahan se shuru hua tha, gyarah sitaron ke neeche khade ek ladke par — bas ab hum yeh jaante hain ki un sitaron ke neeche dobara khade hone ki qimat kya chukani padi thi.',
@@ -581,10 +548,8 @@ const adam1: Chapter = {
       'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
       'Before there was anyone to watch',
       'Before there was anyone to watch, the earth was already here. Wide, dark, wet. Picture it: no name on any part of it, and no one to give one. And in the unseen, the angels stood in their ranks. They praised, and they declared His holiness. That was their work. Then the stillness broke. The first words ever spoken about the one who would walk this ground were spoken there, over the dust.',
-      "اس سے پہلے کہ کوئی نام ہوتا، کوئی گھر ہوتا جس کی طرف لوٹا جائے، صرف زمین تھی۔ چوڑی، تاریک، اور ابھی کچھ اٹھائے بغیر۔ اس خاموش زمین کے اوپر آسمانوں میں ایک سوال تھا جو کسی نے بلند آواز سے نہیں پوچھا تھا۔ پھر تیرے رب نے فرشتوں سے کہا: میں زمین میں ایک جانشین رکھنے والا ہوں۔ اور ہم سب کی کہانی ایک جملے سے شروع ہوئی۔",
       [Q('2:30')],
-      undefined,
-      'Isse pehle ki koi naam hota, ya koi ghar hota jiski taraf laut kar aaya jaaye, sirf zameen thi. Chaudi, andheri, aur abhi kuch bhi dhoaye hue bina. Us shaant zameen ke upar aasmaanon mein ek sawaal tha jo kisi ne buland awaaz se nahi poocha tha. Phir aap ke Rabb ne farishton se kaha: Main zameen mein ek jaanasheen rakhne wala hoon. Aur hum sabki kahani ek hi jumle se shuru hui.',
+      undefined,"Koi dekhne wala nahi tha. Koi ghar nahi tha jahan se laut kar aaya jaaye. Bas zameen thi, chaudi aur andheri, baarish ke baad ki mitti jaisi. Upar, farishte apne maqam par khade the. Phir khamoshi tooti. Farishton ne pehli baar suna ki zameen par aane wale insaan ke baare mein kya kaha gaya.",
       '[hushed] Before there was anyone to watch, the earth was already here. [long pause] Wide, dark, wet. [pause] Picture it: no name on any part of it, and no one to give one. [pause] And in the unseen, the angels stood in their ranks. They praised, and they declared His holiness. That was their work. [long pause] Then the stillness broke. [slowly] The first words ever spoken about the one who would walk this ground were spoken there, over the dust.',
     ),
     scene(
@@ -593,14 +558,12 @@ const adam1: Chapter = {
       'A single blade of amber light falling from a black sky onto one bare patch of earth',
       'I am placing',
       'Then your Lord spoke to the angels: "I am placing in the earth a successor." A khalīfah. One who comes after, who stands in a place, and who answers for what he does with it. God did not describe a crown. He described a trust, laid on bare ground before the one who would carry it had been made. And the word has not changed. Someone is answerable for this earth. That someone is you.',
-      "نہ اس پر کوئی بادشاہ، اور نہ اس پر کوئی مہمان۔ خلیفہ: جو بعد میں آئے، جو کسی جگہ پر کھڑا ہو، اور جو اس کے ساتھ کیے گئے اپنے کام کا جواب دے۔ اللہ نے کسی تاج کی توصیف نہیں کی۔ اس نے ایک امانت کی توصیف کی، جو سونی زمین پر رکھی گئی، اس سے پہلے کہ اسے اٹھانے والا موجود ہو۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
         ref: 'Qur’an 2:30',
         arabic: 'وَإِذۡ قَالَ رَبُّكَ لِلۡمَلَٰٓئِكَةِ إِنِّي جَاعِلٞ فِي ٱلۡأَرۡضِ خَلِيفَةٗ',
         english: '“And when your Lord said to the angels: I am placing in the earth a successor.”',
-      },
-      'Na us par koi raja, aur na us par koi mehmaan. Khalīfah: jo baad mein aaye, jo kisi jagah par khada ho, aur jo uske saath kiye gaye apne kaam ka hisaab de. Allah ne kisi taaj ki baat nahi ki. Unhone ek amaanat ki baat ki, jo soonghi zameen par rakhi gayi, usse pehle ki use uthane wala maujood ho.',
+      },"Phir tumhare Rabb ne farishton se kaha: \"Main zameen par ek khalifa rakhne wala hoon.\" Khalifa, yaani woh jo baad mein aaye, zameen par rahe, aur apne kiye ka jawaab de. Taaj ki baat nahi thi. Yeh ek zimmedaari thi, jo insaan ke aane se pehle hi uske naam ho chuki thi. Aaj bhi yeh baat hum par lagu hoti hai.",
       '[calm] Then your Lord spoke to the angels: [pause] "I am placing in the earth a successor." [long pause] [serious] A khalīfah. One who comes after, who stands in a place, and who answers for what he does with it. [pause] God did not describe a crown. He described a trust, laid on bare ground before the one who would carry it had been made. [long pause] [slowly] And the word has not changed. Someone is answerable for this earth. [pause] That someone is you.',
     ),
     scene(
@@ -609,14 +572,12 @@ const adam1: Chapter = {
       'Ranks of pale luminous columns standing in ordered rows on a dark plain',
       'The ones who were already there',
       'The angels did not argue. They asked. "Will You place in it one who corrupts it and sheds blood, while we glorify You with praise and declare Your holiness?" It is an honest question. They knew what a creature with a choice can do. They were not refusing, and they were not jealous. They asked, plainly, and then they kept standing at their posts. A question is not a rebellion. They knew the difference.',
-      "فرشتوں نے جھگڑا نہیں کیا۔ انہوں نے ایک محتاط گواہ کی طرح سوال کیا، اس علم سے جو انہیں اختیار والی مخلوق کے بارے میں تھا۔ کیا تو اس میں ایسے کوئی رکھے گا جو فساد کرے اور خون بہائے، حالانکہ ہم تیری حمد کے ساتھ تسبیح کرتے ہیں اور تیری پاکی بیان کرتے ہیں؟ انہوں نے اپنا سوال صاف کہا۔ اور اپنے مقاموں پر کھڑے رہے۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
         ref: 'Qur’an 2:30',
         arabic: 'قَالُوٓاْ أَتَجۡعَلُ فِيهَا مَن يُفۡسِدُ فِيهَا وَيَسۡفِكُ ٱلدِّمَآءَ وَنَحۡنُ نُسَبِّحُ بِحَمۡدِكَ وَنُقَدِّسُ لَكَ',
         english: '“Will You place in it one who will corrupt it and shed blood, while we glorify You with praise and declare Your holiness?”',
-      },
-      'Farishton ne jhagda nahi kiya. Unhone ek samajhdaar gawaah ki tarah sawaal kiya, us samajh se jo unhein ikhtiyaar wali makhlooq ke baare mein thi. Kya Aap ismein aise kisi ko rakhein ge jo fasaad kare aur khoon bahaye, halanki hum Aapki hamd ke saath tasbeeh karte hain aur Aapki paaki bayaan karte hain? Unhone apna sawaal saaf kaha. Aur apne apne maqamon par khade rahe.',
+      },"Farishton ne inkaar nahi kiya. Unhone seedha sawaal kiya: \"Kya Aap wahan aisi makhlooq rakhenge jo fasaad kare aur khoon bahaaye, jabki hum Aapki tasbeeh karte hain aur Aapki paaki bayaan karte hain?\" Sawaal sachcha tha. Ikhtiyaar mile toh koi kya kar sakta hai, woh jaante the. Sawaal karna baghawat nahi hota. Phir woh apne maqam par khade rahe.",
       '[calm] The angels did not argue. They asked. [pause] [curious] "Will You place in it one who corrupts it and sheds blood, while we glorify You with praise and declare Your holiness?" [long pause] [calm] It is an honest question. They knew what a creature with a choice can do. They were not refusing, and they were not jealous. They asked, plainly, and then they kept standing at their posts. [pause] [serious] A question is not a rebellion. They knew the difference.',
     ),
     scene(
@@ -625,14 +586,12 @@ const adam1: Chapter = {
       'A wall of black cloud over a thin lit horizon, one point of light held behind the dark',
       'What He knew',
       'The answer came back short. "I know what you do not know." No rebuke in it, and no promise that blood would never be shed. Only a knowledge the angels had not been given, held somewhere behind the dark. And that is where this story lives: in what God knew and they did not. Everything that follows, the clay, the names, the garden, the fall, is that one sentence opening.',
-      "جواب چھ لفظ تھا، اور اس نے کسی کی تصحیح نہیں کی۔ اس نے کہا: میں جو کچھ جانتا ہوں تم نہیں جانتے۔ نہ یہ وعدہ کہ خون کبھی نہیں بہے گا۔ صرف ایک ایسا علم جو انہیں نہیں دیا گیا تھا، تاریکی کے پیچھے چھپا ہوا۔ اس کے بعد جو کچھ آتا ہے وہ انہی چھ لفظوں کا کھلنا ہے۔",
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
       {
         ref: 'Qur’an 2:30',
         arabic: 'قَالَ إِنِّيٓ أَعۡلَمُ مَا لَا تَعۡلَمُونَ',
         english: '“He said: I know what you do not know.”',
-      },
-      'Jawaab chhe lafz tha, aur usne kisi ki durusti nahi ki. Usne kaha: Main jo kuch jaanta hoon tum nahi jaante. Na yeh waada ki khoon kabhi nahi bahega. Sirf ek aisa ilm jo unhein nahi diya gaya tha, andhere ke peeche chhupa hua. Iske baad jo kuch aata hai woh inhi chhe lafzon ka khulna hai.',
+      },"Jawaab chhota tha: \"Main woh jaanta hoon jo tum nahi jaante.\" Na daant, na yeh waada ki aage kabhi khoon nahi bahega. Bas ek aisa ilm tha jo farishton ko nahi diya gaya. Kahani isi farq ke andar basti hai: jo Allah jaanta tha, aur woh nahi jaante the. Mitti, naam, baagh, phir girna, sab usi ek jawaab ka khulna hai.",
       '[serious] The answer came back short. [pause] [reverent] "I know what you do not know." [long pause] [calm] No rebuke in it, and no promise that blood would never be shed. Only a knowledge the angels had not been given, held somewhere behind the dark. [pause] And that is where this story lives: in what God knew and they did not. [long pause] [slowly] Everything that follows, the clay, the names, the garden, the fall, is that one sentence opening.',
     ),
     scene(
@@ -641,10 +600,8 @@ const adam1: Chapter = {
       'The cut face of a bank of raw wet clay, a handful-shaped hollow taken from it',
       'The shape of the answer',
       'Then the answer began to take a shape. The Qur’an says it plainly: He created him from dust. Clay, and water, and a length of time the Qur’an does not count. Until that moment the successor had existed only as a sentence spoken to angels. Now the earth itself was asked to give something. And the story bent down to the dust, where you and I begin.',
-      "پھر جواب نے شکل اختیار کی۔ مٹی، اور پانی، اور ایک مدت جسے قرآن گنتی میں نہیں بتاتا۔ اس لمحے تک جانشین صرف ایک جملے کی صورت میں تھا جو فرشتوں سے کہا گیا تھا۔ اب خود زمین سے کہا گیا کہ وہ کچھ دے۔ اور کہانی جھک کر خاک سے جا ملی۔",
       [Q('2:30'), Q('3:59')],
-      undefined,
-      'Phir jawaab ne shakl le li. Mitti, aur paani, aur ek waqt jiski ginti Qur’an nahi batata. Us lamhe tak jaanasheen sirf ek jumle ki soorat tha jo farishton se kaha gaya tha. Ab khud zameen se kaha gaya ki woh kuch de. Aur kahani jhuk kar khaak se ja mili.',
+      undefined,"Phir yeh baat ek roop lene lagi. Kitaab batati hai ki insaan ki shuruaat mitti se hui. Mitti aur paani, phir ek aisa waqt jiska zikr kitaab nahi karti. Ab tak khalifa farishton se kaha gaya ek jumla tha. Ab zameen se kuch liya jaana tha. Kahani aasmaan se jhuki aur mitti tak aa pahunchi. Hum sab wahin se aaye.",
       '[calm] Then the answer began to take a shape. [pause] [reverent] The Qur’an says it plainly: He created him from dust. [long pause] [hushed] Clay, and water, and a length of time the Qur’an does not count. Until that moment the successor had existed only as a sentence spoken to angels. Now the earth itself was asked to give something. [pause] [slowly] And the story bent down to the dust, where you and I begin.',
       [{ loc: '3:59', text: 'He created him from dust.' }],
     ),
@@ -681,14 +638,12 @@ const adam2: Chapter = {
       'Damp raw soil in low light, clods and small stones of many colours, a cupped hollow taken from it',
       'What He took',
       'Before the first man was a handful. The ḥadīth says it was taken from the earth itself, from every kind of ground: red and white and black, soft and hard. The Qur’an gives the making four names. Dust. Clay. Clay left standing until it changed. Clay that rings when it is struck. Four words for one slow work, and not one of them is gold.',
-      "قرآن اس کی ابتدا کو چار طریقوں سے کہتا ہے: خاک، اور مٹی، اور ایسی مٹی جو کھڑی رہ کر بدل جائے، اور ایسی مٹی جو ٹھوکر پر آواز دے۔ چار لفظ، ایک آہستہ تخلیق پر۔ اور ایک حدیث بتاتی ہے کہ آغاز کہاں ہوا: ایک مٹھی جو خود زمین سے لی گئی، ہر قسم کی زمین سے۔",
       [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }, Q('32:7')],
       {
         ref: 'Qur’an 32:7',
         arabic: 'ٱلَّذِيٓ أَحۡسَنَ كُلَّ شَيۡءٍ خَلَقَهُۥۖ وَبَدَأَ خَلۡقَ ٱلۡإِنسَٰنِ مِن طِينٖ',
         english: '“He who made everything He created good, and began the creation of man from clay.”',
-      },
-      'Qur’an uski shuruaat ko chaar tareeqon se kehta hai: khaak, aur mitti, aur aisi mitti jo khadi rehkar badal gayi, aur aisi mitti jo thokar par awaaz de. Chaar lafz, ek aahista banawat par. Aur ek hadeeth batati hai ki shuruaat kahan hui: ek mutthi jo khud zameen se li gayi, har qism ki zameen se.',
+      },"Pehle insaan se pehle, zameen se uthayi gayi ek mutthi thi. Hadees batati hai ki mitti har tarah ki jagah se li gayi: kahin laal, kahin safed, kahin kaali; kahin narm, kahin sakht. Qur'an us banawat ko chaar naam deta hai: khaak, geeli mitti, badal kar jam chuki mitti, aur thokne par goonjti mitti. Dheere dheere ek badan bana. Sona nahi, mitti.",
     ),
     scene(
       'adam-c1-clay',
@@ -696,14 +651,12 @@ const adam2: Chapter = {
       'The cut face of a bank of raw wet clay, lit along its upper ridge',
       'The clay that rings',
       'Then the clay was left to stand. It dried, and changed, and lost its wetness. What was left was a hollow form, and when it was struck it rang like a fired pot. That is the Qur’an’s own image for a man’s beginning. Something that sounded empty, because nothing had been put inside it yet. The body came first. The breath was still to come.',
-      "پھر وہ مٹی کھڑی چھوڑ دی گئی۔ وہ سوکھی اور بدلی، یہاں تک کہ وہ گیلی زمین نہ رہی بلکہ اس کی کھوکھلی صورت بن گئی، اور ٹھوکر لگنے پر پکی ہوئی ہانڈی کی طرح گونجی۔ یہ انسان کی ابتدا کے بارے میں قرآن کی اپنی تصویر ہے: ایسی چیز جو کھوکھلی سنائی دی، کیونکہ ابھی اس کے اندر کچھ رکھا نہیں گیا تھا۔",
       [Q('55:14'), Q('15:26')],
       {
         ref: 'Qur’an 55:14',
         arabic: 'خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ',
         english: '“He created man from a clay that rings, like pottery.”',
-      },
-      'Phir us mitti ko khada chhod diya gaya. Woh sookhi aur badli, yahan tak ki woh geeli zameen na rahi balki uski khokhli soorat ban gayi, aur thokar lagne par paki hui handi ki tarah goonji. Yeh insaan ki shuruaat ke baare mein Qur’an ki apni tasveer hai: aisi cheez jo khokhli sunayi di, kyunki abhi uske andar kuch rakha nahi gaya tha.',
+      },"Phir us mitti ko waqt diya gaya. Woh sookhi, badli, aur ek khokhli shakl ban gayi. Thokar do toh paki hui handi ki tarah awaaz aaye. Insaan ki shuruaat ke liye Qur'an yahi tasveer deta hai: ek jism, jo abhi andar se khaali tha. Jism pehle tha. Saans abhi aani thi.",
     ),
     scene(
       'adam-c2-vessel',
@@ -711,10 +664,8 @@ const adam2: Chapter = {
       'A tall rough mass of wet clay standing in dim light, hollowed at the top, a circling trail of dust at its base',
       'Hollow',
       'The form stood for as long as God willed. And Iblīs walked around it. He looked at it, and turned it over, and worked out what it was. Then he found the one thing that made it different from everything else made until then. It was hollow. It could be entered. It could be filled, and it could be emptied. He remembered that.',
-      "وہ صورت اتنی دیر کھڑی رہی جتنی اللہ نے چاہا۔ اور ابلیس اس کے گرد پھرتا رہا، دیکھتا رہا، الٹ پلٹ کر سمجھتا رہا کہ یہ کیا ہے۔ پھر اس نے پایا کہ یہ کھوکھلی ہے۔ اس وقت تک بنائی گئی ہر چیز میں سے یہ اکلوتی چیز تھی جس میں داخل ہوا جا سکتا تھا، جسے بھرا جا سکتا تھا، اور جسے خالی کیا جا سکتا تھا۔ اس نے یہ بات یاد رکھی۔",
       [{ work: 'Ṣaḥīḥ Muslim', loc: '2611a', degree: 'sahih' }],
-      undefined,
-      'Woh shakl itni der khadi rahi jitni Allah ne chaha. Aur Iblees uske chaaron taraf ghoomta raha, dekhta raha, ulat palt kar samajhta raha ki yeh kya hai. Phir usne paaya ki yeh andar se khokhli hai. Us waqt tak banayi gayi har cheez mein se yeh akeli cheez thi jiske andar jaaya ja sakta tha, jise bhara ja sakta tha, aur jise khaali kiya ja sakta tha. Usne yeh baat yaad rakhi.',
+      undefined,"Woh shakl utni der wahin rahi jitni Allah ne chaha. Iblees uske gird ghooma, use dekha, samajhne ki koshish ki. Phir usne ek baat pakdi: yeh andar se khaali hai. Iske andar kuch aa sakta hai, kuch bas sakta hai, aur kuch nikal bhi sakta hai. Usne yeh baat apne zehan mein rakh li.",
     ),
     scene(
       'adam-c1-decree',
@@ -722,14 +673,12 @@ const adam2: Chapter = {
       'A blade of warm light falling from a black sky onto the standing clay form',
       'Then We shaped him',
       'Then came the command, in its own order. "So when I have shaped him, and breathed into him of My spirit, fall down before him prostrate." The form first. Then the breath. And only then the bowing. Not a body made and a spirit added later, as an afterthought. Everything worth bowing to arrived with the breath.',
-      "پھر حکم آیا، اپنی مقررہ ترتیب کے ساتھ۔ پس جب میں اسے درست کر لوں اور اس میں اپنی روح سے پھونک دوں، تو اس کے آگے سجدے میں گر جاؤ۔ پہلے بنایا گیا اور پھر روح بعد میں دی گئی، ایسا نہیں تھا۔ پہلے صورت، پھر سانس، اور صرف اس کے بعد سجدہ۔ جو کچھ سجدے کے قابل ہے وہ سانس کے ساتھ آیا۔",
       [Q('15:29'), Q('38:72'), Q('17:61')],
       {
         ref: 'Qur’an 15:29',
         arabic: 'فَإِذَا سَوَّيۡتُهُۥ وَنَفَخۡتُ فِيهِ مِن رُّوحِي فَقَعُواْ لَهُۥ سَٰجِدِينَ',
         english: '“So when I have shaped him and breathed into him of My spirit, fall down before him prostrate.”',
-      },
-      'Phir hukm aaya, apni tay shuda tarteeb ke saath. Toh jab Main use poori shakl de doon aur usmein apni rooh se phoonk doon, toh uske aage sajde mein gir jaana. Pehle banaya gaya aur phir rooh baad mein di gayi, aisa nahi tha. Pehle soorat, phir saans, aur sirf uske baad sajda. Jo kuch sajde ke laayak hai woh saans ke saath aaya.',
+      },"Phir hukm aaya: \"Jab Main ise poora bana doon aur ismein apni taraf se rooh phoonk doon, toh iske aage sajde mein jhuk jaana.\" Tarteeb par gaur karo: pehle badan, phir rooh, phir farishton ka sajda. Rooh baad mein jodi gayi koi cheez nahi thi. Insaan ko sajde ke laayak banane wali baat us saans ke saath aayi.",
     ),
     scene(
       'adam-c2-hollow',
@@ -737,10 +686,8 @@ const adam2: Chapter = {
       'One hollow clay form in a pool of low light, many-coloured grains scattered at its base',
       'Why the children differ',
       'This is why the handful mattered. It was taken from every kind of ground, so that his children would come out like the ground. Red and white and black, and every shade between. Soft and hard. Gentle and difficult. No one is a copy of anyone else. Each of us is a different piece of the same earth, carried in one body. That is not a metaphor. It is how the making was done.',
-      "اسی لیے وہ مٹھی اہم تھی۔ ہر قسم کی زمین سے لی گئی، تاکہ اس کی اولاد بھی زمین جیسی ہی نکلے: سرخ اور سفید اور سیاہ اور ان سب کے بیچ کے ہر رنگ، نرم اور سخت، شفیق اور سرکش۔ کوئی کسی کی نقل نہیں۔ ہر انسان اسی ایک زمین کا الگ ٹکڑا ہے، ایک ہی بدن میں ڈھویا ہوا۔",
       [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }],
-      undefined,
-      'Isi liye woh mutthi zaroori thi. Har qism ki zameen se li gayi, taaki uski aulaad bhi zameen jaisi hi nikle: laal aur safed aur kaali aur un sabke beech ke har rang, narm aur sakht, narm-dil aur sar-kash. Koi kisi ki copy nahi hai. Har insaan usi ek zameen ka alag tukda hai, ek hi badan mein dhouya hua.',
+      undefined,"Us mutthi mein har tarah ki mitti thi, isi liye usse aane wale log bhi ek jaise nahi. Rang alag, mizaj alag; koi narm-dil, koi sakht. Hum mein se koi kisi ki copy nahi. Sab ek hi zameen se aaye, par har kisi ki apni shakl hai. Yeh sirf misaal nahi. Insaan ki banawat aise hi hui.",
     ),
   ],
   leftOut: [
@@ -776,14 +723,12 @@ const adam3: Chapter = {
       'Many small unlike objects scattered on dark earth in pale light, each faintly lit as if named',
       'He taught him the names',
       'The question was not settled by power. It was settled by a lesson. God taught the man the names of things, all of them. Then He set the named things in front of the angels and said: "Tell Me their names, if you are truthful." If the new creature were really the lesser one, this would have been a small test. It was not.',
-      "یہ سوال طاقت سے نہیں بلکہ ایک سبق سے طے ہوا۔ اللہ نے اس انسان کو چیزوں کے نام سکھائے، سب کے سب۔ پھر ان نام والی چیزوں کو فرشتوں کے سامنے رکھا اور پوچھا: اگر تم سچے ہو تو ان کے نام بتاؤ۔ اگر یہ نئی مخلوق واقعی کم تر ہوتی تو یہ چھوٹا سا امتحان ہوتا۔ یہ چھوٹا امتحان نہیں تھا۔",
       [Q('2:31')],
       {
         ref: 'Qur’an 2:31',
         arabic: 'وَعَلَّمَ ءَادَمَ ٱلۡأَسۡمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمۡ عَلَى ٱلۡمَلَـٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِي بِأَسۡمَآءِ هَـٰٓؤُلَآءِ إِن كُنتُمۡ صَٰدِقِينَ',
         english: '“And He taught Adam the names, all of them, then set them before the angels and said: tell Me the names of these, if you are truthful.”',
-      },
-      'Yeh sawaal taaqat se nahi balki ek sabq se tay hua. Allah ne us insaan ko cheezon ke naam sikhaye, saare ke saare. Phir un naam wali cheezon ko farishton ke saamne rakha aur poocha: agar tum sacche ho toh inke naam batao. Agar yeh nayi makhlooq waqai kamtar hoti toh yeh chhota sa imtehaan hota. Yeh chhota imtehaan nahi tha.',
+      },"Yeh sawaal taaqat se hal nahi hua. Ek sabak se hua. Allah ne Adam ko cheezon ke naam sikhaye, sab ke sab. Phir un cheezon ko farishton ke saamne rakh kar kaha: \"Agar tum apni baat mein sachche ho, toh inke naam batao.\" Agar insaan waqai kamtar hota, toh yeh aasaan imtehaan hota. Magar baat itni seedhi nahi thi.",
     ),
     scene(
       'adam-c1-decree',
@@ -791,14 +736,12 @@ const adam3: Chapter = {
       'A blade of warm amber light falling on one bare patch of dark earth',
       'What the angels said',
       'The angels did not guess, and they did not argue. They gave the only honest answer a being can give when knowledge has not been handed to it. "Glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise." They named their own limit. Then they called it His wisdom.',
-      "فرشتوں نے اندازہ نہیں لگایا اور جھگڑا نہیں کیا۔ انہوں نے بہترین جواب دیا جو کوئی بھی دے سکتا ہے جسے علم نہ دیا گیا ہو: پاک ہے تو۔ ہمارے پاس کوئی علم نہیں سوائے اس کے جو تو نے ہمیں سکھایا۔ تو ہی سب کچھ جاننے والا، حکمت والا ہے۔ انہوں نے اپنی حد کہہ دی، اور اسے اس کی حکمت کہا۔",
       [Q('2:32')],
       {
         ref: 'Qur’an 2:32',
         arabic: 'قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ',
         english: '“They said: glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise.”',
-      },
-      'Farishton ne tukka nahi lagaya aur jhagda nahi kiya. Unhone behtareen jawaab diya jo koi bhi de sakta hai jise ilm nahi diya gaya: Paak hain Aap. Hamare paas koi ilm nahi siwaye uske jo Aapne hamein sikhaya. Aap hi Sab kuch Jaanne wale, Hikmat wale hain. Unhone apni had keh di, aur use Uski hikmat kaha.',
+      },"Farishton ne andaza nahi lagaya. Unhone behas bhi nahi ki. Bas sach kaha: \"Aap paak hain. Humein utna hi ilm hai jitna Aapne humein sikhaya. Beshak Aap sab jaante hain, har baat hikmat se karte hain.\" Unhone apni had maan li. Aur us had ko Allah ki hikmat ke hawale kar diya.",
     ),
     scene(
       'adam-c1-ground',
@@ -806,14 +749,12 @@ const adam3: Chapter = {
       'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
       'Say their names',
       'Then the command turned to the man. "O Adam, tell them their names." And he told them. One by one, correctly, in front of everyone who had asked. Then God said: "Did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you conceal?" There was nothing left to argue about.',
-      "پھر حکم اس انسان کی طرف پھرا۔ اے آدم، انہیں ان کے نام بتا۔ اور اس نے انہیں ایک ایک کر کے، درست، سب کے سامنے بتا دیا جنہوں نے پوچھا تھا۔ پھر اس نے کہا: کیا میں نے تم سے نہیں کہا تھا کہ میں آسمانوں اور زمین کا چھپا ہوا جانتا ہوں، اور جو تم ظاہر کرتے ہو اور جو چھپاتے ہو وہ بھی جانتا ہوں؟",
       [Q('2:33')],
       {
         ref: 'Qur’an 2:33',
         arabic: 'قَالَ يَـٰٓـَٔادَمُ أَنۢبِئۡهُم بِأَسۡمَآئِهِمۡۖ فَلَمَّآ أَنۢبَأَهُم بِأَسۡمَآئِهِمۡ قَالَ أَلَمۡ أَقُل لَّكُمۡ إِنِّيٓ أَعۡلَمُ غَيۡبَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَأَعۡلَمُ مَا تُبۡدُونَ وَمَا كُنتُمۡ تَكۡتُمُونَ',
         english: '“He said: O Adam, tell them their names. And when he had told them their names, He said: did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you concealed?”',
-      },
-      'Phir hukm us insaan ki taraf muda. Ae Adam, unhein unke naam batao. Aur usne unhein ek ek kar ke, bilkul sahi, sabke saamne bata diya jinhone poocha tha. Phir Usne kaha: kya Mainne tumse nahi kaha tha ki Main aasmaanon aur zameen ka chhupa hua jaanta hoon, aur jo tum zaahir karte ho aur jo chhupate ho woh bhi jaanta hoon?',
+      },"Ab hukm Adam ki taraf aaya: \"Adam, inhein in cheezon ke naam batao.\" Adam ne ek ek karke sahi naam bata diye. Phir Allah ne farishton ko yaad dilaya: \"Kya Maine tumse nahi kaha tha ki main aasmaan aur zameen ki chhupi baatein jaanta hoon? Jo tum saamne laate ho, aur jo chhupa lete ho, woh bhi.\" Ab jawaab saamne tha.",
     ),
     scene(
       'adam-c3-bow',
@@ -821,10 +762,8 @@ const adam3: Chapter = {
       'A field of pale light where luminous columns bow low, one tall column of dark smoke standing at its edge',
       'But one',
       'Then came the command the whole story had been reaching for. "Bow to him." And they bowed, all together, creatures of light going low at once. Except one. Not because the command was unclear. Not because he had a question. Because he had an answer of his own, and he was keeping it.',
-      "پھر وہ حکم آیا جس کی طرف پوری کہانی بڑھ رہی تھی۔ اسے سجدہ کرو۔ اور انہوں نے سجدہ کیا، سب نے مل کر، نور کی مخلوق ایک ساتھ جھک گئی۔ سوائے ایک کے۔ نہ اس لیے کہ حکم واضح نہیں تھا، اور نہ اس لیے کہ اس کے پاس کوئی سوال تھا۔ اس لیے کہ اس کے پاس اپنا جواب تھا: میں اس سے بہتر ہوں۔",
       [Q('2:34'), Q('15:30'), Q('15:31'), Q('7:11')],
-      undefined,
-      'Phir woh hukm aaya jis ki taraf poori kahani badh rahi thi. Isko sajda karo. Aur unhone sajda kiya, sab ne milkar, noor ki makhlooq ek saath jhuk gayi. Siwaye ek ke. Na isliye ki hukm saaf nahi tha, aur na isliye ki uske paas koi sawaal tha. Isliye ki uske paas apna jawaab tha: Main is se behtar hoon.',
+      undefined,"Phir woh hukm aaya jahan tak poori kahani pahunch rahi thi: \"Adam ke aage sajde mein jhuk jao.\" Noor se bane farishte ek saath jhuk gaye. Ek ko chhod kar. Usne hukm galat samjha nahi tha, na hi use koi sawaal rok raha tha. Uske zehan mein apna hi jawaab tha, aur woh usse chhodne ko tayyar nahi tha.",
     ),
     scene(
       'adam-c3-fire',
@@ -832,14 +771,12 @@ const adam3: Chapter = {
       'A single column of smokeless fire burning apart among ranks of pale luminous columns',
       'Not one of them',
       'The Qur’an is clear about him, and it is easy to miss. He was not an angel who slipped. He was of the jinn, made of smokeless fire, standing in the ranks of light when the command came. And the verse says it plainly: "He was of the jinn, and he broke away from the command of his Lord."',
-      "قرآن اس کے بارے میں صاف ہے، اور چوکنا آسان ہے۔ وہ کوئی نافرمان فرشتہ نہیں تھا۔ وہ جنوں میں سے تھا، بے دھوئیں آگ سے بنا، نور کی صفوں میں کھڑا جب حکم آیا۔ وہ جنوں میں سے تھا، اور اس نے اپنے رب کے حکم سے انحراف کیا۔",
       [Q('18:50'), { work: 'Ṣaḥīḥ Muslim', loc: '2996', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: 'on the three creations', degree: 'hasan' }],
       {
         ref: 'Qur’an 18:50',
         arabic: 'إِلَّآ إِبۡلِيسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦٓ',
         english: '“Except Iblīs: he was of the jinn, and he broke away from the command of his Lord.”',
-      },
-      'Qur’an uske baare mein bilkul saaf hai, aur chookna aasaan hai. Woh koi naafarmaan farishta nahi tha. Woh jinnon mein se tha, bina dhuen ki aag se bana, noor ki safon mein khada jab hukm aaya. Woh jinnon mein se tha, aur usne apne Rabb ke hukm se inheraf kiya.',
+      },"Qur'an ek zaroori baat saaf karta hai: Iblees farishta nahi tha. Woh jinnon mein se tha, aag se bana tha. Farishton ki saf mein maujood tha jab hukm aaya. Aur aayat saaf kehti hai: \"Woh jinnon mein se tha, aur usne apne Rabb ke hukm se munh mod liya.\" Yahin se uski kahani insaan ki kahani se takraati hai.",
     ),
   ],
   leftOut: [
@@ -875,14 +812,12 @@ const adam4: Chapter = {
       'A field of pale light where luminous columns bow low, one tall column of dark smoke standing upright at its edge',
       'What are you',
       'The question came three times, and each time it closed a door. "What prevented you from bowing? Were you proud, or were you of the high ones?" And again: "What kept you from bowing to what I made with My own two hands?" And once more, shorter: "What is with you that you are not among those who bow?" None of them invite a story. They invite an answer.',
-      "سوال تین طریقوں سے آیا، اور ہر طریقے نے بہانے کا ایک دروازہ بند کیا۔ تجھے کس چیز نے سجدے سے روکا؟ کیا تو نے تکبر کیا، یا تو بلند مرتبوں میں سے تھا؟ اور دوسری جگہ: جسے میں نے اپنے دونوں ہاتھوں سے بنایا اسے سجدہ کرنے سے تجھے کیا چیز روکی؟ ان میں سے کوئی سوال کہانی نہیں مانگتا۔ یہ جواب مانگتے ہیں۔",
       [Q('7:12'), Q('38:75'), Q('15:32')],
       {
         ref: 'Qur’an 38:75',
         arabic: 'قَالَ يَـٰٓإِبۡلِيسُ مَا مَنَعَكَ أَن تَسۡجُدَ لِمَا خَلَقۡتُ بِيَدَيَّۖ أَسۡتَكۡبَرۡتَ أَمۡ كُنتَ مِنَ ٱلۡعَالِينَ',
         english: '“Iblīs, what prevented you from bowing to what I created with My own two hands? Were you proud, or were you of the high ones?”',
-      },
-      'Sawaal teen tareeqon se aaya, aur har tareeqe ne bahaane ka ek darwaza band kiya. Tujhe kis cheez ne sajde se roka? Kya tune takabbur kiya, ya tu buland martabon mein se tha? Aur doosri jagah: jise Maine apne dono haathon se banaya use sajda karne se tujhe kya cheez roki? Inmein se koi sawaal kahaani nahi maangta. Yeh jawaab maangte hain.',
+      },"Sawaal baar baar aaya, magar baat ek hi thi: \"Tujhe sajde se kis cheez ne roka? Kya tu ghamand mein tha, ya apne aap ko uncha samajhta tha?\" Phir: \"Maine apne haathon se jise banaya, uske aage jhukne se tujhe kisne roka?\" Ek baar aur, bilkul seedha: \"Tujhe kya hua ki tu sajda karne walon mein nahi tha?\" Koi sawaal kahani nahi maang raha tha. Bas ek seedha jawaab.",
     ),
     scene(
       'adam-c4-made',
@@ -890,14 +825,12 @@ const adam4: Chapter = {
       'Two mounds side by side on dark ground, one of glowing ember-fire and one of dark clay, under one shaft of light',
       'The comparison',
       'And his answer is the first argument in the story. "I am better than him. You created me from fire, and You created him from clay." He answered a command with a comparison. And nobody had asked him what the two of them were made of. Both were made by the same hands. Every error that comes after this one begins in that small step.',
-      "اور اس کا جواب کہانی کی پہلی دلیل ہے۔ میں اس سے بہتر ہوں۔ تو نے مجھے آگ سے بنایا، اور اسے مٹی سے بنایا۔ اس نے ایک حکم کا جواب موازنے سے دیا۔ اور کسی نے اس سے نہیں پوچھا کہ یہ دونوں کس کے بنائے ہوئے ہیں۔ دونوں ایک ہی ہاتھوں سے بنے ہیں۔ اس کے بعد کی ہر غلطی اسی چھوٹے قدم سے شروع ہوتی ہے۔",
       [Q('7:12'), Q('38:76'), Q('15:33'), Q('17:61')],
       {
         ref: 'Qur’an 7:12',
         arabic: 'قَالَ أَنَا۠ خَيۡرٞ مِّنۡهُ خَلَقۡتَنِي مِن نَّارٖ وَخَلَقۡتَهُۥ مِن طِينٖ',
         english: '“I am better than him. You created me from fire, and You created him from clay.”',
-      },
-      'Aur uska jawaab kahani ki pehli daleel hai. Main is se behtar hoon. Tune mujhe aag se banaya, aur use mitti se banaya. Usne ek hukm ka jawaab muqabile se diya. Aur kisi ne usse nahi poocha ki yeh dono kiske banaye hue hain. Dono ek hi haathon se bane hain. Iske baad ki har galti isi chhote kadam se shuru hoti hai.',
+      },"Aur yeh uska jawaab tha: \"Main isse behtar hoon. Tune mujhe aag se banaya, aur ise mitti se.\" Hukm ka jawaab usne muqable se diya. Kisi ne usse yeh nahi poocha tha ki dono kis cheez se bane hain. Dono Allah ki makhlooq the. Usne apni qeemat khud tay ki, aur yahi pehli galti thi.",
     ),
     scene(
       'adam-c4-fall',
@@ -905,14 +838,12 @@ const adam4: Chapter = {
       'One thin streak of falling ember across a vast black plain, a seam of pale light far above',
       'Get out',
       'The reply was not a debate. It was a dismissal, three times over, and the words grow shorter and heavier. "Get down from here, for it is not for you to be proud in it." "Get out: you are among the humiliated." "Get out from here, for you are outcast." A going down. Not a lifting up.',
-      "جواب کوئی بحث نہیں تھا۔ وہ اخراج تھا، تین بار، ایسے لفظوں میں جو چھوٹے اور بھاری ہوتے گئے۔ یہاں سے اتر، کیونکہ یہاں تیرے لیے تکبر کرنا نہیں۔ نکل جا: تو ذلیل لوگوں میں سے ہے۔ یہاں سے نکل جا، کیونکہ تو دھتکارا ہوا ہے۔ یہ گرنا تھا، اٹھایا جانا نہیں۔",
       [Q('7:13'), Q('15:34'), Q('38:77'), Q('7:18')],
       {
         ref: 'Qur’an 7:13',
         arabic: 'قَالَ فَٱهۡبِطۡ مِنۡهَا فَمَا يَكُونُ لَكَ أَن تَتَكَبَّرَ فِيهَا فَٱخۡرُجۡ إِنَّكَ مِنَ ٱلصَّـٰغِرِينَ',
         english: '“Get down from here. It is not for you to be proud in it. So get out: you are among the humiliated.”',
-      },
-      'Jawaab koi behas nahi thi. Woh nikaal diya jaana tha, teen baar, aise lafzon mein jo chhote aur bhaari hote gaye. Yahan se utar, kyunki yahan tere liye takabbur karna nahi hai. Nikal ja: tu zaleel logon mein se hai. Yahan se nikal ja, kyunki tu dutkaara hua hai. Yeh girna tha, uthaya jaana nahi.',
+      },"Behas nahi hui. Hukm ke baad hukm aaya: \"Yahan se neeche utar, tujhe yahan ghamand karne ka haq nahi.\" Phir: \"Nikal ja, tu zaleel kiya gaya.\" Aur phir: \"Yahan se chala ja, tu dhutkaara gaya.\" Har baar lafz aur bhaari hue. Yeh bulandi nahi thi. Yeh neeche girna tha.",
     ),
     scene(
       'adam-c4-road',
@@ -920,14 +851,12 @@ const adam4: Chapter = {
       'A single straight pale road running to a dark vanishing point across a black plain',
       'Respite',
       'Then he did the thing that makes him dangerous rather than merely wrong. He did not curse. He did not sulk. He asked for time. "My Lord, give me respite until the day they are raised." And it was granted, to a fixed term he was not told. He was not forgiven. He was permitted. Those are not the same thing.',
-      "پھر اس نے وہ کام کیا جس نے اسے محض غلط کے بجائے خطرناک بنا دیا۔ اس نے گالی نہیں دی اور منہ نہیں پھیلایا۔ اس نے وقت مانگا۔ اے میرے رب، مجھے مہلت دے جس دن وہ اٹھائے جائیں گے۔ اور اسے دے دی گئی، ایک مقررہ مدت تک جو اسے بتائی نہیں گئی۔ اسے معاف نہیں کیا گیا۔ اسے اجازت دی گئی۔ یہ دونوں ایک چیز نہیں ہیں۔",
       [Q('7:14'), Q('7:15'), Q('15:36'), Q('15:37'), Q('15:38'), Q('38:79'), Q('38:80')],
       {
         ref: 'Qur’an 15:36',
         arabic: 'قَالَ رَبِّ فَأَنظِرۡنِيٓ إِلَىٰ يَوۡمِ يُبۡعَثُونَ',
         english: '“My Lord, give me respite until the day they are raised.”',
-      },
-      'Phir usne woh kaam kiya jisne use sirf galat ke bajaye khatarnaak bana diya. Usne gaali nahi di aur munh nahi phulaya. Usne waqt maanga. Ae mere Rabb, mujhe mohlat de jis din woh uthaye jayenge. Aur use de di gayi, ek tay shuda waqt tak jo use bataya nahi gaya. Use maaf nahi kiya gaya. Use ijazat di gayi. Yeh dono ek cheez nahi hain.',
+      },"Phir usne kuch aisa maanga jisne use sirf ghalat nahi, khatarnaak bana diya. Usne waqt maanga: \"Mere Rabb, mujhe us din tak mohlat de jab sab dobara uthaye jaayenge.\" Mohlat mil gayi, ek tay waqt tak. Maafi nahi mili. Sirf waqt mila. Dono baatein ek jaisi nahi hoti.",
     ),
     scene(
       'adam-c4-watch',
@@ -935,14 +864,12 @@ const adam4: Chapter = {
       'A straight pale road with four faint dark wisps crouched at its four edges, never on the road itself',
       'The straight path, watched',
       'Then he said what he would do with the time, and the honesty of it is the chilling part. "Because You have led me astray, I will sit in wait for them on Your straight path." From before them, and behind them, on their right and on their left. Not to block the road. To stand beside it, and make it look uncertain. And then, in the same breath: "except Your sincere servants."',
-      "پھر اس نے کہا کہ اس وقت کے ساتھ وہ کیا کرے گا، اور اسی سچائی سے بات ہولناک ہے۔ چونکہ تو نے مجھے گمراہ کیا، میں تیرے سیدھے راستے پر ان کے لیے گھات لگا کر بیٹھوں گا۔ ان کے آگے سے، ان کے پیچھے سے، ان کے دائیں سے اور ان کے بائیں سے۔ راستہ روکنے کے لیے نہیں۔ اس کے کنارے کھڑے ہو کر اسے غیر یقینی دکھانے کے لیے۔ اور اسی سانس میں: سوائے تیرے خالص بندوں کے۔",
       [Q('7:16'), Q('7:17'), Q('15:39'), Q('15:40'), Q('38:82'), Q('38:83')],
       {
         ref: 'Qur’an 7:16',
         arabic: 'قَالَ فَبِمَآ أَغۡوَيۡتَنِي لَأَقۡعُدَنَّ لَهُمۡ صِرَٰطَكَ ٱلۡمُسۡتَقِيمَ',
         english: '“Because You have led me astray, I will sit in wait for them on Your straight path.”',
-      },
-      'Phir usne kaha ki is waqt ke saath woh kya karega, aur isi sacchai se baat khaufnaak hai. Chunke Tune mujhe gumrah kiya, main Tere seedhe raaste par unke liye ghaat laga kar baithunga. Unke aage se, unke peeche se, unke daayein se aur unke baayein se. Raasta rokne ke liye nahi. Uske kinaare khade hokar use gair-yaqeeni dikhane ke liye. Aur usi saans mein: siwaye Tere khaalis bandon ke.',
+      },"Phir usne bataya ki woh us waqt ka kya karega: \"Tune mujhe gumraah hone diya, ab main Tere seedhe raaste par insaan ka intezaar karunga.\" Aage se, peeche se, daayein se, baayein se. Raasta band karne ke liye nahi, us par chalna mushkil dikhane ke liye. Aur phir usne khud hi ek had bhi maani: \"Tere sachche bandon par mera zor nahi chalega.\"",
       undefined,
       [{ loc: '7:17', text: 'From before them, and behind them, on their right and on their left.' }],
     ),
@@ -952,14 +879,12 @@ const adam4: Chapter = {
       'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
       'No authority',
       'And the answer to that speech is not a threat. It is a limit. "Over My servants you have no authority, except those who follow you of their own choosing." He was given time. He was not given power. Every whisper he will ever make has to be accepted by someone before it can do anything. The road stays straight. He can only stand beside it, and talk.',
-      "اور اس تقریر کا جواب کوئی دھمکی نہیں ہے۔ وہ ایک حد ہے۔ میرے بندوں پر تیرا کوئی اختیار نہیں، سوائے ان کے جو تیری پیروی کریں، اپنی مرضی سے۔ اسے وقت دیا گیا، طاقت نہیں۔ اس کا ہر وسوسہ کسی کے قبول کیے بغیر کچھ نہیں کر سکتا۔ راستہ سیدھا رہتا ہے۔ وہ صرف کنارے کھڑا ہو کر بات کر سکتا ہے۔",
       [Q('15:42'), Q('17:65'), Q('7:27')],
       {
         ref: 'Qur’an 15:42',
         arabic: 'إِنَّ عِبَادِي لَيۡسَ لَكَ عَلَيۡهِمۡ سُلۡطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلۡغَاوِينَ',
         english: '“Over My servants you have no authority, except those who follow you, of the astray.”',
-      },
-      'Aur is taqreer ka jawaab koi dhamki nahi hai. Woh ek had hai. Mere bandon par tera koi ikhtiyaar nahi, siwaye unke jo teri peiravi karein, apni marzi se. Use waqt diya gaya, taaqat nahi. Uska har behkaawa kisi ke qubool kiye bagair kuch nahi kar sakta. Raasta seedha rehta hai. Woh sirf kinaare khada hokar baatein kar sakta hai.',
+      },"Jawaab dhamki nahi tha. Ek had thi: \"Mere bandon par tera koi ikhtiyaar nahi, siwaye unke jo apni marzi se tere peeche chalenge.\" Iblees ko waqt mila, kisi par zabardasti karne ki taaqat nahi. Uska behkaawa tabhi kuch karta hai jab koi use apna le. Raasta ab bhi seedha hai. Woh bas kinaare khada hokar awaaz de sakta hai.",
     ),
   ],
   leftOut: [
@@ -995,14 +920,12 @@ const adam5: Chapter = {
       'A dark garden before dawn, trees layered from shadow into warm light, a pale path between them, fruit faintly glowing',
       'Dwell',
       'The first word about the garden is not a warning. It is a gift. "Dwell, you and your wife, in the garden, and eat from it freely, wherever you wish." No one was told to earn it. No one was told to deserve it. Before the first prohibition in this story there is abundance. The order matters.',
-      "جو لفظ باغ کا دروازہ کھولتا ہے وہ تنبیہ نہیں ہے۔ وہ عطیہ ہے، کھلے دل سے دیا گیا: اے آدم، تم اور تمہاری بیوی اس باغ میں رہو، اور جہاں سے چاہو اس میں سے فراخی سے کھاؤ۔ کسی کو یہ نہیں کہا گیا کہ اسے کمائے۔ اس کہانی کی پہلی ممانعت سے پہلے فراخی ہے، اور یہ ترتیب اہم ہے۔",
       [Q('2:35'), Q('7:19')],
       {
         ref: 'Qur’an 2:35',
         arabic: 'وَقُلۡنَا يَـٰٓـَٔادَمُ ٱسۡكُنۡ أَنتَ وَزَوۡجُكَ ٱلۡجَنَّةَ وَكُلَا مِنۡهَا رَغَدًا حَيۡثُ شِئۡتُمَا وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“Dwell, you and your wife, in the garden, and eat from it freely wherever you wish. But do not come near this tree, or you will be of the wrongdoers.”',
-      },
-      'Jo lafz baagh ka darwaza kholta hai woh warning nahi hai. Woh tohfa hai, khule dil se diya gaya: Ae Adam, tum aur tumhari biwi is baagh mein raho, aur jahan se chaho ismein se farakhi se khao. Kisi ko yeh nahi kaha gaya ki use kamaye. Is kahani ki pehli manaahi se pehle farakhi hai, aur yeh tarteeb zaroori hai.',
+      },"Baagh ke baare mein pehli baat manaahi nahi, ek tohfa thi: \"Tum aur tumhari biwi yahan raho. Jahan se dil chahe, aaraam se khao.\" Na kisi ne kamane ko kaha, na apne aap ko saabit karne ko. Is kahani mein pehle farakhi aati hai. Uske baad ek had. Yeh tarteeb maayne rakhti hai.",
     ),
     scene(
       'adam-c1-decree',
@@ -1010,14 +933,12 @@ const adam5: Chapter = {
       'A blade of warm amber light falling on one bare patch of dark earth',
       'One tree, and the word near',
       'Then one prohibition, and it is wider than the fruit. "Do not come near this tree." Not: do not eat. Do not come near. A boundary drawn with a margin between the person and the edge, the way every later command in the Qur’an keeps people from ruin. And it ends on a quiet word: "or you will be of the wrongdoers."',
-      "پھر ایک ممانعت، اور وہ پھل سے وسیع ہے۔ اس درخت کے قریب مت جاؤ۔ یہ نہیں کہا کہ مت کھاؤ: کہا کہ قریب مت جاؤ۔ ایک حد جو شخص اور کنارے کے درمیان فاصلے کے ساتھ کھینچی گئی، جس طرح قرآن کا ہر بعد کا حکم لوگوں کو تباہی سے بچاتا ہے۔ اور یہ ایک خاموش لفظ پر ختم ہوتی ہے: ورنہ تم ظالموں میں سے ہو جاؤ گے، یعنی اپنے اوپر ظلم کرنے والوں میں۔",
       [Q('2:35'), Q('7:19')],
       {
         ref: 'Qur’an 7:19',
         arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
-      },
-      'Phir ek manaahi, aur woh phal se chaudi hai. Is ped ke qareeb mat jaana. Yeh nahi kaha ki mat khaana: kaha ki paas bhi mat jaana. Ek had jo insaan aur kinaare ke beech faasle ke saath kheenchi gayi, jis tarah Qur’an ka har baad ka hukm logon ko tabaahi se bachata hai. Aur yeh ek shaant lafz par khatam hoti hai: warna tum zaalimon mein se ho jaoge, yani apne upar zulm karne walon mein.',
+      },"Phir ek baat se roka gaya, aur lafz phal se bade the: \"Is ped ke paas bhi mat jaana.\" Sirf khaane se mana nahi kiya. Paas jaane se bhi roka. Jaise kinaare se pehle hi ek faasla bana diya ho. Baat aakhir mein dheere se aati hai: \"Warna tum apne hi saath bura kar baithoge.\"",
     ),
     scene(
       'adam-c5-tree',
@@ -1025,14 +946,12 @@ const adam5: Chapter = {
       'A bare dark tree trunk at the edge of the frame, no leaves and no fruit, a wide clear margin around its base',
       'The tree is not named',
       'Notice what is never said. The most important object in the story is never named. Not wheat. Not a vine. Not a fig. This tree, and no more. What matters is not what grew on it, but what was said about it. The text leaves the rest out on purpose, to keep our eyes on the word.',
-      "غور کریں کہ جو کبھی نہیں کہا گیا۔ اس کہانی کی سب سے اہم چیز کا نام کبھی نہیں بتایا جاتا۔ نہ گندم، نہ انگور، نہ انجیر۔ بس یہ درخت، اور کچھ نہیں۔ اہم یہ نہیں کہ اس پر کیا اگا، اہم یہ ہے کہ اس کے بارے میں کیا کہا گیا۔ متن باقی سب جان بوجھ کر چھوڑ دیتا ہے تاکہ نظریں لفظ پر ٹکی رہیں۔",
       [Q('2:35'), Q('7:19'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:35', degree: 'tafsir' }],
       {
         ref: 'Qur’an 7:19',
         arabic: 'وَلَا تَقۡرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ',
         english: '“And do not come near this tree, or you will be of the wrongdoers.”',
-      },
-      'Gaur karo ki jo kabhi nahi kaha gaya. Is kahani ki sabse zaroori cheez ka naam kabhi nahi bataya jaata. Na gehun, na angoor, na anjeer. Bas yeh ped, aur kuch nahi. Zaroori yeh nahi ki us par kya uga, zaroori yeh hai ki uske baare mein kya kaha gaya. Kitaab baaki sab jaan-boojh kar chhod deti hai taaki nazrein lafz par tiki rahein.',
+      },"Kya tumne dekha, ped ka naam kahin nahi aata? Na gehun, na angoor, na anjeer. Bas ek ped. Kyunki baat us par lage phal ki nahi thi. Baat us hukm ki thi jo uske baare mein diya gaya. Kitaab baaki tafseel jaan-boojh kar nahi batati, taaki hamari nazar asal baat se na hate.",
     ),
     scene(
       'adam-c5-enemy',
@@ -1040,14 +959,12 @@ const adam5: Chapter = {
       'The edge of a dark garden with warm light between its trees, a coiling column of dark smoke waiting at the gate',
       'The enemy, named',
       'Before a single whisper is described, the danger is named. "Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable." Not a monster. Not a serpent in the dark. An enemy, announced in advance, with his one tactic told. He wants you outside.',
-      "کسی وسوسے کے بیان ہونے سے پہلے، مقام بتا دیا گیا۔ اے آدم، یہ تیرا اور تیری بیوی کا دشمن ہے، پس وہ تم دونوں کو اس باغ سے ہرگز نہ نکال دے، ورنہ تو مشقت میں پڑ جائے گا۔ کوئی راکنش نہیں، نہ اندھیرے میں کوئی سانپ۔ ایک دشمن، پہلے سے اعلان شدہ، اور اس کی اکلوتی چال بھی بتا دی گئی: وہ تم دونوں کو باہر دیکھنا چاہتا ہے۔",
       [Q('20:117'), Q('7:22'), Q('2:36')],
       {
         ref: 'Qur’an 20:117',
         arabic: 'فَقُلۡنَا يَـٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوّٞ لَّكَ وَلِزَوۡجِكَ فَلَا يُخۡرِجَنَّكُمَا مِنَ ٱلۡجَنَّةِ فَتَشۡقَىٰٓ',
         english: '“So We said: Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable.”',
-      },
-      'Kisi behkaawe ke bayaan hone se pehle, muqam bata diya gaya. Ae Adam, yeh tera aur teri biwi ka dushman hai, toh woh tum dono ko is baagh se hargiz nikalwa na de, warna tu mushaqqat mein pad jayega. Koi bhoot nahi, na andhere mein koi saanp. Ek dushman, pehle se elaan kiya hua, aur uski akeli chaal bhi bata di gayi: woh tum dono ko baahar dekhna chahta hai.',
+      },"Kisi waswase ka zikr aane se pehle hi dushman ke baare mein bata diya gaya: \"Adam, yeh tum dono ka dushman hai. Dekhna, tumhein baagh se nikaal na de, phir zindagi mushkil ho jaayegi.\" Koi andhere ka bhoot nahi. Dushman pehle se pehchaan karwa diya gaya, aur uska maqsad bhi: tum dono ko yahan se baahar karna.",
     ),
     scene(
       'adam-c5-enough',
@@ -1055,14 +972,12 @@ const adam5: Chapter = {
       'Rich dark earth bearing a spring, the shadow of a broad leaf, and ripe faintly glowing fruit',
       'Nothing to want',
       'Then the verses list what he already had. No hunger in it, and no nakedness. No thirst, and no burning sun. Four needs, all met, all guaranteed before anyone asked. So when the whisper came offering more, there was nothing missing for it to fill. The offer had to be a lie about what he lacked. The truth of what he wanted was already his.',
-      "پھر آیتیں گنتی ہیں کہ اس کے پاس پہلے سے کیا تھا: اس میں نہ بھوک، نہ بے پردگی، نہ پیاس، نہ جلاتی دھوپ۔ چار ضرورتیں، سب پوری، سب پہلے سے یقینی۔ تو جب وسوسہ اور زیادہ کی پیشکش لے کر آیا تو بھرنے کے لیے کچھ کمی تھی ہی نہیں۔ پیشکش کو اس کمی کا جھوٹ بننا پڑا، کیونکہ جو وہ چاہتا تھا اس کی سچائی تو پہلے سے اس کی تھی۔",
       [Q('20:118'), Q('20:119'), Q('15:40')],
       {
         ref: 'Qur’an 20:118',
         arabic: 'إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعۡرَىٰ',
         english: '“You have in it that you neither hunger nor become naked.”',
-      },
-      'Phir aayatein ginti hain ki uske paas pehle se kya tha: ismein na bhookh, na be-pardagi, na pyaas, na jalti dhoop. Chaar zarooratein, sab poori, sab pehle se yaqeeni. Toh jab behkaawa aur zyada ki peshkash le kar aaya toh bharne ke liye koi kami thi hi nahi. Peshkash ko us kami ka jhooth banna pada, kyunki jo woh chahta tha uski sacchai toh pehle se uski thi.',
+      },"Phir aayatein yaad dilati hain ki Adam ke paas kya tha: na bhookh, na be-pardagi, na pyaas, na dhoop ki jalan. Chaar zarooratein, sab poori. Jab waswasa aaya, bharne ko koi kami thi hi nahi. Use yeh jhooth dikhana tha ki kuch kami hai. Jo Adam chahte the, woh unke paas pehle se tha.",
       undefined,
       [{ loc: '20:118', text: 'No hunger in it, and no nakedness.' }, { loc: '20:119', text: 'No thirst, and no burning sun.' }],
     ),
@@ -1100,14 +1015,12 @@ const adam6: Chapter = {
       'A bare dark tree trunk at the edge of the frame, no leaves and no fruit, a wide clear margin around its base',
       'He swore',
       'The whisper arrived quietly, and it did not sound like a trap. It offered them the tree, and with it a life that never ends. Both were false. Then comes the detail that makes the story land. He swore to them: "I am to you a sincere adviser." Not a suggestion. An oath. And when they looked at him, they saw no monster. They saw a well-wisher. That is the whole method, and it has not changed since.',
-      "وسوسہ دو جملوں میں آیا، اور دونوں جھوٹے تھے۔ اس درخت سے کھاؤ تو فرشتے بن جاؤ گے، یا ہمیشہ رہو گے۔ پھر وہ تفصیل جو کہانی کو زمین پر اتارتی ہے: اس نے ان دونوں کو قسم کھائی۔ مشورہ نہیں، قسم۔ اور جب انہوں نے اسے دیکھا تو کوئی راکنش نہیں دکھا۔ انہوں نے ایک خیر خواہ دیکھا۔ یہی پورا طریقہ ہے، اور تب سے بدلا نہیں ہے۔",
       [Q('7:20'), Q('7:21'), Q('20:120')],
       {
         ref: 'Qur’an 7:21',
         arabic: 'وَقَاسَمَهُمَآ إِنِّي لَكُمَا لَمِنَ ٱلنَّـٰصِحِينَ',
         english: '“And he swore to them both: I am, to you, among the sincere advisers.”',
-      },
-      'Behkaawa do jumlon mein aaya, aur dono jhoothe the. Is ped se khao toh farishte ban jaoge, ya hamesha rahoge. Phir woh tafseel jo kahani ko zameen par utaarti hai: usne un dono ko qasam khaayi. Mashwara nahi, qasam. Aur jab unhone use dekha toh koi darawni cheez nahi dikhi. Unhone ek khair-khwah dekha. Yahi poora tareeqa hai, aur tab se badla nahi hai.',
+      },"Waswasa dheere se aaya. Jaise koi khair ki baat ho. Usne ped ka zikr kiya aur aisi zindagi ka jo kabhi khatam na ho. Dono baatein jhooth thi. Phir woh tafseel aati hai jo baat ko aur kareeb le aati hai: usne qasam kha kar kaha, \"Main tum dono ka sachcha khair-khwah hoon.\" Sirf mashwara nahi, qasam. Unhein koi darawna dushman nahi dikha. Ek apna sa lagne wala shakhs dikha. Tareeqa tab bhi yahi tha, aaj bhi.",
     ),
     scene(
       'adam-c5-garden',
@@ -1115,14 +1028,12 @@ const adam6: Chapter = {
       'A dark garden before dawn, trees layered from shadow into warm light, a pale path between them, fruit faintly glowing',
       'The promise was the oldest one',
       'Look closely at what he offered, because it was not a fruit. "Shall I show you the tree of immortality, and a kingdom that does not decay?" Everlasting life, and a rule that never fades. Two things the first man had never been asked to want. The first temptation was not to be wicked. It was to be more than he had been made to be.',
-      "غور سے دیکھو کہ اس نے کیا پیش کیا، کیونکہ وہ کوئی پھل نہیں تھا۔ کیا میں تجھے ہمیشگی کا درخت اور ایسی بادشاہی دکھاؤں جو پرانی نہیں ہوتی؟ ہمیشہ کی زندگی، اور ایک ایسی حکمرانی جو کبھی مرجھاتی نہیں۔ دو چیزیں جو پہلے انسان سے کبھی چاہی نہیں گئی تھیں۔ پہلا وسوسہ برا بننے کا نہیں تھا۔ اس سے زیادہ بننے کا تھا جس کے لیے اسے بنایا گیا تھا۔",
       [Q('7:20'), Q('20:120'), Q('7:27')],
       {
         ref: 'Qur’an 20:120',
         arabic: 'فَوَسۡوَسَ إِلَيۡهِ ٱلشَّيۡطَٰنُ قَالَ يَـٰٓـَٔادَمُ هَلۡ أَدُلُّكَ عَلَىٰ شَجَرَةِ ٱلۡخُلۡدِ وَمُلۡكٖ لَّا يَبۡلَىٰ',
         english: '“Then Shayṭān whispered to him: Adam, shall I show you the tree of immortality, and a kingdom that does not decay?”',
-      },
-      'Gaur se dekho ki usne kya pesh kiya, kyunki woh koi phal nahi tha. Kya main tujhe hameshagi ka ped aur aisi badshaahi dikhaun jo kabhi puraani nahi hoti? Hamesha ki zindagi, aur ek aisi hukoomat jo kabhi murjhaati nahi. Do cheezein jo pehle insaan se kabhi chahi nahi gayi thin. Pehla waswasa bura banne ka nahi tha. Usse zyada banne ka tha jis ke liye use banaya gaya tha.',
+      },"Zara gaur karo ki usne kya pesh kiya. Phal ki baat nahi thi: \"Kya main tumhein hamesha ki zindagi aur aisi hukoomat ka raasta dikhaun jo kabhi khatam na ho?\" Na-mitne wali zindagi, aur kabhi na dhalne wali taaqat. Adam se pehle kisi ne yeh khwaahish unke saamne rakhi hi nahi thi. Pehla laalach bura banne ka nahi tha. Apni had se zyada banne ka tha.",
     ),
     scene(
       'adam-c2-hollow',
@@ -1130,14 +1041,12 @@ const adam6: Chapter = {
       'One hollow clay form in a pool of low light, many-coloured grains scattered at its base',
       'One slip, not a campaign',
       'And then the verse refuses to make a drama of it. "So Shayṭān caused them both to slip." Not conquered. Not seduced. Not dragged. Slipped. One movement, on ground where they were already standing, in a place where they were already safe. The Qur’an does not linger on the fall. It moves to the next word: when they tasted it.',
-      "اور پھر آیت اسے ڈراما بنانے سے انکار کرتی ہے۔ پس شیطان نے ان دونوں کو پھسلا دیا۔ نہ فتح کیا، نہ مسحور کیا، نہ گھسیٹا۔ پھسلایا۔ ایک ہی حرکت، اسی زمین پر جہاں وہ پہلے سے کھڑے تھے، اسی جگہ جہاں وہ پہلے سے محفوظ تھے۔ قرآن گرنا پر نہیں رکتا۔ وہ اگلے لفظ کی طرف بڑھتا ہے: جب ان دونوں نے اس کا ذائقہ چکھا۔",
       [Q('2:36'), Q('7:22'), Q('20:121')],
       {
         ref: 'Qur’an 2:36',
         arabic: 'فَأَزَلَّهُمَا ٱلشَّيۡطَٰنُ عَنۡهَا فَأَخۡرَجَهُمَا مِمَّا كَانَا فِيهِ',
         english: '“So Shayṭān caused them both to slip from it, and brought them out of what they had been in.”',
-      },
-      'Aur phir aayat use drama banane se inkaar karti hai. Toh Shaitaan ne un dono ko phisla diya. Na jeeta, na jaadu kiya, na ghasita. Phislaya. Ek hi harkat, usi zameen par jahan woh pehle se khade the, usi jagah jahan woh pehle se mehfooz the. Qur’an girne par nahi rukti. Woh agle lafz ki taraf badhti hai: jab un dono ne uska swaad chakha.',
+      },"Phir Qur'an baat ko seedha rakhta hai: \"Shaitaan ne un dono ko phisla diya.\" Na zabardasti se haraya, na kheench kar le gaya. Bas ek phisalna. Usi jagah, jahan woh mehfooz the. Kitaab girne ko lamba kissa nahi banati. Woh foran agle lamhe par jaati hai: jab unhone us ped ka phal chakha.",
       undefined,
       [{ loc: '7:22', text: 'when they tasted it.' }],
     ),
@@ -1147,14 +1056,12 @@ const adam6: Chapter = {
       'Broad leaves fallen and overlapping on dark ground, layered over each other in haste',
       'They covered themselves',
       'The first thing that happened after was not defiance. It was shame. And then it was work. Their covering was gone, and they began to lay the garden’s leaves over themselves, one over another. Not hiding from each other. Covering. The first human act after the fall is not a sin. It is decency, arriving in the wreckage.',
-      "اس کے بعد پہلا جو ہوا وہ سرکشی نہیں تھی۔ وہ شرم تھی، اور پھر محنت۔ ان کا پردہ جاتا رہا، اور وہ باغ کے پتے اپنے اوپر رکھنے لگے، ایک کے اوپر ایک۔ ایک دوسرے سے چھپنا نہیں۔ ڈھانپنا۔ گرنا کے بعد انسان کا پہلا عمل گناہ نہیں ہے۔ وہ ملبے میں اترتی ہوئی حیا ہے۔",
       [Q('7:22'), Q('20:121'), Q('7:27')],
       {
         ref: 'Qur’an 7:22',
         arabic: 'فَلَمَّا ذَاقَا ٱلشَّجَرَةَ بَدَتۡ لَهُمَا سَوۡءَٰتُهُمَا وَطَفِقَا يَخۡصِفَانِ عَلَيۡهِمَا مِن وَرَقِ ٱلۡجَنَّةِ',
         english: '“When they tasted the tree, their shame became visible to them, and they began to cover themselves with leaves of the garden.”',
-      },
-      'Uske baad pehla jo hua woh baghawat nahi thi. Woh sharm thi, aur phir mehnat. Unka parda chala gaya, aur woh baagh ke patte apne upar rakhne lage, ek ke upar ek. Ek doosre se chhupna nahi. Dhanpna. Girne ke baad insaan ka pehla kaam gunaah nahi hai. Woh malbay mein utarti hui haya hai.',
+      },"Girne ke baad pehla ehsaas baghawat nahi tha. Sharm thi. Phir unhone kuch karna shuru kiya. Parda chala gaya tha, toh baagh ke patte ek ke upar ek rakh kar apne aap ko dhakne lage. Ek doosre se chhupne ke liye nahi, apne badan ko dhakne ke liye. Ghalti ke baad pehla kaam ek insaani sharaafat thi.",
       undefined,
       [{ loc: '7:22', text: 'Their covering was gone, and they began to lay the garden’s leaves over themselves, one over another.' }],
     ),
@@ -1164,14 +1071,12 @@ const adam6: Chapter = {
       'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
       'And He called to them',
       'Then their Lord called to them. Not after a long silence. Not from a distance. Not with a verdict already written. Called. And what He called was a question that already held the answer. "Did I not forbid you that tree, and did I not tell you that Shayṭān is your clear enemy?" He was asking them to say it themselves.',
-      "پھر ان کے رب نے انہیں پکارا۔ نہ کسی لمبی خاموشی کے بعد، نہ دور سے، نہ کسی لکھے ہوئے فیصلے کے ساتھ۔ پکارا۔ اور جو پکارا وہ ایک سوال تھا جس میں جواب پہلے سے تھا: کیا میں نے تمہیں اس درخت سے منع نہیں کیا تھا، اور کیا میں نے تم سے نہیں کہا تھا کہ شیطان تمہارا کھلا دشمن ہے؟ وہ ان سے یہ خود کہلوا رہا تھا۔",
       [Q('7:22'), Q('2:37'), Q('20:122')],
       {
         ref: 'Qur’an 7:22',
         arabic: 'وَنَادَىٰهُمَا رَبُّهُمَآ أَلَمۡ أَنۡهَكُمَا عَن تِلۡكُمَا ٱلشَّجَرَةِ وَأَقُل لَّكُمَآ إِنَّ ٱلشَّيۡطَٰنَ لَكُمَا عَدُوّٞ مُّبِينٞ',
         english: '“And their Lord called to them: did I not forbid you that tree, and did I not say to you that Shayṭān is a clear enemy to you?”',
-      },
-      'Phir unke Rabb ne unhein pukaara. Na kisi lambi khamoshi ke baad, na door se, na kisi likhe hue faisle ke saath. Pukaara. Aur jo pukaara woh ek sawaal tha jismein jawaab pehle se tha: kya Mainne tumhein us ped se mana nahi kiya tha, aur kya Mainne tumse nahi kaha tha ki Shaitaan tumhara khula dushman hai? Woh unse yeh khud bulwa raha tha.',
+      },"Phir unke Rabb ne unhein awaaz di. Na bahut der baad, na kisi doori se, aur na pehle se sunaaye gaye faisle ke saath. Bas pukaara. Sawaal kiya: \"Kya Maine tumhein us ped se mana nahi kiya tha? Kya Maine nahi bataya tha ki Shaitaan tumhara khula dushman hai?\" Sawaal mein jawaab bhi tha. Unhein khud yaad karna tha.",
     ),
   ],
   leftOut: [
@@ -1207,14 +1112,12 @@ const adam7: Chapter = {
       'A single narrow shaft of pale light falling through total darkness onto bare dark earth',
       'He was given the words',
       'The verse does not say Adam found the words. It does not say he composed them. It says he received them. "Then Adam received words from his Lord." They were put in front of him at the worst moment of his life, by the One he had just disobeyed. Repentance in this story begins as a gift. The first thing after the fall is teaching.',
-      "آیت یہ نہیں کہتی کہ آدم نے الفاظ ڈھونڈے، یا گھڑے۔ یہ کہتی ہے کہ انہیں ملے۔ پھر آدم کو اپنے رب کی طرف سے کچھ کلمے ملے۔ اس کی زندگی کے بدترین لمحے میں اس کے سامنے رکھے گئے، اسی ذات نے جس کی ابھی نافرمانی ہوئی تھی۔ اس کہانی میں توبہ ایک عطیے کے طور پر شروع ہوتی ہے۔ گرنا کے بعد پہلی چیز تعلیم ہے۔",
       [Q('2:37')],
       {
         ref: 'Qur’an 2:37',
         arabic: 'فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتٖ فَتَابَ عَلَيۡهِۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ',
         english: '“Then Adam received words from his Lord, and He turned to him in mercy. He is the Ever Returning, the Merciful.”',
-      },
-      'Aayat yeh nahi kehti ki Adam ne alfaaz dhoonde, ya ghade. Yeh kehti hai ki unhein mile. Phir Adam ko apne Rabb ki taraf se kuch kalme mile. Unki zindagi ke badtareen lamhe mein unke saamne rakhe gaye, usi zaat ne jinki abhi naafarmani hui thi. Is kahani mein tauba ek tohfe ke taur par shuru hoti hai. Girne ke baad pehli cheez taleem hai.',
+      },"Aayat yeh nahi kehti ki Adam ne apne liye alfaaz dhoondhe. Na yeh ki unhone khud bana liye. Kehti hai, unhein alfaaz sikhaye gaye: \"Phir Adam ne apne Rabb se kuch kalime seekhe.\" Zindagi ke sabse bhaari lamhe mein, usi Rabb ki taraf se jinki naafarmaani hui thi. Yahan tauba ki shuruaat ek tohfe se hoti hai. Girne ke baad pehla qadam taleem tha.",
     ),
     scene(
       'adam-c7-dawn',
@@ -1222,14 +1125,12 @@ const adam7: Chapter = {
       'A wide horizon at first light graded from indigo through ash to a warm band of light on the earth',
       'And what the words were',
       'And the words are given to us. "Our Lord, we have wronged ourselves. And if You do not forgive us and have mercy on us, we will surely be among the losers." Look at who is speaking. Not one of them, blaming the other. Both of them, together, carrying it between them. It is the shortest sentence in the story, and the heaviest.',
-      "اور وہ الفاظ ہمیں دے دیے گئے ہیں، کہانی کا مختصر ترین اور سب سے بھاری جملہ۔ اے ہمارے رب، ہم نے اپنی جانوں پر ظلم کیا۔ اور اگر تو نے ہمیں معاف نہ کیا اور ہم پر رحم نہ کیا تو ہم یقیناً نقصان اٹھانے والوں میں سے ہو جائیں گے۔ دیکھو کون بول رہا ہے: نہ ایک دوسرے پر الزام۔ دونوں، ساتھ ساتھ، بوجھ اپنے درمیان اٹھائے ہوئے۔",
       [Q('7:23'), Q('2:37')],
       {
         ref: 'Qur’an 7:23',
         arabic: 'قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ',
         english: '“They both said: our Lord, we have wronged ourselves, and if You do not forgive us and have mercy on us, we will surely be among the losers.”',
-      },
-      'Aur woh alfaaz hamein de diye gaye hain, kahani ka sabse chhota aur sabse bhaari jumla. Ae hamare Rabb, humne apni jaanon par zulm kiya. Aur agar Tune hamein maaf na kiya aur hum par reham na kiya toh hum yaqeenan nuksaan uthane walon mein se ho jayenge. Dekho kaun bol raha hai: na ek doosre par ilzaam. Dono, saath saath, bojh apne beech mein uthaye hue.',
+      },"Woh alfaaz humein bhi sikha diye gaye: \"Ae hamare Rabb, humne apne hi saath na-insaafi ki. Agar Tu humein maaf na kare aur hum par reham na kare, toh hum ghaate mein reh jaayenge.\" Dekho, kaun bol raha hai. Na Adam Hawwa ko dosh de rahe hain, na Hawwa Adam ko. Dono saath khade hain. Chhota sa jumla, magar poori kahani ka bojh ismein hai.",
     ),
     scene(
       'adam-c7-open',
@@ -1237,14 +1138,12 @@ const adam7: Chapter = {
       'Dark earth broken open and layered, lit by a low pale light',
       'Wronged ourselves',
       'Hear the confession slowly, because it is exact. They do not say: we sinned against You. They say: we wronged ourselves. The harm is named where it actually landed, by the ones who did it, with no defence and no comparison. That is what the Qur’an calls tawbah. A person finally describing the damage accurately, in the presence of the One who can repair it.',
-      "اس اقرار کو آہستہ سنو، کیونکہ یہ دقیق ہے۔ انہوں نے نہیں کہا: ہم نے تیرے خلاف گناہ کیا۔ انہوں نے کہا: ہم نے اپنی جانوں پر ظلم کیا۔ نقصان وہاں نام دیا گیا جہاں وہ واقعی پہنچا تھا، انہوں نے کیا جنہوں نے، بغیر کسی صفائی کے اور بغیر کسی موازنے کے۔ قرآن اسی کو توبہ کہتا ہے: انسان آخرکار نقصان کا درست نام رکھے، اس کی موجودگی میں جو اسے ٹھیک کر سکتا ہے۔",
       [Q('7:23'), Q('2:37')],
       {
         ref: 'Qur’an 7:23',
         arabic: 'رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا',
         english: '“Our Lord, we have wronged ourselves.”',
-      },
-      'Is iqraar ko aahista suno, kyunki yeh daqeeq hai. Unhone nahi kaha: humne Tere khilaaf gunaah kiya. Unhone kaha: humne apni jaanon par zulm kiya. Nuqsaan wahan naam diya gaya jahan woh waqai pahuncha tha, unhone kiya jinhone, bina kisi safai ke aur bina kisi muqabile ke. Qur’an isi ko tauba kehta hai: insaan aakhirkaar nuqsaan ka sahi naam rakhe, uski maujoodgi mein jo use theek kar sakta hai.',
+      },"Is iqraar ko aahista suno. Woh yeh nahi kehte ki Tere saath bura kiya; woh kehte hain apne hi saath na-insaafi ki. Jo nuqsaan hua, uska naam seedha liya. Na safai, na kisi aur se muqabla. Tauba shayad yahin se shuru hoti hai: jab insaan nuqsaan ko pehchaan kar, uske saamne sach bolta hai jo use sudhaar sakta hai.",
     ),
     scene(
       'adam-c1-decree',
@@ -1252,14 +1151,12 @@ const adam7: Chapter = {
       'A blade of warm amber light falling on one bare patch of dark earth',
       'Chosen, not tolerated',
       'Now the verse that reports the outcome. Watch its order. "Then his Lord chose him, and turned to him in mercy, and guided him." Three things, and the first is not forgiveness. It is selection. He was picked out at his lowest point, before he had done anything new. The fall is not the end of this story. It is not even the centre.',
-      "اب وہ آیت جو نتیجہ بتاتی ہے، اور اس کی ترتیب دیکھو۔ پھر اس کے رب نے اسے چن لیا، اور اس کی توبہ قبول کی، اور ہدایت دی۔ تین چیزیں، اور پہلی معافی نہیں بلکہ انتخاب ہے: سب سے نچلے مقام پر اسے چن لیا گیا، اس سے پہلے کہ وہ کچھ نیا کرتا۔ گرنا اس کہانی کا انجام نہیں ہے۔ یہ اس کا مرکز بھی نہیں ہے۔",
       [Q('20:122'), Q('2:37')],
       {
         ref: 'Qur’an 20:122',
         arabic: 'ثُمَّ ٱجۡتَبَٰهُ رَبُّهُۥ فَتَابَ عَلَيۡهِ وَهَدَىٰ',
         english: '“Then his Lord chose him, and turned to him in mercy, and guided him.”',
-      },
-      'Ab woh aayat jo nateeja batati hai, aur uski tarteeb dekho. Phir uske Rabb ne use chun liya, aur uski tauba qubool ki, aur hidayat di. Teen cheezein, aur pehli maafi nahi balki chunaaw hai: sabse neechle muqam par use chun liya gaya, usse pehle ki woh kuch naya karta. Girna is kahani ka anjaam nahi hai. Yeh iska markaz bhi nahi hai.',
+      },"Ab nateeje ki aayat suno: \"Phir unke Rabb ne unhein chun liya, unki tauba qubool ki, aur raasta dikha diya.\" Teen baatein. Sabse pehle, Allah ne unhein chuna. Unki sabse kamzor ghadi mein, agla qadam uthane se pehle. Is kahani mein girna aakhri baat nahi. Aur na hi sabse badi baat.",
     ),
     scene(
       'adam-c7-road',
@@ -1267,14 +1164,12 @@ const adam7: Chapter = {
       'A worn pale path crossing a dark plain toward a distant band of warm light',
       'The promise that outlasts the door',
       'The story ends outside the garden, and it ends on a promise. "Go down, all of you, from here." And in the same breath: "if guidance comes to you from Me, whoever follows My guidance will have no fear, and they will not grieve." The door closed. The road did not. And whoever follows it walks without fear, and without grief.',
-      "کہانی باغ کے باہر ختم ہوتی ہے، اور ایک وعدے پر ختم ہوتی ہے۔ تم سب یہاں سے اتر جاؤ۔ اور اسی سانس میں: اگر میری طرف سے تمہارے پاس ہدایت آئے تو جو میری ہدایت کی پیروی کرے گا اس پر نہ کوئی خوف ہوگا اور نہ وہ غمگین ہوں گے۔ دروازہ بند ہوا۔ راستہ بند نہیں ہوا۔ اور جو اس پر چلے گا وہ بے خوف اور بے غم چلے گا۔",
       [Q('2:38'), Q('2:39'), Q('20:123'), Q('20:124')],
       {
         ref: 'Qur’an 2:38',
         arabic: 'فَإِمَّا يَأۡتِيَنَّكُم مِّنِّي هُدٗى فَمَن تَبِعَ هُدَايَ فَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ',
         english: '“If guidance comes to you from Me, whoever follows My guidance, no fear will be upon them, nor will they grieve.”',
-      },
-      'Kahani baagh ke baahar khatam hoti hai, aur ek waade par khatam hoti hai. Tum sab yahan se utar jao. Aur usi saans mein: agar Meri taraf se tumhare paas hidayat aaye toh jo Meri hidayat ki peiravi karega us par na koi khauf hoga aur na woh ghamgeen honge. Darwaza band hua. Raasta band nahi hua. Aur jo us par chalega woh be-khauf aur be-gham chalega.',
+      },"Kahani baagh ke baahar khatam hoti hai, magar umeed ke baghair nahi: \"Tum sab yahan se utar jao.\" Aur usi saans mein: \"Jab Meri taraf se tumhare paas hidayat aaye, jo us par chalega, uske liye na khauf hoga, na gham.\" Darwaaza band hua, raasta nahi. Us raaste par chalne wale ko kal ka darr aur guzre kal ka gham akela nahi chhodta.",
     ),
   ],
   leftOut: [
@@ -1310,7 +1205,6 @@ const nuh1: Chapter = {
       'A vast dark plain under heavy cloud, small standing stones on the horizon',
       'Nine hundred and fifty',
       'The Qur’an gives the number plainly, and it is the only figure of its kind in the book. He stayed among them a thousand years, less fifty. Not a lifetime. Not a generation. Fifty years short of a millennium, in a place where the ground was already hard and the stones were already standing. And the verse does not present this as a marvel. It gives it as a duration, the way a record states a fact.',
-      "قرآن یہ عدد صاف بتا دیتا ہے، اور یہ کتاب میں اپنی نوعیت کا واحد عدد ہے۔ وہ ان کے درمیان ہزار سال رہے، پچاس کم۔ ایک عمر نہیں۔ ایک نسل نہیں۔ ہزار سال سے پچاس کم، ایسی جگہ جہاں زمین پہلے ہی سخت تھی اور پتھر پہلے ہی کھڑے تھے۔ اور آیت اسے کوئی معجزہ بنا کر پیش نہیں کرتی۔ وہ اسے ایک مدت بتاتی ہے، جیسے کوئی ریکارڈ حقیقت بتاتا ہے۔",
       [Q('29:14')],
       {
         ref: 'Qur’an 29:14',
@@ -1325,7 +1219,6 @@ const nuh1: Chapter = {
       'Heavy rain falling through darkness onto already flooded ground',
       'Warn them',
       'Every form of the call opens the same way, and the mission is stated without ceremony: warn your people before a painful punishment comes to them. Not convince, not reason until they agree. Warn. And the Qur’an reports this same opening in five different surahs, which is its own kind of emphasis: this message was delivered, it was delivered plainly, and no one will be able to say at the end that they were not told.',
-      "دعوت کی ہر شکل اسی طرح کھلتی ہے، اور مشن بغیر کسی تکلف کے بتا دیا جاتا ہے: اپنی قوم کو ڈرا اس سے پہلے کہ ان پر دردناک عذاب آ جائے۔ قائل کرنا نہیں، راضی کرنا نہیں۔ ڈرانا۔ اور قرآن یہی آغاز پانچ مختلف سورتوں میں بیان کرتا ہے، جو اپنے آپ میں ایک تاکید ہے: یہ پیغام پہنچا، صاف پہنچا، اور آخر میں کسی کو یہ کہنے کا موقع نہیں ملے گا کہ انہیں بتایا نہیں گیا تھا۔",
       [Q('71:1'), Q('71:2'), Q('11:25'), Q('7:59')],
       {
         ref: 'Qur’an 71:1',
@@ -1340,7 +1233,6 @@ const nuh1: Chapter = {
       'A wide field of soft light falling across dark ground',
       'Three things, and a promise',
       'And what the warning asks is not heroic. Worship God, be mindful of Him, and obey me. Then the promise: He will forgive you some of your sins, and give you respite to a named term. That is the offer, and it is almost modest. Not paradise first, not victory first. Forgiveness, and time. He is asking a people who have nothing to lose and everything to gain, and it is worth holding that in view for the rest of the night.',
-      "اور یہ تنبیہ کوئی بہادری نہیں مانگتی۔ اللہ کی عبادت کرو، اس کا تقویٰ رکھو، اور میری اطاعت کرو۔ پھر وعدہ: وہ تمہارے کچھ گناہ معاف کر دے گا، اور تمہیں ایک مقررہ وقت تک مہلت دے گا۔ یہ ہے پیشکش، اور یہ تقریباً معمولی ہے۔ جنت پہلے نہیں، فتح پہلے نہیں۔ معافی، اور وقت۔ وہ ایسی قوم سے مانگ رہا ہے جس کے پاس کھونے کو کچھ نہیں اور پانے کو سب کچھ ہے، اور اسے پوری رات یاد رکھنے کے قابل ہے۔",
       [Q('71:3'), Q('71:4'), Q('11:26')],
       {
         ref: 'Qur’an 71:4',
@@ -1355,7 +1247,6 @@ const nuh1: Chapter = {
       'A vast dark plain under heavy cloud, small standing stones on the horizon',
       'They said the same three things',
       'And the answer is the answer every warner receives, because it is not really an answer to an argument. You are only a man like us. Only the lowest of us follow you. You have no superiority over us. We think you are lying. Three objections, and not one of them is about God. It is about the messenger’s standing and the followers’ worth, which means the case was never being tried on its merits.',
-      "اور جواب وہی ہے جو ہر ڈرانے والے کو ملتا ہے، کیونکہ یہ دراصل کسی دلیل کا جواب نہیں۔ تم ہماری طرح ایک انسان ہو۔ صرف ہمارے پست لوگ تمہاری پیروی کرتے ہیں۔ تمہیں ہم پر کوئی برتری نہیں۔ ہمارے خیال میں تم جھوٹے ہو۔ تین اعتراضات، اور ایک بھی اللہ کے بارے میں نہیں۔ یہ پیغام لانے والے کی حیثیت اور پیروی کرنے والوں کی قدر کے بارے میں ہے، یعنی معاملہ کبھی اپنی حقیقت پر نہیں سنا گیا۔",
       [Q('11:27')],
       {
         ref: 'Qur’an 11:27',
@@ -1370,7 +1261,6 @@ const nuh1: Chapter = {
       'Vast dark swells rising toward the frame, one far swell taller than the rest',
       'I will not drive them away',
       'And this is where the night turns, because the warner of a people is offered a bargain and refuses it on the one point that cannot be conceded. He does not ask for a wage. He does not claim to hold the treasures of God, or to know the unseen, or to be an angel. And the people you want me to drive away, he says, the ones your eyes despise: I will not drive them out. Their Lord knows what is in them. If I did that, I would be among the wrongdoers.',
-      "اور یہیں رات کا رخ بدلتا ہے، کیونکہ قوم کے اس داعی کو ایک سودا پیش کیا جاتا ہے اور اسے اس ایک نکتے پر ٹھکرا دیتا ہے جہاں جھکنا ممکن نہیں۔ وہ اجر نہیں مانگتا۔ وہ نہ یہ کہتا ہے کہ اللہ کے خزانے اس کے پاس ہیں، نہ غیب کا علم، نہ یہ کہ وہ فرشتہ ہے۔ اور جنہیں تم نکلوا دینا چاہتے ہو، کہتا ہے، جنہیں تمہاری آنکھیں حقیر سمجھتی ہیں: میں انہیں نکالوں گا نہیں۔ ان کے رب کو معلوم ہے جو ان کے اندر ہے۔ اگر میں ایسا کرتا تو ظالموں میں سے ہوتا۔",
       [Q('11:29'), Q('11:30'), Q('11:31')],
       {
         ref: 'Qur’an 11:29',
@@ -1385,7 +1275,6 @@ const nuh1: Chapter = {
       'Heavy rain falling through darkness onto already flooded ground',
       'Bring it, then',
       'And the end of the argument is not a refutation. It is a challenge thrown at a man who has just told them he holds nothing: we have argued enough, so bring on what you threaten, if you are truthful. And he answers it by stepping aside from it entirely. The knowledge is with God. I am only a clear warner. He will not pretend to a power he was never given, which is the difference between a prophet and every man who has ever claimed one.',
-      "اور بحث کا انجام کوئی تردید نہیں۔ یہ ایک چیلنج ہے جو ایسے شخص پر پھینکا جاتا ہے جس نے ابھی کہا تھا کہ اس کے پاس کچھ نہیں: ہم نے بحث بہت کر لی، اب لے آؤ جو تم ڈراتے ہو، اگر تم سچے ہو۔ اور وہ اس کا جواب اس سے کنارہ کش ہو کر دیتا ہے۔ علم اللہ کے پاس ہے۔ میں صرف ایک صاف ڈرانے والا ہوں۔ وہ ایسی طاقت کا دعویٰ نہیں کرے گا جو اسے کبھی دی نہیں گئی، اور یہی فرق ہے ایک نبی اور دنیا کے ہر ایسے شخص کے درمیان جس نے نبی ہونے کا دعویٰ کیا۔",
       [Q('11:32'), Q('11:33'), Q('11:35')],
       {
         ref: 'Qur’an 11:32',
@@ -1428,7 +1317,6 @@ const nuh2: Chapter = {
       'A dense stand of reeds bent hard to one side by wind, crossing into a barrier',
       'Then he complained',
       'After that answer, the Qur’an does something unusual and very human: it lets the prophet speak. And what he says is not a curse. It is a report, given to God, and it is almost a sigh. Lord, I have called my people night and day, and my calling has only made them flee further. That is the whole confession, and it is worth noticing how much of this story is Nūḥ talking rather than preaching.',
-      "اس جواب کے بعد قرآن ایک غیر معمولی اور بہت انسانی کام کرتا ہے: یہ نبی کو بولنے دیتا ہے۔ اور وہ جو کہتے ہیں وہ کوئی بددعا نہیں۔ یہ ایک رپورٹ ہے، اللہ کے سامنے دی گئی، اور تقریباً ایک آہ ہے۔ اے رب، میں نے اپنی قوم کو رات اور دن بلایا، اور میری دعوت نے انہیں صرف مزید بھڑکا کر بھگا دیا۔ پوری شکایت یہی ہے، اور غور طلب ہے کہ اس کہانی کا کتنا حصہ نبی سبق دے رہا ہے، اور کتنا اپنے رب سے کچھ کہہ رہا ہے۔",
       [Q('71:5'), Q('71:6')],
       {
         ref: 'Qur’an 71:5',
@@ -1443,7 +1331,6 @@ const nuh2: Chapter = {
       'Heavy rain falling through darkness onto already flooded ground',
       'Fingers in their ears',
       'Then the sentence that makes the whole night. Every time I called them, that You might forgive them, they put their fingers in their ears, wrapped themselves in their clothes, persisted, and grew more arrogant. Picture it. Not a debate being lost. A man speaking to people who have physically blocked the sound of him. There is no answer to a closed ear, and he kept speaking anyway for nine hundred and fifty years.',
-      "پھر وہ جملہ جو پوری رات بنا دیتا ہے۔ جب بھی میں نے انہیں بلایا کہ تو انہیں معاف کر دے، انہوں نے اپنے کانوں میں انگلیاں ٹھونس لیں، اپنے کپڑوں میں لپٹ گئے، اپنی بات پر اڑے رہے، اور اور زیادہ تکبر کیا۔ اسے دیکھیں۔ کوئی بحث ہارتی ہوئی نہیں۔ ایک شخص کچھ کہہ رہا ہے اور سننے والوں نے اس کی آواز کو جسمانی طور پر بند کر لیا ہے۔ بند کان کا کوئی جواب نہیں ہوتا، اور وہ پھر بھی نو سو پچاس سال تک کہتے رہے۔",
       [Q('71:7')],
       {
         ref: 'Qur’an 71:7',
@@ -1458,7 +1345,6 @@ const nuh2: Chapter = {
       'A wide field of soft light falling across dark ground',
       'Then the argument changed',
       'And here is the move that separates him from every angry preacher. He does not raise his voice. He changes his approach, turning every door he can find: by night and by day, openly, then publicly and in secret, and then calling them to seek forgiveness.',
-      "اور یہاں وہ بات ہے جو انہیں ہر غصے میں آکر وعظ کرنے والے سے الگ کرتی ہے۔ وہ آواز نہیں اٹھاتے۔ وہ اپنا طریقہ بدلتے ہیں اور ہر ممکن دروازہ کھٹکھٹاتے ہیں: رات اور دن، علی الاعلان، پھر سب کے سامنے اور چپکے سے، اور پھر انہیں استغفار کی طرف بلاتے ہیں۔",
       [Q('71:8'), Q('71:9'), Q('71:10')],
       {
         ref: 'Qur’an 71:9',
@@ -1473,7 +1359,6 @@ const nuh2: Chapter = {
       'A low clay oven sunk into dark ground, its mouth glowing ember red, smoke rising',
       'The most ordinary weapon',
       'And this is where the season turns outward again, because the argument he makes is not about God’s power. It is about rain. Ask forgiveness of your Lord, He is ever forgiving, and He will send the sky on you in abundance, and increase you in wealth and children, and give you gardens and rivers. Grain, water, children, land. He offered them the small ordinary things they actually wanted, and said the door was still open. Heaven can wait; here is what you need tomorrow.',
-      "اور یہیں سیزن پھر باہر کی طرف مڑتا ہے، کیونکہ اس کی دلیل اللہ کی قدرت کے بارے میں نہیں۔ یہ بارش کے بارے میں ہے۔ اپنے رب سے معافی مانگو، وہ بہت بخشنے والا ہے، وہ آسمان سے تم پر خوب برسائے گا، اور مال اور اولاد میں تمہیں بڑھائے گا، اور تمہیں باغ اور نہریں دے گا۔ اناج، پانی، اولاد، زمین۔ اس نے انہیں وہی معمولی چیزیں پیش کیں جو وہ واقعی چاہتے تھے، اور کہا کہ دروازہ اب بھی کھلا ہے۔ جنت بعد میں، یہ ہے جو تمہیں کل چاہیے۔",
       [Q('71:10'), Q('71:11'), Q('71:12')],
       {
         ref: 'Qur’an 71:11',
@@ -1488,7 +1373,6 @@ const nuh2: Chapter = {
       'Vast dark swells rising toward the frame, one far swell taller than the rest',
       'What they were doing all along',
       'But the Qur’an does not let the offer stand alone, because it shows what the refusal actually consisted of. They said to each other: do not abandon your gods. Wadd, Suwāʿ, Yaghūth, Yaʿūq, Nasr. Five names, and the surah holds them up so no one can pretend the objection was philosophy. And with it, a deeper thing: they made a great plan, and they used their money and their children to keep others away from the call.',
-      "لیکن قرآن اس پیشکش کو تنہا نہیں رہنے دیتا، کیونکہ وہ دکھاتا ہے کہ انکار حقیقت میں کیا تھا۔ وہ ایک دوسرے سے کہتے رہے: اپنے معبودوں کو نہ چھوڑو۔ ود، سواع، یغوث، یعوق، نسر۔ پانچ نام، اور سورت انہیں سامنے رکھتی ہے تاکہ کوئی یہ نہ کہہ سکے کہ اعتراض فلسفے کا تھا۔ اور اس کے ساتھ ایک گہری بات: انہوں نے بڑی چال چلی، اور اپنے مال اور اولاد سے دوسروں کو اس دعوت سے دور رکھا۔",
       [Q('71:23'), Q('71:22'), Q('71:21')],
       {
         ref: 'Qur’an 71:23',
@@ -1503,7 +1387,6 @@ const nuh2: Chapter = {
       'A dark mountain ridge across still black water, its summit lost in cloud',
       'How much is left',
       'And what followed their persistence was not a rebuke, and it was not a consolation either. It was an instruction. Build the ark, under Our eyes and by Our revelation, and do not speak to Me about those who have done wrong, for they are to be drowned. That is what nine hundred and fifty years of refusal had come to, and the verse that carries it says something easy to miss: he was told this because no one else was going to believe.',
-      "اور ان کے اصرار کے بعد جو حکم آیا وہ کوئی ڈانٹ نہیں، اور کوئی تسلی بھی نہیں۔ یہ ایک ہدایت ہے۔ کشتی بنا، ہماری آنکھوں کے سامنے اور ہماری وحی سے، اور ظلم کرنے والوں کے بارے میں مجھ سے بات نہ کر، کیونکہ وہ ڈوبنے والے ہیں۔ نو سو پچاس سال کے انکار کا انجام یہی نکلا، اور آیت اس کے ساتھ ایک ایسی بات کہتی ہے جو آسانی سے چھوٹ جاتی ہے: اب تمہاری قوم میں سے کوئی ایمان نہیں لائے گا، جو لے آئے ہیں وہی بس ہیں۔",
       [Q('11:36'), Q('11:37')],
       {
         ref: 'Qur’an 11:37',
@@ -1546,7 +1429,6 @@ const nuh3: Chapter = {
       'The dark flank of a wooden hull seen close, heavy planks and wet seams between them',
       'Under Our eyes',
       'The instruction is short and it is the strangest commission in the Qur’an: build a ship. Not on water, not beside water, on dry ground, in front of a people who have spent centuries telling him he is a liar. And the phrase that governs it is worth holding on to: under Our eyes, and by Our revelation. He is not building a boat against a flood he can see coming. He is building an argument out of timber, and he is being watched while he does it.',
-      "ہدایت مختصر ہے اور یہ قرآن کا سب سے عجیب فرمان ہے: کشتی بناؤ۔ پانی پر نہیں، پانی کے کنارے نہیں، خشک زمین پر، ان لوگوں کے سامنے جنہوں نے صدیوں تک اسے جھوٹا کہا۔ اور جو جملہ اس کام پر حاکم ہے وہ تھامنے کے قابل ہے: ہماری آنکھوں کے سامنے، اور ہماری وحی سے۔ وہ کسی نظر آنے والے سیلاب کے خلاف کشتی نہیں بنا رہا۔ وہ لکڑی سے ایک دلیل بنا رہا ہے، اور اسے بناتے ہوئے دیکھا جا رہا ہے۔",
       [Q('11:37'), Q('23:27')],
       {
         ref: 'Qur’an 23:27',
@@ -1561,7 +1443,6 @@ const nuh3: Chapter = {
       'A vast dark plain under heavy cloud, small standing stones on the horizon',
       'And they laughed',
       'And this is the detail that makes the scene real: every time a group of his people passed him, they mocked him. Not once, at the announcement. Every time, at the work. They watched a very old man measure and saw and haul timber across a plain, day after day, and they made him a joke. And his answer is the most patient sentence in the season. If you mock us now, we will mock you as you mock, and then you will know who it is that a humbling punishment comes to.',
-      "اور یہی وہ تفصیل ہے جو منظر کو حقیقی بناتی ہے: جب بھی ان کی قوم کا کوئی گروہ اس کے پاس سے گزرتا، وہ اس کا مذاق اڑاتا۔ ایک بار نہیں، اعلان کے وقت نہیں۔ ہر بار، کام کے وقت۔ وہ ایک بہت بوڑھے آدمی کو میدان میں ناپتے، چیرتے اور لکڑی ڈھوتے دیکھتے رہے، دن بہ دن، اور اسے مذاق بنا دیا۔ اور اس کا جواب سیزن کا سب سے صبر والا جملہ ہے۔ اگر تم اب ہم پر ہنستے ہو، تو ہم بھی تم پر ایسے ہنسیں گے جیسے تم ہنستے ہو، اور پھر تم جان لو گے کہ رسوا کرنے والا عذاب کس پر آتا ہے۔",
       [Q('11:38'), Q('11:39')],
       {
         ref: 'Qur’an 11:38',
@@ -1576,7 +1457,6 @@ const nuh3: Chapter = {
       'A low clay oven sunk into dark ground, its mouth glowing ember red, thin smoke rising',
       'Until the oven',
       'The sign is not thunder and it is not an angel. It is an oven. When Our command comes and the oven boils over, load it with two of every kind, and your family, except those against whom the word has already passed, and whoever believes. That is the whole signal, and it is deliberately ordinary: a domestic thing, in a house, in a village, boiling when it should not. And the verse closes with the number that carries the rest of the night: and none believed with him except a few.',
-      "نشانی گرج نہیں ہے اور فرشتہ نہیں۔ یہ ایک تنور ہے۔ جب ہمارا حکم آ جائے اور تنور ابلنے لگے، تو اس میں ہر قسم کے دو دو سوار کر لو، اور اپنے گھر والے، سوائے اس کے جس کے بارے میں بات پہلے ہو چکی ہے، اور جو ایمان لائے۔ پورا اشارہ یہی ہے، اور یہ جان بوجھ کر معمولی ہے: گھر کی ایک چیز، ایک گاؤں میں، جب ابلنا نہ چاہیے تب ابل رہی ہے۔ اور آیت اسی عدد پر ختم ہوتی ہے جو باقی رات اٹھائے ہوئے ہے: اور ان کے ساتھ کچھ ہی لوگ ایمان لائے تھے۔",
       [Q('11:40'), Q('23:27')],
       {
         ref: 'Qur’an 11:40',
@@ -1591,7 +1471,6 @@ const nuh3: Chapter = {
       'A wide field of soft light falling across dark ground',
       'A few',
       'Hold on that last clause, because it is the most surprising thing in a story remembered for a ship full of animals. And none believed with him except a few. Not a multitude rescued from a wicked world. A few. After nine hundred and fifty years of speaking, in the same tone, by day and by night, openly and in secret, with a promise of rain and forgiveness and children. The yield of the longest sermon in history, and the Qur’an states it without a word of complaint.',
-      "اس آخری جملے کو تھام لیں، کیونکہ یہ اس کہانی کی سب سے حیران کن بات ہے جسے جانوروں سے بھری کشتی کی کہانی کے طور پر یاد رکھا جاتا ہے۔ اور ان کے ساتھ کچھ ہی لوگ ایمان لائے۔ کسی ظالم دنیا سے بچائے گئے ہزاروں نہیں۔ چند ایک۔ نو سو پچاس سال تک اسی لہجے میں، دن اور رات، اعلانیہ اور چپکے سے، بارش اور معافی اور اولاد کے وعدے کے ساتھ بولنے کے بعد۔ تاریخ کے سب سے لمبے وعظ کی حاصل، اور قرآن اسے بغیر کسی شکایت کے بیان کر دیتا ہے۔",
       [Q('11:40')],
       {
         ref: 'Qur’an 11:40',
@@ -1606,7 +1485,6 @@ const nuh3: Chapter = {
       'A dark mountain ridge across still black water, its summit lost in low cloud',
       'Pairs',
       'And the cargo is stated with the same spareness. Two of every kind, so that the thing being saved is not a household but a living world, and your family, and whoever believes. No measurements, no manifest, no list of species, no system for feeding them. The Qur’an gives the principle and refuses the inventory, which is the same discipline it keeps everywhere else in this season: say what was said, and let the silence stay silent.',
-      "اور سامان بھی اسی مختصر انداز میں بتایا گیا۔ ہر قسم کے دو دو، تاکہ جو بچایا جا رہا ہے وہ کوئی گھر نہ ہو بلکہ ایک زندہ دنیا ہو، اور اپنے گھر والے، اور جو ایمان لائے۔ کوئی پیمائش نہیں، کوئی فہرست نہیں، کسی نوع کے نام نہیں، انہیں کھلانے کا کوئی نظام نہیں۔ قرآن اصول دیتا ہے اور فہرست سے انکار کر دیتا ہے، اور یہی وہ نظم ہے جو وہ اس پورے سیزن میں ہر جگہ برتتا ہے: جو کہا گیا وہ کہو، اور خاموشی کو خاموش رہنے دو۔",
       [Q('11:40'), Q('23:27'), Q('11:41')],
       {
         ref: 'Qur’an 11:41',
@@ -1649,7 +1527,6 @@ const nuh4: Chapter = {
       'Sheets of heavy rain falling through near darkness onto already flooded ground',
       'The gates',
       'When it comes, it does not come as a wave. The Qur’an describes plumbing. We opened the gates of the sky with water pouring down, and We burst the earth with springs, so the water met, by a command already measured. Two sources, above and below, arriving together on purpose. Not a storm that happened to be large. An opening that was made, in both directions, and then the meeting of what came out of them.',
-      "جب وہ آتا ہے تو لہر کی طرح نہیں آتا۔ قرآن نلکاری بیان کرتا ہے۔ ہم نے آسمان کے دروازے کھول دیے ایسے پانی سے جو مسلسل برستا رہا، اور زمین کو ہم نے چشموں سے پھاڑ دیا، تو پانی آپس میں مل گیا، ایک ایسے حکم سے جو پہلے سے ناپا ہوا تھا۔ دو منبع، اوپر سے اور نیچے سے، جان بوجھ کر ایک وقت پر۔ کوئی طوفان جو اتفاق سے بڑا ہو گیا نہیں۔ ایک دروازہ جو دونوں طرف سے کھولا گیا، اور پھر ان دونوں سے نکلنے والے کا ملنا۔",
       [Q('54:11'), Q('54:12')],
       {
         ref: 'Qur’an 54:11',
@@ -1664,7 +1541,6 @@ const nuh4: Chapter = {
       'The dark flank of a wooden hull seen close, heavy wet planks',
       'Planks and pegs',
       'And the vessel itself is described in four words, and they are all you get: boards and pegs. Dhāti alwāḥin wa dusur. No cabin, no rudder, no sail, no figurehead, no painted name. A thing nailed together out of planks, which is what a ship is before it becomes a symbol. And the Qur’an adds the line that turns it from an object into a claim: it sails under Our eyes, a recompense for the one who was denied.',
-      "اور خود کشتی چار لفظوں میں بیان ہوتی ہے، اور بس اتنا ہی ملتا ہے: تختے اور میخیں۔ ذَاتِ أَلْوَاحٍ وَدُسُرٍ۔ کوئی کیبن نہیں، کوئی پتوار نہیں، کوئی بادبان نہیں، کوئی مجسمہ نہیں، کوئی رنگا ہوا نام نہیں۔ تختوں سے جوڑی ہوئی ایک چیز، اور کشتی علامت بننے سے پہلے یہی ہوتی ہے۔ اور قرآن وہ جملہ جوڑتا ہے جو اسے چیز سے دعویٰ بنا دیتا ہے: وہ ہماری آنکھوں کے سامنے چلتی ہے، اس کا بدلہ جس کا انکار کیا گیا۔",
       [Q('54:13'), Q('54:14')],
       {
         ref: 'Qur’an 54:13',
@@ -1679,7 +1555,6 @@ const nuh4: Chapter = {
       'Vast dark water rising in long swells toward the frame',
       'As mountains',
       'And then the water is given a scale that makes the ship small, which is the point: and it sailed with them among waves like mountains. Mountains. The same word the Qur’an uses for the things he had told them to look at as proof of a stable earth. Now the mountains are moving and the water has taken their shape. And the ark is described not as safe but as moving through that, under an eye.',
-      "اور پھر پانی کو ایسا حجم دے دیا جاتا کہ کشتی چھوٹی لگے، اور یہی مقصد ہے: اور وہ انہیں لے کر موجوں میں چلی، موجیں پہاڑوں کی طرح۔ پہاڑوں کی طرح۔ وہی لفظ جو قرآن ان چیزوں کے لیے استعمال کرتا ہے جنہیں دیکھ کر اس نے زمین کے قائم رہنے کی دلیل دی تھی۔ اب پہاڑ چل رہے ہیں اور پانی نے ان کی شکل لے لی ہے۔ اور کشتی کو محفوظ نہیں کہا گیا، اس کے اندر چلتی ہوئی کہا گیا، ایک آنکھ کے نیچے۔",
       [Q('11:42'), Q('54:14')],
       {
         ref: 'Qur’an 11:42',
@@ -1694,7 +1569,6 @@ const nuh4: Chapter = {
       'Heavy rain falling through darkness onto flooded ground',
       'So We carried you',
       'And the Qur’an keeps one more thing in view, and it is not the drowned but the reader. In Surah al-Ḥāqqah it says: when the water overflowed, We carried you in the running ship, so that We might make it a reminder for you, and a remembering ear might remember it. You. The people hearing the recitation, centuries later, are told that they were in the boat. The flood is not an event you observe. It is an event you survived, and the only question it asks is whether you remember.',
-      "اور قرآن ایک اور بات کو سامنے رکھتا ہے، اور وہ ڈوبنے والے نہیں بلکہ سننے والا ہے۔ سورۃ الحاقہ میں ہے: جب پانی حد سے بڑھ گیا، ہم نے تمہیں چلتی ہوئی کشتی میں سوار کیا، تاکہ ہم اسے تمہارے لیے یاد دہانی بنائیں، اور یاد رکھنے والا کان اسے یاد رکھے۔ تمہیں۔ صدیاں بعد تلاوت سننے والوں سے کہا جا رہا ہے کہ تم اس کشتی میں تھے۔ سیلاب کوئی ایسا واقعہ نہیں جسے تم دیکھتے ہو۔ یہ ایسا واقعہ ہے جسے تم بچ کر گزرے ہو، اور وہ صرف یہ پوچھتا ہے کہ تمہیں یاد ہے یا نہیں۔",
       [Q('69:11'), Q('69:12')],
       {
         ref: 'Qur’an 69:11',
@@ -1709,7 +1583,6 @@ const nuh4: Chapter = {
       'A vast dark plain under heavy cloud, standing stones on the horizon',
       'A sign left standing',
       'And the last word of the flood in the Qur’an is not a body count. It is a monument. And We left it as a sign, so is there any who will take heed? The sign is not the water, which is gone. It is the thing that survived it and can still be looked at. The whole point of the flood, as the Qur’an tells it, is that it left something behind that will not stop asking a question, and that the question survives every generation that walks past it.',
-      "اور قرآن میں سیلاب کا آخری لفظ لاشوں کی گنتی نہیں۔ یہ ایک نشان ہے۔ اور ہم نے اسے ایک نشانی کے طور پر باقی رکھا، تو کیا کوئی ہے جو نصیحت لے؟ نشانی پانی نہیں، وہ تو جا چکا۔ نشانی وہ چیز ہے جو اس سے بچ گئی اور اب بھی دیکھی جا سکتی ہے۔ سیلاب کا پورا مقصد، جیسے قرآن بیان کرتا ہے، یہ ہے کہ اس نے پیچھے ایسی چیز چھوڑی جو سوال کرنا بند نہیں کرے گی، اور وہ سوال ہر اس نسل سے آگے بڑھتا ہے جو اس کے پاس سے گزرتی ہے۔",
       [Q('54:15'), Q('69:12')],
       {
         ref: 'Qur’an 54:15',
@@ -1752,7 +1625,6 @@ const nuh5: Chapter = {
       'Vast dark water rising, one far swell taller than the rest',
       'He called across the water',
       'In the middle of everything, with the ark moving on waves like mountains, Nūḥ calls out to his son, and the Qur’an records exactly what he says, which is not a sermon and not a rebuke. My son, come aboard with us, and do not be with the disbelievers. That is all. No argument, no reminder of what he had been told for decades, no appeal to the years. A father shouting one plain instruction across water, at the last possible moment.',
-      "سب کچھ چلتے ہوئے، کشتی پہاڑوں جیسی موجوں پر چل رہی ہے، نوح اپنے بیٹے کو پکارتے ہیں، اور قرآن بالکل وہی الفاظ لکھتا ہے، جو نہ کوئی وعظ ہے نہ کوئی طعنہ۔ اے میرے بیٹے، ہمارے ساتھ سوار ہو جاؤ، اور کافروں کے ساتھ نہ رہو۔ بس۔ کوئی دلیل نہیں، کسی ایسی بات کی یاد نہیں جو عشروں تک اسے بتائی گئی، سالوں کی کوئی اپیل نہیں۔ ایک باپ آخری لمحے میں پانی کے پار ایک سادہ ہدایت پکار رہا ہے۔",
       [Q('11:42')],
       {
         ref: 'Qur’an 11:42',
@@ -1767,7 +1639,6 @@ const nuh5: Chapter = {
       'A dark mountain ridge across still black water, its summit lost in cloud',
       'The mountain',
       'And the answer is the most human sentence in the season, because it is not defiance and it is not argument. It is a plan. I will take refuge on a mountain, it will protect me from the water. He is not saying the flood is not real. He is looking at the same water his father is looking at and reaching for the one thing that has always held. A hill. A height. Something above the line. And his father answers with the only fact that was ever going to matter: there is no protector today from the command of God, except one upon whom He has mercy.',
-      "اور جواب سیزن کا سب سے انسانی جملہ ہے، کیونکہ وہ کوئی سرکشی نہیں اور کوئی بحث نہیں۔ یہ ایک منصوبہ ہے۔ میں پہاڑ پر پناہ لے لوں گا، وہ مجھے پانی سے بچا لے گا۔ وہ یہ نہیں کہہ رہا کہ سیلاب حقیقی نہیں۔ وہ وہی پانی دیکھ رہا ہے جو اس کا باپ دیکھ رہا ہے اور اسی چیز کی طرف ہاتھ بڑھا رہا ہے جو ہمیشہ سے تھامتی آئی ہے۔ ایک پہاڑی۔ ایک اونچائی۔ سطح سے اوپر کوئی چیز۔ اور باپ وہی ایک حقیقت کہتا ہے جو کبھی اہم ہونے والی تھی: آج اللہ کے حکم سے کوئی بچانے والا نہیں، سوائے اس کے جس پر وہ رحم کرے۔",
       [Q('11:43')],
       {
         ref: 'Qur’an 11:43',
@@ -1782,7 +1653,6 @@ const nuh5: Chapter = {
       'Heavy rain falling through darkness onto flooded ground',
       'And the wave came between them',
       'The verse does not describe a struggle, a hand reached out, a hesitation, or a last word. It gives four words and they are horrible in their economy: and the wave came between them, and he was among the drowned. Between them. The water is not described as cruel, only as between. That is what the whole season has been building toward, and the Qur’an states it and moves on, without a single sentence of commentary.',
-      "آیت کسی کشمکش، کسی بڑھے ہوئے ہاتھ، کسی تردد یا کسی آخری لفظ کا ذکر نہیں کرتی۔ وہ چار لفظ دیتی ہے اور وہ اپنی کمی میں ہولناک ہیں: اور دونوں کے درمیان موج آ گئی، اور وہ ڈوبنے والوں میں سے ہو گیا۔ دونوں کے درمیان۔ پانی کو ظالم نہیں کہا گیا، صرف درمیان کہا گیا۔ پورا سیزن اسی طرف بڑھ رہا تھا، اور قرآن اسے بیان کر کے آگے بڑھ جاتا ہے، بغیر ایک جملہ تبصرہ کے۔",
       [Q('11:43')],
       {
         ref: 'Qur’an 11:43',
@@ -1797,7 +1667,6 @@ const nuh5: Chapter = {
       'A vast dark plain under heavy cloud, standing stones on the horizon',
       'Not of your family',
       'And then Nūḥ does the thing that should make any reader uncomfortable, because he was a prophet and he still did it. He calls on his Lord and reminds Him of a promise. My Lord, my son is of my family, and Your promise is true. And the answer is a correction: he is not of your family, it is an act that was not righteous, so do not ask about what you do not know. The tie that mattered was never blood. And the Qur’an lets its prophet be wrong about this, out loud, in the middle of the story.',
-      "اور پھر نوح وہ کام کرتے ہیں جو ہر پڑھنے والے کو بے چین کر دینا چاہیے، کیونکہ وہ نبی تھے اور پھر بھی انہوں نے یہ کیا۔ وہ اپنے رب کو پکارتے ہیں اور اسے ایک وعدہ یاد دلاتے ہیں۔ اے میرے رب، میرا بیٹا میرے گھر والوں میں سے ہے، اور تیرا وعدہ سچا ہے۔ اور جواب ایک اصلاح ہے: وہ تیرے گھر والوں میں سے نہیں، وہ ایسا عمل ہے جو صالح نہ تھا، پس مجھ سے وہ نہ پوچھو جس کا تمہیں علم نہیں۔ جو رشتہ اہم تھا وہ کبھی خون کا نہیں تھا۔ اور قرآن اپنے نبی کو اس بارے میں غلط ہونے دیتا ہے، کھلے طور پر، کہانی کے بیچ میں۔",
       [Q('11:45'), Q('11:46')],
       {
         ref: 'Qur’an 11:46',
@@ -1812,7 +1681,6 @@ const nuh5: Chapter = {
       'A wide field of soft light falling across dark ground',
       'I seek refuge with You',
       'And what he says next is the reason this night is not only a tragedy. He does not argue, and he does not defend the request. He says: my Lord, I seek refuge with You from asking You about what I have no knowledge of, and unless You forgive me and have mercy on me, I will be among the losers. The same words his father Adam was taught on the way down, in a different key. A prophet, at the worst moment of his life, asking for forgiveness for a question he should not have asked.',
-      "اور جو وہ اس کے بعد کہتے ہیں وہی وجہ ہے کہ یہ رات صرف ایک المیہ نہیں۔ وہ بحث نہیں کرتے، اور درخواست کا دفاع نہیں کرتے۔ وہ کہتے ہیں: اے میرے رب، میں تیری پناہ مانگتا ہوں اس سے کہ تجھ سے ایسی چیز پوچھوں جس کا مجھے علم نہیں، اور اگر تو نے مجھے معاف نہ کیا اور رحم نہ کیا، تو میں نقصان اٹھانے والوں میں سے ہو جاؤں گا۔ وہی الفاظ جو ان کے باپ آدم کو اترتے وقت سکھائے گئے تھے، دوسری آواز میں۔ ایک نبی، اپنی زندگی کے بدترین لمحے میں، ایسے سوال کی معافی مانگ رہا ہے جو اسے نہیں پوچھنا چاہیے تھا۔",
       [Q('11:47')],
       {
         ref: 'Qur’an 11:47',
@@ -1827,7 +1695,6 @@ const nuh5: Chapter = {
       'The dark flank of a wooden hull seen close, heavy wet planks',
       'And his wife',
       'And there is one more sentence in the season, in a different surah, that has to be said here because it belongs to this night. God gives the example of two women who disbelieved: the wife of Nūḥ and the wife of Lūṭ. They were under two righteous servants, and they betrayed them, and that did not help them at all. It is the other half of the same correction. Kinship saved no one who did not believe, and it condemned no one who did. And the Qur’an makes its prophet say so, twice.',
-      "اور سیزن میں ایک اور جملہ ہے، دوسری سورت میں، جو یہیں کہنا ضروری ہے کیونکہ وہ اسی رات کا ہے۔ اللہ دو ایسی عورتوں کی مثال دیتا ہے جنہوں نے انکار کیا: نوح کی بیوی اور لوط کی بیوی۔ وہ دو صالح بندوں کے نکاح میں تھیں، اور انہوں نے خیانت کی، اور اس سے ان کے کچھ کام نہ آیا۔ یہ اسی اصلاح کا دوسرا نصف ہے۔ خون کے رشتے نے کسی کو نہ بچایا جو ایمان نہ لایا، اور کسی کو اس سے ہلاک نہیں کیا جو ایمان لایا۔ اور قرآن اپنے نبی سے یہ دونوں بار کہلواتا ہے۔",
       [Q('66:10'), Q('11:46')],
       {
         ref: 'Qur’an 66:10',
@@ -1870,7 +1737,6 @@ const nuh6: Chapter = {
       'A dark mountain ridge across still black water, its summit lost in low cloud',
       'Earth, swallow',
       'The end of the flood is not a gradual thing. It is an address, and the Qur’an gives it in the imperative, spoken to the world itself. Earth, swallow your water. Sky, hold back. And the water receded, and the matter was decided, and the ark came to rest on al-Jūdī. Four clauses, and the whole catastrophe is put away like a task finished. There is no account of the dying, no inventory of what was lost. Only the command, the falling water, and the hull settling onto a mountain.',
-      "سیلاب کا خاتمہ کوئی آہستہ آہستہ ہونے والی چیز نہیں۔ یہ ایک خطاب ہے، اور قرآن اسے حکم کے صیغے میں دیتا ہے، خود دنیا سے کہا ہوا۔ اے زمین، اپنا پانی نگل جا۔ اے آسمان، رک جا۔ اور پانی اتر گیا، اور معاملہ طے ہو گیا، اور کشتی جودی پر جا ٹھہری۔ چار جملے، اور پوری تباہی ایسے رکھ دی گئی جیسے کوئی کام مکمل ہو گیا ہو۔ مرنے والوں کا کوئی بیان نہیں، کیا کھویا اس کی کوئی فہرست نہیں۔ صرف حکم، اترتا پانی، اور پہاڑ پر ٹھہرتی ہوئی کشتی۔",
       [Q('11:44')],
       {
         ref: 'Qur’an 11:44',
@@ -1885,7 +1751,6 @@ const nuh6: Chapter = {
       'Heavy rain falling through darkness onto flooded ground',
       'Away with the wrongdoers',
       'And the verse does not stop there, because the last clause is not about the ship. And it was said: away with the wrongdoing people. That is the ending the Qur’an gives the flood, and it is not a description of a punishment so much as a verdict on a project. A people who had been warned for nine hundred and fifty years, by a man standing in front of them, are dismissed in five words. No triumph, no gloating, and no letter of explanation. Just the sentence, and then the stillness.',
-      "اور آیت وہیں نہیں رکتی، کیونکہ آخری جملہ کشتی کے بارے میں نہیں۔ اور کہا گیا: ظالم لوگوں پر لعنت ہو۔ یہی انجام قرآن سیلاب کو دیتا ہے، اور یہ کسی سزا کی تصویر سے زیادہ ایک منصوبے پر فیصلہ ہے۔ نو سو پچاس سال تک ڈرائے گئے لوگ، ایک آدمی کے سامنے کھڑے ہو کر، پانچ لفظوں میں رخصت کر دیے جاتے ہیں۔ کوئی فتح نہیں، کوئی غرور نہیں، کوئی وضاحتی خط نہیں۔ صرف جملہ، اور پھر خاموشی۔",
       [Q('11:44')],
       {
         ref: 'Qur’an 11:44',
@@ -1900,7 +1765,6 @@ const nuh6: Chapter = {
       'A wide field of soft light falling across dark ground',
       'Go down, in peace',
       'And then a word is spoken that no one in the boat could have expected. Go down, in peace from Us, and blessings upon you and upon the communities that will come from those with you. Peace, from the one who had just ended the world, and blessings, and a future plural: nations, more than one, coming out of a handful of survivors on a mountainside. And the same sentence, without a pause, says there are other nations who will be given their time and then a painful punishment. Both halves, in one breath.',
-      "اور پھر ایسا لفظ کہا گیا جس کی کشتی میں کسی کو امید نہیں تھی۔ اتر جاؤ، ہماری طرف سے سلامتی کے ساتھ، اور برکتیں تم پر اور ان امتوں پر جو تمہارے ساتھ والوں سے ہوں گی۔ سلامتی، اس ذات کی طرف سے جس نے ابھی دنیا ختم کی تھی، اور برکتیں، اور ایک جمع کا مستقبل: امتیں، ایک سے زیادہ، پہاڑ کے دامن میں مٹھی بھر بچ جانے والوں سے۔ اور وہی جملہ بغیر کسی وقفے کے کہتا ہے کہ اور بھی امتیں ہیں جنہیں کچھ وقت دیا جائے گا اور پھر دردناک عذاب چھوئے گا۔ دونوں حصے، ایک ہی سانس میں۔",
       [Q('11:48')],
       {
         ref: 'Qur’an 11:48',
@@ -1915,7 +1779,6 @@ const nuh6: Chapter = {
       'A vast dark plain under heavy cloud, standing stones on the horizon',
       'And he prayed against them',
       'And then the Qur’an records the last thing Nūḥ says, and it is not gentle. My Lord, do not leave on the earth a single dweller of the disbelievers. If You leave them they will mislead Your servants, and they will beget only the wicked and the ungrateful. This is the same man who refused to drive away the poor believers in Chapter I. He is not contradicting himself: he is asking that a machine for producing harm be stopped, and the next verse shows what he wants instead, and it is not revenge.',
-      "اور پھر قرآن نوح کا آخری قول لکھتا ہے، اور وہ نرم نہیں۔ اے میرے رب، زمین پر کافروں میں سے کوئی رہنے والا نہ چھوڑ۔ اگر تو نے انہیں چھوڑا تو وہ تیرے بندوں کو گمراہ کریں گے، اور وہ صرف بدکار اور ناشکر ہی جنیں گے۔ یہ وہی شخص ہے جس نے پہلی رات میں غریب مومنوں کو نکالنے سے انکار کیا تھا۔ وہ اپنے خلاف نہیں جا رہا: وہ یہ مانگ رہا ہے کہ نقصان پیدا کرنے والی ایک مشین بند ہو، اور اگلی آیت دکھاتی ہے کہ وہ اس کے بدلے کیا چاہتا ہے، اور وہ بدلہ نہیں ہے۔",
       [Q('71:26'), Q('71:27')],
       {
         ref: 'Qur’an 71:26',
@@ -1930,7 +1793,6 @@ const nuh6: Chapter = {
       'A low clay oven sunk into dark ground, its mouth still faintly ember red',
       'Forgive me, my parents',
       'And the season ends on the prayer that answers it, and it is the widest prayer in the Qur’an. My Lord, forgive me, and my parents, and whoever enters my house as a believer, and the believing men and the believing women. After the flood, after his son, after a millennium of refusal, his last recorded words are a request for forgiveness, for himself first, then the two who raised him, then everyone who would ever shelter in his house, then every believing man and woman, everywhere, in every generation.',
-      "اور سیزن اس دعا پر ختم ہوتا ہے جو اس کا جواب ہے، اور یہ قرآن کی سب سے فراخ دعا ہے۔ اے میرے رب، مجھے معاف کر، اور میرے والدین کو، اور جو بھی مومن ہو کر میرے گھر میں داخل ہو، اور مومن مردوں اور مومن عورتوں کو۔ سیلاب کے بعد، اپنے بیٹے کے بعد، ہزار سال کے انکار کے بعد، ان کے آخری محفوظ الفاظ معافی کی درخواست ہیں، پہلے اپنے لیے، پھر ان کے لیے جنہوں نے انہیں پالا، پھر ہر ایک کے لیے جو کبھی ان کے گھر میں پناہ لے، پھر ہر مومن مرد اور عورت کے لیے، ہر جگہ، ہر نسل میں۔",
       [Q('71:28')],
       {
         ref: 'Qur’an 71:28',
@@ -1945,7 +1807,6 @@ const nuh6: Chapter = {
       'Vast dark water settling over a dark plain',
       'Not a story',
       'And the last thing the Qur’an says about this story is not about Nūḥ at all. These are accounts of the unseen that We reveal to you. You did not know them, nor did your people, before this. So be patient: the outcome belongs to the mindful. It is a reminder that the whole season has been a report, delivered to a man who was not there, about a man he never met, so that the patience of both could be the point. The flood ends. The instruction does not.',
-      "اور اس کہانی کے بارے میں قرآن آخری بات نوح کے بارے میں نہیں کہتا۔ یہ غیب کی خبریں ہیں جو ہم تیری طرف وحی کرتے ہیں۔ نہ تو انہیں جانتا تھا، نہ تیری قوم، اس سے پہلے۔ پس صبر کر: انجام متقین کا ہے۔ یہ یاد دہانی ہے کہ پورا سیزن ایک رپورٹ رہا ہے، ایسے شخص کو پہنچایا گیا جو وہاں موجود نہ تھا، ایسے شخص کے بارے میں جس سے وہ کبھی نہ ملا، تاکہ دونوں کا صبر ہی اصل مقصد ٹھہرے۔ سیلاب ختم ہوتا ہے۔ ہدایت نہیں۔",
       [Q('11:49')],
       {
         ref: 'Qur’an 11:49',
@@ -1989,7 +1850,6 @@ const maryam1: Chapter = {
       'Dark stone sanctuary doorway lit softly from within by an oil lamp, a veiled dark shadow standing quietly outside',
       'The House of ʿImrān',
       'Before Maryam ever drew breath, her story opened inside a chosen lineage. The Qur’an places the House of ʿImrān beside Ādam, Nūḥ, and the House of Ibrāhīm, descendants raised one from another in a single thread of devotion. Out of that house, a woman stood before God carrying an unseen child and pledged what no human eye could yet measure: My Lord, I have vowed to You what is in my womb, freed for Your sanctuary alone, so accept this from me; indeed, You are the Hearing, the Knowing. She did not ask what the child might inherit in this world. She gave the child away before birth.',
-      "مریم کے سانس لینے سے پہلے ہی ان کی کہانی ایک برگزیدہ گھرانے سے شروع ہوتی ہے۔ قرآن آلِ عمران کو آدم، نوح اور آلِ ابراہیم کے ساتھ رکھتا ہے، ایک ہی سلسلے کی نسلیں جو ایک دوسرے سے چلی آتی ہیں۔ اسی گھر میں ایک عورت نے اپنے پیٹ میں پلتی ہوئی ان دیکھی جان کے لیے نذر مانی: اے میرے رب، جو میرے پیٹ میں ہے میں نے اسے تیرے لیے آزاد کر کے وقف کر دیا، پس مجھ سے قبول فرما، بے شک تو سننے والا جاننے والا ہے۔ اس نے دنیا کا کوئی حصہ نہیں مانگا۔ اس نے پیدائش سے پہلے ہی اولاد رب کے سپرد کر دی۔",
       [Q('3:33'), Q('3:34'), Q('3:35')],
       {
         ref: 'Qur’an 3:35',
@@ -2004,7 +1864,6 @@ const maryam1: Chapter = {
       'A dark vaulted sanctuary room, a diagonal shaft of light over a prayer mat with a veiled black shadow kneeling beside it',
       'A female',
       'When the child was born, it was not the son she had pictured serving the temple corridors. Her first words carried astonishment mixed with surrender: My Lord, I have delivered a female. The verse pauses immediately to correct the scale of human expectation: God knew best what she had delivered, and the male she had hoped for was not like the female He had just given. Then the mother did two things that anchored the child’s entire life. She named her Maryam, servant of the Lord, and she placed both her and her coming offspring in the protection of God against the outcast Shayṭān.',
-      "جب ولادت ہوئی تو وہ بیٹا نہ تھا جسے وہ بیت المقدس کی خدمت میں دیکھنا چاہتی تھی۔ اس کے پہلے لفظ حیرت اور تسلیم سے بھرے تھے: اے میرے رب، میں نے تو بیٹی جنی ہے۔ آیت فوراً انسانی اندازے کو درست کرتی ہے: اللہ خوب جانتا تھا جو اس نے جنا، اور وہ لڑکا اس لڑکی جیسا نہ تھا جو اب عطا ہوئی تھی۔ پھر ماں نے دو کام کیے جنہوں نے اس بچی کی پوری زندگی باندھ دی۔ اس نے اس کا نام مریم رکھا، اور اسے اور اس کی آنے والی نسل کو شیطان مردود سے اللہ کی پناہ میں دے دیا۔",
       [Q('3:36')],
       {
         ref: 'Qur’an 3:36',
@@ -2019,7 +1878,6 @@ const maryam1: Chapter = {
       'Warm oil-lamp glow inside an arched stone threshold while a silent dark figure stands in stillness outside',
       'Untouched',
       'A mother whispers a prayer beside a newborn, expecting no one else in history to trace whether it worked. Centuries later, the Messenger of God told Abū Hurayrah what happened in the unseen world whenever a child entered the air of this earth: there is none born among the children of Ādam except that Shayṭān touches him at birth, so he cries out sharply from that touch, except Maryam and her son. And Abū Hurayrah added right after narrating it: recite, if you wish, I seek refuge for her in You and for her descendants from Shayṭān the outcast. That prayer was not rhetoric. It was answered at the threshold of breath.',
-      "ایک ماں نوزائیدہ بچی کے سرہانے دعا مانگتی ہے، یہ جانے بغیر کہ صدیوں بعد کوئی اس دعا کے اثر کی گواہی دے گا۔ برسوں بعد رسول اللہ صلی اللہ علیہ وسلم نے ابو ہریرہ رضی اللہ عنہ کو بتایا کہ جب بھی کوئی انسان دنیا میں آتا ہے تو شیطان اسے پیدائش کے وقت چھوتا ہے اور بچہ اس کے چھونے سے چیختا ہے، سوائے مریم اور ان کے بیٹے کے۔ اور ابو ہریرہ رضی اللہ عنہ نے یہ حدیث سنا کر فرمایا: چاہو تو یہ آیت پڑھ لو، میں اسے اور اس کی اولاد کو شیطان مردود سے تیری پناہ میں دیتی ہوں۔ وہ دعا صرف الفاظ نہ تھی۔ وہ سانس کی پہلی دہلیز پر قبول ہو چکی تھی۔",
       [Q('3:36'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3431', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2366', degree: 'sahih' }],
       {
         ref: 'Qur’an 3:36',
@@ -2034,7 +1892,6 @@ const maryam1: Chapter = {
       'Dark stone sanctuary steps beside still water where cut reed pens rest in dim candlelight',
       'The reeds',
       'Her Lord accepted her with a gracious acceptance and made her grow like a tender, wholesome plant. Yet when she was brought into the sanctuary, the scholars and worshippers disputed over who would be honoured with her guardianship. They turned to drawing lots by casting their reed pens into the water. The lot settled upon Zakariyyā, a carpenter by trade, as the Prophet told us in Ṣaḥīḥ Muslim, and even this scene is marked in revelation as an unseen witness: you were not beside them when they cast their pens to decide who should care for Maryam, nor were you there when they argued.',
-      "اس کے رب نے اسے خوبصورتی سے قبول کیا اور اسے عمدہ نشوونما دی۔ جب اسے عبادت گاہ میں لایا گیا تو اس کی کفالت پر اہلِ علم میں جھگڑا ہوا کہ یہ شرف کسے ملے گا۔ آخرکار انہوں نے قرعہ ڈالنے کے لیے اپنے قلم پانی میں ڈالے۔ کفالت زکریا علیہ السلام کے حصے میں آئی، جو پیشے سے بڑھئی تھے جیسا کہ صحیح مسلم کی روایت میں آیا ہے، اور وحی اس منظر کو غیب کی شہادت کے طور پر بیان کرتی ہے: آپ ان کے پاس نہ تھے جب وہ اپنے قلم ڈال رہے تھے کہ کون مریم کی کفالت کرے، اور نہ آپ اس وقت تھے جب وہ جھگڑ رہے تھے۔",
       [Q('3:37'), Q('3:44'), { work: 'Ṣaḥīḥ Muslim', loc: '2379', degree: 'sahih' }],
       {
         ref: 'Qur’an 3:44',
@@ -2049,7 +1906,6 @@ const maryam1: Chapter = {
       'Inside a stone prayer chamber with an oil lamp beside a woven bowl of fresh fruit and a dark standing figure at the arch',
       'In the chamber',
       'She grew up inside the prayer chamber, the miḥrāb, withdrawn from noise. Yet every time Zakariyyā entered to look after her, he found fresh provision already set beside her. O Maryam, he asked, from where has this come to you? Her reply was bare of boast: It is from God; indeed, God provides for whom He wills without measure. Classical commentators note that seeing nourishment arrive without human hands shook something open in the aged prophet himself. Right there in that doorway, Zakariyyā turned to his Lord and asked for an heir of his own, trusting for the first time that impossibility only lived on the human side of a closed door.',
-      "وہ عبادت گاہ کے حجرے، محراب میں، دنیا کے شور سے الگ پلی بڑھیں۔ مگر جب بھی زکریا علیہ السلام ان کی خبر لینے اندر آتے، ان کے پاس نیا رزق رکھا ہوا پاتے۔ انہوں نے پوچھا: اے مریم، یہ تمہارے پاس کہاں سے آیا؟ ان کا جواب کسی فخر سے خالی تھا: یہ اللہ کی طرف سے ہے، بے شک اللہ جسے چاہتا ہے بے حساب رزق دیتا ہے۔ مفسرین لکھتے ہیں کہ انسانی وسیلے کے بغیر رزق آتا دیکھ کر بوڑھے نبی کے دل میں ایک دروازہ کھلا۔ وہیں اس چوکھٹ پر کھڑے ہو کر زکریا نے اپنے رب سے اولاد کی دعا مانگی، یہ جان کر کہ ناممکن صرف انسانی کنارے پر ہوتا ہے۔",
       [Q('3:37'), Q('3:38'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:37', degree: 'tafsir' }],
       {
         ref: 'Qur’an 3:37',
@@ -2093,7 +1949,6 @@ const maryam2: Chapter = {
       'A veiled dark shadow kneeling in stillness beside an illuminated prayer rug in an empty stone chamber',
       'Chosen and purified',
       'Years passed in stillness inside that stone wall until the silence broke. The angels addressed her directly, twice calling out the verb of selection: O Maryam, indeed God has chosen you, and purified you, and chosen you above the women of all worlds. Ibn Kathīr notes why the choosing is named twice: chosen first for devotion, truthfulness, and inner purity long before any trial came; and chosen again above every woman of her age to bear a sign without a father. Purity came first. The miracle followed years of hidden worship no crowd ever clapped for.',
-      "ان پتھر کی دیواروں کے اندر خاموشی میں برسوں گزرے، یہاں تک کہ ایک روز یہ سناٹا ٹوٹا۔ فرشتوں نے براہِ راست ان سے کلام کیا اور چنے جانے کی خبر دو بار سنائی: اے مریم، بے شک اللہ نے تمہیں چن لیا ہے، اور تمہیں پاک کر دیا ہے، اور تمہیں تمام جہانوں کی عورتوں پر برگزیدہ کر دیا ہے۔ ابن کثیر بیان کرتے ہیں کہ دو مرتبہ انتخاب کا ذکر اس لیے ہے کہ پہلے انہیں عبادت اور سچائی کے لیے چنا گیا، اور پھر اس عظیم نشانی کے لیے جس کی کوئی مثال نہ تھی۔ پاکیزگی پہلے آئی۔ معجزہ اس پوشیدہ عبادت کے بعد آیا جس پر کسی دنیا نے تالی نہیں بجائی تھی۔",
       [Q('3:42'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:42', degree: 'tafsir' }],
       {
         ref: 'Qur’an 3:42',
@@ -2108,7 +1963,6 @@ const maryam2: Chapter = {
       'Starlight streaming through an arched stone window onto a folded linen prayer cloth and a clay lamp',
       'Stand, prostrate, bow',
       'Honour in the Qur’an never arrives to make someone idle; it arrives asking them to stand longer in prayer. Immediately after declaring her chosen above the women of the worlds, the angels gave her an instruction: O Maryam, remain devoutly obedient to your Lord, and prostrate, and bow with those who bow. Later in Surah al-Taḥrīm, the Book will describe her as one who stood so steadily in obedience that she is numbered among the qānitīn, the persistently devoted. What braced her for what lay ahead was not confidence in her own name. It was her knees upon cold stone.',
-      "قرآن میں بزرگی کبھی انسان کو سست نہیں کرتی، بلکہ عبادت میں اور کھڑا کرتی ہے۔ تمام جہانوں کی عورتوں پر برگزیدگی کی خبر کے فوراً بعد فرشتوں نے انہیں حکم دیا: اے مریم، اپنے رب کی فرمانبرداری میں کھڑی رہو، اور سجدہ کرو، اور رکوع کرنے والوں کے ساتھ رکوع کرو۔ بعد میں سورۃ التحریم میں اللہ نے ان کی اسی استقامت کو قانتین یعنی ہمیشہ خشوع کے ساتھ جھکے رہنے والوں میں گنا ہے۔ آنے والی آزمائش کے لیے انہیں کسی دنیاوی سہارے نے نہیں، ان کے سجدوں نے تیار کیا تھا۔",
       [Q('3:43'), Q('66:12')],
       {
         ref: 'Qur’an 3:43',
@@ -2123,7 +1977,6 @@ const maryam2: Chapter = {
       'A stone prayer room at night lit by one arched window opening to stars and a small oil flame',
       'A Word from Him',
       'Then came the announcement that split history around her room. The angels said: O Maryam, indeed God gives you good tidings of a Word from Him; his name will be the Messiah, ʿĪsā son of Maryam, honoured in this world and in the Hereafter, and among those brought near to God. They told her even before he existed that he would speak to people from the cradle and in full maturity, and be among the righteous, taught Scripture, wisdom, the Torah, and the Gospel. Notice how his name was already fixed to hers before a single breath was drawn: ʿĪsā, son of Maryam.',
-      "پھر وہ بشارت آئی جس نے ان کے حجرے میں تاریخ کا رخ موڑ دیا۔ فرشتوں نے کہا: اے مریم، بے شک اللہ تمہیں اپنی طرف سے ایک کلمے کی خوشخبری دیتا ہے، جس کا نام مسیح عیسیٰ ابنِ مریم ہو گا، دنیا اور آخرت میں عزت والا اور مقربین میں سے۔ انہوں نے پیدائش سے پہلے ہی بتا دیا کہ وہ پنگھوڑے میں بھی لوگوں سے بات کرے گا اور ادھیڑ عمر میں بھی، اور صالحین میں سے ہو گا، اور اسے کتاب، حکمت، تورات اور انجیل سکھائی جائے گی۔ دیکھیے کہ ان کا نام سانس لینے سے پہلے ہی ماں کے نام سے جوڑ دیا گیا: عیسیٰ، مریم کا بیٹا۔",
       [Q('3:45'), Q('3:46'), Q('3:48')],
       {
         ref: 'Qur’an 3:45',
@@ -2138,7 +1991,6 @@ const maryam2: Chapter = {
       'Dark stone arches and a veiled black silhouette seated beside a quiet shaft of light',
       'No man has touched me',
       'She listened to the entire honour, Messiah, brought near, speaking in the cradle, and then asked the one honest question any human being in a locked chamber would ask. My Lord, she said, how shall I have a child when no human being has ever touched me? She did not rebel, and she did not doubt God’s power; she simply stood inside the laws God Himself had written for human bodies and asked how this could come to pass. In the Qur’an, sincere bewilderment before God is never punished. It is answered.',
-      "انہوں نے پوری بشارت سنی، مسیح ہونے کی، مقرب ہونے کی، پنگھوڑے میں بولنے کی، اور پھر وہ ایک سچا سوال پوچھا جو بند حجرے میں کوئی بھی انسان پوچھتا: اے میرے رب، میرے ہاں بچہ کیسے ہو گا حالانکہ مجھے کسی بشر نے چھوا تک نہیں؟ انہوں نے سرکشی نہیں کی، اور نہ اللہ کی قدرت پر شک کیا، وہ بس ان اسباب کے اندر کھڑی تھیں جو اللہ نے خود انسانوں کے لیے بنائے ہیں، اور پوچھ رہی تھیں کہ یہ کیسے ہو گا۔ قرآن میں رب کے حضور سچی حیرت پر کبھی سزا نہیں ملتی، جواب ملتا ہے۔",
       [Q('3:47')],
       {
         ref: 'Qur’an 3:47',
@@ -2153,7 +2005,6 @@ const maryam2: Chapter = {
       'Moonlight cutting across an empty stone floor beside a quiet prayer cloth',
       'Be, and it is',
       'The reply did not offer a physical explanation. It pointed higher than cause and effect: Thus is God; He creates what He wills. When He decrees a matter, He only says to it: Be, and it is. Later in the same surah, God settles every debate around ʿĪsā’s origin in one sentence that links two prophets across all of human time: Indeed, the likeness of ʿĪsā before God is like the likeness of Ādam, He created him from dust, then said to him, Be, and he was. If creation could begin with neither father nor mother once, it could surely begin with a mother alone.',
-      "جواب میں کوئی مادی سبب نہیں بتایا گیا، بلکہ اسباب سے بلند حقیقت کی طرف اشارہ کیا گیا: اللہ اسی طرح جو چاہتا ہے پیدا کرتا ہے، جب وہ کسی بات کا فیصلہ کر لیتا ہے تو بس اسے کہتا ہے ہو جا، اور وہ ہو جاتی ہے۔ اسی سورہ میں آگے جا کر اللہ نے عیسیٰ کی پیدائش کی ہر بحث ایک جملے میں سمیٹ دی جو دو نبیوں کو جوڑتا ہے: بے شک اللہ کے نزدیک عیسیٰ کی مثال آدم کی سی ہے، جسے اس نے مٹی سے بنایا پھر اسے کہا ہو جا، تو وہ ہو گیا۔ جو رب ماں باپ دونوں کے بغیر پیدا کر سکتا ہے، وہ صرف ماں سے بھی پیدا کر سکتا ہے۔",
       [Q('3:47'), Q('3:59')],
       {
         ref: 'Qur’an 3:59',
@@ -2193,7 +2044,6 @@ const maryam3: Chapter = {
       'A vast dark Judean valley before sunrise with a tiny veiled dark shadow walking east toward a faint amber horizon',
       'Toward the east',
       'When Surah Maryam opens her story at verse sixteen, it does not open in a crowded hall. It opens with her stepping away from everyone she knew: And mention in the Book, Maryam, when she withdrew from her family to an eastern place. Distance comes before revelation here. Away from voices, away from familiar eyes, she sought solitude for worship and privacy in a direction facing the first light. Almost every turning point in this surah happens far from applause, on bare ground where no witness stands except God.',
-      "سورہ مریم جب سولہویں آیت میں ان کا ذکر شروع کرتی ہے تو کسی بھرے دربار سے نہیں، ان کے سب سے الگ ہو جانے سے کرتی ہے: اور کتاب میں مریم کا ذکر کرو، جب وہ اپنے گھر والوں سے ہٹ کر مشرق کی طرف ایک جگہ چلی گئیں۔ یہاں وحی سے پہلے خلوت ہے۔ آشنا آوازوں اور نظروں سے دور، عبادت اور تنہائی کی خاطر وہ پہلی روشنی کی سمت نکل گئیں۔ اس سورہ میں ان کی زندگی کا ہر بڑا موڑ ہجوم سے دور، خالی زمین پر آتا ہے جہاں اللہ کے سوا کوئی گواہ نہیں۔",
       [Q('19:16')],
       {
         ref: 'Qur’an 19:16',
@@ -2208,7 +2058,6 @@ const maryam3: Chapter = {
       'A heavy linen curtain in a stone room with a veiled black shadow behind it and warm light crossing the floor',
       'A screen',
       'Even in solitude she drew a curtain between herself and the outside world: she took a screen, a ḥijāb, to veil herself from them. Then into that screened quietness God sent His Spirit, whom Ibn Kathīr identifies in commentary on this verse as the angel Jibrīl, taking the form before her eyes of a complete, well-proportioned human being. Imagine the terror of a young woman locked behind a cloth in deliberate modesty, looking up and finding an unknown man standing inside her sanctuary.',
-      "تنہائی میں بھی انہوں نے اپنے اور دنیا کے درمیان ایک پردہ، ایک حجاب ڈال لیا۔ پھر اس پردے کی خاموشی میں اللہ نے اپنی روح کو بھیجا، جنہیں ابن کثیر اس آیت کی تفسیر میں جبریل علیہ السلام بیان کرتے ہیں، اور وہ ان کے سامنے ایک مکمل انسان کی صورت میں آ کھڑے ہوئے۔ ذرا اس گھبراہٹ کو سوچیے: ایک باحیا جوان عورت جو لوگوں سے چھپ کر پردے کے پیچھے بیٹھی ہو، اور نظر اٹھائے تو ایک اجنبی انسان سامنے کھڑا ہو۔",
       [Q('19:17'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:17', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:17',
@@ -2223,7 +2072,6 @@ const maryam3: Chapter = {
       'Linen curtain shadowed in stone arches with a single golden shaft of light across bare floor',
       'The Most Merciful',
       'She had no weapon in her hands and no family within reach of a shout. Yet her very first reflex showed what lived deepest in her heart: Indeed, I seek refuge in the Most Merciful from you, if you are one who fears God. She spoke the name al-Raḥmān, placing God between herself and the stranger, and appealed to his conscience before anything else. The visitor did not prolong her fear for a single instant: I am only a messenger of your Lord, sent to bestow upon you a pure boy.',
-      "ان کے ہاتھ میں کوئی ہتھیار نہ تھا اور آواز کی حد میں کوئی رشتہ دار نہ تھا۔ مگر ان کے منہ سے نکلا پہلا جملہ بتاتا ہے کہ ان کے دل کی گہرائی میں کیا بسا تھا: میں تجھ سے رحمٰن کی پناہ مانگتی ہوں، اگر تو اللہ سے ڈرنے والا ہے۔ انہوں نے رحمٰن کا نام لے کر رب کو اپنے اور اجنبی کے بیچ کر دیا اور اس کے تقویٰ کو پکارا۔ آنے والے نے ایک لمحہ بھی ان کا خوف بڑھنے نہ دیا: میں تو محض تیرے رب کا بھیجا ہوا قاصد ہوں، تاکہ تجھے ایک پاکیزہ لڑکا عطا کروں۔",
       [Q('19:18'), Q('19:19')],
       {
         ref: 'Qur’an 19:18',
@@ -2238,7 +2086,6 @@ const maryam3: Chapter = {
       'Dark vaulted chamber, a single window beam touching a woven prayer mat beside a shadowed figure',
       'Nor was I unchaste',
       'Her words returned with the same stunned truthfulness, sharper now because she was looking at the messenger directly: How can I have a boy when no human has touched me, and I have never been unchaste? He answered cleanly: Thus it shall be; your Lord says, It is easy for Me, and We will make him a sign to humankind and a mercy from Us, and it is a matter already decreed. A child who would be both a sign to the world and a weight upon his mother until the world finally understood.',
-      "ان کے منہ سے پھر وہی سچی حیرت نکلی، اب اور واضح ہو کر کیونکہ قاصد سامنے کھڑا تھا: میرے ہاں بیٹا کیسے ہو سکتا ہے جب کہ مجھے کسی بشر نے چھوا نہیں اور میں کبھی بدکار نہیں رہی؟ فرشتے نے صاف جواب دیا: بات یہی ہے، تیرے رب نے فرمایا یہ مجھ پر آسان ہے، اور ہم اسے لوگوں کے لیے ایک نشانی اور اپنی طرف سے رحمت بنائیں گے، اور یہ فیصلہ ہو چکا ہے۔ ایک ایسا بچہ جو جہانوں کے لیے نشانی تھا، اور جب تک دنیا حقیقت نہ سمجھ لے، ماں کے لیے ایک بھاری امانت بھی۔",
       [Q('19:20'), Q('19:21')],
       {
         ref: 'Qur’an 19:21',
@@ -2253,7 +2100,6 @@ const maryam3: Chapter = {
       'Lonely dark rocky road winding east toward a dim amber streak on the horizon',
       'A remote place',
       'The Qur’an treats the moment of conception with brief, guarded reverence: elsewhere in the Book it says only that she guarded her chastity and We breathed into it of Our Spirit; and here in Surah Maryam, a single verse steps straight from the decree to her second departure: So she conceived him, and withdrew with him to a remote place. Not merely an eastern room now, near her kin, but a distant place far out where nobody could watch, whisper, or measure what God was building in silence.',
-      "قرآن حمل ٹھہرنے کے لمحے کو انتہائی حیا اور اختصار سے بیان کرتا ہے: دوسری سورتوں میں صرف اتنا آیا کہ انہوں نے اپنی عصمت کی حفاظت کی تو ہم نے اس میں اپنی روح پھونک دی، اور یہاں سورہ مریم میں ایک ہی آیت فیصلے سے سیدھا ان کی دوسری ہجرت پر لے آتی ہے: پس انہیں حمل ٹھہر گیا، اور وہ اسے لے کر ایک دور دراز جگہ چلی گئیں۔ اب وہ گھر والوں کے قریب مشرقی حجرہ نہ تھا، بلکہ ایک دور کا ویرانہ تھا جہاں کوئی نظر دیکھ کر سرگوشی نہ کر سکے۔",
       [Q('19:22'), Q('21:91'), Q('66:12')],
       {
         ref: 'Qur’an 19:22',
@@ -2293,7 +2139,6 @@ const maryam4: Chapter = {
       'A lone dark palm trunk under moonlight with a bowed black silhouette resting against its base in a dark valley',
       'The palm trunk',
       'No woman in the Qur’an is quoted in a moment more bare than Maryam under the date palm. The pains of childbirth drove her against the rough trunk of a palm tree, utterly alone, carrying both physical agony and the terror of what awaited her when she walked back into town with an infant in her arms. She broke down and wished not for comfort, not for applause, not even for vindication, she wished for erasure: Oh, would that I had died before this and had become a thing forgotten, completely forgotten.',
-      "قرآن میں کسی عورت کی کوئی دعا اتنی بے ساختہ اور کھلی نہیں جتنی کھجور کے تنے کے نیچے مریم کی فریاد ہے۔ زچگی کا درد انہیں کھجور کے تنے تک لے آیا، بالکل تنہا، جسم کی تکلیف اور اس خوف کے ساتھ کہ گود میں بچہ لے کر قوم کے سامنے کیسے لوٹیں گی۔ اس لمحے انہوں نے راحت نہیں مانگی، تعریف نہیں مانگی، صفائی بھی نہیں مانگی، صرف مٹ جانے کی تمنا کی: کاش میں اس سے پہلے مر چکی ہوتی اور بھولی بسری ہو کر بالکل فراموش ہو جاتی۔",
       [Q('19:23')],
       {
         ref: 'Qur’an 19:23',
@@ -2308,7 +2153,6 @@ const maryam4: Chapter = {
       'Thick dark brushstrokes hinting at a palm root where a narrow stream of water catches amber starlight',
       'A stream beneath you',
       'She wanted to vanish, and heaven answered her with ground water and kindness. A voice called to her from beneath her: Do not grieve; your Lord has already set beneath you a stream. Ibn Kathīr records two views among early commentators on who spoke those words, either Jibrīl calling up from lower down the slope, or the newborn ʿĪsā himself, while the verse leaves the speaker hidden so the focus stays on the care itself. Before a single defence is spoken to a crowd, God first tends to the mother’s thirst and grief.',
-      "وہ مٹ جانا چاہتی تھیں، اور آسمان نے انہیں زمین کے نیچے بہتے پانی اور تسلی سے جواب دیا۔ نیچے سے انہیں آواز دی گئی: غم نہ کرو، تمہارے رب نے تمہارے نیچے ایک چشمہ جاری کر دیا ہے۔ ابن کثیر لکھتے ہیں کہ مفسرین کے نزدیک یہ آواز یا تو نیچے ڈھلان سے جبریل علیہ السلام کی تھی یا خود نوزائیدہ عیسیٰ کی، مگر آیت کہنے والے کا نام پوشیدہ رکھتی ہے تاکہ ساری توجہ اس مہربانی پر رہے۔ قوم کے سامنے کوئی صفائی پیش کرنے سے پہلے اللہ نے ماں کی پیاس اور غم کا مداوا کیا۔",
       [Q('19:24'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:24', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:24',
@@ -2323,7 +2167,6 @@ const maryam4: Chapter = {
       'The tall rugged trunk of a palm at night in pale moonlight over dark sand',
       'Shake the trunk',
       'Then comes a quiet instruction that reveals how mercy works: And shake toward yourself the trunk of the palm tree; it will drop upon you ripe, fresh dates. Think of a palm trunk, thick, rooted, unmoving even in desert wind, and a woman who has just given birth alone on dark earth. She could never dislodge dates from that height by muscle. Yet she is still asked to reach out and pull. Effort belongs to the human hand; the harvest belongs to God.',
-      "پھر ایک خاموش حکم آتا ہے جو بتاتا ہے کہ رحمت کیسے کام کرتی ہے: اور کھجور کے تنے کو اپنی طرف ہلاؤ، وہ تم پر پکی تازہ کھجوریں گرا دے گی۔ ذرا کھجور کے تنے کو سوچیے، مضبوط، جڑوں میں گڑا ہوا، صحرا کی ہواؤں میں بھی نہ ہلنے والا، اور ایک عورت جس نے ابھی اکیلے زمین پر بچے کو جنم دیا ہو۔ وہ اپنے زور سے اوپر سے کھجوریں نہیں گرا سکتی تھیں۔ پھر بھی ان سے ہاتھ بڑھانے کو کہا گیا۔ کوشش انسان کے حصے کی تھی، اور پھل گرانا اللہ کے حصے کا۔",
       [Q('19:25')],
       {
         ref: 'Qur’an 19:25',
@@ -2338,7 +2181,6 @@ const maryam4: Chapter = {
       'Muted dark oil painting of ripe amber dates resting on coarse cloth beside an earthen cup under a palm trunk',
       'Cool your eye',
       'And look at the next three commands before she is asked to take a single step back toward her people: So eat, and drink, and cool your eye. In Arabic, cooling the eye means tears drying into deep, settled peace. There is no haste in God’s mercy. Before the slander begins, before a town stares at the child in her arms, she is told to sit beside the stream, taste fresh dates, drink clear water, and let her frightened heart grow still.',
-      "اور ذرا ان تین حکموں کو دیکھیے جو قوم کی طرف لوٹنے سے پہلے دیے گئے: پس کھاؤ، اور پیو، اور اپنی آنکھیں ٹھنڈی کرو۔ عربی میں آنکھ ٹھنڈی ہونے کا مطلب آنسوؤں کا تھم جانا اور دل کا گہرے سکون میں اتر جانا ہے۔ اللہ کی رحمت میں کوئی جلدی نہیں ہوتی۔ بہتان شروع ہونے سے پہلے، بستی کی نظروں کا سامنا کرنے سے پہلے، انہیں کہا گیا کہ چشمے کے کنارے بیٹھیں، تازہ کھجوریں کھائیں، صاف پانی پیئں، اور گھبرائے ہوئے دل کو قرار دیں۔",
       [Q('19:26')],
       {
         ref: 'Qur’an 19:26',
@@ -2353,7 +2195,6 @@ const maryam4: Chapter = {
       'Fresh fallen dates and a dark earthenware bowl half buried in nocturnal impasto shadow',
       'A fast of silence',
       'Only after she has eaten and rested does she receive the shield she will carry into town: If you see anyone of humankind, say: Indeed I have vowed to the Most Merciful a fast, so I will not speak today to any human being. Ibn Kathīr explains that ṣawm here meant fasting from speech, a practice known among earlier peoples. She was not sent back to debate men who had already made up their minds. She was commanded to fall silent, because a child in a cradle was about to speak where a mother’s voice would never have been heard.',
-      "کھانے اور سکھ پانے کے بعد ہی انہیں وہ ڈھال دی گئی جو وہ بستی میں لے کر جائیں گی: پھر اگر تم کسی انسان کو دیکھو تو کہہ دینا کہ میں نے رحمٰن کے لیے روزے کی نذر مانی ہے، اس لیے آج کسی انسان سے بات نہیں کروں گی۔ ابن کثیر بیان کرتے ہیں کہ یہاں صوم سے مراد بولنے سے روزہ رکھنا تھا، جو پچھلی امتوں میں معروف تھا۔ انہیں ان لوگوں سے بحث کرنے نہیں بھیجا گیا جو پہلے ہی فیصلہ کر چکے تھے۔ انہیں خاموشی کا حکم ہوا، کیونکہ جہاں ماں کی آواز نہ سنی جاتی، وہاں پنگھوڑے کا بچہ بولنے والا تھا۔",
       [Q('19:26'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:26', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:26',
@@ -2397,7 +2238,6 @@ const maryam5: Chapter = {
       'Loose twilight painting of vague ancient stone arches in mist, a lone black cloaked silhouette holding a shadow bundle facing faint waiting shadows',
       'Carrying him',
       'She did not stay hidden in the valley until the years erased her name. She lifted the newborn into her arms and walked straight back to her own people, carrying him in open daylight. The verse uses four short Arabic words that carry the entire weight of her courage: fa-atat bihi qawmahā taḥmiluhu, then she brought him to her people, carrying him. Nobody had to drag her out of hiding. She walked into the gaze of a town with nothing in her arms except the truth and a vow of silence.',
-      "وہ برسوں تک ویرانے میں چھپی نہ رہیں کہ لوگ ان کا نام بھول جائیں۔ انہوں نے نوزائیدہ بچے کو گود میں اٹھایا اور کھلے دن میں سیدھی اپنی قوم کے پاس چل پڑیں۔ آیت کے چار مختصر عربی الفاظ ان کے پورے حوصلے کا بوجھ اٹھائے ہوئے ہیں: فأتت به قومها تحمله، پھر وہ اسے اٹھائے ہوئے اپنی قوم کے پاس آ گئیں۔ کسی کو انہیں چھپنے کی جگہ سے گھسیٹ کر نہیں لانا پڑا۔ وہ سچ اور خاموشی کی نذر لے کر خود بستی کی نظروں کے سامنے آ کھڑی ہوئیں۔",
       [Q('19:27')],
       {
         ref: 'Qur’an 19:27',
@@ -2412,7 +2252,6 @@ const maryam5: Chapter = {
       'Misty stone arches in dusk brushwork with a lone dark silhouette carrying a swaddled shadow bundle before dim figures',
       'An unprecedented thing',
       'The reaction broke before she could reach a doorway: O Maryam, you have brought a thing monstrous and unheard of. They knew her devotion in the chamber, they knew she lived behind a screen, and yet their eyes stopped at the bundle in her arms and convicted her in one breath. Elsewhere the Qur’an looks back on this hour and names the cruelty of what spread from it: for their disbelief and their speaking against Maryam a tremendous slander, buhtānan ʿaẓīman. Words spoken in haste outlived the people who uttered them.',
-      "ان کے کسی دروازے تک پہنچنے سے پہلے ہی شور اٹھ کھڑا ہوا: اے مریم، تو نے تو بڑا ہی انوکھا اور سنگین کام کر ڈالا۔ وہ محراب میں ان کی عبادت جانتے تھے، جانتے تھے کہ وہ پردے میں رہتی تھیں، مگر ان کی نظریں گود کے بچے پر رک گئیں اور ایک ہی سانس میں انہیں مجرم ٹھہرا دیا۔ قرآن دوسری جگہ اس گھڑی کے بعد پھیلنے والے زخم کا نام لیتا ہے: ان کے کفر اور مریم پر بہت بڑا بہتان باندھنے کی وجہ سے۔ جلد بازی میں کہے گئے لفظ بولنے والوں سے زیادہ دیر تک زندہ رہے۔",
       [Q('19:27'), Q('4:156')],
       {
         ref: 'Qur’an 19:27',
@@ -2427,7 +2266,6 @@ const maryam5: Chapter = {
       'Distant featureless standing silhouettes emerging out of heavy dusk fog beneath half-suggested arches',
       'O sister of Hārūn',
       'Then they pressed closer with her family’s good name: O sister of Hārūn, your father was not a wicked man, nor was your mother unchaste. Centuries later in Najrān, people asked al-Mughīrah ibn Shuʿbah how Maryam could be called sister of Hārūn when Mūsā’s brother lived generations earlier. Al-Mughīrah brought the question back to the Prophet in Medina, as recorded in Ṣaḥīḥ Muslim, and the Prophet answered plainly: they used to name themselves after their prophets and the righteous before them. Her people were holding up a lineage of honour to shame her against it.',
-      "پھر انہوں نے خاندان کی عزت کا واسطہ دے کر انہیں گھیرا: اے ہارون کی بہن، نہ تیرا باپ برا آدمی تھا اور نہ تیری ماں بدکار تھی۔ صدیوں بعد نجران کے لوگوں نے مغیرہ بن شعبہ رضی اللہ عنہ سے یہی سوال کیا کہ موسیٰ علیہ السلام کے بھائی ہارون تو کئی نسلیں پہلے گزر چکے تھے، پھر مریم کو ہارون کی بہن کیوں کہا گیا؟ صحیح مسلم میں ہے کہ مغیرہ رضی اللہ عنہ نے یہ سوال مدینہ آ کر نبی کریم صلی اللہ علیہ وسلم سے پوچھا، تو آپ صلی اللہ علیہ وسلم نے صاف فرمایا: وہ لوگ اپنے نبیوں اور اپنے سے پہلے گزرے نیک لوگوں کے ناموں پر نام رکھا کرتے تھے۔ ان کی قوم عزت کی اسی تاریخ کو ان کے خلاف طعنہ بنا رہی تھی۔",
       [Q('19:28'), { work: 'Ṣaḥīḥ Muslim', loc: '2135', degree: 'sahih' }],
       {
         ref: 'Qur’an 19:28',
@@ -2442,7 +2280,6 @@ const maryam5: Chapter = {
       'Dark stone courtyard oil painting where a flat black veiled silhouette stands silently pointing toward an empty woven cradle',
       'She pointed',
       'No word crossed her lips. She did not raise her voice to clear her father’s memory, and she did not argue theology with a courtyard shouting at her in twilight. Faithful to the fast of silence she had been taught beside the palm tree, she answered every accusation with one quiet motion of her hand: she pointed toward him. It was complete surrender of her own defence into the hands of God, letting a newborn child carry a witness that no adult speech could force them to accept.',
-      "ان کے لبوں سے ایک لفظ نہ نکلا۔ انہوں نے نہ اپنے باپ کی صفائی میں آواز بلند کی اور نہ جھٹپٹے میں شور مچاتے مجمع سے بحث کی۔ کھجور کے نیچے سکھائے گئے خاموشی کے روزے پر قائم رہتے ہوئے، انہوں نے ہر الزام کا جواب صرف ہاتھ کے ایک خاموش اشارے سے دیا: انہوں نے بچے کی طرف اشارہ کر دیا۔ یہ اپنی صفائی کو پوری طرح اللہ کے سپرد کر دینا تھا، کہ وہ گواہی اب ایک نوزائیدہ دے جسے کسی بڑے کی دلیل کبھی منوا نہ پاتی۔",
       [Q('19:29')],
       {
         ref: 'Qur’an 19:29',
@@ -2457,7 +2294,6 @@ const maryam5: Chapter = {
       'Warm lamp light illuminating woven cradle linen beside dark shadowed stone arches',
       'In the cradle',
       'The courtyard read her silence as mockery: How can we speak to one who is still an infant in the cradle? Ibn Kathīr notes that their anger reached its edge right at that question, they felt insulted being referred to a baby who could not yet form a syllable. Yet without knowing it, they had just asked the exact question that invited the miracle. Every ordinary defense was closed. Every human witness had turned away. Only then did the cradle move.',
-      "مجمع نے ان کی خاموشی کو مذاق سمجھا: ہم اس سے کیسے بات کریں جو ابھی پنگھوڑے میں پڑا بچہ ہے؟ ابن کثیر بیان کرتے ہیں کہ اسی سوال پر ان کا غصہ انتہا کو پہنچ گیا، انہیں لگا کہ ایک ایسے بچے کا حوالہ دے کر ان کی تضحیک کی جا رہی ہے جو ابھی ایک حرف نہیں بول سکتا۔ مگر بے خبری میں انہوں نے خود وہی سوال پوچھ لیا جس نے معجزے کو دعوت دی۔ ہر عام دلیل بند ہو چکی تھی۔ ہر انسانی گواہ منہ موڑ چکا تھا۔ تب جا کر پنگھوڑے سے آواز آئی۔",
       [Q('19:29'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:29', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:29',
@@ -2497,7 +2333,6 @@ const maryam6: Chapter = {
       'Minimal dark impasto still life of a woven reed cradle corner and warm cream linen under muted golden light',
       'Servant of God',
       'In both Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, the Prophet told his companions that none spoke in the cradle except three, and the first of them was ʿĪsā son of Maryam. Look at the very first word that crossed the infant’s lips when an angry crowd looked down at his mother. He did not open with anger, and he did not claim divinity. He said: Indeed, I am the servant of God, He has given me the Scripture and made me a prophet. Before defending Maryam’s honour to men, he settled who he himself belonged to before God.',
-      "صحیح بخاری اور صحیح مسلم دونوں میں نبی کریم صلی اللہ علیہ وسلم نے فرمایا کہ پنگھوڑے میں صرف تین بچوں نے کلام کیا، اور ان میں سب سے پہلے عیسیٰ ابنِ مریم تھے۔ دیکھیے کہ جب غصے سے بھرا مجمع ان کی ماں کو دیکھ رہا تھا تو اس شیر خوار کے لبوں پر سب سے پہلا جملہ کیا آیا۔ اس نے غصے سے بات شروع نہیں کی، اور نہ الوہیت کا دعویٰ کیا۔ اس نے کہا: بے شک میں اللہ کا بندہ ہوں، اس نے مجھے کتاب دی ہے اور مجھے نبی بنایا ہے۔ لوگوں کے سامنے ماں کی عزت بچانے سے پہلے اس نے اپنا مقام رب کے حضور طے کر دیا۔",
       [Q('19:30'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3436', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2550', degree: 'sahih' }],
       {
         ref: 'Qur’an 19:30',
@@ -2512,7 +2347,6 @@ const maryam6: Chapter = {
       'Soft amber light falling onto coarse linen wraps inside a shadowed cradle in dark stone stillness',
       'Dutiful to my mother',
       'Then the infant unfolded his entire life in four quiet measures: He has made me blessed wherever I may be, and enjoined upon me prayer and charity as long as I remain alive, and dutiful to my mother, and He has not made me a wretched tyrant. Hear that phrase inside the courtyard where her name was just dragged through dust: barran bi-wālidatī, dutiful and tender toward my mother. He did not need to preach a sermon about her innocence. Naming her dignity as a divine duty placed upon a prophet cleared the air in one sentence.',
-      "پھر اس بچے نے چار پرسکون جملوں میں اپنی پوری زندگی کھول کر رکھ دی: اور اس نے مجھے بابرکت بنایا جہاں بھی میں رہوں، اور مجھے زندگی بھر نماز اور زکوٰۃ کی وصیت فرمائی، اور اپنی ماں کے ساتھ نیک سلوک کرنے والا بنایا، اور مجھے سرکش و بدبخت نہیں بنایا۔ اس صحن میں جہاں ابھی ماں کے نام پر کیچڑ اچھالا جا رہا تھا، یہ جملہ سنیے: اپنی ماں کے ساتھ حسنِ سلوک کرنے والا۔ اسے اپنی ماں کی برات پر طویل تقریر کرنے کی ضرورت نہ پڑی۔ ایک نبی پر ماں کی تعظیم فرض ہونا بیان کر دینا ہی کافی تھا۔",
       [Q('19:31'), Q('19:32')],
       {
         ref: 'Qur’an 19:32',
@@ -2527,7 +2361,6 @@ const maryam6: Chapter = {
       'Loose misty hills at early dawn with faint amber horizon and calm water shimmering below',
       'Peace upon me',
       'His speech from the cradle closes on three stations that belong to every human soul, spoken here without fear: And peace be upon me the day I was born, and the day I die, and the day I am raised alive. The very birth that had terrified Maryam beside a palm trunk, the death that closes every earthly road, and the rising on the Last Day, all three are wrapped inside peace from the beginning. And with that declaration, the mother who stayed silent in the courtyard was vindicated without ever breaking her vow.',
-      "پنگھوڑے سے اس کا کلام ہر انسان کی زندگی کے تین بڑے پڑاؤ پر ختم ہوتا ہے، بغیر کسی خوف کے: اور مجھ پر سلامتی ہے جس دن میں پیدا ہوا، اور جس دن میں مروں گا، اور جس دن میں دوبارہ زندہ اٹھایا جاؤں گا۔ وہی پیدائش جس نے کھجور کے تنے کے نیچے مریم کو گھبراہٹ میں ڈال دیا تھا، وہی موت جو ہر دنیاوی سفر ختم کرتی ہے، اور قیامت کے دن کا اٹھنا، تینوں آغاز ہی سے سلامتی میں لپیٹ دیے گئے۔ اور اس اعلان کے ساتھ، وہ ماں جو صحن میں چپ کھڑی رہی تھی، بغیر اپنی نذر توڑے بری ہو گئی۔",
       [Q('19:33')],
       {
         ref: 'Qur’an 19:33',
@@ -2542,7 +2375,6 @@ const maryam6: Chapter = {
       'A corner of a wooden cradle and rolled parchment scrolls resting in deep nocturnal shadow',
       'Word of truth',
       'Immediately after recording the child’s voice, Surah Maryam steps back and draws a boundary against every distortion centuries later: That is ʿĪsā, the son of Maryam, the statement of truth about which they are in dispute. It is not befitting for God to take a son; exalted is He! When He decrees a matter, He only says to it: Be, and it is. Both slander against the mother and exaggeration around the son fall before the same straight line: God is my Lord and your Lord, so worship Him, that is a straight path.',
-      "بچے کا کلام نقل کرنے کے فوراً بعد سورہ مریم پیچھے ہٹ کر آنے والی صدیوں کے ہر غلو کے آگے حد کھینچ دیتی ہے: یہی ہیں عیسیٰ ابنِ مریم، وہ سچی بات جس میں یہ لوگ شک کر رہے ہیں۔ اللہ کے لائق نہیں کہ وہ کسی کو بیٹا بنائے، وہ پاک ہے، جب وہ کسی بات کا فیصلہ کر لیتا ہے تو بس اسے کہتا ہے ہو جا، اور وہ ہو جاتی ہے۔ ماں پر تہمت بھی اور بیٹے کے بارے میں حد سے گزرنا بھی، دونوں ایک ہی سیدھی بات کے سامنے گر جاتے ہیں: بے شک اللہ میرا بھی رب ہے اور تمہارا بھی رب ہے، پس اسی کی عبادت کرو، یہی سیدھا راستہ ہے۔",
       [Q('19:34'), Q('19:35'), Q('19:36')],
       {
         ref: 'Qur’an 19:34',
@@ -2557,7 +2389,6 @@ const maryam6: Chapter = {
       'Elevated misty hills catching early morning light above a still flowing stream',
       'High ground',
       'Neither Surah al-Nisāʾ nor Surah al-Muʾminūn leaves mother and son wandering in danger after that day. One verse clarifies that ʿĪsā was a messenger of God, His word cast to Maryam, and a spirit created by Him, warning people not to go beyond truth in religion. The other gives them a quiet refuge in a single line: And We made the son of Maryam and his mother a sign, and We sheltered them upon high ground, having settled shelter and flowing water. Ibn Kathīr notes commentators differed on which elevated land it was, Damascus, Ramla, Jerusalem, or Egypt, and the Qur’an leaves the city unnamed so only their safety stays in view.',
-      "سورہ النساء اور سورہ المؤمنون اس دن کے بعد ماں اور بیٹے کو خطرے میں بھٹکتا ہوا نہیں چھوڑتیں۔ ایک آیت واضح کرتی ہے کہ عیسیٰ اللہ کے رسول، اس کا کلمہ جو مریم کی طرف ڈالا گیا، اور اس کی طرف سے ایک روح تھے، اور دین میں غلو سے منع کرتی ہے۔ دوسری سورت ایک ہی سطر میں ان کی پناہ گاہ کا ذکر کرتی ہے: اور ہم نے مریم کے بیٹے اور اس کی ماں کو ایک نشانی بنایا، اور دونوں کو ایک ایسی بلند جگہ پر پناہ دی جہاں قرار تھا اور بہتا چشمہ تھا۔ ابن کثیر بیان کرتے ہیں کہ مفسرین نے اس بلند مقام کے بارے میں دمشق، رملہ، بیت المقدس یا مصر کا ذکر کیا، مگر قرآن نے شہر کا نام پوشیدہ رکھا تاکہ صرف ان کا تحفظ سامنے رہے۔",
       [Q('23:50'), Q('4:171'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 23:50', degree: 'tafsir' }],
       {
         ref: 'Qur’an 23:50',
@@ -2597,7 +2428,6 @@ const maryam7: Chapter = {
       'Empty quiet stone prayer alcove at first dawn, warm light touching a folded dark veil and a fading oil lamp',
       'Both ate food',
       'Later surahs return to Maryam not to add more marvels, but to ground the marvels firmly inside human life. In Surah al-Māʾidah, God addresses every myth built around mother and son with one plain sentence of earth and bread: The Messiah, son of Maryam, was no more than a messenger, messengers had passed away before him, and his mother was a woman of steadfast truth, ṣiddīqah; they both used to eat food. Hunger, daily bread, mortality, and truthfulness: her greatness never removed her from human clay. It proved what human clay can carry when it remains true.',
-      "بعد کی سورتیں مریم کی طرف مزید عجائبات بڑھانے کے لیے نہیں، بلکہ ان عجائبات کو انسانی زمین پر جمانے کے لیے لوٹتی ہیں۔ سورہ المائدہ میں اللہ ماں اور بیٹے کے گرد بنے ہر افسانے کا جواب روٹی اور بشریت کے ایک سادہ جملے سے دیتا ہے: مسیح ابنِ مریم تو بس ایک رسول تھے، ان سے پہلے بھی رسول گزر چکے ہیں، اور ان کی ماں صدیقہ یعنی سچائی کی پیکر تھیں، وہ دونوں کھانا کھایا کرتے تھے۔ بھوک، روزمرہ کی روٹی، فانی ہونا اور سچائی: ان کی عظمت نے انہیں کبھی بشریت سے باہر نہیں نکالا، بلکہ ثابت کیا کہ سچا انسان کیا کچھ اٹھا سکتا ہے۔",
       [Q('5:75'), Q('4:171')],
       {
         ref: 'Qur’an 5:75',
@@ -2612,7 +2442,6 @@ const maryam7: Chapter = {
       'Soft dawn amber across a stone ledge holding a folded veil, a dried palm frond, and a small oil lamp',
       'A sign and example',
       'At the close of Surah al-Taḥrīm, God holds up two women as living models for every believer in every century, men and women together. The second is Maryam daughter of ʿImrān, remembered across three acts of constancy: she guarded her chastity, she believed deeply in the words of her Lord and His scriptures, and she was among the devoutly obedient. In Surah al-Anbiyāʾ she is joined together with her son in one word: We made her and her son a sign for the worlds. Not a relic of the past, but an enduring measure.',
-      "سورہ التحریم کے آخر میں اللہ ہر زمانے کے مومنوں، مردوں اور عورتوں کے لیے دو خواتین کو مثال بنا کر پیش کرتا ہے۔ ان میں دوسری مریم بنتِ عمران ہیں، جنہیں استقامت کے تین اوصاف کے ساتھ یاد کیا گیا: انہوں نے اپنی عصمت کی حفاظت کی، اپنے رب کے کلمات اور اس کی کتابوں کی تصدیق کی، اور عبادت گزاروں میں شامل رہیں۔ سورہ الانبیاء میں ماں اور بیٹے دونوں کو ایک ساتھ بیان کیا گیا: اور ہم نے انہیں اور ان کے بیٹے کو تمام جہانوں کے لیے ایک نشانی بنا دیا۔ وہ ماضی کی محض ایک یاد نہیں، بلکہ ہمیشہ رہنے والا معیار ہیں۔",
       [Q('66:12'), Q('21:91')],
       {
         ref: 'Qur’an 66:12',
@@ -2627,7 +2456,6 @@ const maryam7: Chapter = {
       'Dark vaulted chamber with a veiled black silhouette kneeling quietly in stillness beside sunlit woven prayer rug',
       'Best of her world',
       'And centuries after her chamber had returned to dust, her name was spoken with tears of honour in Arabia. In Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, ʿAlī ibn Abī Ṭālib narrated that he heard the Messenger of God say: The best of its women is Maryam daughter of ʿImrān, and the best of its women is Khadījah. Two women across two eras who stood beside revelation before anyone else understood what was being born, one carrying a child alone under a palm tree, the other wrapping a trembling prophet in Mecca.',
-      "صدیوں بعد جب ان کے حجرے کی مٹی بھی ہوا ہو چکی تھی، سرزمینِ عرب میں ان کا نام عزت کے ساتھ لیا گیا۔ صحیح بخاری اور صحیح مسلم میں علی بن ابی طالب رضی اللہ عنہ روایت کرتے ہیں کہ انہوں نے رسول اللہ صلی اللہ علیہ وسلم کو فرماتے سنا: اپنے زمانے کی عورتوں میں سب سے بہتر مریم بنتِ عمران ہیں، اور اس امت کی عورتوں میں سب سے بہتر خدیجہ رضی اللہ عنہا ہیں۔ دو مختلف زمانوں کی دو خواتین جو وحی کے ساتھ اس وقت کھڑی رہیں جب اردگرد کوئی حقیقت کو نہیں سمجھتا تھا، ایک کھجور کے نیچے تنہا بچے کو سنبھالے ہوئے، اور دوسری مکہ میں لرزتے ہوئے نبی کو چادر اوڑھاتے ہوئے۔",
       [{ work: 'Ṣaḥīḥ al-Bukhārī', loc: '3432', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2430', degree: 'sahih' }],
       undefined,
       'Aur sadiyon baad jab unke hujre ka waqt guzar chuka tha, Arab ki sarzameen mein unka zikr bade ehtiraam aur muhabbat ke saath kiya gaya. Ṣaḥīḥ al-Bukhārī aur Ṣaḥīḥ Muslim mein ʿAlī ibn Abī Ṭālib ne bayan kiya ki unhon ne Allah ke Rasool ko farmate hue suna: Apne daur ki khawateen mein sabse behtar ʿImrān ki beti Maryam hain, aur is daur ki khawateen mein sabse behtar Khadījah hain. Do alag-alag zamaanon ki do nek hastiyan, jo waḥy ke saath us waqt khadi rahin jab baahar koi yeh samjha bhi nahi tha ki kya aaghaz ho raha hai — ek khajoor ke ped ke neeche akeli ek bachche ko god mein liye, aur doosri Makkah mein Nabi ko chaadar odhaati hui.',
@@ -2638,7 +2466,6 @@ const maryam7: Chapter = {
       'Stone sanctuary doorway warmed by a single oil lamp while a pure black silhouette stands quietly in prayer',
       'Perfection',
       'In another sound report agreed upon by both al-Bukhārī and Muslim, Abū Mūsā al-Ashʿarī reported the Messenger of God saying: Many among men attained perfection, and none among women attained perfection except Āsiyah, the wife of Firʿawn, and Maryam, the daughter of ʿImrān. Yet even at that summit, Islam guards the boundary between love and worship. Do not exaggerate in praising me, the Prophet warned in Ṣaḥīḥ al-Bukhārī, as the Christians exaggerated regarding the son of Maryam; I am only a servant of God, so say: the servant of God and His messenger.',
-      "بخاری اور مسلم کی ایک اور متفق علیہ حدیث میں ابو موسیٰ اشعری رضی اللہ عنہ روایت کرتے ہیں کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: مردوں میں تو بہت سے لوگ کمال کو پہنچے، مگر عورتوں میں فرعون کی بیوی آسیہ اور مریم بنتِ عمران کے سوا کوئی کمال کو نہ پہنچا۔ مگر اس بلندی پر بھی اسلام محبت اور عبادت کی سرحد کی حفاظت کرتا ہے۔ صحیح بخاری میں آپ صلی اللہ علیہ وسلم نے خبردار فرمایا: میری تعریف میں اس طرح حد سے نہ بڑھ جانا جیسے عیسائیوں نے مریم کے بیٹے کے بارے میں غلو کیا، میں تو محض اللہ کا بندہ ہوں، پس یہی کہو کہ اللہ کا بندہ اور اس کا رسول۔",
       [
         { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3411', degree: 'sahih' },
         { work: 'Ṣaḥīḥ Muslim', loc: '2431', degree: 'sahih' },
@@ -2653,7 +2480,6 @@ const maryam7: Chapter = {
       'A folded linen veil, a palm frond, and a dying oil flame on a stone prayer threshold at first light',
       'What stayed',
       'Where she spent her final years, how old she was when she died, and where her grave lies, the Book does not say, and neither did the Messenger of God. What remained is what was needed: a mother’s vow before birth, a daughter’s solitude inside a chamber, the courage to ask how without rebellion, tears beneath a palm tree, silence before slander, and the voice of a cradle. And on the Day when every human stands before God, even then her name is heard once more from heaven: O ʿĪsā, son of Maryam, remember My favour upon you and upon your mother.',
-      "انہوں نے آخری سال کہاں گزارے، وفات کے وقت ان کی عمر کیا تھی، اور ان کی قبر کہاں ہے، کتابِ الٰہی خاموش ہے اور رسول اللہ صلی اللہ علیہ وسلم نے بھی نہیں بتایا۔ جو باقی رہ گیا وہی کافی تھا: پیدائش سے پہلے ماں کی نذر، حجرے کی تنہائی، بغیر سرکشی کے سوال پوچھنے کی سچائی، کھجور کے نیچے کے آنسو، تہمت کے سامنے خاموشی، اور پنگھوڑے کی گواہی۔ اور قیامت کے دن جب ہر انسان رب کے سامنے کھڑا ہو گا، تب بھی آسمان سے ان کا نام ایک بار پھر پکارا جائے گا: اے عیسیٰ ابنِ مریم، میرا وہ احسان یاد کرو جو میں نے تم پر اور تمہاری ماں پر کیا۔",
       [Q('19:16'), Q('5:110'), Q('66:12')],
       {
         ref: 'Qur’an 5:110',

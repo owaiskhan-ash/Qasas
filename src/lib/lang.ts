@@ -1,15 +1,15 @@
 import { useSyncExternalStore } from 'react'
 
 /** Narration language. Clips live at audio/<lang>/<chapter>-<n>.mp3 */
-export type Lang = 'en' | 'ur' | 'hi'
+export type Lang = 'en' | 'hi'
 
 const KEY = 'qasas.lang.v1'
-export const LANGS: Lang[] = ['en', 'hi', 'ur']
+export const LANGS: Lang[] = ['en', 'hi']
 
 function load(): Lang {
   try {
     const saved = localStorage.getItem(KEY)
-    return saved === 'ur' || saved === 'hi' ? saved : 'en'
+    return saved === 'hi' ? saved : 'en'
   } catch {
     return 'en'
   }

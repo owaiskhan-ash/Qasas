@@ -190,14 +190,14 @@ export default function App() {
                   background: 'transparent',
                   borderRadius: 2,
                   padding: '4px 9px',
-                  fontFamily: lang === 'ur' ? font.urdu : font.mono,
-                  fontSize: lang === 'ur' ? 11 : 9,
-                  letterSpacing: lang === 'ur' ? 0 : 1.8,
+                  fontFamily: font.mono,
+                  fontSize: 9,
+                  letterSpacing: 1.8,
                   color: t.ash,
                   cursor: 'pointer',
                 }}
               >
-                {lang === 'ur' ? 'اردو' : lang === 'hi' ? 'HI' : 'EN'}
+                {lang === 'hi' ? 'HI' : 'EN'}
               </button>
               <button
                 onClick={() => push(route, { name: 'settings' })}

@@ -46,7 +46,7 @@ const CAPTIONS = [
   'Every line sourced',
   'The scenes change with the voice',
   'Kept, for later',
-  'English and Urdu',
+  'English and Hinglish',
 ]
 
 if (!existsSync(IN)) {

@@ -5,7 +5,7 @@ One static site, one hand-written page and three generators. It lives in
 
 | Generator | What it writes | Run it when |
 |---|---|---|
-| `scripts/build-pages.mjs` | the story pages, the story index, the Urdu page, the night page, `sitemap.xml`, `llms.txt`, `robots.txt` | the script, the audio, or a page template changes |
+| `scripts/build-pages.mjs` | the story pages, the story index, the night page, `sitemap.xml`, `llms.txt`, `robots.txt` | the script, the audio, or a page template changes |
 | `scripts/build-site.mjs` | the nested `/privacy/` and `/terms/` copies | a policy changes |
 | `scripts/build-landing-art.mjs` | the hero frames | the hero painting changes |
 
@@ -25,7 +25,6 @@ all agree with the data.
 | Adam | `https://qasas.justsimpleapps.online/stories/adam/` | generated |
 | Nuh | `https://qasas.justsimpleapps.online/stories/nuh/` | generated |
 | Maryam | `https://qasas.justsimpleapps.online/stories/maryam/` | generated |
-| Urdu | `https://qasas.justsimpleapps.online/urdu/` | generated, `lang="ur" dir="rtl"` |
 | Night mode | `https://qasas.justsimpleapps.online/night/` | generated |
 | Privacy Policy | `https://qasas.justsimpleapps.online/privacy` | `site/privacy.html` |
 | Terms of Use | `https://qasas.justsimpleapps.online/terms` | `site/terms.html` |
@@ -219,7 +218,7 @@ gitignored; only the script and the folders are tracked. Captions live in the
 
 - **No em dashes.** Not in copy, markup, comments or JSON.
 - **No invented content.** Night titles, blurbs, scenes, verse ranges and the
-  English and Urdu excerpts come from `src/data/stories.ts`. Verse text comes
+  English and Hinglish excerpts come from `src/data/stories.ts`. Verse text comes
   from the bundled Uthmani dataset. If a fact is not in the app, it does not
   go on the page. That is why the Night VI card no longer says "thirteen
   years": the app never states a length of exile.
@@ -261,13 +260,11 @@ search now has an address:
 | `/` | what the app is |
 | `/stories/` | browse the library |
 | `/stories/{yusuf,adam,nuh,maryam}/` | "story of X", the long tail |
-| `/urdu/` | the Urdu cluster, in Urdu, as an RTL document |
 | `/night/` | calm night mode, sleep, listening in the dark |
 
-The three seed words the site already owned (`stories of the prophets`, `audio
-book`, `free`) live in the homepage title, its `h1`, and its description. The
-other two (`Urdu`, `calm night mode`) each got a page, because a section inside
-a long landing page competes with that page's own title.
+The core search terms (`stories of the prophets`, `audio book`, `free`) live in
+the homepage title, its `h1`, and its description. Story pages serve individual
+prophet searches, and the night-mode page covers listening in the dark.
 
 ### The narrow block
 
@@ -285,9 +282,9 @@ Every page carries JSON-LD, and the parts that matter:
   listing and the GitHub repository, so the name resolves to one entity.
 - `MobileApplication` with a `featureList`, because the features are what a
   question about the app is asking about.
-- `Book` per story, with `inLanguage` en and ur, `isAccessibleForFree`, its
+- `Book` per story, with `inLanguage` en and hi, `isAccessibleForFree`, its
   chapters, and its citations.
-- `FAQPage` on the story pages, `/night/` and `/urdu/`. Each question in the
+- `FAQPage` on the story pages and `/night/`. Each question in the
   markup is also in the visible copy, and `npm run check` compares the two,
   because a FAQ that is not on the page is treated as misuse.
 - `BreadcrumbList` on every page below the root.
@@ -319,4 +316,4 @@ Both were invisible in the markup and only showed up when measured:
   and the wide table overhung it by exactly one gutter.
 - `.skip` hid the skip link with `left: -9999px`. In a right to left document
   that does not hide the link, it extends the scrollable area to the left: the
-  Urdu page measured 11439px wide. It is now parked on a transform.
+  the old right-to-left landing page measured 11439px wide. The skip link is now parked on a transform.
