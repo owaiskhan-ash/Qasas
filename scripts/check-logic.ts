@@ -967,6 +967,26 @@ ok(
 // shelf, nothing may link to the anchors that used to hold them, and no CSS
 // may be left behind for a component that is no longer on the page.
 const siteHtml = fsMod.readFileSync('site/index.html', 'utf8')
+const audioManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { file: string; scene: number; duration: number }[]>
+const sceneTotal = allChapters.reduce((n, c) => n + c.scenes.length, 0)
+const audioStats = Object.fromEntries(['en', 'hi'].map((lang) => {
+  const entries = Object.entries(audioManifest).filter(([key]) => key.startsWith(`${lang}/`))
+  return [lang, {
+    clips: entries.flatMap(([, list]) => list).filter((clip) => clip.file && clip.duration > 0).length,
+    seconds: entries.flatMap(([, list]) => list).reduce((n, clip) => n + clip.duration, 0),
+  }]
+})) as Record<'en' | 'hi', { clips: number; seconds: number }>
+const missingAudioScenes = allChapters.flatMap((c) => c.scenes.flatMap((scene, index) =>
+  (['en', 'hi'] as const).flatMap((lang) => {
+    const clip = audioManifest[`${lang}/${c.id}`]?.[index]
+    return clip?.scene === index && clip.duration > 0 && clip.file && fsMod.existsSync(`public/audio/${lang}/${clip.file}`)
+      ? [] : [`${lang}/${c.id}/${index}`]
+  }),
+))
+ok('every script scene is mapped to its generated English and Hinglish audio file', missingAudioScenes.length === 0 && audioStats.en.clips === sceneTotal && audioStats.hi.clips === sceneTotal, missingAudioScenes.join(' ') || `${sceneTotal} scenes × 2 languages`)
+ok('landing-page audio runtimes match the generated tracks',
+  siteHtml.includes(`${sceneTotal} scenes in each language · ${Math.round(audioStats.en.seconds / 60)} min English audio · ${Math.round(audioStats.hi.seconds / 60)} min Hinglish audio`),
+)
 
 ok('the seasons section is gone', !/id="season"/.test(siteHtml))
 ok('no prophet cards', !/class="prophet/.test(siteHtml))
@@ -1357,6 +1377,11 @@ const oddQuotes = allChapters.flatMap((c) =>
   c.scenes.filter((s) => (s.text.match(/"/g)?.length ?? 0) % 2 !== 0).map((s) => `${c.id}/${s.id}`),
 )
 ok('every English scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
+ok('hall treatment starts before the line and eases in gradually',
+  /m\.exact \? 0\.65 : 0\.85/.test(engineSrc4) &&
+    /hallGain\.gain\.setTargetAtTime\(targetSend, now, open \? 0\.32 : 0\.6\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')) &&
+    /dryShelf\.gain\.setTargetAtTime\(targetLift, now, open \? 0\.4 : 0\.5\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')),
+)
 const adamChapters = allChapters.filter((c) => c.id.startsWith('adam-'))
 const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
   quoteSpans(s.text).length === quoteSpans(s.textHi ?? '').length ? [] : [`${c.id}/${i}`],
@@ -1526,11 +1551,12 @@ ok('a beat that would land inside a line is spent, not held', /t > m\.start \+ 0
 ok('the engine holds a beat after a line too', /m\.tail && !m\.rested/.test(engineSrc4) && /t >= m\.end/.test(engineSrc4))
 ok('a beat that would land in the narration is spent, not held', /t > m\.end \+ 0\.1/.test(engineSrc4))
 
-// Reading speed: a reader starts at 0.8x.
+// Reading speed: a new reader starts at 1x. The old 0.8x default migrates;
+// explicit choices at other speeds stay intact.
 const { prefsStore, SPEEDS, liftSpeed } = await import('../src/lib/prefs')
-ok('the default speed is 0.8x', /speed: 0\.8,/.test(fsMod.readFileSync('src/lib/prefs.ts', 'utf8')) && prefsStore.get().speed === 0.8)
-ok('0.8x is one of the speeds on offer', SPEEDS.includes(0.8))
-ok('a speed of 1 saved by the build before this one becomes the new default', liftSpeed(1) === 0.8)
+ok('the default speed is 1x', /speed: 1,/.test(fsMod.readFileSync('src/lib/prefs.ts', 'utf8')) && prefsStore.get().speed === 1)
+ok('1x is one of the speeds on offer', SPEEDS.includes(1))
+ok('the previous 0.8x default migrates to 1x', liftSpeed(0.8) === 1)
 ok('a speed picked by hand is kept', liftSpeed(0.75) === 0.75 && liftSpeed(0.9) === 0.9 && liftSpeed(1.15) === 1.15)
 ok('a speed this build does not offer is not lifted', liftSpeed(2) === null && liftSpeed(undefined) === null && liftSpeed('fast') === null)
 

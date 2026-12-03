@@ -1820,7 +1820,7 @@ const maryam1: Chapter = {
       'maryam-vow.png',
       'Dark stone sanctuary doorway lit softly from within by an oil lamp, a veiled dark shadow standing quietly outside',
       'The House of ʿImrān',
-      'Before Maryam ever drew breath, her story opened inside a chosen lineage. The Qur’an places the House of ʿImrān beside Ādam, Nūḥ, and the House of Ibrāhīm, descendants raised one from another in a single thread of devotion. Out of that house, a woman stood before God carrying an unseen child and pledged what no human eye could yet measure: My Lord, I have vowed to You what is in my womb, freed for Your sanctuary alone, so accept this from me; indeed, You are the Hearing, the Knowing. She did not ask what the child might inherit in this world. She gave the child away before birth.',
+      "Maryam’s story begins before she is born. The Qur’an places her family alongside the families of Ādam, Nūḥ, and Ibrāhīm. Her mother was expecting a child when she made a promise to God: “My Lord, I have vowed to You what is in my womb. Please accept it from me.” She hoped the child would serve at the sanctuary. She could not yet know what that child’s life would become.",
       [Q('3:33'), Q('3:34'), Q('3:35')],
       {
         ref: 'Qur’an 3:35',
@@ -1834,7 +1834,7 @@ const maryam1: Chapter = {
       'maryam-chosen.png',
       'A dark vaulted sanctuary room, a diagonal shaft of light over a prayer mat with a veiled black shadow kneeling beside it',
       'A female',
-      'When the child was born, it was not the son she had pictured serving the temple corridors. Her first words carried astonishment mixed with surrender: My Lord, I have delivered a female. The verse pauses immediately to correct the scale of human expectation: God knew best what she had delivered, and the male she had hoped for was not like the female He had just given. Then the mother did two things that anchored the child’s entire life. She named her Maryam, servant of the Lord, and she placed both her and her coming offspring in the protection of God against the outcast Shayṭān.',
+      "When the baby was born, Maryam’s mother had a daughter, not the son she had expected. She said, “My Lord, I have delivered a girl.” The Qur’an reminds us that God knew exactly what He had given her. Her mother named the child Maryam, asked God to protect her and her descendants, and placed them in His care. That was the beginning of Maryam’s life in the sanctuary.",
       [Q('3:36')],
       {
         ref: 'Qur’an 3:36',
@@ -1848,7 +1848,7 @@ const maryam1: Chapter = {
       'maryam-vow.png',
       'Warm oil-lamp glow inside an arched stone threshold while a silent dark figure stands in stillness outside',
       'Untouched',
-      'A mother whispers a prayer beside a newborn, expecting no one else in history to trace whether it worked. Centuries later, the Messenger of God told Abū Hurayrah what happened in the unseen world whenever a child entered the air of this earth: there is none born among the children of Ādam except that Shayṭān touches him at birth, so he cries out sharply from that touch, except Maryam and her son. And Abū Hurayrah added right after narrating it: recite, if you wish, I seek refuge for her in You and for her descendants from Shayṭān the outcast. That prayer was not rhetoric. It was answered at the threshold of breath.',
+      "Maryam’s mother prayed beside her newborn daughter. The Prophet later told Abū Hurayrah that every child is touched by Shayṭān at birth, except Maryam and her son. Abū Hurayrah then recalled her mother’s prayer: “I place her and her descendants in Your protection from Shayṭān, the outcast.” The Qur’an records that prayer. The Prophet’s words tell us that it was answered.",
       [Q('3:36'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3431', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2366', degree: 'sahih' }],
       {
         ref: 'Qur’an 3:36',
@@ -1862,7 +1862,7 @@ const maryam1: Chapter = {
       'maryam-reeds.png',
       'Dark stone sanctuary steps beside still water where cut reed pens rest in dim candlelight',
       'The reeds',
-      'Her Lord accepted her with a gracious acceptance and made her grow like a tender, wholesome plant. Yet when she was brought into the sanctuary, the scholars and worshippers disputed over who would be honoured with her guardianship. They turned to drawing lots by casting their reed pens into the water. The lot settled upon Zakariyyā, a carpenter by trade, as the Prophet told us in Ṣaḥīḥ Muslim, and even this scene is marked in revelation as an unseen witness: you were not beside them when they cast their pens to decide who should care for Maryam, nor were you there when they argued.',
+      "The Qur’an says God accepted Maryam and gave her a good upbringing. When she was brought to the sanctuary, the people there disagreed about who should care for her. They cast their reed pens to decide. Zakariyyā was chosen. The Qur’an later reminds us that the Prophet was not there when they argued or cast lots. He could know this only through revelation.",
       [Q('3:37'), Q('3:44'), { work: 'Ṣaḥīḥ Muslim', loc: '2379', degree: 'sahih' }],
       {
         ref: 'Qur’an 3:44',
@@ -1876,7 +1876,7 @@ const maryam1: Chapter = {
       'maryam-mihrab.png',
       'Inside a stone prayer chamber with an oil lamp beside a woven bowl of fresh fruit and a dark standing figure at the arch',
       'In the chamber',
-      'She grew up inside the prayer chamber, the miḥrāb, withdrawn from noise. Yet every time Zakariyyā entered to look after her, he found fresh provision already set beside her. O Maryam, he asked, from where has this come to you? Her reply was bare of boast: It is from God; indeed, God provides for whom He wills without measure. Classical commentators note that seeing nourishment arrive without human hands shook something open in the aged prophet himself. Right there in that doorway, Zakariyyā turned to his Lord and asked for an heir of his own, trusting for the first time that impossibility only lived on the human side of a closed door.',
+      "Maryam grew up in the prayer chamber, away from the noise outside. Whenever Zakariyyā came to see her, he found food with her. He asked, “Maryam, where did this come from?” She answered, “It is from God. God provides for whoever He wills, without limit.” Seeing this strengthened Zakariyyā’s hope. He turned to God and asked for a child of his own, even though he and his wife were old.",
       [Q('3:37'), Q('3:38'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:37', degree: 'tafsir' }],
       {
         ref: 'Qur’an 3:37',
@@ -1919,7 +1919,7 @@ const maryam2: Chapter = {
       'maryam-chosen.png',
       'A veiled dark shadow kneeling in stillness beside an illuminated prayer rug in an empty stone chamber',
       'Chosen and purified',
-      'Years passed in stillness inside that stone wall until the silence broke. The angels addressed her directly, twice calling out the verb of selection: O Maryam, indeed God has chosen you, and purified you, and chosen you above the women of all worlds. Ibn Kathīr notes why the choosing is named twice: chosen first for devotion, truthfulness, and inner purity long before any trial came; and chosen again above every woman of her age to bear a sign without a father. Purity came first. The miracle followed years of hidden worship no crowd ever clapped for.',
+      "Years went by, and Maryam kept worshipping in the sanctuary. Then the angels spoke to her: “Maryam, God has chosen you, purified you, and chosen you above the women of all worlds.” Ibn Kathīr explains that the choosing is mentioned twice: first for her devotion and purity, and again for the special sign she would be given. Long before that moment, Maryam had been faithful in private, with no crowd there to see it.",
       [Q('3:42'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:42', degree: 'tafsir' }],
       {
         ref: 'Qur’an 3:42',
@@ -1933,7 +1933,7 @@ const maryam2: Chapter = {
       'maryam-tidings.png',
       'Starlight streaming through an arched stone window onto a folded linen prayer cloth and a clay lamp',
       'Stand, prostrate, bow',
-      'Honour in the Qur’an never arrives to make someone idle; it arrives asking them to stand longer in prayer. Immediately after declaring her chosen above the women of the worlds, the angels gave her an instruction: O Maryam, remain devoutly obedient to your Lord, and prostrate, and bow with those who bow. Later in Surah al-Taḥrīm, the Book will describe her as one who stood so steadily in obedience that she is numbered among the qānitīn, the persistently devoted. What braced her for what lay ahead was not confidence in her own name. It was her knees upon cold stone.',
+      "Being honoured did not mean Maryam could simply rest. The angels gave her an instruction: “Maryam, remain devoted to your Lord. Prostrate and bow with those who bow.” Later, the Qur’an describes her as one of the deeply obedient. Her strength was not about making a name for herself. It grew through a life of worship, one prayer at a time.",
       [Q('3:43'), Q('66:12')],
       {
         ref: 'Qur’an 3:43',
@@ -1947,7 +1947,7 @@ const maryam2: Chapter = {
       'maryam-tidings.png',
       'A stone prayer room at night lit by one arched window opening to stars and a small oil flame',
       'A Word from Him',
-      'Then came the announcement that split history around her room. The angels said: O Maryam, indeed God gives you good tidings of a Word from Him; his name will be the Messiah, ʿĪsā son of Maryam, honoured in this world and in the Hereafter, and among those brought near to God. They told her even before he existed that he would speak to people from the cradle and in full maturity, and be among the righteous, taught Scripture, wisdom, the Torah, and the Gospel. Notice how his name was already fixed to hers before a single breath was drawn: ʿĪsā, son of Maryam.',
+      "Then the angels brought Maryam news that would change her life. God would give her a son, the Messiah, ʿĪsā. He would be honoured in this world and the next, and close to God. They told her he would speak in the cradle and as an adult, and that God would teach him scripture and wisdom. Before he was born, he was already known as ʿĪsā, son of Maryam.",
       [Q('3:45'), Q('3:46'), Q('3:48')],
       {
         ref: 'Qur’an 3:45',
@@ -1961,7 +1961,7 @@ const maryam2: Chapter = {
       'maryam-chosen.png',
       'Dark stone arches and a veiled black silhouette seated beside a quiet shaft of light',
       'No man has touched me',
-      'She listened to the entire honour, Messiah, brought near, speaking in the cradle, and then asked the one honest question any human being in a locked chamber would ask. My Lord, she said, how shall I have a child when no human being has ever touched me? She did not rebel, and she did not doubt God’s power; she simply stood inside the laws God Himself had written for human bodies and asked how this could come to pass. In the Qur’an, sincere bewilderment before God is never punished. It is answered.',
+      "Maryam heard the news, then asked the question anyone might ask: “My Lord, how can I have a child when no man has touched me?” She was not rejecting God’s power. She was trying to understand what she had just been told. The Qur’an gives her question plainly, and it gives us the answer too: God can bring about what people cannot explain.",
       [Q('3:47')],
       {
         ref: 'Qur’an 3:47',
@@ -1975,7 +1975,7 @@ const maryam2: Chapter = {
       'maryam-tidings.png',
       'Moonlight cutting across an empty stone floor beside a quiet prayer cloth',
       'Be, and it is',
-      'The reply did not offer a physical explanation. It pointed higher than cause and effect: Thus is God; He creates what He wills. When He decrees a matter, He only says to it: Be, and it is. Later in the same surah, God settles every debate around ʿĪsā’s origin in one sentence that links two prophets across all of human time: Indeed, the likeness of ʿĪsā before God is like the likeness of Ādam, He created him from dust, then said to him, Be, and he was. If creation could begin with neither father nor mother once, it could surely begin with a mother alone.',
+      "The answer was simple: God creates whatever He wills. When He decides something, He says, “Be,” and it is. Later, the Qur’an compares ʿĪsā’s creation to Ādam’s: God created Ādam from dust, then said, “Be,” and he was. The story asks us to see that a miracle does not limit God. He created Ādam without parents, and He created ʿĪsā with a mother and no father.",
       [Q('3:47'), Q('3:59')],
       {
         ref: 'Qur’an 3:59',
@@ -2014,7 +2014,7 @@ const maryam3: Chapter = {
       'maryam-east.png',
       'A vast dark Judean valley before sunrise with a tiny veiled dark shadow walking east toward a faint amber horizon',
       'Toward the east',
-      'When Surah Maryam opens her story at verse sixteen, it does not open in a crowded hall. It opens with her stepping away from everyone she knew: And mention in the Book, Maryam, when she withdrew from her family to an eastern place. Distance comes before revelation here. Away from voices, away from familiar eyes, she sought solitude for worship and privacy in a direction facing the first light. Almost every turning point in this surah happens far from applause, on bare ground where no witness stands except God.',
+      "When Surah Maryam begins telling her story, Maryam has stepped away from her family. The Qur’an says she withdrew to an eastern place. She wanted time alone to worship, away from familiar voices and eyes. No crowd witnessed what happened next. The story begins in solitude, with Maryam and God.",
       [Q('19:16')],
       {
         ref: 'Qur’an 19:16',
@@ -2028,7 +2028,7 @@ const maryam3: Chapter = {
       'maryam-veil.png',
       'A heavy linen curtain in a stone room with a veiled black shadow behind it and warm light crossing the floor',
       'A screen',
-      'Even in solitude she drew a curtain between herself and the outside world: she took a screen, a ḥijāb, to veil herself from them. Then into that screened quietness God sent His Spirit, whom Ibn Kathīr identifies in commentary on this verse as the angel Jibrīl, taking the form before her eyes of a complete, well-proportioned human being. Imagine the terror of a young woman locked behind a cloth in deliberate modesty, looking up and finding an unknown man standing inside her sanctuary.',
+      "Maryam put a screen between herself and the people around her. Then God sent His Spirit to her. Ibn Kathīr identifies the Spirit as the angel Jibrīl, who appeared to her as a well-formed man. Imagine being alone behind a screen, then seeing a stranger appear. Maryam did not know who he was, and she had no one nearby to call for help.",
       [Q('19:17'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:17', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:17',
@@ -2042,7 +2042,7 @@ const maryam3: Chapter = {
       'maryam-veil.png',
       'Linen curtain shadowed in stone arches with a single golden shaft of light across bare floor',
       'The Most Merciful',
-      'She had no weapon in her hands and no family within reach of a shout. Yet her very first reflex showed what lived deepest in her heart: Indeed, I seek refuge in the Most Merciful from you, if you are one who fears God. She spoke the name al-Raḥmān, placing God between herself and the stranger, and appealed to his conscience before anything else. The visitor did not prolong her fear for a single instant: I am only a messenger of your Lord, sent to bestow upon you a pure boy.',
+      "Maryam’s first response was to seek God’s protection. She said, “I seek refuge in the Most Merciful from you, if you fear God.” She did not know who the stranger was, but she appealed to God and to the man’s conscience. He answered at once: “I am only a messenger from your Lord. I have come to give you a pure son.”",
       [Q('19:18'), Q('19:19')],
       {
         ref: 'Qur’an 19:18',
@@ -2056,7 +2056,7 @@ const maryam3: Chapter = {
       'maryam-chosen.png',
       'Dark vaulted chamber, a single window beam touching a woven prayer mat beside a shadowed figure',
       'Nor was I unchaste',
-      'Her words returned with the same stunned truthfulness, sharper now because she was looking at the messenger directly: How can I have a boy when no human has touched me, and I have never been unchaste? He answered cleanly: Thus it shall be; your Lord says, It is easy for Me, and We will make him a sign to humankind and a mercy from Us, and it is a matter already decreed. A child who would be both a sign to the world and a weight upon his mother until the world finally understood.',
+      "Maryam was still trying to understand. She asked, “How can I have a son when no man has touched me, and I have not been unchaste?” Jibrīl told her that this was what her Lord had decreed. God would make the child a sign for people and a mercy from Him. It was already decided. Maryam’s question was honest, and the answer met it directly.",
       [Q('19:20'), Q('19:21')],
       {
         ref: 'Qur’an 19:21',
@@ -2070,7 +2070,7 @@ const maryam3: Chapter = {
       'maryam-east.png',
       'Lonely dark rocky road winding east toward a dim amber streak on the horizon',
       'A remote place',
-      'The Qur’an treats the moment of conception with brief, guarded reverence: elsewhere in the Book it says only that she guarded her chastity and We breathed into it of Our Spirit; and here in Surah Maryam, a single verse steps straight from the decree to her second departure: So she conceived him, and withdrew with him to a remote place. Not merely an eastern room now, near her kin, but a distant place far out where nobody could watch, whisper, or measure what God was building in silence.',
+      "The Qur’an speaks about Maryam’s pregnancy with care and few details. It says that she guarded her chastity, and that God breathed into her of His Spirit. Then the story moves forward: “She conceived him and withdrew with him to a distant place.” She had left her family before the announcement. Now she went farther away, where people could not watch or judge what God was bringing about.",
       [Q('19:22'), Q('21:91'), Q('66:12')],
       {
         ref: 'Qur’an 19:22',
@@ -2109,7 +2109,7 @@ const maryam4: Chapter = {
       'maryam-palm.png',
       'A lone dark palm trunk under moonlight with a bowed black silhouette resting against its base in a dark valley',
       'The palm trunk',
-      'No woman in the Qur’an is quoted in a moment more bare than Maryam under the date palm. The pains of childbirth drove her against the rough trunk of a palm tree, utterly alone, carrying both physical agony and the terror of what awaited her when she walked back into town with an infant in her arms. She broke down and wished not for comfort, not for applause, not even for vindication, she wished for erasure: Oh, would that I had died before this and had become a thing forgotten, completely forgotten.',
+      "The Qur’an shows Maryam at her most vulnerable beneath a date palm. She was in labour, alone, and frightened about returning to her people with a baby. In that pain she said, “I wish I had died before this and been forgotten.” These are not the words of someone asking for praise. They are the words of a person overwhelmed by what lies ahead.",
       [Q('19:23')],
       {
         ref: 'Qur’an 19:23',
@@ -2123,7 +2123,7 @@ const maryam4: Chapter = {
       'maryam-stream.png',
       'Thick dark brushstrokes hinting at a palm root where a narrow stream of water catches amber starlight',
       'A stream beneath you',
-      'She wanted to vanish, and heaven answered her with ground water and kindness. A voice called to her from beneath her: Do not grieve; your Lord has already set beneath you a stream. Ibn Kathīr records two views among early commentators on who spoke those words, either Jibrīl calling up from lower down the slope, or the newborn ʿĪsā himself, while the verse leaves the speaker hidden so the focus stays on the care itself. Before a single defence is spoken to a crowd, God first tends to the mother’s thirst and grief.',
+      "Maryam wanted to disappear. Instead, help came: “Do not grieve. Your Lord has placed a stream beneath you.” Ibn Kathīr records two views about who spoke: it may have been Jibrīl, or the newborn ʿĪsā. The verse does not tell us which. It keeps our attention on what Maryam needed right then: comfort, water, and a little relief before she faced the people.",
       [Q('19:24'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:24', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:24',
@@ -2137,7 +2137,7 @@ const maryam4: Chapter = {
       'maryam-palm.png',
       'The tall rugged trunk of a palm at night in pale moonlight over dark sand',
       'Shake the trunk',
-      'Then comes a quiet instruction that reveals how mercy works: And shake toward yourself the trunk of the palm tree; it will drop upon you ripe, fresh dates. Think of a palm trunk, thick, rooted, unmoving even in desert wind, and a woman who has just given birth alone on dark earth. She could never dislodge dates from that height by muscle. Yet she is still asked to reach out and pull. Effort belongs to the human hand; the harvest belongs to God.',
+      "Then Maryam was told, “Shake the trunk of the palm tree toward you. It will drop fresh, ripe dates for you.” She had just given birth, and the trunk was far too heavy for her to move much. Still, she was asked to reach for it. The effort was hers to make; the dates came by God’s provision. The story lets both things be true at once.",
       [Q('19:25')],
       {
         ref: 'Qur’an 19:25',
@@ -2151,7 +2151,7 @@ const maryam4: Chapter = {
       'maryam-dates.png',
       'Muted dark oil painting of ripe amber dates resting on coarse cloth beside an earthen cup under a palm trunk',
       'Cool your eye',
-      'And look at the next three commands before she is asked to take a single step back toward her people: So eat, and drink, and cool your eye. In Arabic, cooling the eye means tears drying into deep, settled peace. There is no haste in God’s mercy. Before the slander begins, before a town stares at the child in her arms, she is told to sit beside the stream, taste fresh dates, drink clear water, and let her frightened heart grow still.',
+      "Next came three gentle instructions: “Eat, drink, and be at ease.” Maryam had been through labour alone. Before she had to return to her people, she was given time to rest beside the stream, eat some dates, and drink water. The Qur’an does not rush past her needs. It shows care for her body and her heart.",
       [Q('19:26')],
       {
         ref: 'Qur’an 19:26',
@@ -2165,7 +2165,7 @@ const maryam4: Chapter = {
       'maryam-dates.png',
       'Fresh fallen dates and a dark earthenware bowl half buried in nocturnal impasto shadow',
       'A fast of silence',
-      'Only after she has eaten and rested does she receive the shield she will carry into town: If you see anyone of humankind, say: Indeed I have vowed to the Most Merciful a fast, so I will not speak today to any human being. Ibn Kathīr explains that ṣawm here meant fasting from speech, a practice known among earlier peoples. She was not sent back to debate men who had already made up their minds. She was commanded to fall silent, because a child in a cradle was about to speak where a mother’s voice would never have been heard.',
+      "Once Maryam had eaten and rested, she was told what to do if she met anyone: “I have vowed a fast to the Most Merciful, so I will not speak to anyone today.” Ibn Kathīr explains that this was a fast from speaking, as practised by some earlier people. Maryam would not have to argue her case. When she returned, her child would speak for himself.",
       [Q('19:26'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:26', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:26',
@@ -2208,7 +2208,7 @@ const maryam5: Chapter = {
       'maryam-return.png',
       'Loose twilight painting of vague ancient stone arches in mist, a lone black cloaked silhouette holding a shadow bundle facing faint waiting shadows',
       'Carrying him',
-      'She did not stay hidden in the valley until the years erased her name. She lifted the newborn into her arms and walked straight back to her own people, carrying him in open daylight. The verse uses four short Arabic words that carry the entire weight of her courage: fa-atat bihi qawmahā taḥmiluhu, then she brought him to her people, carrying him. Nobody had to drag her out of hiding. She walked into the gaze of a town with nothing in her arms except the truth and a vow of silence.',
+      "Maryam did not stay hidden. She picked up her baby and went back to her people in daylight. The Qur’an puts it simply: she came to them carrying him. She was walking back into the very place where people would see her and ask questions. Maryam had no speech ready to defend herself. She went anyway, trusting the vow she had been given.",
       [Q('19:27')],
       {
         ref: 'Qur’an 19:27',
@@ -2222,7 +2222,7 @@ const maryam5: Chapter = {
       'maryam-return.png',
       'Misty stone arches in dusk brushwork with a lone dark silhouette carrying a swaddled shadow bundle before dim figures',
       'An unprecedented thing',
-      'The reaction broke before she could reach a doorway: O Maryam, you have brought a thing monstrous and unheard of. They knew her devotion in the chamber, they knew she lived behind a screen, and yet their eyes stopped at the bundle in her arms and convicted her in one breath. Elsewhere the Qur’an looks back on this hour and names the cruelty of what spread from it: for their disbelief and their speaking against Maryam a tremendous slander, buhtānan ʿaẓīman. Words spoken in haste outlived the people who uttered them.',
+      "The accusations came quickly. They said, “Maryam, you have done something terrible.” They knew her as someone devoted to worship, but now they saw a baby in her arms and judged her. Another verse calls what people said about her a tremendous slander. Their words spread, and Maryam stood there without answering them.",
       [Q('19:27'), Q('4:156')],
       {
         ref: 'Qur’an 19:27',
@@ -2236,7 +2236,7 @@ const maryam5: Chapter = {
       'maryam-return.png',
       'Distant featureless standing silhouettes emerging out of heavy dusk fog beneath half-suggested arches',
       'O sister of Hārūn',
-      'Then they pressed closer with her family’s good name: O sister of Hārūn, your father was not a wicked man, nor was your mother unchaste. Centuries later in Najrān, people asked al-Mughīrah ibn Shuʿbah how Maryam could be called sister of Hārūn when Mūsā’s brother lived generations earlier. Al-Mughīrah brought the question back to the Prophet in Medina, as recorded in Ṣaḥīḥ Muslim, and the Prophet answered plainly: they used to name themselves after their prophets and the righteous before them. Her people were holding up a lineage of honour to shame her against it.',
+      "Then they appealed to her family’s name: “Sister of Hārūn, your father was not a bad man, and your mother was not unchaste.” Later, in Najrān, people asked al-Mughīrah ibn Shuʿbah how Maryam could be called Hārūn’s sister when Mūsā’s brother lived much earlier. The Prophet explained that people used to name themselves after prophets and righteous people. Her accusers were using her family’s honour against her.",
       [Q('19:28'), { work: 'Ṣaḥīḥ Muslim', loc: '2135', degree: 'sahih' }],
       {
         ref: 'Qur’an 19:28',
@@ -2250,7 +2250,7 @@ const maryam5: Chapter = {
       'maryam-point.png',
       'Dark stone courtyard oil painting where a flat black veiled silhouette stands silently pointing toward an empty woven cradle',
       'She pointed',
-      'No word crossed her lips. She did not raise her voice to clear her father’s memory, and she did not argue theology with a courtyard shouting at her in twilight. Faithful to the fast of silence she had been taught beside the palm tree, she answered every accusation with one quiet motion of her hand: she pointed toward him. It was complete surrender of her own defence into the hands of God, letting a newborn child carry a witness that no adult speech could force them to accept.',
+      "Maryam said nothing. She did not argue or try to defend her family’s name. She kept the vow of silence she had been given beneath the palm tree. Instead, she pointed to her baby. It was a quiet act of trust: she left her defence to God, and let the child become the witness.",
       [Q('19:29')],
       {
         ref: 'Qur’an 19:29',
@@ -2264,7 +2264,7 @@ const maryam5: Chapter = {
       'maryam-point.png',
       'Warm lamp light illuminating woven cradle linen beside dark shadowed stone arches',
       'In the cradle',
-      'The courtyard read her silence as mockery: How can we speak to one who is still an infant in the cradle? Ibn Kathīr notes that their anger reached its edge right at that question, they felt insulted being referred to a baby who could not yet form a syllable. Yet without knowing it, they had just asked the exact question that invited the miracle. Every ordinary defense was closed. Every human witness had turned away. Only then did the cradle move.',
+      "Her silence only made the people angrier. They said, “How can we speak to a baby in the cradle?” They thought Maryam was mocking them. But their question opened the way for what came next. They had rejected every ordinary explanation. Now the baby they had pointed to would answer them.",
       [Q('19:29'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:29', degree: 'tafsir' }],
       {
         ref: 'Qur’an 19:29',
@@ -2303,7 +2303,7 @@ const maryam6: Chapter = {
       'maryam-cradle.png',
       'Minimal dark impasto still life of a woven reed cradle corner and warm cream linen under muted golden light',
       'Servant of God',
-      'In both Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, the Prophet told his companions that none spoke in the cradle except three, and the first of them was ʿĪsā son of Maryam. Look at the very first word that crossed the infant’s lips when an angry crowd looked down at his mother. He did not open with anger, and he did not claim divinity. He said: Indeed, I am the servant of God, He has given me the Scripture and made me a prophet. Before defending Maryam’s honour to men, he settled who he himself belonged to before God.',
+      "The Prophet told his companions that only a few people had spoken as infants, and ʿĪsā was one of them. His first words were: “I am the servant of God. He has given me the Scripture and made me a prophet.” The crowd was looking at Maryam, ready to accuse her. Before speaking about his mother, ʿĪsā made clear who he was: a servant of God.",
       [Q('19:30'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3436', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2550', degree: 'sahih' }],
       {
         ref: 'Qur’an 19:30',
@@ -2317,7 +2317,7 @@ const maryam6: Chapter = {
       'maryam-cradle.png',
       'Soft amber light falling onto coarse linen wraps inside a shadowed cradle in dark stone stillness',
       'Dutiful to my mother',
-      'Then the infant unfolded his entire life in four quiet measures: He has made me blessed wherever I may be, and enjoined upon me prayer and charity as long as I remain alive, and dutiful to my mother, and He has not made me a wretched tyrant. Hear that phrase inside the courtyard where her name was just dragged through dust: barran bi-wālidatī, dutiful and tender toward my mother. He did not need to preach a sermon about her innocence. Naming her dignity as a divine duty placed upon a prophet cleared the air in one sentence.',
+      "Then ʿĪsā spoke about the life ahead of him. God had made him blessed, told him to pray and give charity, and made him dutiful to his mother for as long as he lived. In that courtyard, after Maryam had been accused, those words mattered. His care for her was part of what God had commanded him. He did not need to give a long defence; his words honoured her.",
       [Q('19:31'), Q('19:32')],
       {
         ref: 'Qur’an 19:32',
@@ -2331,7 +2331,7 @@ const maryam6: Chapter = {
       'maryam-sanctuary.png',
       'Loose misty hills at early dawn with faint amber horizon and calm water shimmering below',
       'Peace upon me',
-      'His speech from the cradle closes on three stations that belong to every human soul, spoken here without fear: And peace be upon me the day I was born, and the day I die, and the day I am raised alive. The very birth that had terrified Maryam beside a palm trunk, the death that closes every earthly road, and the rising on the Last Day, all three are wrapped inside peace from the beginning. And with that declaration, the mother who stayed silent in the courtyard was vindicated without ever breaking her vow.',
+      "ʿĪsā’s words ended with a prayer for peace: “Peace be upon me the day I was born, the day I die, and the day I am raised alive.” Birth, death, and resurrection: the whole human journey, held in one sentence. Maryam had kept silent in the courtyard. Her son spoke, and God cleared her name without her having to break her vow.",
       [Q('19:33')],
       {
         ref: 'Qur’an 19:33',
@@ -2345,7 +2345,7 @@ const maryam6: Chapter = {
       'maryam-cradle.png',
       'A corner of a wooden cradle and rolled parchment scrolls resting in deep nocturnal shadow',
       'Word of truth',
-      'Immediately after recording the child’s voice, Surah Maryam steps back and draws a boundary against every distortion centuries later: That is ʿĪsā, the son of Maryam, the statement of truth about which they are in dispute. It is not befitting for God to take a son; exalted is He! When He decrees a matter, He only says to it: Be, and it is. Both slander against the mother and exaggeration around the son fall before the same straight line: God is my Lord and your Lord, so worship Him, that is a straight path.',
+      "After the cradle speaks, Surah Maryam makes its point clear. ʿĪsā is the son of Maryam, and this is the truth people dispute. God does not have a son. When He decides something, He says, “Be,” and it is. The surah ends with a call to worship God alone. The same chapter that defends Maryam also makes clear who her son is, and who God is.",
       [Q('19:34'), Q('19:35'), Q('19:36')],
       {
         ref: 'Qur’an 19:34',
@@ -2359,7 +2359,7 @@ const maryam6: Chapter = {
       'maryam-sanctuary.png',
       'Elevated misty hills catching early morning light above a still flowing stream',
       'High ground',
-      'Neither Surah al-Nisāʾ nor Surah al-Muʾminūn leaves mother and son wandering in danger after that day. One verse clarifies that ʿĪsā was a messenger of God, His word cast to Maryam, and a spirit created by Him, warning people not to go beyond truth in religion. The other gives them a quiet refuge in a single line: And We made the son of Maryam and his mother a sign, and We sheltered them upon high ground, having settled shelter and flowing water. Ibn Kathīr notes commentators differed on which elevated land it was, Damascus, Ramla, Jerusalem, or Egypt, and the Qur’an leaves the city unnamed so only their safety stays in view.',
+      "The Qur’an describes ʿĪsā as a messenger and a word from God, and warns people not to go too far in religion. It also tells us that God sheltered Maryam and her son on high ground, with flowing water. Ibn Kathīr records different views about which place this was. The Qur’an does not name it, so we do not need to guess. What matters is that they were given refuge.",
       [Q('23:50'), Q('4:171'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 23:50', degree: 'tafsir' }],
       {
         ref: 'Qur’an 23:50',
@@ -2398,7 +2398,7 @@ const maryam7: Chapter = {
       'maryam-dawn.png',
       'Empty quiet stone prayer alcove at first dawn, warm light touching a folded dark veil and a fading oil lamp',
       'Both ate food',
-      'Later surahs return to Maryam not to add more marvels, but to ground the marvels firmly inside human life. In Surah al-Māʾidah, God addresses every myth built around mother and son with one plain sentence of earth and bread: The Messiah, son of Maryam, was no more than a messenger, messengers had passed away before him, and his mother was a woman of steadfast truth, ṣiddīqah; they both used to eat food. Hunger, daily bread, mortality, and truthfulness: her greatness never removed her from human clay. It proved what human clay can carry when it remains true.',
+      "Later in the Qur’an, Maryam’s story is brought back to ordinary human life. ʿĪsā was a messenger, and Maryam was a woman of truth. The verse adds that they both ate food. They knew hunger and the needs of daily life, just like other people. Their closeness to God did not make them less human. It showed what faithfulness can look like in a human life.",
       [Q('5:75'), Q('4:171')],
       {
         ref: 'Qur’an 5:75',
@@ -2412,7 +2412,7 @@ const maryam7: Chapter = {
       'maryam-dawn.png',
       'Soft dawn amber across a stone ledge holding a folded veil, a dried palm frond, and a small oil lamp',
       'A sign and example',
-      'At the close of Surah al-Taḥrīm, God holds up two women as living models for every believer in every century, men and women together. The second is Maryam daughter of ʿImrān, remembered across three acts of constancy: she guarded her chastity, she believed deeply in the words of her Lord and His scriptures, and she was among the devoutly obedient. In Surah al-Anbiyāʾ she is joined together with her son in one word: We made her and her son a sign for the worlds. Not a relic of the past, but an enduring measure.',
+      "At the end of Surah al-Taḥrīm, Maryam is held up as an example for every believer. The Qur’an remembers that she guarded her chastity, believed in the words of her Lord and His scriptures, and remained devoted to Him. Another verse says that Maryam and her son were made a sign for all people. Her story is not only something from the past. It still offers a measure of faithfulness.",
       [Q('66:12'), Q('21:91')],
       {
         ref: 'Qur’an 66:12',
@@ -2426,7 +2426,7 @@ const maryam7: Chapter = {
       'maryam-chosen.png',
       'Dark vaulted chamber with a veiled black silhouette kneeling quietly in stillness beside sunlit woven prayer rug',
       'Best of her world',
-      'And centuries after her chamber had returned to dust, her name was spoken with tears of honour in Arabia. In Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim, ʿAlī ibn Abī Ṭālib narrated that he heard the Messenger of God say: The best of its women is Maryam daughter of ʿImrān, and the best of its women is Khadījah. Two women across two eras who stood beside revelation before anyone else understood what was being born, one carrying a child alone under a palm tree, the other wrapping a trembling prophet in Mecca.',
+      "Long after Maryam’s time, people still spoke of her with honour. In reports narrated by al-Bukhārī and Muslim, ʿAlī ibn Abī Ṭālib said he heard the Prophet name Maryam and Khadījah among the best of women. They lived in different times, but both stood close to revelation before others understood what was happening: Maryam beneath a palm tree, and Khadījah supporting the Prophet in Mecca.",
       [{ work: 'Ṣaḥīḥ al-Bukhārī', loc: '3432', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2430', degree: 'sahih' }],
       undefined,
       "Sadiyon baad bhi Nabi ne Maryam ka zikr izzat se kiya. Sahih riwayat mein aata hai: apne zamane ki auraton mein sabse afzal Maryam bint Imran hain; aur Khadija bint Khuwaylid bhi. Do alag zamane, dono ne wahi aane se pehle uska bojh uthaya—ek khajoor ke ped ke neeche akeli, doosri Makkah mein paighambar ke saath.",
@@ -2436,7 +2436,7 @@ const maryam7: Chapter = {
       'maryam-vow.png',
       'Stone sanctuary doorway warmed by a single oil lamp while a pure black silhouette stands quietly in prayer',
       'Perfection',
-      'In another sound report agreed upon by both al-Bukhārī and Muslim, Abū Mūsā al-Ashʿarī reported the Messenger of God saying: Many among men attained perfection, and none among women attained perfection except Āsiyah, the wife of Firʿawn, and Maryam, the daughter of ʿImrān. Yet even at that summit, Islam guards the boundary between love and worship. Do not exaggerate in praising me, the Prophet warned in Ṣaḥīḥ al-Bukhārī, as the Christians exaggerated regarding the son of Maryam; I am only a servant of God, so say: the servant of God and His messenger.',
+      "In another report narrated by al-Bukhārī and Muslim, the Prophet said that many men reached perfection, while among women it was reached by Āsiyah, the wife of Firʿawn, and Maryam, the daughter of ʿImrān. But honour does not mean worship. The Prophet also warned people not to praise him beyond what was true, as Christians had done with ʿĪsā. He said, “I am God’s servant, so call me God’s servant and messenger.”",
       [
         { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3411', degree: 'sahih' },
         { work: 'Ṣaḥīḥ Muslim', loc: '2431', degree: 'sahih' },
@@ -2450,7 +2450,7 @@ const maryam7: Chapter = {
       'maryam-dawn.png',
       'A folded linen veil, a palm frond, and a dying oil flame on a stone prayer threshold at first light',
       'What stayed',
-      'Where she spent her final years, how old she was when she died, and where her grave lies, the Book does not say, and neither did the Messenger of God. What remained is what was needed: a mother’s vow before birth, a daughter’s solitude inside a chamber, the courage to ask how without rebellion, tears beneath a palm tree, silence before slander, and the voice of a cradle. And on the Day when every human stands before God, even then her name is heard once more from heaven: O ʿĪsā, son of Maryam, remember My favour upon you and upon your mother.',
+      "The Qur’an and the Prophet do not tell us where Maryam spent her final years, how old she was, or where she was buried. The story leaves those details open. What it does leave us with is enough: her mother’s promise, Maryam’s worship and courage, the pain beneath the palm tree, her silence in the courtyard, and the voice of her child. One day, the Qur’an says, God will address ʿĪsā and remind him of His favour upon him and his mother.",
       [Q('19:16'), Q('5:110'), Q('66:12')],
       {
         ref: 'Qur’an 5:110',

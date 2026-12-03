@@ -42,13 +42,14 @@ type Prefs = {
   wifiOnly: boolean
 }
 
-const KEY = 'qasas.prefs.v3'
-const PREV = 'qasas.prefs.v2'
+const KEY = 'qasas.prefs.v4'
+const PREV = 'qasas.prefs.v3'
+const OLDER = 'qasas.prefs.v2'
 const LEGACY_SPEED = 'qasas.prefs.v1'
 const LEGACY_AUTOPLAY = 'qasas.autoplay'
 
 const fallback: Prefs = {
-  speed: 0.8,
+  speed: 1,
   size: 1,
   highlight: true,
   crossfade: true,
@@ -63,15 +64,15 @@ const fallback: Prefs = {
 }
 
 /**
- * The speed an earlier build saved, as a speed of this one.
+ * The speed the 0.8x-default build saved, as a speed of this one.
  *
- * 0.8 replaced 1 as the speed a reader starts at. A saved 1 is the old default
- * rather than a choice, so it moves to the new one; any other saved speed was
- * picked by hand and is kept. Null when nothing usable was saved.
+ * A saved 0.8 was that build's default, so move it to the new 1x default.
+ * Other saved speeds were picked by hand and are kept. Null when nothing
+ * usable was saved.
  */
 export function liftSpeed(saved: unknown): Speed | null {
   if (!SPEEDS.includes(saved as Speed)) return null
-  return saved === 1 ? fallback.speed : (saved as Speed)
+  return saved === 0.8 ? fallback.speed : (saved as Speed)
 }
 
 /** Everything a saved object carries, except the speed, which is lifted on its own. */
@@ -105,13 +106,21 @@ function load(): Prefs {
       if (SPEEDS.includes(parsed.speed as Speed)) out.speed = parsed.speed as Speed
       liftRest(parsed, out)
     } else {
-      // The build before this one. Its speed of 1 was the default, not a pick.
+      // The previous build defaulted to 0.8x, so migrate that default to 1x.
       const prev = localStorage.getItem(PREV)
       if (prev) {
         const parsed = JSON.parse(prev) as Partial<Prefs>
         const speed = liftSpeed(parsed.speed)
         if (speed !== null) out.speed = speed
         liftRest(parsed, out)
+      } else {
+        // Preserve hand-picked values saved by the older 1x-default build.
+        const older = localStorage.getItem(OLDER)
+        if (older) {
+          const parsed = JSON.parse(older) as Partial<Prefs>
+          if (SPEEDS.includes(parsed.speed as Speed)) out.speed = parsed.speed as Speed
+          liftRest(parsed, out)
+        }
       }
     }
   } catch {
