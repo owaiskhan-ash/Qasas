@@ -1,8 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { asset, categories, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
-import { ChevronRight, ClockIcon, LockIcon, BackIcon } from '../components/Icons'
+import { ChevronRight, ClockIcon, LockIcon, BackIcon, DownloadIcon, CheckIcon } from '../components/Icons'
 import { SectionLabel } from './Home'
+import { audio } from '../lib/audioEngine'
+import { downloads, useDownloads, useImageUrl, useImageUrls, type ChapterDownload } from '../lib/downloads'
+import { useLang } from '../lib/lang'
+import { loadProgress, usePlayback } from '../lib/store'
 
 
 export function Categories({ onOpenStory }: { onOpenStory: (id: string) => void }) {
@@ -161,13 +165,41 @@ export function StoryDetail({
 }: {
   storyId: string
   onBack: () => void
-  onOpenChapter: (c: ChapterRef) => void
+  /** A night chosen here opens in the player at `sceneIndex` and starts. */
+  onOpenChapter: (c: ChapterRef, sceneIndex?: number) => void
 }) {
   const story = stories.find((s) => s.id === storyId)!
+  const { lang } = useLang()
+  const dl = useDownloads()
+  const { chapterId: openId } = usePlayback()
+  const progress = loadProgress()
+
+  // Opening a prophet's page saves their nights in the background, so whichever
+  // night the reader picks starts at once instead of waiting on the network.
+  useEffect(() => {
+    void audio.prepare()
+    downloads.planStory(story.id)
+  }, [story.id])
+
+  const totals = story.chapters.reduce(
+    (acc, c) => {
+      const s = dl.chapters[c.id]
+      return { total: acc.total + (s?.total ?? 0), done: acc.done + (s?.done ?? 0) }
+    },
+    { total: 0, done: 0 },
+  )
+  const allReady = totals.total > 0 && totals.done >= totals.total
+  const saving = story.chapters.some((c) => dl.chapters[c.id]?.state === 'saving')
+  const saveAll = () => story.chapters.forEach((c) => downloads.requestChapter(c.id))
+  // Paintings already on the device are shown from there, so the page still
+  // looks like itself with no signal.
+  const cover = useImageUrl(story.cover)
+  const thumbs = useImageUrls(story.chapters.map((c) => c.scenes[0].image))
+
   return (
     <div style={{ paddingBottom: 150 }}>
       <div style={{ position: 'relative', height: 330 }}>
-        <img src={asset(story.cover)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.85)' }} />
+        <img src={cover} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.85)' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #07080A 3%, rgba(7,8,10,0.5) 45%, rgba(7,8,10,0.65) 100%)' }} />
         <button
           onClick={onBack}
@@ -194,8 +226,11 @@ export function StoryDetail({
           <h1 style={{ fontFamily: font.display, fontSize: 50, color: t.bone, margin: 0, lineHeight: 0.95, letterSpacing: -1.2 }}>
             {story.prophet}
           </h1>
+          <div style={{ fontFamily: font.arabic, fontSize: 24, color: t.ember, opacity: 0.72, direction: 'rtl', marginTop: 4 }}>
+            {story.arabic}
+          </div>
           <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginTop: 10 }}>
-            {story.title} · {story.chapters.length} Nights
+            {story.title} · {story.chapters.length} Chapters
           </div>
         </div>
       </div>
@@ -204,44 +239,206 @@ export function StoryDetail({
         <div style={{ fontFamily: font.body, fontSize: 13.5, color: t.ash, lineHeight: 1.8, fontWeight: 300 }}>{story.blurb}</div>
 
         <div style={{ height: 30 }} />
-        <SectionLabel>The Nights</SectionLabel>
+        <SectionLabel>The Chapters</SectionLabel>
+
+        {/* Whether these nights are on the device, in one line. */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 40, margin: '8px 0 6px' }}>
+          {!dl.ready ? (
+            <span style={{ fontFamily: font.body, fontSize: 11.5, color: t.muted, fontWeight: 300 }}>
+              Choose a chapter to begin.
+            </span>
+          ) : allReady ? (
+            <>
+              <CheckIcon size={14} color={t.ember} />
+              <span style={{ fontFamily: font.body, fontSize: 11.5, color: t.ash, fontWeight: 300 }}>
+                All {story.chapters.length} chapters are saved on this device.
+              </span>
+            </>
+          ) : saving ? (
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: font.body, fontSize: 11.5, color: t.ash, fontWeight: 300 }}>
+                Saving these nights for offline listening · {totals.done} of {totals.total}
+              </div>
+              <div style={{ height: 2, background: '#211F1B', marginTop: 8 }}>
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${totals.total ? (totals.done / totals.total) * 100 : 0}%`,
+                    background: t.ember,
+                    transition: 'width 400ms linear',
+                  }}
+                />
+              </div>
+            </div>
+          ) : (
+            <>
+              <span style={{ flex: 1, fontFamily: font.body, fontSize: 11.5, color: t.muted, fontWeight: 300 }}>
+                {totals.done > 0 ? `${totals.done} of ${totals.total} files saved.` : 'Nothing saved yet.'}
+              </span>
+              <button
+                onClick={saveAll}
+                style={{
+                  border: `1px solid ${t.ember}70`,
+                  background: 'transparent',
+                  color: t.ember,
+                  borderRadius: 2,
+                  padding: '8px 13px',
+                  fontFamily: font.mono,
+                  fontSize: 9,
+                  letterSpacing: 1.8,
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
+              >
+                <DownloadIcon size={13} color={t.ember} />
+                Save all chapters
+              </button>
+            </>
+          )}
+        </div>
+
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {story.chapters.map((c, i) => (
-            <button
-              key={c.id}
-              onClick={() => onOpenChapter({ ...c, storyId: story.id, storyTitle: story.prophet, index: i })}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: 16,
-                textAlign: 'left',
-                background: 'none',
-                border: 'none',
-                borderTop: `1px solid ${t.smoke}`,
-                padding: '19px 0',
-                cursor: 'pointer',
-              }}
-            >
-              <div style={{ fontFamily: font.mono, fontSize: 10, letterSpacing: 1.6, color: t.ember, paddingTop: 4, width: 26, flex: '0 0 auto' }}>
-                {roman[i]}
+          {story.chapters.map((c, i) => {
+            const ref: ChapterRef = { ...c, storyId: story.id, storyTitle: story.prophet, index: i }
+            const saved = progress[c.id]
+            const state = dl.chapters[c.id]
+            const seconds = dl.ready ? downloads.durationFor(c.id, lang) : 0
+            // A night chosen here starts where it was left; a finished one
+            // starts over. Either way it plays, rather than waiting on a tap.
+            const resume = saved && !saved.done ? saved.scene : 0
+            const open = openId === c.id
+            const where = saved?.done
+              ? 'Finished'
+              : saved
+                ? `Stopped at scene ${Math.min(saved.scene + 1, c.scenes.length)} of ${c.scenes.length}`
+                : 'Not yet heard'
+            return (
+              <div
+                key={c.id}
+                style={{
+                  display: 'flex',
+                  alignItems: 'stretch',
+                  borderTop: `1px solid ${t.smoke}`,
+                  // the night open in the player, marked with a thread of ember
+                  boxShadow: open ? `inset 2px 0 0 ${t.ember}` : 'none',
+                }}
+              >
+                <button
+                  onClick={() => onOpenChapter(ref, resume)}
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 16,
+                    textAlign: 'left',
+                    background: 'none',
+                    border: 'none',
+                    padding: '19px 0 19px 10px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ fontFamily: font.mono, fontSize: 10, letterSpacing: 1.6, color: t.ember, paddingTop: 4, width: 26, flex: '0 0 auto' }}>
+                    {roman[i]}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontFamily: font.display, fontSize: 21, color: t.bone, lineHeight: 1.2 }}>{c.title}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5, fontFamily: font.mono, fontSize: 9, letterSpacing: 1.3, color: t.ash, textTransform: 'uppercase', flexWrap: 'wrap' }}>
+                      <ClockIcon size={10} color={t.ash} />
+                      {c.scenes.length} scenes · {c.scenes.reduce((n, s) => n + s.refs.length, 0)} citations
+                      {seconds > 0 ? ` · ${clock(seconds)}` : ''}
+                    </div>
+                    <div style={{ fontFamily: font.body, fontSize: 11, color: open ? t.ember : t.muted, marginTop: 5, fontWeight: 300 }}>
+                      {open ? 'Open now' : where}
+                    </div>
+                    {dl.ready && <SavedLine state={state} />}
+                  </div>
+                  <img
+                    src={thumbs[i]}
+                    alt=""
+                    style={{ width: 58, height: 44, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.9)', flex: '0 0 auto' }}
+                  />
+                </button>
+                <SaveControl state={state} title={c.title} onSave={() => downloads.requestChapter(c.id)} />
               </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontFamily: font.display, fontSize: 21, color: t.bone, lineHeight: 1.2 }}>{c.title}</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5, fontFamily: font.mono, fontSize: 9, letterSpacing: 1.3, color: t.ash, textTransform: 'uppercase' }}>
-                  <ClockIcon size={10} color={t.ash} />
-                  {c.scenes.length} scenes · {c.scenes.reduce((n, s) => n + s.refs.length, 0)} citations
-                </div>
-              </div>
-              <img
-                src={asset(c.scenes[0].image)}
-                alt=""
-                style={{ width: 58, height: 44, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.7) brightness(0.9)', flex: '0 0 auto' }}
-              />
-            </button>
-          ))}
+            )
+          })}
           <div style={{ borderTop: `1px solid ${t.smoke}` }} />
         </div>
       </div>
     </div>
+  )
+}
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`
+
+/** One line under a night saying whether it is on the device. */
+function SavedLine({ state }: { state?: ChapterDownload }) {
+  if (!state || state.total === 0) return null
+  const text =
+    state.state === 'ready'
+      ? 'Saved on this device'
+      : state.state === 'saving'
+        ? `Saving · ${state.done} of ${state.total}`
+        : state.state === 'failed'
+          ? 'Could not save · tap the arrow to try again'
+          : state.state === 'partial'
+            ? `${state.done} of ${state.total} saved`
+            : 'Not saved'
+  return (
+    <div style={{ fontFamily: font.body, fontSize: 10.5, color: state.state === 'ready' ? t.ash : t.muted, marginTop: 3, fontWeight: 300 }}>
+      {text}
+    </div>
+  )
+}
+
+/**
+ * The control at the end of a night's row.
+ *
+ * A night already on the device shows a tick and does nothing. One being saved
+ * shows how far along it is. Anything else offers to save it.
+ */
+function SaveControl({ state, title, onSave }: { state?: ChapterDownload; title: string; onSave: () => void }) {
+  const box: React.CSSProperties = {
+    flex: '0 0 auto',
+    width: 46,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  }
+  if (state?.state === 'ready') {
+    return (
+      <span style={box} title="Saved on this device">
+        <CheckIcon size={15} color={t.ember} />
+      </span>
+    )
+  }
+  if (state?.state === 'saving') {
+    const pct = state.total ? state.done / state.total : 0
+    return (
+      <span style={box} role="img" aria-label={`Saving ${title}: ${state.done} of ${state.total}`}>
+        <span
+          style={{
+            width: 20,
+            height: 20,
+            borderRadius: '50%',
+            background: `conic-gradient(${t.ember} ${pct * 360}deg, #2A2723 0)`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <span style={{ width: 15, height: 15, borderRadius: '50%', background: t.ink }} />
+        </span>
+      </span>
+    )
+  }
+  return (
+    <button onClick={onSave} aria-label={`Save ${title} for offline listening`} style={{ ...box, border: 'none', background: 'none', cursor: 'pointer', padding: 0 }}>
+      <DownloadIcon size={17} color={t.ash} />
+    </button>
   )
 }

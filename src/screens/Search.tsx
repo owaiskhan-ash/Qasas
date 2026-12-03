@@ -69,7 +69,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef, scene
           { where: 'Script', text: scene.textHi ?? '' },
           { where: 'Script', text: scene.textUr ?? '' },
           { where: 'Image', text: `${scene.caption} ${scene.alt}` },
-          { where: 'Night', text: `${chapter.title} ${chapter.kicker}` },
+          { where: 'Chapter', text: `${chapter.title} ${chapter.kicker}` },
           ...scene.refs.map((r) => ({ where: r.degree === 'quran' ? 'Qur’an' : 'Reference', text: `${r.loc} ${r.work}` })),
         ]
         for (const field of fields) {

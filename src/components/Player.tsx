@@ -3,6 +3,7 @@ import type { ChapterRef, Scene } from '../data/stories'
 import { asset, nextChapter, roman } from '../data/stories'
 import { verseText } from '../data/verses'
 import { usePlayer } from '../lib/usePlayer'
+import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
 import { useLang, LANGS, type Lang } from '../lib/lang'
 import { font, t } from '../lib/theme'
 import { useSleep, sleepStore } from '../lib/sleep'
@@ -49,6 +50,7 @@ export function Player({
   onOpenChapter: (id: string) => void
 }) {
   const player = usePlayer(chapter, initialScene)
+  const downloads = useDownloads()
   const { lang, setLang } = useLang()
   const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
@@ -60,7 +62,15 @@ export function Player({
   const textRef = useRef<HTMLDivElement>(null)
 
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
+  // Paintings already on the device are shown from there, so the night keeps
+  // its pictures with no signal.
+  const paintings = useImageUrls(chapter.scenes.map((s) => s.image))
+  const sceneImage = useImageUrl(scene?.image ?? 'stars.png')
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
+  // The night after this one, and whether it is already on the device. It is
+  // fetched ahead while this one plays, so the hand-over has nothing to wait for.
+  const nextSaved = next ? downloads.chapters[next.id] : undefined
+  const savingNext = nextSaved?.state === 'saving' ? nextSaved : null
 
   // Keep the spoken scene in view by scrolling ONLY the script panel.
   //
@@ -139,7 +149,7 @@ export function Player({
         {chapter.scenes.map((s, i) => (
           <img
             key={i}
-            src={asset(s.image)}
+            src={paintings[i]}
             alt={s.alt}
             style={{
               position: 'absolute',
@@ -195,6 +205,26 @@ export function Player({
           <button onClick={onClose} aria-label="Back" style={{ ...iconBtn, width: 40, height: 40 }}>
             <BackIcon size={19} color={t.bone} />
           </button>
+          {savingNext && (
+            <span
+              role="status"
+              style={{
+                flex: 1,
+                minWidth: 0,
+                textAlign: 'center',
+                fontFamily: font.mono,
+                fontSize: 8,
+                letterSpacing: 1.6,
+                color: t.muted,
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              Saving next chapter · {savingNext.done}/{savingNext.total}
+            </span>
+          )}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {/* alternative languages, always visible: one tap to switch directly */}
             {LANGS.filter((l) => l !== lang).map((alt) => (
@@ -228,7 +258,7 @@ export function Player({
         {/* bottom meta */}
         <div style={{ position: 'absolute', left: 22, right: 22, bottom: 12 }}>
           <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 8 }}>
-            Night {roman[chapter.index]} · {scene?.caption}
+            Chapter {roman[chapter.index]} · {scene?.caption}
           </div>
           <h1 style={{ fontFamily: font.display, fontSize: 36, lineHeight: 1.05, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
             {chapter.title}
@@ -362,7 +392,11 @@ export function Player({
               marginBottom: 10,
             }}
           >
-            Continues automatically
+            {nextSaved?.state === 'ready'
+              ? 'Next chapter saved · continues automatically'
+              : nextSaved?.state === 'saving'
+                ? `Saving the next chapter · ${nextSaved.done} of ${nextSaved.total}`
+                : 'Continues automatically'}
           </div>
         )}
         {next && (
@@ -381,7 +415,7 @@ export function Player({
               cursor: 'pointer',
             }}
           >
-            Autoplay next night: {autoPlay ? 'on' : 'off'}
+            Autoplay next chapter: {autoPlay ? 'on' : 'off'}
           </button>
         )}
         {isLast && next && (
@@ -405,7 +439,7 @@ export function Player({
               marginBottom: 26,
             }}
           >
-            <span>Night {roman[next.index]} · {next.title}</span>
+            <span>Chapter {roman[next.index]} · {next.title}</span>
             <NextIcon size={13} color={t.ember} />
           </button>
         )}
@@ -604,7 +638,7 @@ export function Player({
               {prefsStore.get().fade
                 ? `A sleep timer fades the last ${player.fadeSeconds} seconds out rather than cutting.`
                 : 'A sleep timer stops playback at the mark.'}
-              {sleepNight ? ' Set to end with this night, so nothing follows you into the next.' : ''}
+              {sleepNight ? ' Set to end with this chapter, so nothing follows you into the next.' : ''}
               {' '}Speed and script size are in Settings.
             </div>
           </div>
@@ -721,7 +755,7 @@ export function Player({
             }}
           >
             <img
-              src={asset(scene?.image ?? 'stars.png')}
+              src={sceneImage}
               alt=""
               style={{ width: 30, height: 30, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
             />

@@ -30,6 +30,10 @@ type Prefs = {
   echo: boolean
   /** Decorrelated stereo room width tuned for earphones. */
   stereo: boolean
+  /** Keep the night being read, and the ones after it, on the device. */
+  autoDownload: boolean
+  /** Hold those downloads until the phone is on Wi-Fi. */
+  wifiOnly: boolean
 }
 
 const KEY = 'qasas.prefs.v2'
@@ -46,6 +50,8 @@ const fallback: Prefs = {
   fade: true,
   echo: true,
   stereo: true,
+  autoDownload: true,
+  wifiOnly: false,
 }
 
 function load(): Prefs {
@@ -67,7 +73,7 @@ function load(): Prefs {
       const parsed = JSON.parse(raw) as Partial<Prefs>
       if (SPEEDS.includes(parsed.speed as Speed)) out.speed = parsed.speed as Speed
       if (SIZES.includes(parsed.size as Size)) out.size = parsed.size as Size
-      for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo'] as const) {
+      for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo', 'autoDownload', 'wifiOnly'] as const) {
         if (typeof parsed[k] === 'boolean') out[k] = parsed[k] as boolean
       }
     }

@@ -132,3 +132,18 @@ export const LockIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.7 
     <circle cx="12" cy="15.4" r="1.15" fill={color} />
   </svg>
 )
+
+/** An arrow into a tray: save this night to the device. */
+export const DownloadIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.7 }: P) => (
+  <svg {...base(size)}>
+    <path d="M12 4v10.5M7.8 10.6 12 14.8l4.2-4.2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M5 16.5v2a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+/** A tick, for a night that is already on the device. */
+export const CheckIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.9 }: P) => (
+  <svg {...base(size)}>
+    <path d="m5.5 12.5 4.2 4.2 8.8-9.4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)

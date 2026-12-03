@@ -39,3 +39,4 @@ art/style-candidates/
 agent/skills/
 skills-lock.json
 .claude/skills/
+.arena-shots/

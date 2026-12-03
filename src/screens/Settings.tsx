@@ -7,9 +7,13 @@ import { keptStore, useKept } from '../lib/kept'
 import { loadProgress, clearProgress } from '../lib/store'
 import { allChapters, readyStories } from '../data/stories'
 import { tick, press } from '../lib/haptics'
+import { downloads, useDownloads } from '../lib/downloads'
 
 /** Kept in step with package.json when a release is cut. */
 const APP_VERSION = '1.9.0'
+
+const formatBytes = (n: number) =>
+  n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`
 
 /**
  * Settings.
@@ -22,7 +26,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
   const prefs = usePrefs()
   const sleep = useSleep()
   const kept = useKept()
-  const [confirm, setConfirm] = useState<null | 'progress' | 'kept'>(null)
+  const saved = useDownloads()
+  const [confirm, setConfirm] = useState<null | 'progress' | 'kept' | 'downloads'>(null)
 
   const started = Object.keys(loadProgress()).length
   const stats = useMemo(() => {
@@ -81,8 +86,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
             }}
           />
           <Note>
-            Changes the voice, the script and the recitation together. The night you are on stays where it is,
-            by scene. Hinglish covers all 26 nights across Yūsuf, Ādam, Nūḥ, and Maryam.
+            Changes the voice, the script and the recitation together. The chapter you are on stays where it is,
+            by scene. Hinglish covers all 26 chapters across Yūsuf, Ādam, Nūḥ, and Maryam.
           </Note>
         </Group>
 
@@ -93,7 +98,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             value={prefs.speed}
             onPick={(v) => prefsStore.setSpeed(v as Speed)}
           />
-          <Note>Applies immediately, and to every night after this one.</Note>
+          <Note>Applies immediately, and to every chapter after this one.</Note>
         </Group>
 
         <Group label="Script size">
@@ -127,8 +132,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
         {/* ── listening ── */}
         <Group label="Listening">
           <Toggle
-            title="Autoplay the next night"
-            detail="When a night ends, begin the next one after a short pause."
+            title="Autoplay the next chapter"
+            detail="When a chapter ends, begin the next one after a short pause."
             on={prefs.autoplay}
             onChange={(v) => prefsStore.set('autoplay', v)}
           />
@@ -161,6 +166,38 @@ export function Settings({ onClose }: { onClose: () => void }) {
           />
         </Group>
 
+        {/* ── downloads ── */}
+        <Group label="Downloads">
+          <Toggle
+            title="Save upcoming chapters"
+            detail="Keeps the chapter you are on, and the two after it, on this device, so the next scene and the next chapter start without a gap."
+            on={prefs.autoDownload}
+            onChange={(v) => prefsStore.set('autoDownload', v)}
+          />
+          <Toggle
+            title="Only over Wi-Fi"
+            detail="Hold the saving until you are on Wi-Fi. The clip you are playing still streams."
+            on={prefs.wifiOnly}
+            onChange={(v) => prefsStore.set('wifiOnly', v)}
+          />
+          <Note>
+            {saved.files === 0
+              ? 'Nothing is saved on this device yet.'
+              : `${formatBytes(saved.bytes)} saved on this device across ${saved.files} files.`}
+            {saved.active + saved.queued > 0 ? ` ${saved.active + saved.queued} still to come.` : ''}
+          </Note>
+          <Danger
+            label={confirm === 'downloads' ? 'Tap again to clear' : 'Clear saved chapters'}
+            detail="Removes the audio and paintings saved on this device. They are fetched again when needed."
+            armed={confirm === 'downloads'}
+            onPress={() => {
+              if (confirm !== 'downloads') return setConfirm('downloads')
+              void downloads.clear()
+              setConfirm(null)
+            }}
+          />
+        </Group>
+
         {/* ── sleep timer ── */}
         <Group label="Sleep timer">
           <Choice
@@ -170,7 +207,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               { id: 10, label: '10m' },
               { id: 20, label: '20m' },
               { id: 30, label: '30m' },
-              { id: 'night', label: 'End of night' },
+              { id: 'night', label: 'End of chapter' },
             ]}
             value={
               sleep.mode.kind === 'minutes' ? sleep.mode.total : sleep.mode.kind === 'night' ? 'night' : 'off'
@@ -198,13 +235,13 @@ export function Settings({ onClose }: { onClose: () => void }) {
               fontWeight: 300,
             }}
           >
-            {started} {started === 1 ? 'night' : 'nights'} opened, {kept.length}{' '}
+            {started} {started === 1 ? 'chapter' : 'chapters'} opened, {kept.length}{' '}
             {kept.length === 1 ? 'verse' : 'verses'} kept. All of it stays on this device.
           </div>
 
           <Danger
             label={confirm === 'progress' ? 'Tap again to clear' : 'Clear listening progress'}
-            detail="Nights forget where you stopped. Kept verses are untouched."
+            detail="Chapters forget where you stopped. Kept verses are untouched."
             armed={confirm === 'progress'}
             onPress={() => {
               if (confirm !== 'progress') return setConfirm('progress')
@@ -253,7 +290,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
 
           <div style={{ fontFamily: font.body, fontSize: 13, color: t.ash, lineHeight: 1.8, fontWeight: 300 }}>
             Stories of the prophets and the righteous, told slowly across {stats.seasons} seasons:{' '}
-            {readyStories.map((s) => s.prophet).join(', ')}. Each night is built to be listened to in the dark and
+            {readyStories.map((s) => s.prophet).join(', ')}. Each chapter is built to be listened to in the dark and
             ends somewhere it is possible to stop.
           </div>
 
@@ -267,7 +304,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               marginTop: 12,
             }}
           >
-            Every night is narrated in English, Hinglish, or Urdu, and the script follows the voice, so nothing
+            Every chapter is narrated in English, Hinglish, or Urdu, and the script follows the voice, so nothing
             drifts out of step. Each image changes at the sample where its narration ends, not on a guess.
           </div>
 
@@ -297,7 +334,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             }}
           >
             <Stat value={String(stats.seasons)} label="Seasons" />
-            <Stat value={String(stats.nights)} label="Nights" />
+            <Stat value={String(stats.nights)} label="Chapters" />
             <Stat value={String(stats.scenes)} label="Scenes" />
             <Stat value={String(stats.citations)} label="Citations" />
           </div>
