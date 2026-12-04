@@ -2906,7 +2906,7 @@ export const longerVersions: LongerVersion[] = [
     cover: 'cover-yusuf.png',
     status: 'writing',
     plannedChapters: 17,
-    draftedChapters: 2,
+    draftedChapters: 3,
   },
 ]
 
