@@ -3,6 +3,7 @@ import { verseText, NUH_VERSES } from '../src/data/verses'
 import { allChapters, readyStories, stories } from '../src/data/stories'
 import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
+import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
 
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
@@ -130,6 +131,15 @@ ok('every Hud night names what was left out', hudChapters.every((c) => (c.leftOu
 ok('every Hud Qur’an citation resolves to Uthmani verse text', hudMissingRefs.length === 0, hudMissingRefs.join(', '))
 ok('every Hud scene painting ships', hudMissingArt.length === 0, hudMissingArt.join(', '))
 ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => c.scenes[0]?.image)).size === hudChapters.length)
+
+// 10b. autoplay leaves a longer breath when the next night belongs to a
+// different prophet, while ordinary chapter changes keep the short gap.
+ok('the same prophet keeps the short autoplay gap', autoplayGap('nuh', 'nuh') === CHAPTER_GAP_MS)
+ok('a different prophet gets a little longer pause',
+  autoplayGap('nuh', 'hud') === NEW_PROPHET_GAP_MS && NEW_PROPHET_GAP_MS > CHAPTER_GAP_MS,
+  `${CHAPTER_GAP_MS}ms -> ${NEW_PROPHET_GAP_MS}ms`)
+ok('the player uses the story-aware autoplay gap',
+  /autoplayGap\(chapter\.storyId, upNext\.storyId\)/.test(fsMod.readFileSync('src/components/Player.tsx', 'utf8')))
 
 // 11. switching language mid night must hold the reader's place.
 //
