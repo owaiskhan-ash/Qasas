@@ -86,7 +86,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           />
           <Note>
             Changes the voice, the script and the recitation together. The chapter you are on stays where it is,
-            by scene. Hinglish covers all 26 chapters across Yūsuf, Ādam, Nūḥ, and Maryam.
+            by scene. Hinglish covers all {allChapters.length} chapters across {readyStories.map((s) => s.prophet).join(', ')}.
           </Note>
         </Group>
 

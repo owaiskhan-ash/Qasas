@@ -2477,6 +2477,346 @@ const maryam7: Chapter = {
 }
 
 
+const hud1: Chapter = {
+  id: 'hud-1',
+  title: "A Brother to His People",
+  kicker: 'Chapter I',
+  tint: ['#080B0F', '#17130F'],
+  scenes: [
+    scene(
+      "hud-1-0",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "Al-Aḥqāf",
+      "The Qur’an remembers a people called ‘Ād, and a messenger sent from among them: Hūd, their brother. It places his warning at al-Aḥqāf. The name stays in the text; its exact place on a modern map does not. The story begins with a call, not a monument.",
+      [Q("46:21"), Q("7:65"), Q("11:50")],
+      undefined, "Qur’an ‘Aad naam ki qaum ko yaad karta hai, aur unhi mein bheje gaye ek paighambar ko: Hud, unke apne logon mein se. Unki da‘wat al-Ahqaf mein yaad ki gayi hai. Yeh jagah aaj ke naqshay par kahan thi, Qur’an nahi batata. Kahani kisi imaarat se nahi, ek pukaar se shuru hoti hai.",
+    ),
+    scene(
+      "hud-1-1",
+      "hud-pillars.png",
+      "Weathered stone markers on a high desert ridge",
+      "One God",
+      "Hūd’s message was clear: worship Allah alone. He asked his people to be mindful of their Lord and to leave every rival they had set beside Him. There is no long list of secret teachings here. The central invitation is the one the Qur’an repeats: turn back to the One who made you.",
+      [Q("7:65"), Q("11:50"), Q("26:124"), Q("26:125"), Q("26:126"), Q("46:21")],
+      undefined, "Hud ka paighaam saaf tha: sirf Allah ki ibaadat karo. Apne Rabb ka taqwa ikhtiyar karo, aur jinhein tumne Uske saath shareek bana liya hai unse rujoo hatao. Yahan koi chhupi hui lambi taleem nahi di gayi. Bunyadi da‘wat wahi hai jo Qur’an baar baar deta hai: apne Khaliq ki taraf laut aao.",
+    ),
+    scene(
+      "hud-1-2",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "No wage",
+      "He asked no payment for the warning. He did not make belief a bargain, or place a price on listening. His reward, he told them, was with the One who created him. The measure of a message is not what it earns its messenger, but whether it is truthfully delivered.",
+      [Q("11:51"), Q("26:127")],
+      undefined, "Unhone is da‘wat ke badle koi ujrat nahi maangi. Imaan ko sauda nahi banaya, aur sunne ki koi qeemat nahi rakhi. Unhone kaha, unka ajr unke Khaliq ke paas hai. Paighaam ki sachchai isse nahi toli jaati ki paighambar ko usse kya mila; balki isse ki usne amanat se baat pahunchayi ya nahi.",
+    ),
+    scene(
+      "hud-1-3",
+      "hud-cloud.png",
+      "A dense cloud approaching a broad, dry valley",
+      "Turn back",
+      "Then came an invitation with mercy in it: ask your Lord to forgive you, and turn back to Him. Hūd spoke of rain sent in abundance, and strength added to strength. The promise was not a licence for pride. It was a door back to gratitude, before strength became the only thing they trusted.",
+      [Q("11:52")],
+      undefined, "Phir maafi aur rujoo ki da‘wat aayi: apne Rabb se maghfirat maango, aur usi ki taraf palat aao. Hud ne baarish ki farawani aur quwwat mein izafe ka zikr kiya. Yeh waada takabbur ka bahaana nahi tha. Yeh shukr ki taraf lautne ka darwaza tha—isse pehle ki quwwat hi unka bharosa ban jaaye.",
+    ),
+    scene(
+      "hud-1-4",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "A warning, and an adviser",
+      "He called himself a messenger from the Lord of all worlds, and a sincere adviser to his people. He warned them because he feared for them, not because he wished them harm. The Qur’an gives us his purpose plainly: convey the message, advise honestly, and leave the response with Allah.",
+      [Q("7:67"), Q("7:68"), Q("26:125"), Q("26:126"), Q("26:127"), Q("46:21")],
+      undefined, "Hud ne apne aap ko saare jahaan ke Rabb ka rasool aur apni qaum ka khairkhwah bataya. Woh unhein isliye dara rahe the kyunki unke liye fikrmand the, na ki unka bura chahte the. Qur’an unka maqsad saaf rakhta hai: paighaam pahunchana, sachchi naseehat dena, aur jawaab Allah par chhod dena.",
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'That al-Aḥqāf can be fixed at one named place on a modern map.',
+      reason: 'The Qur’an names al-Aḥqāf in 46:21 but gives no coordinates and identifies no modern archaeological site, so the narration leaves its location as the text leaves it.',
+    },
+    {
+      claim: 'The names of ‘Ād’s idols, rulers, or members of Hūd’s household.',
+      reason: 'The cited passages do not supply those names. Later lists differ, and none is needed to understand the call to worship Allah alone.',
+    },
+  ],
+}
+
+
+const hud2: Chapter = {
+  id: 'hud-2',
+  title: "Strength Is Not a God",
+  kicker: 'Chapter II',
+  tint: ['#080B0F', '#17130F'],
+  scenes: [
+    scene(
+      "hud-2-0",
+      "hud-pillars.png",
+      "Weathered stone markers on a high desert ridge",
+      "After Nūḥ",
+      "Hūd reminded ‘Ād that they had come after the people of Nūḥ. The Qur’an says they were given added stature. Their strength was real; so were the gifts around them. But inheritance and power were not proof that they could live beyond every limit.",
+      [Q("7:69")],
+      undefined, "Hud ne ‘Aad ko yaad dilaya ki woh Nuh ki qaum ke baad aaye the. Qur’an kehta hai ke unhein qad-o-qamat mein wus‘at di gayi thi. Unki quwwat haqeeqat thi; unke aas paas ki ne‘matein bhi. Lekin viraasat aur taaqat is baat ka saboot nahi the ki woh har had se aage jee sakte hain.",
+    ),
+    scene(
+      "hud-2-1",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "Landmarks on the heights",
+      "The Qur’an asks about the landmarks they built on every height—as if making a mark on the horizon were enough. Hūd’s question is not an argument against skill or beauty. It asks what happens when building becomes vanity, and a people begin to build only to be seen.",
+      [Q("26:128")],
+      undefined, "Qur’an un buland jagahon par banaye gaye nishaanon ke baare mein sawaal uthata hai—jaise door se nazar aana hi kaafi ho. Hud hunar ya khoobsurti ke khilaaf baat nahi kar rahe. Sawaal yeh hai: jab tameer dikhave mein badal jaaye, aur log sirf nazar aane ke liye banane lagen, tab kya hota hai?",
+    ),
+    scene(
+      "hud-2-2",
+      "hud-pillars.png",
+      "Weathered stone markers on a high desert ridge",
+      "As if forever",
+      "He also asks about the great structures they made, as though they expected to remain forever. Stone can outlast a builder; it cannot make the builder eternal. The warning reaches beyond one old people: what we raise with our hands cannot promise that time will stop for us.",
+      [Q("26:129")],
+      undefined, "Hud un badi tameeron ka bhi zikr karte hain, jaise banane walon ko lagta ho ki woh hamesha yahin rahenge. Patthar banaane wale se zyada arsa reh sakta hai; use amar nahi kar sakta. Yeh tanbeeh sirf ek purani qaum ke liye nahi: hamare haath jo khada karte hain, woh waqt ko rokne ka waada nahi karta.",
+    ),
+    scene(
+      "hud-2-3",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "Gifts already given",
+      "Their provision was not hidden: livestock, children, gardens, springs. Hūd names what the people already know they have. The point is not to shame them for receiving good things. It is to ask whether abundance has made them remember the Giver—or made them forget Him.",
+      [Q("26:132"), Q("26:133"), Q("26:134")],
+      undefined, "Unki ne‘matein chhupi hui nahi thi: maweshi, aulaad, baagh aur chashme. Hud un cheezon ka naam lete hain jinse qaum khud waaqif thi. Maqsad yeh nahi ki ne‘mat milne par unhein sharminda kiya jaaye. Sawaal bas yeh hai: farawani ne dene wale ki yaad badhai, ya use bhula diya?",
+    ),
+    scene(
+      "hud-2-4",
+      "hud-pillars.png",
+      "Weathered stone markers on a high desert ridge",
+      "The boast",
+      "The Qur’an gives their boast in one hard question: who is stronger than us? Hūd reminds them that the One who created them is greater in strength. Might was never theirs to worship. And when force is used without justice, strength stops being a gift and becomes a warning.",
+      [Q("26:130"), Q("26:131"), Q("26:132"), Q("26:133"), Q("26:134"), Q("26:135"), Q("41:15")],
+      undefined, "Qur’an unka ek sakht da‘wa sunata hai: humse zyada taaqatwar kaun hai? Hud yaad dilate hain ki jis Allah ne unhein paida kiya, woh unse zyada quwwat wala hai. Taqaat ibaadat ke laayak nahi thi. Aur jab quwwat insaaf ke baghair chalti hai, toh ne‘mat khud tanbeeh ban jaati hai.",
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'Exact measurements for ‘Ād’s bodies, buildings, or pillars.',
+      reason: '7:69 establishes their added stature and 26:128–129 their building, but neither passage gives the dimensions supplied in later reports.',
+    },
+    {
+      claim: 'That every high structure was an idol, or that Iram is one particular excavated ruin.',
+      reason: 'The verses challenge building for vanity and name Iram, but they do not establish either identification. The narration does not turn a warning into an archaeological claim.',
+    },
+  ],
+}
+
+
+const hud3: Chapter = {
+  id: 'hud-3',
+  title: "The Message Rejected",
+  kicker: 'Chapter III',
+  tint: ['#080B0F', '#17130F'],
+  scenes: [
+    scene(
+      "hud-3-0",
+      "hud-rejection.png",
+      "A deserted settlement with low monumental stone forms under a dim sky",
+      "They called him foolish",
+      "The chiefs who rejected him answered with contempt. They saw Hūd as foolish and called him a liar. He did not return insult for insult. He answered that he was no fool: he was a messenger from the Lord of all worlds, carrying a warning his people did not want to hear.",
+      [Q("7:66"), Q("7:67")],
+      undefined, "Jin sardaaron ne inkaar kiya, unhone tahqeer se jawaab diya. Unhein Hud bewaqoof lage, aur unhone unhein jhoota kaha. Hud ne gaali ka jawaab gaali se nahi diya. Unhone kaha ki woh bewaqoof nahi; saare jahaan ke Rabb ke rasool hain, aur apni qaum tak woh tanbeeh la rahe hain jise qaum sunna nahi chahti.",
+    ),
+    scene(
+      "hud-3-1",
+      "hud-cloud.png",
+      "A dense cloud approaching a broad, dry valley",
+      "No clear proof, they said",
+      "In another retelling, the people say Hūd has brought no clear proof. They will not leave their gods because he has spoken, and they will not believe. The Qur’an preserves their refusal without giving us a private debate to fill in. Their answer is short; its consequence is not.",
+      [Q("11:53"), Q("46:22")],
+      undefined, "Ek aur Qur’ani riwayat mein log kehte hain: Hud koi wazeh daleel nahi laaye. Sirf unke kehne par woh apne ma‘bood nahi chhodenge, aur un par imaan nahi laayenge. Qur’an unka inkaar mehfooz rakhta hai, lekin koi ghair-maujood munazara humse nahi likhwata. Jawaab chhota tha; uska anjaam nahi.",
+    ),
+    scene(
+      "hud-3-2",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "What the elders worshipped",
+      "They ask whether Hūd has come to make them abandon what their forefathers worshipped. The old way feels safe because it is old. But age alone cannot turn a claim into truth. Hūd calls them away from inherited worship and back to the One with no partner.",
+      [Q("7:70"), Q("11:53")],
+      undefined, "Woh poochte hain: kya Hud isliye aaye hain ki hum apne baap-daada ke ma‘bood chhod dein? Purana tareeqa sirf purana hone ki wajah se mehfooz mehsoos hota hai. Magar umar kisi da‘we ko sach nahi bana deti. Hud unhein viraasat mein mili ibaadat se hata kar be-sharik Allah ki taraf bula rahe the.",
+    ),
+    scene(
+      "hud-3-3",
+      "hud-pillars.png",
+      "Weathered stone markers on a high desert ridge",
+      "Blame the gods",
+      "They say their gods must have harmed him. Hūd answers that he is free of what they associate with Allah, and calls them to bear witness. His confidence is not a claim that he controls what comes next. It is a refusal to fear powerless gods.",
+      [Q("11:54"), Q("11:55")],
+      undefined, "Woh kehte hain ki shayad unke ma‘boodon ne Hud ko nuqsaan pahunchaya hai. Hud kehte hain ki Allah ke saath jinhein woh shareek karte hain, unse unka koi ta‘alluq nahi; aur woh log khud is par gawah rahen. Yeh bharosa aane wale kal ko apne qabze mein samajhna nahi. Yeh be-bas ma‘boodon se na darna hai.",
+    ),
+    scene(
+      "hud-3-4",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "Trust placed in Allah",
+      "Hūd tells them to make their plans, all together, and not delay. Then he states where his trust rests: in Allah, his Lord and theirs. If they turn away, he has delivered the message. Their rejection cannot diminish Allah; Hūd has done what he was sent to do.",
+      [Q("11:55"), Q("11:56"), Q("11:57")],
+      undefined, "Hud kehte hain: tum sab mil kar jo chaaho tadbeer kar lo, mohlat bhi mat do. Phir woh batate hain ki unka bharosa kahan hai: Allah par, jo unka bhi Rabb hai aur unki qaum ka bhi. Agar log munh mod lein, tab bhi paighaam pahunch chuka. Unka inkaar Allah ko kam nahi kar sakta; Hud ne apni amanat ada kar di.",
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'A fuller transcript of the debates between Hūd and the chiefs.',
+      reason: 'The Qur’an preserves their objections and his answers, but not private exchanges, named speakers, or additional arguments beyond those passages.',
+    },
+    {
+      claim: 'A particular miracle demanded by ‘Ād beyond the punishment they challenged Hūd to bring.',
+      reason: '7:70 and 46:22 record the demand for the threatened punishment. The cited passages supply no further miracle narrative to narrate.',
+    },
+  ],
+}
+
+
+const hud4: Chapter = {
+  id: 'hud-4',
+  title: "The Cloud Over the Valley",
+  kicker: 'Chapter IV',
+  tint: ['#080B0F', '#17130F'],
+  scenes: [
+    scene(
+      "hud-4-0",
+      "hud-cloud.png",
+      "A dense cloud approaching a broad, dry valley",
+      "Bring what you warn us of",
+      "The people challenge Hūd to bring the punishment he warns about. In another passage, they say warnings make no difference to them. This is not courage; it is certainty without knowledge. Hūd has warned them of a tremendous day, but he does not claim to command its arrival.",
+      [Q("7:70"), Q("7:71"), Q("26:135"), Q("26:136"), Q("26:137"), Q("26:138"), Q("46:22")],
+      undefined, "Log Hud ko challenge karte hain: jis azaab se dara rahe ho, use le aao. Ek aur jagah woh kehte hain ki naseehat ka un par koi asar nahi. Yeh himmat nahi; bina ilm ke yaqeen hai. Hud ne ek bade din se daraaya, lekin uske aane ka waqt apne haath mein hone ka da‘wa nahi kiya.",
+    ),
+    scene(
+      "hud-4-1",
+      "hud-cloud.png",
+      "A dense cloud approaching a broad, dry valley",
+      "Its time belongs to Allah",
+      "Hūd answers with restraint: knowledge of its time belongs to Allah. His own task is to convey what he was sent with. A messenger can warn; he does not own the unseen. The difference matters. Hūd does not pretend to know more than the message gives him.",
+      [Q("46:23")],
+      undefined, "Hud sambhal kar jawaab dete hain: us waqt ka ilm Allah ke paas hai. Unka apna kaam wahi paighaam pahunchana hai jiske saath bheje gaye. Rasool khabardaar kar sakta hai; ghaib ka maalik nahi hota. Yeh farq aham hai. Hud wahi jaante hain jo unhein paighaam mein diya gaya hai.",
+    ),
+    scene(
+      "hud-4-2",
+      "hud-cloud.png",
+      "A dense cloud approaching a broad, dry valley",
+      "A cloud comes near",
+      "Then they see a cloud approaching their valleys. They read it as relief: rain at last. The Qur’an lets that mistaken hope sit in the scene for a moment. What they wanted to see, they saw. But the cloud carried something they had dared the warning to bring.",
+      [Q("46:24")],
+      undefined, "Phir woh apni waadiyon ki taraf aata hua baadal dekhte hain. Unhein usmein rahat nazar aati hai: aakhir baarish aa rahi hai. Qur’an ek lamhe ke liye is ghalat umeed ko wahin rehne deta hai. Jo woh dekhna chahte the, unhein wahi dikha. Magar baadal ke saath woh cheez aa rahi thi jise laane ka unhone challenge diya tha.",
+    ),
+    scene(
+      "hud-4-3",
+      "hud-wind.png",
+      "A fierce wall of wind sweeping across an empty desert valley",
+      "Not rain",
+      "The answer comes: not a rain-bearing cloud, but the wind they hurried to demand, carrying painful punishment. The same sky can hold a promise or a warning. The difference is not always visible from the ground, and certainty cannot be built from what we wish were true.",
+      [Q("46:24"), Q("46:25")],
+      undefined, "Jawaab aata hai: yeh baarish laane wala baadal nahi; yeh wahi hawa hai jiska azaab tum jaldi maang rahe the. Ek hi aasmaan mein waada bhi ho sakta hai aur tanbeeh bhi. Zameen se dono ka farq har baar nazar nahi aata. Sirf apni tamanna se haqeeqat ka faisla nahi hota.",
+    ),
+    scene(
+      "hud-4-4",
+      "hud-cloud.png",
+      "A dense cloud approaching a broad, dry valley",
+      "What was promised",
+      "The warning is no longer a sentence spoken between people. It has arrived. The Qur’an says the wind destroyed what it came upon by the command of its Lord, until only their homes could be seen. It does not invite us to invent the cries, the routes, or the last words of those caught in it.",
+      [Q("46:24"), Q("46:25"), Q("46:26"), Q("11:57")],
+      undefined, "Ab tanbeeh sirf logon ke darmiyan kahi gayi baat nahi rahi. Woh aa chuki thi. Qur’an kehta hai ki hawa ne apne Rabb ke hukm se jis cheez ko chhua use tabah kar diya, yahan tak ki unke gharon ke siwa kuch nazar na aaya. Humein cheekhein, bhaagne ke raaste, ya aakhri alfaaz gadhne ko nahi kaha gaya.",
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'The exact date or season of the wind, and signs by which its arrival could have been calculated.',
+      reason: '46:23 assigns knowledge of the time to Allah. The passage describes the cloud and the wind, but gives no calendar date.',
+    },
+    {
+      claim: 'What named individuals did, said, or felt as the storm arrived.',
+      reason: '46:24–25 describes the cloud, the wind, and the destruction. Private final words, escape routes, and invented reactions are not in the text.',
+    },
+  ],
+}
+
+
+const hud5: Chapter = {
+  id: 'hud-5',
+  title: "The Wind, and Those Who Were Saved",
+  kicker: 'Chapter V',
+  tint: ['#080B0F', '#17130F'],
+  scenes: [
+    scene(
+      "hud-5-0",
+      "hud-wind.png",
+      "A fierce wall of wind sweeping across an empty desert valley",
+      "A furious wind",
+      "The Qur’an describes a furious, devastating wind. It gives no human voice to the storm and no glory to the destruction. The account is a warning: ‘Ād rejected the truth after their messenger had called them back, and the punishment they dismissed became real.",
+      [Q("41:16"), Q("51:41"), Q("51:42"), Q("54:18"), Q("54:19"), Q("54:20"), Q("69:6")],
+      undefined, "Qur’an ek sakht, tabaah-kun hawa ka zikr karta hai. Toofaan ko insaani awaaz nahi deta, aur barbaadi ko tamasha nahi banata. Yeh waaqia ek tanbeeh hai: ‘Aad ne apne rasool ki rujoo ki da‘wat ko thukraya, aur jis azaab ko woh jhutla rahe the, woh haqeeqat ban kar aaya.",
+    ),
+    scene(
+      "hud-5-1",
+      "hud-after.png",
+      "A quiet, deserted settlement after the storm",
+      "Seven nights, eight days",
+      "One passage names the span: seven nights and eight days, without a break. It describes people fallen like hollow palm trunks, then asks whether any remained. These are the Qur’an’s words. We keep their weight, without adding scenes the verses do not tell.",
+      [Q("69:6"), Q("69:7"), Q("69:8")],
+      undefined, "Ek Qur’ani passage is muddat ka naam leta hai: saat raatein aur aath din, lagataar. Woh logon ko gire hue khokhle khajoor ke tanon jaisa batata hai, phir poochta hai: kya unmein se koi baaqi dikhta hai? Yeh Qur’an ke alfaaz ka mafhoom hai. Hum inka wazan rakhte hain, un manzaron ko jode baghair jo aayat nahi batati.",
+    ),
+    scene(
+      "hud-5-2",
+      "hud-after.png",
+      "A quiet, deserted settlement after the storm",
+      "Strength could not save them",
+      "They had asked who could be stronger than them. The answer is not a rival army. The Qur’an turns the question back toward the Creator who gave them strength. Hearing, sight, and understanding were gifts; none could help while they kept denying the signs.",
+      [Q("41:15"), Q("41:16"), Q("46:25"), Q("46:26")],
+      undefined, "Unhone poocha tha: humse zyada taaqatwar kaun hai? Jawaab mein koi dushman fauj nahi aayi. Qur’an sawaal ko us Khaliq ki taraf lautaata hai jisne unhein quwwat di thi. Sunna, dekhna aur samajhna ne‘matein thi; jab woh nishaaniyon ka inkaar karte rahe, toh koi ne‘mat unke kaam nahi aayi.",
+    ),
+    scene(
+      "hud-5-3",
+      "hud-ahqaf.png",
+      "Long wind-shaped sand ridges at twilight",
+      "Hūd and the believers",
+      "The account does not end with ‘Ād. It says Allah saved Hūd and those who believed with him by mercy. It gives no count and no travel details. It gives us what matters: faith was not forgotten, and the people who trusted the message were delivered from the harsh punishment.",
+      [Q("7:72"), Q("11:58")],
+      undefined, "Riwayat ‘Aad par khatam nahi hoti. Qur’an kehta hai ki Allah ne Hud aur unke saath imaan laane walon ko apni rehmat se bacha liya. Kitne log the ya kahan gaye, iska tafseeli zikr nahi. Jo baat di gayi hai wahi kaafi hai: imaan bhulaya nahi gaya, aur azaab se nijaat mili.",
+    ),
+    scene(
+      "hud-5-4",
+      "hud-after.png",
+      "A quiet, deserted settlement after the storm",
+      "What remains",
+      "The Qur’an remembers ‘Ād through their rejection, their arrogance, and the warning that followed. It also names Hūd, the messenger who called them with patience and trust. The story leaves a question with every age: when strength, comfort, and old habits speak loudly, will we still hear the truth?",
+      [Q("11:59"), Q("11:60"), Q("26:139"), Q("26:140"), Q("89:6"), Q("89:7"), Q("89:8")],
+      undefined, "Qur’an ‘Aad ko unke inkaar, takabbur aur uske baad aayi tanbeeh ke saath yaad karta hai. Aur Hud ko bhi—us rasool ko jisne sabr aur tawakkul ke saath apni qaum ko pukara. Yeh kahani har daur se ek sawaal karti hai: jab taaqat, aaraam aur purani aadatein zor se bolen, kya hum phir bhi sach sunenge?",
+    ),
+  ],
+  leftOut: [
+    {
+      claim: 'How many believers were saved with Hūd, where they went, or how they were sheltered.',
+      reason: '7:72 and 11:58 state that Hūd and those with him were saved by mercy, without a headcount, travel itinerary, or shelter narrative.',
+    },
+    {
+      claim: 'Where Hūd or the believers who were saved with him were buried.',
+      reason: 'The cited passages do not say. Later tomb traditions are not narrated as established history.',
+    },
+  ],
+}
+
+
+const hud: Story = {
+  id: 'hud',
+  title: 'Strength Is Not a God',
+  prophet: 'Hūd',
+  arabic: 'هود',
+  categories: ['warning', 'endurance'],
+  blurb: 'A people strong in the land, and a messenger who called them back to Allah.',
+  cover: 'hud-ahqaf.png',
+  accent: '#8A8578',
+  // Season 2 is deliberately locked. Keep it out of the playable shelf,
+  // generated site pages, and playback manifest until the release is opened.
+  status: 'soon',
+  chapters: [hud1, hud2, hud3, hud4, hud5],
+}
+
 export const stories: Story[] = [
   {
     id: 'yusuf',
@@ -2514,6 +2854,7 @@ export const stories: Story[] = [
     status: 'ready',
     chapters: [nuh1, nuh2, nuh3, nuh4, nuh5, nuh6],
   },
+  hud,
   {
     id: 'musa',
     title: 'The Burning Bush',
@@ -2540,7 +2881,7 @@ export const stories: Story[] = [
   },
 ]
 
-export const readyStories = stories.filter((s) => s.chapters.length > 0)
+export const readyStories = stories.filter((s) => s.status === 'ready' && s.chapters.length > 0)
 
 export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index: number }
 
@@ -2548,7 +2889,9 @@ export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index:
 export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const
 
 export const allChapters: ChapterRef[] = stories.flatMap((s) =>
-  s.chapters.map((c, i) => ({ ...c, storyId: s.id, storyTitle: s.prophet, index: i })),
+  s.status === 'ready'
+    ? s.chapters.map((c, i) => ({ ...c, storyId: s.id, storyTitle: s.prophet, index: i }))
+    : [],
 )
 
 export const chapterById = (id: string): ChapterRef | undefined => allChapters.find((c) => c.id === id)
