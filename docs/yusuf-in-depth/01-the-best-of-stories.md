@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated. Roman Hinglish in progress.
+**Audio:** English and Roman Hinglish generated.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. No additional names, ages, dates, or miracles are supplied from unverified reports.
 
@@ -97,15 +97,13 @@ Kuen se pehle, Misr se pehle, qaidkhane ki kothri se pehle, ek khwaab tha.
 
 Lekin Surah Yusuf khwaab se shuru nahi hoti. Yeh shuru hoti hai ek Kitab se.
 
-“Alif. Laam. Raa. Yeh us Kitab ki aayatein hain jo saaf saaf bayan karti hai.”
-
-Yeh haroof darwaze par khade hain. In par zabardasti koi matlab thopne ki zaroorat nahi. Aage ki baat bilkul saaf hai: yeh aisi Kitab hai jo wazahat karti hai, uljhi hui baatein khol kar rakhti hai. Ise Arabic mein nazil kiya gaya, un logon ki zubaan mein jo sabse pehle iske mukhatib the, taake log gaur-o-fikr kar sakein.
+Surah ki shuruaat kuch haroof se hoti hai. Hum un par apni taraf se koi matlab nahi thopte. Aage ki baat bilkul saaf hai: yeh aisi Kitab hai jo wazahat karti hai, uljhi hui baatein khol kar rakhti hai. Ise Arabic mein nazil kiya gaya, un logon ki zubaan mein jo sabse pehle iske mukhatib the, taake log gaur-o-fikr kar sakein.
 
 Phir Allah apne Rasool se farmata hai: “Hum tumhein is Qur’an ke zariye behtareen qissa sunate hain, jo Hum tumhari taraf wahi karte hain. Haalaanke isse pehle tum un logon mein se the jo isse waqif na the.”
 
 Behtareen qissa.
 
-Sabse aasaan qissa nahi. Sabse kam dard wala qissa bhi nahi. Jisne Yusuf ke baare mein thoda bhi suna hai, woh itna jaanta hai. Is kahani mein hasad hai. Ek bachche ka apne walid se juda hona hai. Dhoka hai, jhootha ilzaam hai, ghulami hai, qaid hai, qahat hai.
+Sabse aasaan qissa nahi. Sabse kam dard wala qissa bhi nahi. Jisne Yusuf ke baare mein thoda bhi suna hai, woh itna jaanta hai. Is kahani mein hasad hai. Judaai hai. Dhoka hai, jhootha ilzaam hai, qaid hai, qahat hai.
 
 Phir ise behtareen kyun kaha gaya?
 
@@ -197,5 +195,5 @@ Aur khwaab se bhi upar saare jahaan ka Rabb tha: sab jaanne wala, bada hikmat wa
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-1.mp3` · 5:27 · masculine narration voice `voice-12`.
-- **Roman Hinglish:** in progress · masculine narration voice `voice-13`.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-1.mp3` · 6:03 · masculine narration voice `voice-13`.
 - Generated directly from the narration scripts above. The audio is stored outside the playable season manifest and is not yet wired into the app.
