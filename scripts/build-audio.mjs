@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { parseFile } from 'music-metadata'
-import { readyStories } from '../src/data/stories.ts'
+import { longerVersions, readyStories } from '../src/data/stories.ts'
 
 /**
  * Builds public/audio/manifest.json.
@@ -56,6 +56,33 @@ for (const ch of chapters) {
     manifest[`${lang}/${ch}`] = list
   }
 }
+}
+
+// Long-form chapters use the same player and manifest, but their files live
+// under audio/longer/<lang>. The explicit path keeps the ordinary
+// audio/<lang>/<chapter>-<scene>.mp3 convention intact.
+for (const version of longerVersions) {
+  for (const chapter of version.chapters) {
+    for (const lang of LANGS) {
+      const src = chapter.audio?.[lang]
+      if (!src) continue
+      try {
+        const meta = await parseFile(`public/${src}`)
+        const duration = meta.format.duration ?? 0
+        manifest[`${lang}/${chapter.id}`] = [{
+          file: src.split('/').pop(),
+          scene: 0,
+          duration: +duration.toFixed(3),
+          path: src,
+        }]
+        seconds += duration
+        total++
+        console.log(`${`${lang}/${chapter.id}`.padEnd(28)} ${duration.toFixed(2).padStart(6)}s  ${src}`)
+      } catch {
+        console.warn(`missing ${lang}/${chapter.id} (${src})`)
+      }
+    }
+  }
 }
 
 writeFileSync('public/audio/manifest.json', JSON.stringify(manifest, null, 2))

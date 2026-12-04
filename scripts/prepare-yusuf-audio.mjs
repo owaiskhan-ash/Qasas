@@ -41,7 +41,7 @@ const LANGUAGES = {
   en: {
     heading: 'English narration script',
     label: 'English',
-    voice: 'voice-12',
+    voice: 'voice-14',
     outputDir: 'public/audio/longer/en',
   },
   hi: {

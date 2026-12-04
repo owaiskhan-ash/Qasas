@@ -41,6 +41,8 @@ export type Chapter = {
   scenes: Scene[]
   tint: [string, string]
   leftOut?: { claim: string; reason: string }[]
+  /** Languages that actually have a recording. Omitted means all of them. */
+  audioLanguages?: ('en' | 'hi')[]
 }
 
 export type Story = {
@@ -57,9 +59,10 @@ export type Story = {
 }
 
 /**
- * A long-form retelling in preparation. These are deliberately separate from
- * the playable seasons: a draft can be visible on the home screen without
- * leaking into the shelf, audio manifest, search, or autoplay queue.
+ * A long-form retelling in preparation. These stay separate from the ordinary
+ * season shelf and its counts, but a ready chapter uses the same script and
+ * audio player as any other chapter. Long-form chapters only autoplay into
+ * the next long-form chapter, never into a season night.
  */
 export type LongerChapter = {
   id: string
@@ -2941,23 +2944,166 @@ export const longerVersions: LongerVersion[] = [
         title: 'The Well',
         reference: 'Qur’an 12:11–15',
         status: 'ready',
-        audio: { en: 'audio/longer/en/yusuf-in-depth-3.mp3' },
-        duration: { en: 236.539 },
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-3.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-3.mp3',
+        },
+        duration: { en: 236.539, hi: 266.472 },
       },
-      { id: 'yusuf-in-depth-4', title: 'The Shirt and the Caravan', reference: 'Qur’an 12:16–20', status: 'writing' },
-      { id: 'yusuf-in-depth-5', title: 'The House of al-‘Azīz', reference: 'Qur’an 12:21–22', status: 'writing' },
-      { id: 'yusuf-in-depth-6', title: 'The Closed Doors', reference: 'Qur’an 12:23–29', status: 'writing' },
-      { id: 'yusuf-in-depth-7', title: 'The Women of the City', reference: 'Qur’an 12:30–34', status: 'writing' },
-      { id: 'yusuf-in-depth-8', title: 'The Prison and the Two Dreams', reference: 'Qur’an 12:35–42', status: 'writing' },
-      { id: 'yusuf-in-depth-9', title: 'The King’s Dream', reference: 'Qur’an 12:43–49', status: 'writing' },
-      { id: 'yusuf-in-depth-10', title: 'The Truth Before Freedom', reference: 'Qur’an 12:50–53', status: 'writing' },
-      { id: 'yusuf-in-depth-11', title: 'The Storehouses of the Land', reference: 'Qur’an 12:54–57', status: 'writing' },
-      { id: 'yusuf-in-depth-12', title: 'The Brothers Return', reference: 'Qur’an 12:58–68', status: 'writing' },
-      { id: 'yusuf-in-depth-13', title: 'The Cup and the Search', reference: 'Qur’an 12:69–79', status: 'writing' },
-      { id: 'yusuf-in-depth-14', title: 'The Father’s Grief', reference: 'Qur’an 12:80–87', status: 'writing' },
-      { id: 'yusuf-in-depth-15', title: 'I Am Yūsuf', reference: 'Qur’an 12:88–93', status: 'writing' },
-      { id: 'yusuf-in-depth-16', title: 'The Dream Fulfilled', reference: 'Qur’an 12:94–101', status: 'writing' },
-      { id: 'yusuf-in-depth-17', title: 'Lessons for Those Who Ask', reference: 'Qur’an 12:102–111', status: 'writing' },
+      {
+        id: 'yusuf-in-depth-4',
+        title: 'The Shirt and the Caravan',
+        reference: 'Qur’an 12:16–20',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-4.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-4.mp3',
+        },
+        duration: { en: 303.36, hi: 347.448 },
+      },
+      {
+        id: 'yusuf-in-depth-5',
+        title: 'The House of al-‘Azīz',
+        reference: 'Qur’an 12:21–22',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-5.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-5.mp3',
+        },
+        duration: { en: 177.998, hi: 202.224 },
+      },
+      {
+        id: 'yusuf-in-depth-6',
+        title: 'The Closed Doors',
+        reference: 'Qur’an 12:23–29',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-6.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-6.mp3',
+        },
+        duration: { en: 209.946, hi: 245.664 },
+      },
+      {
+        id: 'yusuf-in-depth-7',
+        title: 'The Women of the City',
+        reference: 'Qur’an 12:30–34',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-7.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-7.mp3',
+        },
+        duration: { en: 206.184, hi: 227.784 },
+      },
+      {
+        id: 'yusuf-in-depth-8',
+        title: 'The Prison and the Two Dreams',
+        reference: 'Qur’an 12:35–42',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-8.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-8.mp3',
+        },
+        duration: { en: 236.069, hi: 264.768 },
+      },
+      {
+        id: 'yusuf-in-depth-9',
+        title: 'The King’s Dream',
+        reference: 'Qur’an 12:43–49',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-9.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-9.mp3',
+        },
+        duration: { en: 197.616, hi: 217.824 },
+      },
+      {
+        id: 'yusuf-in-depth-10',
+        title: 'The Truth Before Freedom',
+        reference: 'Qur’an 12:50–53',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-10.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-10.mp3',
+        },
+        duration: { en: 185.652, hi: 218.232 },
+      },
+      {
+        id: 'yusuf-in-depth-11',
+        title: 'The Storehouses of the Land',
+        reference: 'Qur’an 12:54–57',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-11.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-11.mp3',
+        },
+        duration: { en: 181.838, hi: 208.584 },
+      },
+      {
+        id: 'yusuf-in-depth-12',
+        title: 'The Brothers Return',
+        reference: 'Qur’an 12:58–68',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-12.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-12.mp3',
+        },
+        duration: { en: 209.267, hi: 238.008 },
+      },
+      {
+        id: 'yusuf-in-depth-13',
+        title: 'The Cup and the Search',
+        reference: 'Qur’an 12:69–79',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-13.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-13.mp3',
+        },
+        duration: { en: 220.682, hi: 234.24 },
+      },
+      {
+        id: 'yusuf-in-depth-14',
+        title: 'The Father’s Grief',
+        reference: 'Qur’an 12:80–87',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-14.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-14.mp3',
+        },
+        duration: { en: 198.191, hi: 222.888 },
+      },
+      {
+        id: 'yusuf-in-depth-15',
+        title: 'I Am Yūsuf',
+        reference: 'Qur’an 12:88–93',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-15.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-15.mp3',
+        },
+        duration: { en: 193.855, hi: 196.176 },
+      },
+      {
+        id: 'yusuf-in-depth-16',
+        title: 'The Dream Fulfilled',
+        reference: 'Qur’an 12:94–101',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-16.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-16.mp3',
+        },
+        duration: { en: 217.731, hi: 254.712 },
+      },
+      {
+        id: 'yusuf-in-depth-17',
+        title: 'Lessons for Those Who Ask',
+        reference: 'Qur’an 12:102–111',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-17.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-17.mp3',
+        },
+        duration: { en: 270.629, hi: 297.792 },
+      },
     ],
   },
 ]
@@ -2966,8 +3112,11 @@ export const readyStories = stories.filter((s) => s.status === 'ready' && s.chap
 
 export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index: number }
 
-/** Night numerals, in one place. */
-export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const
+/** Night numerals, in one place. Long-form chapters can run to XVII. */
+export const roman = [
+  'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+  'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII',
+] as const
 
 export const allChapters: ChapterRef[] = stories.flatMap((s) =>
   s.status === 'ready'

@@ -80,9 +80,13 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     if (resumed.current === chapter.id) return
     resumed.current = chapter.id
     const saved = loadProgress()[chapter.id]
-    const midway = !!saved && !saved.done && saved.scene > 0
+    const savedElapsed = typeof saved?.elapsed === 'number' ? saved.elapsed : 0
+    // A one-scene long-form chapter has no scene number to resume from, so
+    // its saved playhead is the equivalent of the next scene in a normal night.
+    const midway = !!saved && !saved.done && (saved.scene > 0 || (chapter.scenes.length === 1 && savedElapsed > 1))
     if (midway) {
-      audio.cueScene(saved.scene)
+      if (saved.scene > 0) audio.cueScene(saved.scene)
+      else audio.seekTo(savedElapsed)
     } else if (!live.current.playing) {
       // Never restart on a re-mount. The player and the mini player each hold
       // their own instance of this hook, and reopening a night remounts both,
@@ -105,7 +109,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     // "on the last scene and not playing", which is also true the moment you
     // pause on that scene, so half a clip marked the night done.
     const ended = snap.sceneIndex >= last && snap.progress >= 0.999
-    saveProgress(chapter.id, snap.sceneIndex, ended)
+    saveProgress(chapter.id, snap.sceneIndex, ended, snap.elapsed)
   }, [chapter, snap.sceneIndex, snap.ready, snap.playing, snap.elapsed, snap.progress])
 
   // Sleep timer: fade the last stretch out, then stop. A 'night' timer stops

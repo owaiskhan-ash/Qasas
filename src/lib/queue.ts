@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { chapterById } from '../data/stories'
+import { chapterById } from '../data/longChapters'
 
 const KEY = 'qasas.queue.v1'
 

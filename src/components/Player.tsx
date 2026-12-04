@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef, Scene } from '../data/stories'
-import { asset, chapterById, nextChapter, roman } from '../data/stories'
+import { asset, roman } from '../data/stories'
+import { chapterById, nextChapter } from '../data/longChapters'
 import { verseText } from '../data/verses'
+import { speechWeight, splitSentences } from '../lib/quotes'
 import { usePlayer } from '../lib/usePlayer'
 import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
 import { useLang, LANGS, type Lang } from '../lib/lang'
@@ -22,20 +24,22 @@ const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString(
 /**
  * Which sentence of a scene is being spoken.
  *
- * The audio is one clip per scene and we never get word timings from it, so the
- * best honest estimate is where the playhead sits proportionally through the
- * clip, mapped onto the sentences by character share. It drifts a little but it
- * follows the voice closely enough to read along with.
+ * The audio is one clip per scene and we never get word timings from it. A
+ * character-share estimate drifts because short words and full stops are not
+ * free: the narration spends longer on them than their character count says.
+ * The same speech weighting the engine uses for quoted lines keeps the
+ * highlight much closer to the voice, especially across a long chapter.
  */
 function readingIndex(text: string, elapsed: number, duration: number) {
   if (duration <= 0) return 0
-  const parts = text.split(/(?<=[.!?۔؟])\s+/).filter(Boolean)
+  const parts = splitSentences(text)
   if (parts.length < 2) return 0
-  const total = parts.reduce((n, p) => n + p.length, 0)
+  const weights = parts.map(speechWeight)
+  const total = weights.reduce((n, w) => n + w, 0)
   const target = Math.max(0, Math.min(1, elapsed / duration)) * total
   let acc = 0
   for (let i = 0; i < parts.length; i++) {
-    acc += parts[i].length
+    acc += weights[i]
     if (target < acc) return i
   }
   return parts.length - 1
@@ -55,6 +59,9 @@ export function Player({
   const player = usePlayer(chapter, initialScene)
   const downloads = useDownloads()
   const { lang, setLang } = useLang()
+  // A long-form chapter can be published in one language before the other.
+  // Its script must always match the recording that will actually play.
+  const scriptLang: Lang = chapter.audioLanguages && !chapter.audioLanguages.includes(lang) ? 'en' : lang
   const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
@@ -238,7 +245,7 @@ export function Player({
           )}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {/* alternative languages, always visible: one tap to switch directly */}
-            {LANGS.filter((l) => l !== lang).map((alt) => (
+            {LANGS.filter((l) => l !== lang && (!chapter.audioLanguages || chapter.audioLanguages.includes(l))).map((alt) => (
               <button
                 key={alt}
                 onClick={() => setLang(alt)}
@@ -296,12 +303,26 @@ export function Player({
           scrollbarWidth: 'none',
         }}
       >
+        {scriptLang !== lang && (
+          <div
+            style={{
+              fontFamily: font.mono,
+              fontSize: 8,
+              letterSpacing: 1.4,
+              color: t.ember,
+              textTransform: 'uppercase',
+              marginBottom: 18,
+            }}
+          >
+            Hinglish audio is not ready · showing the English script and narration
+          </div>
+        )}
         {chapter.scenes.map((s, i) => {
           const active = i === player.sceneIndex
           const past = i < player.sceneIndex
           const spoken =
             active && highlight
-              ? readingIndex(shownText(s, lang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter))
+              ? readingIndex(shownText(s, scriptLang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter))
               : -1
           return (
             <div
@@ -319,7 +340,7 @@ export function Player({
             >
               <SceneText
                 scene={s}
-                lang={lang}
+                lang={scriptLang}
                 active={active}
                 past={past}
                 spoken={spoken}
@@ -875,7 +896,7 @@ function SceneText({
   live: boolean
 }) {
   const text = shownText(scene, lang)
-  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  const parts = splitSentences(text)
 
   const base: React.CSSProperties = {
     fontFamily: font.body,
@@ -885,6 +906,9 @@ function SceneText({
     margin: 0,
     transition: 'color 600ms ease',
     textAlign: 'left',
+    // Long-form chapters keep their paragraph breaks; ordinary scenes have
+    // no newlines, so this leaves their appearance unchanged.
+    whiteSpace: 'pre-wrap',
   }
 
   // A single sentence is just a paragraph, and with the highlight off every
@@ -902,6 +926,7 @@ function SceneText({
       {parts.map((part, i) => (
         <span
           key={i}
+          data-w={i}
           style={{
             color: !active ? (past ? t.muted : '#332F2A') : i === spoken ? t.bone : i < spoken ? '#7A776F' : '#43403A',
             transition: 'color 500ms ease',

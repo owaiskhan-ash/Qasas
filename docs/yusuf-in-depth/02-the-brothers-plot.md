@@ -5,7 +5,7 @@
 
 **Qur’an:** 12:8–10
 
-**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app; kept outside the ordinary season and audio manifests.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
@@ -162,4 +162,4 @@ Allah humein hasad ko pehchanne ki taufeeq de jab woh sirf sargoshi ho. Jo neki 
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-2.mp3` · 4:24 · masculine narration voice `voice-12`.
 - **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-2.mp3` · 4:31 · masculine narration voice `voice-13`.
-- Generated directly from the narration scripts above. Available under **Longer versions** in the app, and stored outside the playable season manifest so it cannot enter ordinary autoplay.
+- Generated directly from the narration scripts above. Available under **Longer versions** in the app. The recording is listed in the audio manifest with an explicit long-form path, but it stays outside the ordinary season shelf and autoplay sequence.

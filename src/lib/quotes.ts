@@ -62,7 +62,7 @@ export function speechSpans(text: string, recited: string[] = []): QuoteSpan[] {
  * voice takes there. Counted over the first night's narration, this predicts
  * where a sentence ends about half a second better than counting characters.
  */
-function weight(text: string): number {
+export function speechWeight(text: string): number {
   let w = 0
   for (const tok of text.split(/\s+/).filter(Boolean)) {
     const core = tok.replace(/[^A-Za-zÀ-ɏ؀-ۿ]/g, '')
@@ -75,9 +75,14 @@ function weight(text: string): number {
 
 /** Where a span falls in a clip of `duration` seconds, by the estimate alone. */
 export function estimateSpan(text: string, span: QuoteSpan, duration: number): [number, number] {
-  const total = weight(text)
+  const total = speechWeight(text)
   if (!(total > 0) || !(duration > 0)) return [0, 0]
   const a = text.slice(0, Math.round(span.f0 * text.length))
   const b = text.slice(0, Math.round(span.f1 * text.length))
-  return [(weight(a) / total) * duration, (weight(b) / total) * duration]
+  return [(speechWeight(a) / total) * duration, (speechWeight(b) / total) * duration]
+}
+
+/** Split a script into the sentences the reader highlights. */
+export function splitSentences(text: string): string[] {
+  return text.split(/(?<=[.!?。؟])\s+/).filter(Boolean)
 }

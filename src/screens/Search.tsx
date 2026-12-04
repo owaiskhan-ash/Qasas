@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { allChapters, asset, roman, type ChapterRef, type Scene } from '../data/stories'
+import { allLongerChapters } from '../data/longChapters'
 import { font, t } from '../lib/theme'
 import { ChevronRight, SearchIcon, CloseIcon } from '../components/Icons'
 
@@ -62,7 +63,9 @@ export function Search({ onOpenChapter }: { onOpenChapter: (c: ChapterRef, scene
   const hits = useMemo<Hit[]>(() => {
     if (query.length < 2) return []
     const out: Hit[] = []
-    for (const chapter of allChapters) {
+    // Long-form chapters are readable through the same player, so their full
+    // scripts belong in search without changing the season counts.
+    for (const chapter of [...allChapters, ...allLongerChapters]) {
       chapter.scenes.forEach((scene, sceneIndex) => {
         const fields: { where: string; text: string }[] = [
           { where: 'Script', text: scene.text },

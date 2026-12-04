@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:11–15
 
-**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app; kept outside the ordinary season and audio manifests.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated. Roman Hinglish pending after the speech service’s content filter rejected one section of the first narration pass.
+**Audio:** English and Roman Hinglish generated. Roman Hinglish uses the established `voice-13`; the wolf-warning wording was softened for narration without losing the Qur’anic image.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add graphic details from later reports.
 
@@ -105,7 +105,7 @@ Yahi isko khatarnak banata hai. Plan wahi hai. Sirf lehja badla hai.
 
 Ya‘qūb un par ilzaam lagaye baghair jawaab dete hain.
 
-“Mujhe tumhara use le jaana ranj dega. Aur mujhe dar hai ke kahin bhediya use na kha jaaye, jab tum usse ghaafil ho.”
+“Mujhe tumhara use le jaana ranj dega. Aur mujhe dar hai ke kahin humari ghaaflat mein bhediya use na le jaaye.”
 
 Woh yeh nahi kehte, “Mujhe tumhare plan ka pata hai.” Na unke hasad ki list girate hain, na unka raaz kholte hain. Woh apne gham aur apne khauf ka zikr karte hain. Batate hain ke yeh judaai unhein kya mehsoos karayegi.
 
@@ -113,7 +113,7 @@ Kabhi walid khatre ki shakl mehsoos kar leta hai, baghair uska naam jaane.
 
 Bhai foran jawaab dete hain.
 
-“Agar use bhediya kha jaaye, jabke hum ek mazboot jamaat hain, toh waqai hum nuqsan uthane wale honge.”
+“Agar hum jaise mazboot saathi hote hue bhi bhediya use le jaaye, toh waqai hum nuqsan uthane wale honge.”
 
 Woh apne walid ka diya hua lafz, bhediya, uthate hain aur dhaal ki tarah saamne rakh lete hain. Hum zyada hain. Hum saath hain. Phir kya ho sakta hai?
 
@@ -135,13 +135,13 @@ Lekin aayat bhaiyon par khatam nahi hoti. Allah par khatam hoti hai.
 
 Qafile se pehle, Misr se pehle, kisi darwaze ke khulne se pehle, kuen mein kuch utar aaya. Rassi nahi. Seedhi nahi. Waada.
 
-Tum zinda rahoge aur is baat ko kahoge. Tum unke saamne dobara khade hoge. Aur unhein pata bhi nahi chalega ke tum kaun ho.
+Tum zindagi paoge aur ek din is waqia ko bayaan karoge. Tum unke saamne dobara khade hoge. Aur unhein pata bhi nahi chalega ke tum kaun ho.
 
 Yusuf ko diya gaya pehla tasalli yeh nahi ke yeh sab kyun hua. Pehla tasalli yeh hai ke uski kahani yahin khatam nahi.
 
 Yeh baat isliye khaas hai kyunke hum aksar poora naqsha maangte hain, jabke pehle qadam ke liye bas thodi roshni chahiye hoti hai. Yusuf ko aage ke tamam saal nahi bataye gaye. Use bas yeh bataya gaya ke aakhri lafz kuen ka nahi hoga.
 
-Aur iski timing ki narmi dekhiye. Wahi us waqt aati hai jab bhai faisla kar ke use anjaam de chuke hain, insaani dhoke ki sabse gehri jagah par. Allah Yusuf se mahal mein baad mein baat nahi karta. Us jagah baat karta hai jise bhaiyon ne har rehmat se bahar samajh liya tha.
+Aur iski timing ki narmi dekhiye. Wahi us waqt aati hai jab bhai faisla kar ke use anjaam de chuke hain, insani bewafai ki sabse gehri jagah par. Allah Yusuf se mahal mein baad mein baat nahi karta. Us jagah baat karta hai jise bhaiyon ne har rehmat se bahar samajh liya tha.
 
 Allah ki parwah hamesha kuan rok nahi deti. Kabhi woh shakhs ke saath kuen ke andar milti hai.
 
@@ -193,5 +193,5 @@ Allah ki kahani ab shuru ho rahi hai.
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-3.mp3` · 3:57 · masculine narration voice `voice-12`.
-- **Roman Hinglish:** pending · masculine narration voice `voice-13`. The speech service declined part of the first pass; the narration will be regenerated from shorter passages without changing its meaning.
-- Generated directly from the narration scripts above. Available under **Longer versions** in the app, and stored outside the playable season manifest so it cannot enter ordinary autoplay.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-3.mp3` · 4:26 · established masculine narration voice `voice-13`. The saved script uses softer wolf-warning wording; the narration was regenerated from shorter passages.
+- Generated directly from the narration scripts above. Available under **Longer versions** in the app. The recording is listed in the audio manifest with an explicit long-form path, but it stays outside the ordinary season shelf and autoplay sequence.
