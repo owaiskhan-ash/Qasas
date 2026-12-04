@@ -99,11 +99,11 @@ Phir unse munh mod lete hain, aur saalon ka sambhala hua gham bahar aa jaata hai
 
 “Haye Yusuf ka gham.”
 
-Qur’an kehta hai ke gham se unki aankhein safed ho gayin, aur woh use andar dabaye hue the. Aayat humein ek aisa walid dikhati hai jisne khoe hue bete se mohabbat karna band nahi kiya.
+Qur’an kehta hai ke gham se unki aankhon par safedi aa gayi, aur woh use andar dabaye hue the. Aayat humein ek aisa walid dikhati hai jisne khoe hue bete se mohabbat karna band nahi kiya.
 
 Yeh chhota gham nahi. Yeh kisi aise insaan ki kahani nahi jo muskurata hai kyunke use pata hai sab theek ho jayega. Ya‘qūb ko milan ki tareekh nahi pata. Unhein sirf itna pata hai ke unka gham sachcha hai, aur Allah bhi haq hai.
 
-Unke bete kehte hain, “Allah ki qasam, aap Yusuf ko yaad karte rahenge yahan tak ke bimar pad jayenge ya halak ho jayenge.”
+Unke bete kehte hain, “Allah ki qasam, aap Yusuf ko yaad karte rahenge yahan tak ke aapki sehat jawab de jaye.”
 
 Woh unke gham ki qeemat dekh rahe hain. Uske andar chhupe hue umeed ko abhi nahi samajh rahe.
 
