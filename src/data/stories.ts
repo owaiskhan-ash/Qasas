@@ -3021,8 +3021,11 @@ export const longerVersions: LongerVersion[] = [
         title: 'The Truth Before Freedom',
         reference: 'Qur’an 12:50–53',
         status: 'ready',
-        audio: { en: 'audio/longer/en/yusuf-in-depth-10.mp3' },
-        duration: { en: 185.652 },
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-10.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-10.mp3',
+        },
+        duration: { en: 185.652, hi: 218.232 },
       },
       {
         id: 'yusuf-in-depth-11',
