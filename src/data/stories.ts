@@ -56,6 +56,22 @@ export type Story = {
   chapters: Chapter[]
 }
 
+/**
+ * A long-form retelling in preparation. These are deliberately separate from
+ * the playable seasons: a draft can be visible on the home screen without
+ * leaking into the shelf, audio manifest, search, or autoplay queue.
+ */
+export type LongerVersion = {
+  id: string
+  title: string
+  subtitle: string
+  blurb: string
+  cover: string
+  status: 'writing' | 'ready'
+  plannedChapters: number
+  draftedChapters: number
+}
+
 type Category = { id: string; label: string; blurb: string; image: string; color: string }
 
 const scene = (
@@ -2878,6 +2894,19 @@ export const stories: Story[] = [
     accent: '#9A8B7A',
     status: 'ready',
     chapters: [maryam1, maryam2, maryam3, maryam4, maryam5, maryam6, maryam7],
+  },
+]
+
+export const longerVersions: LongerVersion[] = [
+  {
+    id: 'yusuf-in-depth',
+    title: 'Yūsuf in Depth',
+    subtitle: 'The Best of Stories',
+    blurb: 'The whole surah, given room: the dream, the well, the prison, the reunion, and the lessons between.',
+    cover: 'cover-yusuf.png',
+    status: 'writing',
+    plannedChapters: 17,
+    draftedChapters: 1,
   },
 ]
 
