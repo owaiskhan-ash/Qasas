@@ -3,6 +3,7 @@ import type { ChapterRef, Scene } from '../data/stories'
 import { asset, roman } from '../data/stories'
 import { chapterById, nextChapter } from '../data/longChapters'
 import { verseText } from '../data/verses'
+import { speechWeight, splitSentences } from '../lib/quotes'
 import { usePlayer } from '../lib/usePlayer'
 import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
 import { useLang, LANGS, type Lang } from '../lib/lang'
@@ -23,20 +24,22 @@ const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString(
 /**
  * Which sentence of a scene is being spoken.
  *
- * The audio is one clip per scene and we never get word timings from it, so the
- * best honest estimate is where the playhead sits proportionally through the
- * clip, mapped onto the sentences by character share. It drifts a little but it
- * follows the voice closely enough to read along with.
+ * The audio is one clip per scene and we never get word timings from it. A
+ * character-share estimate drifts because short words and full stops are not
+ * free: the narration spends longer on them than their character count says.
+ * The same speech weighting the engine uses for quoted lines keeps the
+ * highlight much closer to the voice, especially across a long chapter.
  */
 function readingIndex(text: string, elapsed: number, duration: number) {
   if (duration <= 0) return 0
-  const parts = text.split(/(?<=[.!?۔؟])\s+/).filter(Boolean)
+  const parts = splitSentences(text)
   if (parts.length < 2) return 0
-  const total = parts.reduce((n, p) => n + p.length, 0)
+  const weights = parts.map(speechWeight)
+  const total = weights.reduce((n, w) => n + w, 0)
   const target = Math.max(0, Math.min(1, elapsed / duration)) * total
   let acc = 0
   for (let i = 0; i < parts.length; i++) {
-    acc += parts[i].length
+    acc += weights[i]
     if (target < acc) return i
   }
   return parts.length - 1
@@ -893,7 +896,7 @@ function SceneText({
   live: boolean
 }) {
   const text = shownText(scene, lang)
-  const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean)
+  const parts = splitSentences(text)
 
   const base: React.CSSProperties = {
     fontFamily: font.body,
@@ -923,6 +926,7 @@ function SceneText({
       {parts.map((part, i) => (
         <span
           key={i}
+          data-w={i}
           style={{
             color: !active ? (past ? t.muted : '#332F2A') : i === spoken ? t.bone : i < spoken ? '#7A776F' : '#43403A',
             transition: 'color 500ms ease',

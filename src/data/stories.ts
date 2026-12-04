@@ -2952,8 +2952,11 @@ export const longerVersions: LongerVersion[] = [
         title: 'The Shirt and the Caravan',
         reference: 'Qur’an 12:16–20',
         status: 'ready',
-        audio: { en: 'audio/longer/en/yusuf-in-depth-4.mp3' },
-        duration: { en: 303.36 },
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-4.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-4.mp3',
+        },
+        duration: { en: 303.36, hi: 347.448 },
       },
       { id: 'yusuf-in-depth-5', title: 'The House of al-‘Azīz', reference: 'Qur’an 12:21–22', status: 'writing' },
       { id: 'yusuf-in-depth-6', title: 'The Closed Doors', reference: 'Qur’an 12:23–29', status: 'writing' },

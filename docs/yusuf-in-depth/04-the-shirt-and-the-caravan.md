@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated with `voice-14`. Roman Hinglish in progress with the established `voice-13`; one filtered passage was rephrased in the script before regeneration.
+**Audio:** English generated with `voice-14`. Roman Hinglish generated with the established `voice-13`; filtered passages were rephrased in the script before regeneration.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add graphic details from later reports.
 
@@ -159,11 +159,11 @@ Phir kahani ki ek aur dardnaak aayat aati hai.
 
 Yusuf ko bohot kam qeemat par becha jaata hai. Chand ginti ke sikke. Un logon ki nazar mein unki koi khaas qeemat nahi.
 
-Qur’an koi tadaad nahi batata, aur humein uski zaroorat bhi nahi. Asal baat woh arzani hai. Asal baat yeh hai ke insaan kabhi kabhi jis cheez ko samajhta nahi, us par kitni jaldi kam qeemat laga deta hai.
+Qur’an koi tadaad nahi batata, aur humein uski zaroorat bhi nahi. Asal baat woh arzani hai. Asal baat yeh hai ke insaan kabhi kabhi jis cheez ko achhi tarah samajhta nahi, us par kitni jaldi kam qeemat laga deta hai.
 
-Lekin khareedne wale ki qeemat kisi insaan ki haqeeqi qeemat nahi hoti.
+Lekin khareedne wale ki lagayi hui qeemat kisi insaan ki haqeeqi qeemat nahi hoti.
 
-Yusuf saste mein bikne se kamqeemat nahi ho jaate. Chand sikke gin dene se unka mustaqbil chhota nahi ho jaata. Sauda karne wale ek ghulam dekhte hain. Bhaiyon ka khayal tha ke unhone ek masla hata diya. In mein se koi bhi woh maqam nahi dekh sakta jo Allah ne unke liye likha hai.
+Yusuf kam qeemat par beche jaane se kamqeemat nahi ho jaate. Chand sikke gin dene se unka mustaqbil chhota nahi ho jaata. Sauda karne wale ek naukar dekhte hain. Bhaiyon ka khayal tha ke unhone ek masla hata diya. In mein se koi bhi woh maqam nahi dekh sakta jo Allah ne unke liye likha hai.
 
 Yeh baat yaad rakhne layak hai, khaas taur par jab duniya aapko sirf aapki kaam aane ki salahiyat se naape. Ya is baat se ke kaun aapko chahta hai, ya aapki jagah koi aur kitni aasaani se aa sakta hai. Insaan hamesha apne saamne maujood cheez ki sahi qeemat nahi jaanta. Kabhi woh chamak ko sona keh deta hai. Kabhi woh us cheez ko phenk deta hai jise use izzat deni chahiye thi.
 
@@ -222,5 +222,5 @@ Na aansu. Na sikke. Na Misr ka raasta.
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-4.mp3` · 5:03 · masculine narration voice `voice-14`.
-- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-4.mp3` · 5:47 · masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated. Roman Hinglish pending after the speech service’s content filter rejected one section of the first narration pass.
+**Audio:** English generated. Roman Hinglish is being regenerated with the established `voice-13`; the wolf-warning wording was softened for narration without losing the Qur’anic image.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add graphic details from later reports.
 
@@ -105,7 +105,7 @@ Yahi isko khatarnak banata hai. Plan wahi hai. Sirf lehja badla hai.
 
 Ya‘qūb un par ilzaam lagaye baghair jawaab dete hain.
 
-“Mujhe tumhara use le jaana ranj dega. Aur mujhe dar hai ke kahin bhediya use na kha jaaye, jab tum usse ghaafil ho.”
+“Mujhe tumhara use le jaana ranj dega. Aur mujhe dar hai ke kahin humari ghaaflat mein bhediya use na le jaaye.”
 
 Woh yeh nahi kehte, “Mujhe tumhare plan ka pata hai.” Na unke hasad ki list girate hain, na unka raaz kholte hain. Woh apne gham aur apne khauf ka zikr karte hain. Batate hain ke yeh judaai unhein kya mehsoos karayegi.
 
@@ -113,7 +113,7 @@ Kabhi walid khatre ki shakl mehsoos kar leta hai, baghair uska naam jaane.
 
 Bhai foran jawaab dete hain.
 
-“Agar use bhediya kha jaaye, jabke hum ek mazboot jamaat hain, toh waqai hum nuqsan uthane wale honge.”
+“Agar hum jaise mazboot saathi hote hue bhi bhediya use le jaaye, toh waqai hum nuqsan uthane wale honge.”
 
 Woh apne walid ka diya hua lafz, bhediya, uthate hain aur dhaal ki tarah saamne rakh lete hain. Hum zyada hain. Hum saath hain. Phir kya ho sakta hai?
 
@@ -193,5 +193,5 @@ Allah ki kahani ab shuru ho rahi hai.
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-3.mp3` · 3:57 · masculine narration voice `voice-12`.
-- **Roman Hinglish:** pending · masculine narration voice `voice-13`. The speech service declined part of the first pass; the narration will be regenerated from shorter passages without changing its meaning.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`. The speech service declined part of the first pass; the saved script now uses softer wolf-warning wording and is being regenerated from shorter passages.
 - Generated directly from the narration scripts above. Available under **Longer versions** in the app. The recording is listed in the audio manifest with an explicit long-form path, but it stays outside the ordinary season shelf and autoplay sequence.
