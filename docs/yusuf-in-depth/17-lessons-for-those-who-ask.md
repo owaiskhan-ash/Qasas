@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:102–111
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is nearly complete with the established `voice-13`.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The closing chapter follows the surah’s own reflection on revelation, signs, shirk, hope and the purpose of prophetic stories.
 
@@ -213,6 +213,6 @@ Woh us Rabb ka tha jo har chapter mein unke saath tha, aur jo aaj bhi har sunne 
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-17.mp3` · 4:31 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** nearly complete · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

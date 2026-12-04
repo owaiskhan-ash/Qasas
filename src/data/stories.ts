@@ -3093,7 +3093,14 @@ export const longerVersions: LongerVersion[] = [
         },
         duration: { en: 217.731, hi: 254.712 },
       },
-      { id: 'yusuf-in-depth-17', title: 'Lessons for Those Who Ask', reference: 'Qur’an 12:102–111', status: 'writing' },
+      {
+        id: 'yusuf-in-depth-17',
+        title: 'Lessons for Those Who Ask',
+        reference: 'Qur’an 12:102–111',
+        status: 'ready',
+        audio: { en: 'audio/longer/en/yusuf-in-depth-17.mp3' },
+        duration: { en: 270.629 },
+      },
     ],
   },
 ]
