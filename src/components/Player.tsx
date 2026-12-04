@@ -13,6 +13,7 @@ import { momentsStore, useMoments } from '../lib/moments'
 import { queueStore, useQueue } from '../lib/queue'
 import { tick, press } from '../lib/haptics'
 import { shareVerseCard } from '../lib/verseCard'
+import { autoplayGap } from '../lib/autoplay'
 import { RefRow } from './RefTag'
 import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon, BookmarkIcon } from './Icons'
 
@@ -134,9 +135,9 @@ export function Player({
     const timer = setTimeout(() => {
       if (queuedNext?.id === upNext.id) queueStore.take(upNext.id)
       onOpenChapter(upNext.id)
-    }, 2200)
+    }, autoplayGap(chapter.storyId, upNext.storyId))
     return () => clearTimeout(timer)
-  }, [finished, upNext, queuedNext, autoPlay, sleepNight, onOpenChapter])
+  }, [finished, upNext, queuedNext, autoPlay, sleepNight, onOpenChapter, chapter.storyId])
 
   const toggleAutoPlay = () => {
     void tick()

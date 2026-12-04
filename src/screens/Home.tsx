@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { allChapters, asset, readyStories, roman, stories, type ChapterRef } from '../data/stories'
+import { allChapters, asset, longerVersions, readyStories, roman, stories, type ChapterRef } from '../data/stories'
 import { font, t } from '../lib/theme'
 import { ChevronRight, LockIcon, ShuffleIcon } from '../components/Icons'
 import { loadProgress } from '../lib/store'
@@ -34,10 +34,13 @@ function lastTouchedStory(progress: Record<string, { at?: number; done?: boolean
 export function Home({
   onOpenChapter,
   onOpenStory,
+  onOpenLongerVersion,
 }: {
   onOpenChapter: (c: ChapterRef) => void
   /** Open a prophet's page of nights, rather than a night itself. */
   onOpenStory: (id: string) => void
+  /** Open a long-form retelling and its chapter list. */
+  onOpenLongerVersion: (id: string) => void
 }) {
   const progress = loadProgress()
 
@@ -232,11 +235,25 @@ export function Home({
             so the shape of the whole collection is visible before any tap.
             A tap opens that prophet's nights; it used to swap the hero in
             place, which left no way to choose a night from here. */}
+        <div style={{ marginTop: 20, marginBottom: 12 }}>
+          <SectionLabel>Select prophet</SectionLabel>
+          <div
+            style={{
+              fontFamily: font.body,
+              fontSize: 11.5,
+              color: t.muted,
+              marginTop: 5,
+              fontWeight: 300,
+            }}
+          >
+            Choose a prophet to begin listening.
+          </div>
+        </div>
         <div
           style={{
             display: 'flex',
             gap: 8,
-            marginTop: 18,
+            marginTop: 0,
             marginBottom: 22,
             overflowX: 'auto',
             scrollbarWidth: 'none',
@@ -419,6 +436,127 @@ export function Home({
             </div>
             <ChevronRight size={16} color={t.ash} />
           </button>
+        )}
+
+        {/* ── longer versions ──
+            These are drafts, not playable seasons. Keeping them in their own
+            collection means the home screen can show the work in progress
+            without adding it to the shelf, search, or autoplay queue. */}
+        {longerVersions.length > 0 && (
+          <section aria-label="Longer versions" style={{ marginBottom: 34 }}>
+            <SectionLabel>Longer versions</SectionLabel>
+            <p
+              style={{
+                fontFamily: font.body,
+                fontSize: 11.5,
+                lineHeight: 1.6,
+                color: t.muted,
+                margin: '7px 0 14px',
+                fontWeight: 300,
+              }}
+            >
+              The same stories, with room to go deeper and the sources kept in view.
+            </p>
+            <div style={{ borderTop: `1px solid ${t.smoke}` }}>
+              {longerVersions.map((version) => {
+                const drafted = version.chapters.filter((chapter) => chapter.status === 'ready').length
+                return (
+                  <button
+                    key={version.id}
+                    onClick={() => onOpenLongerVersion(version.id)}
+                    aria-label={`Open ${version.title}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 14,
+                      width: '100%',
+                      padding: '16px 0',
+                      border: 'none',
+                      borderBottom: `1px solid ${t.smoke}`,
+                      background: 'none',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <img
+                      src={asset(version.cover)}
+                      alt=""
+                      style={{
+                        width: 64,
+                        height: 80,
+                        objectFit: 'cover',
+                        borderRadius: 2,
+                        filter: 'saturate(0.72) brightness(0.82)',
+                        flex: '0 0 auto',
+                      }}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <span style={{ fontFamily: font.display, fontSize: 21, color: t.bone, lineHeight: 1.15 }}>
+                          {version.title}
+                        </span>
+                        {version.status === 'writing' && (
+                          <span
+                            style={{
+                              fontFamily: font.mono,
+                              fontSize: 7,
+                              letterSpacing: 1.3,
+                              textTransform: 'uppercase',
+                              color: t.ember,
+                              border: `1px solid ${t.ember}45`,
+                              borderRadius: 2,
+                              padding: '3px 5px',
+                              lineHeight: 1.2,
+                            }}
+                          >
+                            In the workshop
+                          </span>
+                        )}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: font.mono,
+                          fontSize: 8,
+                          letterSpacing: 1.6,
+                          color: t.ember,
+                          textTransform: 'uppercase',
+                          marginTop: 5,
+                        }}
+                      >
+                        {version.subtitle}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: font.body,
+                          fontSize: 11.5,
+                          color: t.muted,
+                          lineHeight: 1.55,
+                          marginTop: 6,
+                          fontWeight: 300,
+                        }}
+                      >
+                        {version.blurb}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: font.mono,
+                          fontSize: 8,
+                          letterSpacing: 1.2,
+                          color: t.ash,
+                          textTransform: 'uppercase',
+                          marginTop: 9,
+                        }}
+                      >
+                        {version.chapters.length} chapters ·{' '}
+                        {drafted === 1 ? 'Chapter I drafted' : `${drafted} chapters drafted`}
+                      </div>
+                    </div>
+                    <ChevronRight size={15} color={t.ember} />
+                  </button>
+                )
+              })}
+            </div>
+          </section>
         )}
 
         {/* ── the arc, as one number ── */}

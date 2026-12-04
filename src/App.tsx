@@ -17,11 +17,13 @@ import { verseText } from './data/verses'
 import { roman } from './data/stories'
 import { momentsStore, useMoments } from './lib/moments'
 import { queueStore, useQueue } from './lib/queue'
+import { LongerVersionDetail } from './screens/LongerVersion'
 
 type Tab = 'home' | 'themes' | 'library' | 'search'
 type Route =
   | { name: 'tabs'; tab: Tab }
   | { name: 'story'; id: string }
+  | { name: 'longer'; id: string }
   | { name: 'player'; chapterId: string; sceneIndex?: number }
   | { name: 'settings' }
 
@@ -233,12 +235,14 @@ export default function App() {
             <Home
               onOpenChapter={openChapter}
               onOpenStory={(id) => push(route, { name: 'story', id })}
+              onOpenLongerVersion={(id) => push(route, { name: 'longer', id })}
             />
           )}
           {route.name === 'tabs' && route.tab === 'themes' && <Categories onOpenStory={(id) => push(route, { name: 'story', id })} />}
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
           {route.name === 'tabs' && route.tab === 'search' && <Search onOpenChapter={openChapter} />}
           {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
+          {route.name === 'longer' && <LongerVersionDetail versionId={route.id} onBack={back} />}
           {route.name === 'settings' && <Settings onClose={back} />}
         </div>
 

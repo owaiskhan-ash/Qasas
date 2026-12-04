@@ -1,8 +1,12 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
-import { allChapters, readyStories, stories } from '../src/data/stories'
+import { allChapters, longerVersions, readyStories, stories } from '../src/data/stories'
 import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
+import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
+
+// Every story's script is checked, whether its season is currently unlocked.
+const scriptChapters = stories.flatMap((s) => s.chapters)
 
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
@@ -100,20 +104,32 @@ const shipped = new Set(fsMod.readdirSync('public/assets/scenes'))
 const missingArt = opens.filter((o) => !shipped.has(o))
 ok('every night opening image ships', missingArt.length === 0, missingArt.join(', '))
 
-// Hud is staged for Season 2. Keep its paired scripts, references, and art
-// validated while its lock keeps it out of the playable seasons list.
+// Hud is staged for Season 2. Its status controls whether this is a locked
+// staging build or an unlocked test build, so the same checks can verify both.
 const hudStory = stories.find((s) => s.id === 'hud')
 const hudChapters = hudStory?.chapters ?? []
 const hudScenes = hudChapters.flatMap((c) => c.scenes)
+const hudUnlocked = hudStory?.status === 'ready'
+const hudOnShelf = readyStories.some((s) => s.id === 'hud')
+const hudPlayableNights = allChapters.filter((c) => c.storyId === 'hud').length
 const hudMissingRefs = hudScenes.flatMap((s) => s.refs.filter((r) => r.degree === 'quran' && !verseText(r.loc)).map((r) => r.loc))
 const hudMissingArt = hudScenes.map((s) => s.image).filter((image) => !shipped.has(image))
 ok('Hud draft has five chapters and 25 scenes', hudChapters.length === 5 && hudScenes.length === 25, `${hudChapters.length} chapters, ${hudScenes.length} scenes`)
-ok('Hud stays locked for Season 2',
-  hudStory?.status === 'soon' &&
-    !readyStories.some((s) => s.id === 'hud') &&
-    !allChapters.some((c) => c.storyId === 'hud'))
-ok('locked Hud has no public site page or site artwork',
-  !fsMod.existsSync('site/stories/hud/index.html') && !fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg'))
+ok('Hud shelf and playable nights follow its status',
+  hudOnShelf === hudUnlocked && hudPlayableNights === (hudUnlocked ? hudChapters.length : 0),
+  `${hudStory?.status}, ${hudPlayableNights} playable nights`)
+ok('Hud site page and artwork follow its status',
+  fsMod.existsSync('site/stories/hud/index.html') === hudUnlocked &&
+    fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg') === hudUnlocked)
+for (const id of ['adam', 'nuh']) {
+  const lockedStory = stories.find((s) => s.id === id)
+  ok(`${id} is locked`,
+    lockedStory?.status === 'soon' &&
+      !readyStories.some((s) => s.id === id) &&
+      !allChapters.some((c) => c.storyId === id))
+}
+ok('locked Adam and Nuh have no public site pages',
+  !fsMod.existsSync('site/stories/adam/index.html') && !fsMod.existsSync('site/stories/nuh/index.html'))
 ok('Hud draft has Roman Hinglish for every English scene', hudScenes.every((s) => !!s.textHi))
 const hudClips = hudChapters.flatMap((c) => c.scenes.flatMap((_, i) => [
   `public/audio/en/${c.id}-${i}.mp3`,
@@ -127,6 +143,15 @@ ok('every Hud night names what was left out', hudChapters.every((c) => (c.leftOu
 ok('every Hud Qur’an citation resolves to Uthmani verse text', hudMissingRefs.length === 0, hudMissingRefs.join(', '))
 ok('every Hud scene painting ships', hudMissingArt.length === 0, hudMissingArt.join(', '))
 ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => c.scenes[0]?.image)).size === hudChapters.length)
+
+// 10b. autoplay leaves a longer breath when the next night belongs to a
+// different prophet, while ordinary chapter changes keep the short gap.
+ok('the same prophet keeps the short autoplay gap', autoplayGap('nuh', 'nuh') === CHAPTER_GAP_MS)
+ok('a different prophet gets a little longer pause',
+  autoplayGap('nuh', 'hud') === NEW_PROPHET_GAP_MS && NEW_PROPHET_GAP_MS > CHAPTER_GAP_MS,
+  `${CHAPTER_GAP_MS}ms -> ${NEW_PROPHET_GAP_MS}ms`)
+ok('the player uses the story-aware autoplay gap',
+  /autoplayGap\(chapter\.storyId, upNext\.storyId\)/.test(fsMod.readFileSync('src/components/Player.tsx', 'utf8')))
 
 // 11. switching language mid night must hold the reader's place.
 //
@@ -171,8 +196,8 @@ ok('the same verse number in two surahs stays distinct',
   verseText('11:44') !== verseText('54:11') && !!verseText('11:44') && !!verseText('54:11'))
 
 // 14. Arabic in the reader is quoted, never typed. Every quoted span across
-// all ready seasons (Yusuf, Adam, Nuh, Maryam) must be a literal run of its own
-// Uthmani verse in verses.ts, so a copy that drifted cannot ship as scripture.
+// every ready season must be a literal run of its own Uthmani verse in
+// verses.ts, so a copy that drifted cannot ship as scripture.
 const allVerseDrift: string[] = []
 let allQuoted = 0
 for (const s of readyStories) {
@@ -202,7 +227,7 @@ ok('every Nuh quote is an exact run of its verse', drift.length === 0, `${quoted
 
 // 15. the season was asked for all six nights, and a short arc is the failure
 // mode to catch, so the count is pinned rather than described.
-const nuhChapters = allChapters.filter((c) => c.id.startsWith('nuh-'))
+const nuhChapters = stories.find((s) => s.id === 'nuh')?.chapters ?? []
 ok('the Nuh season has six nights', nuhChapters.length === 6, `${nuhChapters.length} nights`)
 ok('every Nuh night carries at least five scenes', nuhChapters.every((c) => c.scenes.length >= 5),
   nuhChapters.map((c) => c.scenes.length).join(' '))
@@ -250,8 +275,13 @@ for (const c of allChapters) {
 ok('every shipped scene has narration in both languages', silent.length === 0,
   silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
 ok('the manifest covers every night in both narration languages', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`hi/${c.id}`]))
-ok('locked Hud clips stay out of the playback manifest',
-  !Object.keys(manifest).some((key) => /^([a-z]+)\/hud-/.test(key)))
+const hudManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/hud-/.test(key))
+ok('Hud audio manifest entries follow its status',
+  hudManifestKeys.length === (hudUnlocked ? hudChapters.length * 2 : 0),
+  `${hudManifestKeys.length} entries`)
+const lockedManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/(adam|nuh)-/.test(key))
+ok('locked Adam and Nuh clips stay out of the playback manifest',
+  lockedManifestKeys.length === 0, lockedManifestKeys.join(', '))
 const hiIncomplete: string[] = []
 for (const c of allChapters) {
   const list = manifest[`hi/${c.id}`]
@@ -288,6 +318,21 @@ ok('home no longer pins the hero to the first season', /const featured = readySt
 ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/.test(homeSrc))
 ok('the hero blurb comes from data, not a literal', /\{featured\.blurb\}/.test(homeSrc))
 ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(homeSrc))
+
+// The long-form shelf is a way into a chapter list, not an inert draft badge.
+// Keep it separate from the ordinary season manifest: these recordings have
+// one file per chapter and are intentionally not part of autoplay or search.
+const appSrcForLonger = fsMod.readFileSync('src/App.tsx', 'utf8')
+const yusufLong = longerVersions.find((version) => version.id === 'yusuf-in-depth')
+ok('Yusuf in Depth opens a chapter list from home', /onOpenLongerVersion\(version\.id\)/.test(homeSrc))
+ok('the app routes longer versions to their own screen', /name: 'longer'/.test(appSrcForLonger) && /<LongerVersionDetail/.test(appSrcForLonger))
+ok('Yusuf in Depth has all 17 planned chapters', yusufLong?.chapters.length === 17)
+ok('the long-form draft count follows ready chapters', yusufLong?.chapters.filter((chapter) => chapter.status === 'ready').length === 3)
+for (const chapter of yusufLong?.chapters ?? []) {
+  for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
+    ok(`long-form audio ships ${chapter.id} ${lang}`, fsMod.existsSync(`public/${src}`), src)
+  }
+}
 
 
 // 18. the removed sections must stay removed, and the widgets must exist.
@@ -1376,7 +1421,7 @@ ok('no unused scene thumbnails ship in site/assets/scenes', unusedSiteScenes.len
 // no tag may ever reach the reader, in any language.
 const stripTags = (s: string) => s.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()
 const collapse = (s: string) => s.replace(/\s+/g, ' ').trim()
-const tagged = allChapters.flatMap((c) =>
+const tagged = scriptChapters.flatMap((c) =>
   c.scenes.filter((s) => s.audioEn).map((s) => ({ id: `${c.id}/${s.id}`, same: stripTags(s.audioEn!) === collapse(s.text) })),
 )
 ok(
@@ -1387,9 +1432,9 @@ ok(
 ok(
   'a tagged audio script carries at least one tag',
   tagged.length > 0 &&
-    allChapters.every((c) => c.scenes.every((s) => !s.audioEn || /\[[^\]]+\]/.test(s.audioEn))),
+    scriptChapters.every((c) => c.scenes.every((s) => !s.audioEn || /\[[^\]]+\]/.test(s.audioEn))),
 )
-const leaked = allChapters.flatMap((c) =>
+const leaked = scriptChapters.flatMap((c) =>
   c.scenes
     .filter((s) => [s.text, s.textHi ?? '', s.caption].some((t) => /\[[a-z][^\]]*\]/.test(t)))
     .map((s) => `${c.id}/${s.id}`),
@@ -1403,7 +1448,7 @@ ok('no performance tag reaches the reader', leaked.length === 0, leaked.join(' '
 // real silences in the clip. An unbalanced quote would leave the hall open for
 // the rest of the scene, and a listed line that no longer matches the text
 // would be silently ignored, so both are checked here rather than by ear.
-const oddQuotes = allChapters.flatMap((c) =>
+const oddQuotes = scriptChapters.flatMap((c) =>
   c.scenes.filter((s) => (s.text.match(/"/g)?.length ?? 0) % 2 !== 0).map((s) => `${c.id}/${s.id}`),
 )
 ok('every English scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
@@ -1412,14 +1457,14 @@ ok('hall treatment starts before the line and eases in gradually',
     /hallGain\.gain\.setTargetAtTime\(targetSend, now, open \? 0\.32 : 0\.6\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')) &&
     /dryShelf\.gain\.setTargetAtTime\(targetLift, now, open \? 0\.4 : 0\.5\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')),
 )
-const adamChapters = allChapters.filter((c) => c.id.startsWith('adam-'))
+const adamChapters = scriptChapters.filter((c) => c.id.startsWith('adam-'))
 const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
   quoteSpans(s.text).length === quoteSpans(s.textHi ?? '').length ? [] : [`${c.id}/${i}`],
 ))
 ok('all 36 Adam Hinglish scenes preserve the spoken quote breaks', adamChapters.reduce((n, c) => n + c.scenes.length, 0) === 36 && adamQuoteDrift.length === 0, adamQuoteDrift.join(' '))
 ok('Adam Hinglish is a fresh script, not an English text duplicate', adamChapters.every((c) => c.scenes.every((s) => s.textHi && s.textHi !== s.text)))
 
-const adam1 = allChapters.find((c) => c.id === 'adam-1')
+const adam1 = scriptChapters.find((c) => c.id === 'adam-1')
 const adam1Quotes = adam1 ? adam1.scenes.map((s) => quoteSpans(s.text).length) : []
 ok('the first night has quotes in scenes 2, 3 and 4 only', adam1Quotes.join(',') === '0,1,1,1,0', adam1Quotes.join(','))
 ok('an unquoted scene yields no span', quoteSpans('No one speaks here.').length === 0)
@@ -1430,7 +1475,7 @@ ok('a quote yields one span between 0 and 1', (() => {
 ok('curly quotes are found too', quoteSpans('He said, “I know what you do not know.”').length === 1)
 
 // Qur'anic wording read as narration, without quotation marks.
-const recited = allChapters.flatMap((c) =>
+const recited = scriptChapters.flatMap((c) =>
   c.scenes.flatMap((s) => (s.recited ?? []).map((r) => ({ id: `${c.id}/${s.id}`, r, s }))),
 )
 ok(

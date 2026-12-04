@@ -56,7 +56,7 @@ Surah Maryam mein kahani unke ghar se door jaane se khulti hai: Maryam apne ghar
 
 ### Scene 2 · A screen
 
-Maryam ne apne aur doosron ke beech parda kar liya. Phir Allah ne apni Rooh bheji—tafseer ke mutabiq farishta Jibril—jo unke saamne ek poore insaan ki shakal mein aaye. Socho, tanha ibadat karti ek jawaan aurat parda hata kar dekhe, aur saamne ek anjaan mard khada ho. Unka darr bilkul fitri tha.
+Maryam ne apne aur doosron ke beech parda kar liya. Phir Allah ne apni Rooh bheji, tafseer ke mutabiq farishta Jibril, jo unke saamne ek poore insaan ki shakal mein aaye. Socho, tanha ibadat karti ek jawaan aurat parda hata kar dekhe, aur saamne ek anjaan mard khada ho. Unka darr bilkul fitri tha.
 
 ### Scene 3 · The Most Merciful
 
@@ -108,7 +108,7 @@ Phir unhone khandaan ka naam lekar kaha: "Ae Harun ki behen, tumhare baap bure a
 
 ### Scene 4 · She pointed
 
-Maryam ne koi jawab nahi diya. Na awaaz buland ki, na apni maa-baap ki safai pesh ki. Khajoor ke ped ke paas unhein khamosh rehne ka hukm mila tha. Unhone bas bachche ki taraf ishara kiya. Apni safai Allah ke hawale kar di—ab ek navzaat bachcha unki gawahi dene wala tha.
+Maryam ne koi jawab nahi diya. Na awaaz buland ki, na apni maa-baap ki safai pesh ki. Khajoor ke ped ke paas unhein khamosh rehne ka hukm mila tha. Unhone bas bachche ki taraf ishara kiya. Apni safai Allah ke hawale kar di, ab ek navzaat bachcha unki gawahi dene wala tha.
 
 ### Scene 5 · In the cradle
 
@@ -126,7 +126,7 @@ Isa ne apni zindagi ke baare mein kaha: Allah ne mujhe barkat wala banaya, namaz
 
 ### Scene 3 · Peace upon me
 
-Isa ne kaha: "Mujh par salam ho jis din main paida hua, jis din main wafat paaunga, aur jis din dobara zinda uthaya jaaunga." Paidaish, maut, aur qayamat—har marhale ko salamti gher leti hai. Maryam chup rahi thin; unke bete ki baat ne unhein bina khamoshi tode be-gunaah sabit kar diya.
+Isa ne kaha: "Mujh par salam ho jis din main paida hua, jis din main wafat paaunga, aur jis din dobara zinda uthaya jaaunga." Paidaish, maut, aur qayamat, har marhale ko salamti gher leti hai. Maryam chup rahi thin; unke bete ki baat ne unhein bina khamoshi tode be-gunaah sabit kar diya.
 
 ### Scene 4 · Word of truth
 
@@ -140,7 +140,7 @@ Qur’an maa aur bete ko khatre mein chhod kar aage nahi badhta. Isa Allah ke Ra
 
 ### Scene 1 · Both ate food
 
-Baad ki suratein Maryam ke mojizon ke saath unki insaaniyat bhi yaad dilati hain. Isa Rasool the; unse pehle bhi Rasool aaye. Maryam sidq karne wali thin—sachchai mein poori. Dono khana khate the. Bhook, roti aur insaani zindagi unki buzurgi ko kam nahi karte. Unki sachchai isi duniya ki zindagi mein nazar aayi.
+Baad ki suratein Maryam ke mojizon ke saath unki insaaniyat bhi yaad dilati hain. Isa Rasool the; unse pehle bhi Rasool aaye. Maryam sidq karne wali thin, sachchai mein poori. Dono khana khate the. Bhook, roti aur insaani zindagi unki buzurgi ko kam nahi karte. Unki sachchai isi duniya ki zindagi mein nazar aayi.
 
 ### Scene 2 · A sign and example
 
@@ -148,7 +148,7 @@ Surah al-Tahrim Maryam ko har zamane ke momin mardon aur auraton ke liye misaal 
 
 ### Scene 3 · Best of her world
 
-Sadiyon baad bhi Nabi ne Maryam ka zikr izzat se kiya. Sahih riwayat mein aata hai: apne zamane ki auraton mein sabse afzal Maryam bint Imran hain; aur Khadija bint Khuwaylid bhi. Do alag zamane, dono ne wahi aane se pehle uska bojh uthaya—ek khajoor ke ped ke neeche akeli, doosri Makkah mein paighambar ke saath.
+Sadiyon baad bhi Nabi ne Maryam ka zikr izzat se kiya. Sahih riwayat mein aata hai: apne zamane ki auraton mein sabse afzal Maryam bint Imran hain; aur Khadija bint Khuwaylid bhi. Do alag zamane, dono ne wahi aane se pehle uska bojh uthaya, ek khajoor ke ped ke neeche akeli, doosri Makkah mein paighambar ke saath.
 
 ### Scene 4 · Perfection
 

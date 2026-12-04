@@ -43,7 +43,7 @@ for (const { from, to } of pages) {
   if (!source.includes('rel="canonical"')) {
     throw new Error(`${from} has no canonical link`)
   }
-  if (/—|–/.test(source)) {
+  if (/\u2014|\u2013/.test(source)) {
     throw new Error(`${from} contains an em or en dash`)
   }
 
