@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:11–15
 
-**Status:** Draft for review. Chapters only; no scene divisions. Not yet integrated into the app or audio manifest.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app; kept outside the ordinary season and audio manifests.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated. Roman Hinglish pending.
+**Audio:** English generated. Roman Hinglish pending after the speech service’s content filter rejected one section of the first narration pass.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add graphic details from later reports.
 
@@ -193,5 +193,5 @@ Allah ki kahani ab shuru ho rahi hai.
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-3.mp3` · 3:57 · masculine narration voice `voice-12`.
-- **Roman Hinglish:** pending · masculine narration voice `voice-13`.
-- Generated directly from the narration scripts above. The audio is stored outside the playable season manifest and is not yet wired into the app.
+- **Roman Hinglish:** pending · masculine narration voice `voice-13`. The speech service declined part of the first pass; the narration will be regenerated from shorter passages without changing its meaning.
+- Generated directly from the narration scripts above. Available under **Longer versions** in the app, and stored outside the playable season manifest so it cannot enter ordinary autoplay.

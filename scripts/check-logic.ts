@@ -1,6 +1,6 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
-import { allChapters, readyStories, stories } from '../src/data/stories'
+import { allChapters, longerVersions, readyStories, stories } from '../src/data/stories'
 import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
@@ -318,6 +318,21 @@ ok('home no longer pins the hero to the first season', /const featured = readySt
 ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/.test(homeSrc))
 ok('the hero blurb comes from data, not a literal', /\{featured\.blurb\}/.test(homeSrc))
 ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(homeSrc))
+
+// The long-form shelf is a way into a chapter list, not an inert draft badge.
+// Keep it separate from the ordinary season manifest: these recordings have
+// one file per chapter and are intentionally not part of autoplay or search.
+const appSrcForLonger = fsMod.readFileSync('src/App.tsx', 'utf8')
+const yusufLong = longerVersions.find((version) => version.id === 'yusuf-in-depth')
+ok('Yusuf in Depth opens a chapter list from home', /onOpenLongerVersion\(version\.id\)/.test(homeSrc))
+ok('the app routes longer versions to their own screen', /name: 'longer'/.test(appSrcForLonger) && /<LongerVersionDetail/.test(appSrcForLonger))
+ok('Yusuf in Depth has all 17 planned chapters', yusufLong?.chapters.length === 17)
+ok('the long-form draft count follows ready chapters', yusufLong?.chapters.filter((chapter) => chapter.status === 'ready').length === 3)
+for (const chapter of yusufLong?.chapters ?? []) {
+  for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
+    ok(`long-form audio ships ${chapter.id} ${lang}`, fsMod.existsSync(`public/${src}`), src)
+  }
+}
 
 
 // 18. the removed sections must stay removed, and the widgets must exist.

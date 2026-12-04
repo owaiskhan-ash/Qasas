@@ -61,6 +61,15 @@ export type Story = {
  * the playable seasons: a draft can be visible on the home screen without
  * leaking into the shelf, audio manifest, search, or autoplay queue.
  */
+export type LongerChapter = {
+  id: string
+  title: string
+  reference: string
+  status: 'writing' | 'ready'
+  audio?: { en?: string; hi?: string }
+  duration?: { en?: number; hi?: number }
+}
+
 export type LongerVersion = {
   id: string
   title: string
@@ -68,8 +77,7 @@ export type LongerVersion = {
   blurb: string
   cover: string
   status: 'writing' | 'ready'
-  plannedChapters: number
-  draftedChapters: number
+  chapters: LongerChapter[]
 }
 
 type Category = { id: string; label: string; blurb: string; image: string; color: string }
@@ -2905,8 +2913,52 @@ export const longerVersions: LongerVersion[] = [
     blurb: 'The whole surah, given room: the dream, the well, the prison, the reunion, and the lessons between.',
     cover: 'cover-yusuf.png',
     status: 'writing',
-    plannedChapters: 17,
-    draftedChapters: 3,
+    chapters: [
+      {
+        id: 'yusuf-in-depth-1',
+        title: 'The Best of Stories',
+        reference: 'Qur’an 12:1–7',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-1.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-1.mp3',
+        },
+        duration: { en: 326.504, hi: 363.24 },
+      },
+      {
+        id: 'yusuf-in-depth-2',
+        title: "The Brothers' Plot",
+        reference: 'Qur’an 12:8–10',
+        status: 'ready',
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-2.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-2.mp3',
+        },
+        duration: { en: 264.229, hi: 270.504 },
+      },
+      {
+        id: 'yusuf-in-depth-3',
+        title: 'The Well',
+        reference: 'Qur’an 12:11–15',
+        status: 'ready',
+        audio: { en: 'audio/longer/en/yusuf-in-depth-3.mp3' },
+        duration: { en: 236.539 },
+      },
+      { id: 'yusuf-in-depth-4', title: 'The Shirt and the Caravan', reference: 'Qur’an 12:16–20', status: 'writing' },
+      { id: 'yusuf-in-depth-5', title: 'The House of al-‘Azīz', reference: 'Qur’an 12:21–22', status: 'writing' },
+      { id: 'yusuf-in-depth-6', title: 'The Closed Doors', reference: 'Qur’an 12:23–29', status: 'writing' },
+      { id: 'yusuf-in-depth-7', title: 'The Women of the City', reference: 'Qur’an 12:30–34', status: 'writing' },
+      { id: 'yusuf-in-depth-8', title: 'The Prison and the Two Dreams', reference: 'Qur’an 12:35–42', status: 'writing' },
+      { id: 'yusuf-in-depth-9', title: 'The King’s Dream', reference: 'Qur’an 12:43–49', status: 'writing' },
+      { id: 'yusuf-in-depth-10', title: 'The Truth Before Freedom', reference: 'Qur’an 12:50–53', status: 'writing' },
+      { id: 'yusuf-in-depth-11', title: 'The Storehouses of the Land', reference: 'Qur’an 12:54–57', status: 'writing' },
+      { id: 'yusuf-in-depth-12', title: 'The Brothers Return', reference: 'Qur’an 12:58–68', status: 'writing' },
+      { id: 'yusuf-in-depth-13', title: 'The Cup and the Search', reference: 'Qur’an 12:69–79', status: 'writing' },
+      { id: 'yusuf-in-depth-14', title: 'The Father’s Grief', reference: 'Qur’an 12:80–87', status: 'writing' },
+      { id: 'yusuf-in-depth-15', title: 'I Am Yūsuf', reference: 'Qur’an 12:88–93', status: 'writing' },
+      { id: 'yusuf-in-depth-16', title: 'The Dream Fulfilled', reference: 'Qur’an 12:94–101', status: 'writing' },
+      { id: 'yusuf-in-depth-17', title: 'Lessons for Those Who Ask', reference: 'Qur’an 12:102–111', status: 'writing' },
+    ],
   },
 ]
 
