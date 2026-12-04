@@ -3065,8 +3065,11 @@ export const longerVersions: LongerVersion[] = [
         title: 'The Father’s Grief',
         reference: 'Qur’an 12:80–87',
         status: 'ready',
-        audio: { en: 'audio/longer/en/yusuf-in-depth-14.mp3' },
-        duration: { en: 198.191 },
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-14.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-14.mp3',
+        },
+        duration: { en: 198.191, hi: 222.888 },
       },
       {
         id: 'yusuf-in-depth-15',
