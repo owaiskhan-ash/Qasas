@@ -3098,8 +3098,11 @@ export const longerVersions: LongerVersion[] = [
         title: 'Lessons for Those Who Ask',
         reference: 'Qur’an 12:102–111',
         status: 'ready',
-        audio: { en: 'audio/longer/en/yusuf-in-depth-17.mp3' },
-        duration: { en: 270.629 },
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-17.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-17.mp3',
+        },
+        duration: { en: 270.629, hi: 297.792 },
       },
     ],
   },
