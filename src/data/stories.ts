@@ -2839,7 +2839,7 @@ export const stories: Story[] = [
     blurb: 'Announced before he existed. Given a name before he was asked to use one.',
     cover: 'cover-adam.png',
     accent: '#A8823F',
-    status: 'ready',
+    status: 'soon',
     chapters: [adam1, adam2, adam3, adam4, adam5, adam6, adam7],
   },
   {
@@ -2851,7 +2851,7 @@ export const stories: Story[] = [
     blurb: 'Nine hundred and fifty years of calling, and a ship built on dry ground.',
     cover: 'cover-nuh.png',
     accent: '#5E6B72',
-    status: 'ready',
+    status: 'soon',
     chapters: [nuh1, nuh2, nuh3, nuh4, nuh5, nuh6],
   },
   hud,

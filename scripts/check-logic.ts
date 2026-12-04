@@ -5,6 +5,9 @@ import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
 
+// Every story's script is checked, whether its season is currently unlocked.
+const scriptChapters = stories.flatMap((s) => s.chapters)
+
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
   if (!cond) { fail++; console.log('FAIL', name, extra) } else console.log('ok  ', name, extra)
@@ -118,6 +121,15 @@ ok('Hud shelf and playable nights follow its status',
 ok('Hud site page and artwork follow its status',
   fsMod.existsSync('site/stories/hud/index.html') === hudUnlocked &&
     fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg') === hudUnlocked)
+for (const id of ['adam', 'nuh']) {
+  const lockedStory = stories.find((s) => s.id === id)
+  ok(`${id} is locked`,
+    lockedStory?.status === 'soon' &&
+      !readyStories.some((s) => s.id === id) &&
+      !allChapters.some((c) => c.storyId === id))
+}
+ok('locked Adam and Nuh have no public site pages',
+  !fsMod.existsSync('site/stories/adam/index.html') && !fsMod.existsSync('site/stories/nuh/index.html'))
 ok('Hud draft has Roman Hinglish for every English scene', hudScenes.every((s) => !!s.textHi))
 const hudClips = hudChapters.flatMap((c) => c.scenes.flatMap((_, i) => [
   `public/audio/en/${c.id}-${i}.mp3`,
@@ -184,8 +196,8 @@ ok('the same verse number in two surahs stays distinct',
   verseText('11:44') !== verseText('54:11') && !!verseText('11:44') && !!verseText('54:11'))
 
 // 14. Arabic in the reader is quoted, never typed. Every quoted span across
-// all ready seasons (Yusuf, Adam, Nuh, Maryam) must be a literal run of its own
-// Uthmani verse in verses.ts, so a copy that drifted cannot ship as scripture.
+// every ready season must be a literal run of its own Uthmani verse in
+// verses.ts, so a copy that drifted cannot ship as scripture.
 const allVerseDrift: string[] = []
 let allQuoted = 0
 for (const s of readyStories) {
@@ -215,7 +227,7 @@ ok('every Nuh quote is an exact run of its verse', drift.length === 0, `${quoted
 
 // 15. the season was asked for all six nights, and a short arc is the failure
 // mode to catch, so the count is pinned rather than described.
-const nuhChapters = allChapters.filter((c) => c.id.startsWith('nuh-'))
+const nuhChapters = stories.find((s) => s.id === 'nuh')?.chapters ?? []
 ok('the Nuh season has six nights', nuhChapters.length === 6, `${nuhChapters.length} nights`)
 ok('every Nuh night carries at least five scenes', nuhChapters.every((c) => c.scenes.length >= 5),
   nuhChapters.map((c) => c.scenes.length).join(' '))
@@ -267,6 +279,9 @@ const hudManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/hud-/.te
 ok('Hud audio manifest entries follow its status',
   hudManifestKeys.length === (hudUnlocked ? hudChapters.length * 2 : 0),
   `${hudManifestKeys.length} entries`)
+const lockedManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/(adam|nuh)-/.test(key))
+ok('locked Adam and Nuh clips stay out of the playback manifest',
+  lockedManifestKeys.length === 0, lockedManifestKeys.join(', '))
 const hiIncomplete: string[] = []
 for (const c of allChapters) {
   const list = manifest[`hi/${c.id}`]
@@ -1391,7 +1406,7 @@ ok('no unused scene thumbnails ship in site/assets/scenes', unusedSiteScenes.len
 // no tag may ever reach the reader, in any language.
 const stripTags = (s: string) => s.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()
 const collapse = (s: string) => s.replace(/\s+/g, ' ').trim()
-const tagged = allChapters.flatMap((c) =>
+const tagged = scriptChapters.flatMap((c) =>
   c.scenes.filter((s) => s.audioEn).map((s) => ({ id: `${c.id}/${s.id}`, same: stripTags(s.audioEn!) === collapse(s.text) })),
 )
 ok(
@@ -1402,9 +1417,9 @@ ok(
 ok(
   'a tagged audio script carries at least one tag',
   tagged.length > 0 &&
-    allChapters.every((c) => c.scenes.every((s) => !s.audioEn || /\[[^\]]+\]/.test(s.audioEn))),
+    scriptChapters.every((c) => c.scenes.every((s) => !s.audioEn || /\[[^\]]+\]/.test(s.audioEn))),
 )
-const leaked = allChapters.flatMap((c) =>
+const leaked = scriptChapters.flatMap((c) =>
   c.scenes
     .filter((s) => [s.text, s.textHi ?? '', s.caption].some((t) => /\[[a-z][^\]]*\]/.test(t)))
     .map((s) => `${c.id}/${s.id}`),
@@ -1418,7 +1433,7 @@ ok('no performance tag reaches the reader', leaked.length === 0, leaked.join(' '
 // real silences in the clip. An unbalanced quote would leave the hall open for
 // the rest of the scene, and a listed line that no longer matches the text
 // would be silently ignored, so both are checked here rather than by ear.
-const oddQuotes = allChapters.flatMap((c) =>
+const oddQuotes = scriptChapters.flatMap((c) =>
   c.scenes.filter((s) => (s.text.match(/"/g)?.length ?? 0) % 2 !== 0).map((s) => `${c.id}/${s.id}`),
 )
 ok('every English scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
@@ -1427,14 +1442,14 @@ ok('hall treatment starts before the line and eases in gradually',
     /hallGain\.gain\.setTargetAtTime\(targetSend, now, open \? 0\.32 : 0\.6\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')) &&
     /dryShelf\.gain\.setTargetAtTime\(targetLift, now, open \? 0\.4 : 0\.5\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')),
 )
-const adamChapters = allChapters.filter((c) => c.id.startsWith('adam-'))
+const adamChapters = scriptChapters.filter((c) => c.id.startsWith('adam-'))
 const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
   quoteSpans(s.text).length === quoteSpans(s.textHi ?? '').length ? [] : [`${c.id}/${i}`],
 ))
 ok('all 36 Adam Hinglish scenes preserve the spoken quote breaks', adamChapters.reduce((n, c) => n + c.scenes.length, 0) === 36 && adamQuoteDrift.length === 0, adamQuoteDrift.join(' '))
 ok('Adam Hinglish is a fresh script, not an English text duplicate', adamChapters.every((c) => c.scenes.every((s) => s.textHi && s.textHi !== s.text)))
 
-const adam1 = allChapters.find((c) => c.id === 'adam-1')
+const adam1 = scriptChapters.find((c) => c.id === 'adam-1')
 const adam1Quotes = adam1 ? adam1.scenes.map((s) => quoteSpans(s.text).length) : []
 ok('the first night has quotes in scenes 2, 3 and 4 only', adam1Quotes.join(',') === '0,1,1,1,0', adam1Quotes.join(','))
 ok('an unquoted scene yields no span', quoteSpans('No one speaks here.').length === 0)
@@ -1445,7 +1460,7 @@ ok('a quote yields one span between 0 and 1', (() => {
 ok('curly quotes are found too', quoteSpans('He said, “I know what you do not know.”').length === 1)
 
 // Qur'anic wording read as narration, without quotation marks.
-const recited = allChapters.flatMap((c) =>
+const recited = scriptChapters.flatMap((c) =>
   c.scenes.flatMap((s) => (s.recited ?? []).map((r) => ({ id: `${c.id}/${s.id}`, r, s }))),
 )
 ok(

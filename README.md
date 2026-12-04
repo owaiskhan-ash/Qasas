@@ -8,7 +8,7 @@ Stories of the prophets, told slowly: a cinematic audio reader for Android.
 
 ## What's in it
 
-Four seasons, twenty-six narrated nights, in English and conversational Roman Hinglish. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Ādam**, from the announcement to the words he was taught; **Nūḥ**, from a call of nine hundred and fifty years to the mountain of rest; and **Maryam**, pledged before her birth, spoken to in solitude, and vindicated from a cradle.
+Three seasons, eighteen narrated nights, in English and conversational Roman Hinglish. **Yūsuf**, the Qur'an's own *aḥsan al-qaṣaṣ* or "the best of stories"; **Hūd**, from the call at al-Aḥqāf to the wind and the rescue; and **Maryam**, pledged before her birth, spoken to in solitude, and vindicated from a cradle.
 
 Yusuf, six nights:
 
@@ -21,7 +21,7 @@ Yusuf, six nights:
 | 5 | What It Cost | 4 |
 | 6 | The Best of Stories | 5 |
 
-**29 scenes in Yūsuf (8 min EN · 9 min UR) · 134 scenes across all 4 seasons (62 min EN · 64 min UR).**
+**29 scenes in Yūsuf (8 min EN · 9 min UR) · 89 scenes across all 3 seasons (28 min EN · 29 min UR).**
 
 Screens: **Home · Categories · Story · Player · Mini-player · Kept · Search · Settings**
 

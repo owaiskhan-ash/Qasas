@@ -10,7 +10,7 @@ One static site, one hand-written page and three generators. It lives in
 | `scripts/build-landing-art.mjs` | the hero frames | the hero painting changes |
 
 Nothing in the generated set is typed by hand. The counts on the pages ("291
-citations", "26 nights", "62 minutes") are computed from `src/data/stories.ts`
+citations", "18 nights", "28 minutes") are computed from `src/data/stories.ts`
 and `public/audio/manifest.json`, so a page cannot claim a number the app does
 not have. `npm run check` asserts that the homepage, the sitemap and `llms.txt`
 all agree with the data.
@@ -22,8 +22,7 @@ all agree with the data.
 | Landing | `https://qasas.justsimpleapps.online/` | `site/index.html`, by hand |
 | Stories | `https://qasas.justsimpleapps.online/stories/` | generated |
 | Yusuf | `https://qasas.justsimpleapps.online/stories/yusuf/` | generated |
-| Adam | `https://qasas.justsimpleapps.online/stories/adam/` | generated |
-| Nuh | `https://qasas.justsimpleapps.online/stories/nuh/` | generated |
+| Hud | `https://qasas.justsimpleapps.online/stories/hud/` | generated |
 | Maryam | `https://qasas.justsimpleapps.online/stories/maryam/` | generated |
 | Night mode | `https://qasas.justsimpleapps.online/night/` | generated |
 | Privacy Policy | `https://qasas.justsimpleapps.online/privacy` | `site/privacy.html` |
@@ -259,7 +258,7 @@ search now has an address:
 |---|---|
 | `/` | what the app is |
 | `/stories/` | browse the library |
-| `/stories/{yusuf,adam,nuh,maryam}/` | "story of X", the long tail |
+| `/stories/{yusuf,hud,maryam}/` | "story of X", the long tail |
 | `/night/` | calm night mode, sleep, listening in the dark |
 
 The core search terms (`stories of the prophets`, `audio book`, `free`) live in
