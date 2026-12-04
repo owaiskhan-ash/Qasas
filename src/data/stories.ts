@@ -3010,8 +3010,11 @@ export const longerVersions: LongerVersion[] = [
         title: 'The King’s Dream',
         reference: 'Qur’an 12:43–49',
         status: 'ready',
-        audio: { en: 'audio/longer/en/yusuf-in-depth-9.mp3' },
-        duration: { en: 197.616 },
+        audio: {
+          en: 'audio/longer/en/yusuf-in-depth-9.mp3',
+          hi: 'audio/longer/hi/yusuf-in-depth-9.mp3',
+        },
+        duration: { en: 197.616, hi: 217.824 },
       },
       {
         id: 'yusuf-in-depth-10',

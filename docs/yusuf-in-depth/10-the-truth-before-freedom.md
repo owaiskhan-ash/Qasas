@@ -77,7 +77,7 @@ Badshah ta‘beer sunta hai aur hukm deta hai.
 
 Saalon se Yusuf kisi darwaze ke khulne ka intezaar kar rahe hain. Ab elchi unke saamne woh hukm lekar khada hai jo unki qaid khatam kar sakta hai. Woh bahar ja sakte hain.
 
-Lekin Yusuf kehte hain, “Apne malik ke paas laut jao aur unse un aurton ke baare mein poochho jinhone apne haath zakhmi kiye the. Mera Rabb unki chaal ko khoob jaanta hai.”
+Lekin Yusuf kehte hain, “Apne malik ke paas laut jao aur unse un aurton ke baare mein poochho jo us mehfil mein maujood thin. Mera Rabb unki chaal ko khoob jaanta hai.”
 
 Woh sawaal ko daba hua nahi rehne dete.
 
@@ -91,7 +91,7 @@ Woh kehti hain, “Allah paak hai! Humne usmein koi burai nahi jaani.”
 
 Phir al-‘Azīz ki biwi bolti hai.
 
-“Ab haqeeqat saaf ho gayi. Maine hi use apni taraf kheenchne ki koshish ki thi, aur woh sachchon mein se hai.”
+“Ab haqeeqat saaf ho gayi. Maine hi use apni taraf bulane ki koshish ki thi, aur woh sachchon mein se hai.”
 
 Jo jumla raaz mein shuru hua tha, ab uska jawaab sabke saamne diya ja raha hai. Jis shakhs ne kabhi kamre ko control kiya tha, usne maan liya ke us kamre mein kya hua tha.
 
@@ -105,7 +105,7 @@ Phir woh ek aisi baat kehte hain jo poori kahani ko imaandar rakhti hai.
 
 Yeh us jurm ka iqraar nahi jis par unhein mulzim banaya gaya tha. Unhone abhi apni begunaahi sabit ki hai. Yeh usse gehri baat hai: us begunaahi ko ghamand banane se inkaar.
 
-Yusuf jaante hain ke agar Allah unki hifazat na karte, toh unka nafs bhi unhein burai ki taraf kheench sakta tha, jaise kisi aur insaani nafs ko kheench sakta hai. Woh un logon se upar khade nahi jo fail hue. Woh kisi aise shakhs ki tarah khade hain jis par reham kiya gaya.
+Yusuf jaante hain ke agar Allah unki hifazat na karte, toh unka nafs bhi unhein burai ki taraf le ja sakta tha, jaise kisi aur insaani nafs ko le ja sakta hai. Woh un logon se upar khade nahi jo fail hue. Woh kisi aise shakhs ki tarah khade hain jis par reham kiya gaya.
 
 Isi liye unki humility kamzori nahi. Woh sach maang sakte hain baghair kisi ko kuchalne ki zaroorat mehsoos kiye. Keh sakte hain, “Maine dhoka nahi diya,” aur agle hi lamhe, “Main apne aap ko paak nahi kehta.”
 
