@@ -83,7 +83,7 @@ Woh lamhe se samjhauta nahi karte. Yeh bhi nahi sochte ke kisi ko pata nahi chal
 
 Aur unhein ek amanat yaad hai. Ghar ke malik ne unke saath acha sulook kiya hai. Us amanat ko todna zulm hoga. Aur zulm kabhi falah nahi laata, chahe kamre se nikalne ka sabse aasaan raasta wahi kyun na lage.
 
-Qur’an phir us lamhe ki shadeed haqeeqat ke baare mein kuch bohot saaf kehta hai. Woh apne iraade par qaa’im thi. Yusuf bhi uski taraf mail mehsoos kar sakte the, lekin unke Rabb ki burhaan saamne thi. Allah ne unhein burai aur gunah se mehfooz rakha, kyunke woh Unke chune hue bandon mein se the.
+Qur’an phir us lamhe ki shadeed haqeeqat ke baare mein kuch bohot saaf kehta hai. Woh apne iraade par qaa’im thi. Yusuf bhi insaani kamzori mehsoos kar sakte the, lekin unke Rabb ki burhaan saamne thi. Allah ne unhein burai aur gunah se mehfooz rakha, kyunke woh Unke chune hue bandon mein se the.
 
 Aayat yeh nahi kehti ke Yusuf ne kuch mehsoos hi nahi kiya. Aayat humein yeh batati hai ke unki hifazat ki gayi. Unke Rabb ki burhaan ko humein describe ya draw karne ki zaroorat nahi. Hum jo dekhte hain woh result hai: Allah ne unhein had paar karne se rok liya.
 
@@ -101,11 +101,11 @@ Ilzaam haqeeqat ko ulta kar deta hai. Jo khud unhein ghalat raaste par le jaane 
 
 Yusuf saaf kehte hain, “Usi ne mujhe ghalat raaste par le jaane ki koshish ki.”
 
-Phir uske khandaan ka ek shaahid bolta hai. Qameez dekho. Agar woh aage se phati hai, toh aurat sach keh rahi hai. Agar peeche se phati hai, toh woh jhooth bol rahi hai.
+Phir uske khandaan ka ek shaahid bolta hai. Qameez dekho. Agar woh aage se phati hai, toh unka bayaan durust hai. Agar peeche se phati hai, toh baat ulti hai.
 
 Jo qameez koshish ke dauran phati thi, wahi unki begunaahi ki alamat ban jaati hai.
 
-Jab uska shauhar dekhta hai ke qameez peeche se phati hai, woh samajh jaata hai. “Yeh tum aurton ki chaal hai. Tumhari chaal waqai badi hai.” Phir woh Yusuf se kehta hai ke is maamle ko nazar-andaz karein, aur apni biwi se kehta hai ke gunah ki maafi maange.
+Jab uska shauhar dekhta hai ke qameez peeche se phati hai, woh samajh jaata hai. “Yeh tumhari chaal hai. Tumhari chaal waqai badi hai.” Phir woh Yusuf se kehta hai ke is maamle ko nazar-andaz karein, aur apni biwi se kehta hai ke gunah ki maafi maange.
 
 Haqeeqat saamne aa gayi, lekin ghar theek nahi hua.
 

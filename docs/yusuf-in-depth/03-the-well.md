@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated. Roman Hinglish is being regenerated with the established `voice-13`; the wolf-warning wording was softened for narration without losing the Qur’anic image.
+**Audio:** English and Roman Hinglish generated. Roman Hinglish uses the established `voice-13`; the wolf-warning wording was softened for narration without losing the Qur’anic image.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add graphic details from later reports.
 
@@ -193,5 +193,5 @@ Allah ki kahani ab shuru ho rahi hai.
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-3.mp3` · 3:57 · masculine narration voice `voice-12`.
-- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`. The speech service declined part of the first pass; the saved script now uses softer wolf-warning wording and is being regenerated from shorter passages.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-3.mp3` · 4:26 · established masculine narration voice `voice-13`. The saved script uses softer wolf-warning wording; the narration was regenerated from shorter passages.
 - Generated directly from the narration scripts above. Available under **Longer versions** in the app. The recording is listed in the audio manifest with an explicit long-form path, but it stays outside the ordinary season shelf and autoplay sequence.
