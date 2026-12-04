@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:80–87
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration honours Ya‘qūb’s grief without adding medical or private details beyond the cited verses.
 
@@ -176,6 +176,6 @@ Aur Misr mein, jis shakhs se woh milne wale hain, woh unse ek aisa sawaal karne 
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-14.mp3` · 3:18 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
