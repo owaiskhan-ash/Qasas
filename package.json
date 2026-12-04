@@ -8,6 +8,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
+    "audio:yusuf": "node scripts/prepare-yusuf-audio.mjs",
     "sync:android": "npm run build && npx cap sync android",
     "apk": "npm run sync:android && cd android && ./gradlew assembleDebug",
     "check": "vite-node scripts/check-logic.ts"
