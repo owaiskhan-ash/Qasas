@@ -100,6 +100,34 @@ const shipped = new Set(fsMod.readdirSync('public/assets/scenes'))
 const missingArt = opens.filter((o) => !shipped.has(o))
 ok('every night opening image ships', missingArt.length === 0, missingArt.join(', '))
 
+// Hud is staged for Season 2. Keep its paired scripts, references, and art
+// validated while its lock keeps it out of the playable seasons list.
+const hudStory = stories.find((s) => s.id === 'hud')
+const hudChapters = hudStory?.chapters ?? []
+const hudScenes = hudChapters.flatMap((c) => c.scenes)
+const hudMissingRefs = hudScenes.flatMap((s) => s.refs.filter((r) => r.degree === 'quran' && !verseText(r.loc)).map((r) => r.loc))
+const hudMissingArt = hudScenes.map((s) => s.image).filter((image) => !shipped.has(image))
+ok('Hud draft has five chapters and 25 scenes', hudChapters.length === 5 && hudScenes.length === 25, `${hudChapters.length} chapters, ${hudScenes.length} scenes`)
+ok('Hud stays locked for Season 2',
+  hudStory?.status === 'soon' &&
+    !readyStories.some((s) => s.id === 'hud') &&
+    !allChapters.some((c) => c.storyId === 'hud'))
+ok('locked Hud has no public site page or site artwork',
+  !fsMod.existsSync('site/stories/hud/index.html') && !fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg'))
+ok('Hud draft has Roman Hinglish for every English scene', hudScenes.every((s) => !!s.textHi))
+const hudClips = hudChapters.flatMap((c) => c.scenes.flatMap((_, i) => [
+  `public/audio/en/${c.id}-${i}.mp3`,
+  `public/audio/hi/${c.id}-${i}.mp3`,
+]))
+const missingHudClips = hudClips.filter((file) => !fsMod.existsSync(file))
+ok('Hud has all 50 staged narration clips', hudClips.length === 50 && missingHudClips.length === 0,
+  missingHudClips.join(', '))
+ok('every Hud night names what was left out', hudChapters.every((c) => (c.leftOut?.length ?? 0) > 0),
+  hudChapters.map((c) => c.leftOut?.length ?? 0).join(' '))
+ok('every Hud Qur’an citation resolves to Uthmani verse text', hudMissingRefs.length === 0, hudMissingRefs.join(', '))
+ok('every Hud scene painting ships', hudMissingArt.length === 0, hudMissingArt.join(', '))
+ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => c.scenes[0]?.image)).size === hudChapters.length)
+
 // 11. switching language mid night must hold the reader's place.
 //
 // usePlayer fires two effects when the language changes: one calls load()
@@ -222,6 +250,8 @@ for (const c of allChapters) {
 ok('every shipped scene has narration in both languages', silent.length === 0,
   silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
 ok('the manifest covers every night in both narration languages', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`hi/${c.id}`]))
+ok('locked Hud clips stay out of the playback manifest',
+  !Object.keys(manifest).some((key) => /^([a-z]+)\/hud-/.test(key)))
 const hiIncomplete: string[] = []
 for (const c of allChapters) {
   const list = manifest[`hi/${c.id}`]
@@ -232,7 +262,7 @@ for (const c of allChapters) {
     else if (/[\u0600-\u06FF\u0900-\u097F]/.test(c.scenes[i].textHi!)) hiIncomplete.push(`script:${c.id}/${i}`)
   }
 }
-ok('all 26 nights ship Roman Hinglish text and a Hinglish audio clip', hiIncomplete.length === 0, hiIncomplete.join(', '))
+ok(`all ${allChapters.length} nights ship Roman Hinglish text and a Hinglish audio clip`, hiIncomplete.length === 0, hiIncomplete.join(', '))
 ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
 const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 ok('Player frame clips scaled Ken Burns painting inside 44vh', /height:\s*'44vh'[^}]*overflow:\s*'hidden'/.test(playerUiSrc))

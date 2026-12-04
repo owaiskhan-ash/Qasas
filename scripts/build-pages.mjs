@@ -387,6 +387,15 @@ const HOOKS = {
     keywords: ['story of prophet nuh', 'nuh ark flood', 'qawm e nuh'],
     image: 'nuh-ark.jpg',
   },
+  hud: {
+    lede: 'A people given strength, and the messenger who asked them not to worship it. Five nights, from the call at al-Aḥqāf to the wind and the rescue.',
+    why: 'The story is often reduced to a lost city or a spectacular storm. Qasas keeps to what the Qur’an establishes: Hūd’s call, ‘Ād’s arrogance, their rejection, the cloud they mistook for rain, and the believers saved by mercy. It does not turn Iram into a named ruin or fill the storm with invented final words.',
+    ask: 'What does the Qur’an say about Prophet Hud and the people of ‘Ād?',
+    answer:
+      'Five nights and twenty five scenes, drawn from the retellings in al-A‘rāf, Hūd, ash-Shu‘arā’, al-Aḥqāf, Fuṣṣilat, adh-Dhāriyāt, al-Qamar, al-Ḥāqqah and al-Fajr. Every scene is narrated in English and Roman Hinglish with its citations, and the notes name the claims left out: no fixed modern site for al-Aḥqāf, no headcount of the saved, and no invented dialogue in the storm.',
+    keywords: ['story of prophet hud', 'hud and the people of ad', 'ad storm seven nights eight days'],
+    image: 'hud-ahqaf.jpg',
+  },
   maryam: {
     lede: 'Pledged before her birth, spoken to in solitude, and vindicated from a cradle. Seven nights, from the vow of Imran’s house to what remained.',
     why: 'Few figures in human memory have been surrounded by so many unverified tales. Qasas strips away the apocrypha: no names invented for her mother beyond Imran’s wife, no ages guessed, no extra-canonical childhood marvels, only the verses, the Two Sahihs, and named commentary.',
@@ -559,8 +568,8 @@ ${nightRows}
               the reason, rather than narrated. The first:
             </p>
             <div class="callout">
-              <div class="t">${esc(s.chapters[0].leftOut[0].claim)}</div>
-              <p>${esc(s.chapters[0].leftOut[0].reason)}</p>
+              <div class="t">${esc(s.chapters[0].leftOut?.[0]?.claim ?? 'No unsourced detail is narrated.')}</div>
+              <p>${esc(s.chapters[0].leftOut?.[0]?.reason ?? 'Every detail in this night is tied to the cited sources.')}</p>
             </div>
             <p>
               This is the part of the product that most others in this space do not
