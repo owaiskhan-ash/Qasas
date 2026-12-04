@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** In progress.
+**Audio:** English and Roman Hinglish generated.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The speaker in 12:10 is not named in the narration because the Qur’an leaves him unnamed.
 
@@ -160,4 +160,6 @@ Allah humein hasad ko pehchanne ki taufeeq de jab woh sirf sargoshi ho. Jo neki 
 
 ## Audio
 
-Pending generation.
+- **English:** `public/audio/longer/en/yusuf-in-depth-2.mp3` · 4:24 · masculine narration voice `voice-12`.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-2.mp3` · 4:31 · masculine narration voice `voice-13`.
+- Generated directly from the narration scripts above. The audio is stored outside the playable season manifest and is not yet wired into the app.
