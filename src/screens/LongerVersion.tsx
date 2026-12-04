@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import { asset, longerVersions } from '../data/stories'
+import { useEffect } from 'react'
+import { asset, longerVersions, type ChapterRef } from '../data/stories'
+import { chapterById } from '../data/longChapters'
 import { font, t } from '../lib/theme'
 import { useLang } from '../lib/lang'
-import { usePlayback } from '../lib/store'
+import { loadProgress, usePlayback } from '../lib/store'
 import { audio } from '../lib/audioEngine'
-import { BackIcon, LockIcon, PauseIcon, PlayIcon } from '../components/Icons'
+import { downloads, useDownloads, useImageUrls } from '../lib/downloads'
+import { BackIcon, ChevronRight, LockIcon } from '../components/Icons'
 
 const formatTime = (seconds?: number) => {
   if (!seconds || !Number.isFinite(seconds)) return ''
@@ -13,97 +15,51 @@ const formatTime = (seconds?: number) => {
 }
 
 /**
- * A long-form retelling has one audio file per chapter and language, rather
- * than the scene-by-scene manifest used by the main seasons. Keeping its
- * player here means drafts and finished long-form chapters cannot leak into
- * the ordinary shelf, queue, search, or autoplay logic.
+ * The long-form table of contents.
+ *
+ * Playback itself lives in the ordinary Player, so a chapter opens with the
+ * same full script, transport, language switch, sleep timer and autoplay as a
+ * season night. This screen only decides which chapters are ready and hands
+ * the chosen chapter to that player.
  */
 export function LongerVersionDetail({
   versionId,
   onBack,
+  onOpenChapter,
 }: {
   versionId: string
   onBack: () => void
+  onOpenChapter: (chapter: ChapterRef) => void
 }) {
   const version = longerVersions.find((item) => item.id === versionId) ?? longerVersions[0]
   const { lang } = useLang()
-  const { playing: seasonPlaying } = usePlayback()
-  const audioRef = useRef<HTMLAudioElement | null>(null)
-  const [activeId, setActiveId] = useState<string | null>(null)
-  const [playing, setPlaying] = useState(false)
-  const [currentTime, setCurrentTime] = useState(0)
-
-  useEffect(() => {
-    const el = new Audio()
-    el.preload = 'metadata'
-    audioRef.current = el
-    const onTime = () => setCurrentTime(el.currentTime)
-    const onPlay = () => setPlaying(true)
-    const onPause = () => setPlaying(false)
-    const onEnded = () => {
-      setPlaying(false)
-      setCurrentTime(0)
-    }
-    el.addEventListener('timeupdate', onTime)
-    el.addEventListener('play', onPlay)
-    el.addEventListener('pause', onPause)
-    el.addEventListener('ended', onEnded)
-    return () => {
-      el.pause()
-      el.removeEventListener('timeupdate', onTime)
-      el.removeEventListener('play', onPlay)
-      el.removeEventListener('pause', onPause)
-      el.removeEventListener('ended', onEnded)
-      el.removeAttribute('src')
-      el.load()
-      audioRef.current = null
-    }
-  }, [])
-
-  // The ordinary season has its own audio engine and mini player. If it starts,
-  // the long-form chapter must yield instead of talking over it.
-  useEffect(() => {
-    if (!seasonPlaying) return
-    audioRef.current?.pause()
-    setPlaying(false)
-  }, [seasonPlaying])
-
-  // A chapter in one language is not the same recording as the other. Stop
-  // rather than silently continuing English audio under a Hinglish label.
-  useEffect(() => {
-    const el = audioRef.current
-    if (el) {
-      el.pause()
-      el.removeAttribute('src')
-      el.load()
-    }
-    setActiveId(null)
-    setPlaying(false)
-    setCurrentTime(0)
-  }, [lang])
-
-  const toggle = (chapterId: string, src?: string) => {
-    const el = audioRef.current
-    if (!el || !src) return
-    if (activeId === chapterId) {
-      if (el.paused) {
-        audio.pause()
-        void el.play().catch(() => setPlaying(false))
-      } else {
-        el.pause()
-      }
-      return
-    }
-    audio.pause()
-    el.pause()
-    el.src = src
-    el.load()
-    setActiveId(chapterId)
-    setCurrentTime(0)
-    void el.play().catch(() => setPlaying(false))
+  const { chapterId: openId } = usePlayback()
+  const dl = useDownloads()
+  const progress = loadProgress()
+  const draftedChapters = version.chapters.filter((chapter) => chapter.status === 'ready' && chapterById(chapter.id))
+  const drafted = draftedChapters.length
+  const saved = draftedChapters.reduce(
+    (acc, chapter) => {
+      const state = dl.chapters[chapter.id]
+      return { total: acc.total + (state?.total ?? 0), done: acc.done + (state?.done ?? 0) }
+    },
+    { total: 0, done: 0 },
+  )
+  const allSaved = saved.total > 0 && saved.done >= saved.total
+  const thumbnails = useImageUrls(
+    draftedChapters.map((chapter) => chapterById(chapter.id)?.scenes[0]?.image ?? version.cover),
+  )
+  const thumbnailFor = (id: string) => {
+    const index = draftedChapters.findIndex((chapter) => chapter.id === id)
+    return index >= 0 ? thumbnails[index] : undefined
   }
 
-  const drafted = version.chapters.filter((chapter) => chapter.status === 'ready').length
+  // Match a season page: read the clip manifest and keep this collection's
+  // recordings and artwork available for offline listening.
+  useEffect(() => {
+    void audio.prepare()
+    downloads.planStory(version.id)
+  }, [version.id])
 
   return (
     <div style={{ paddingBottom: 150 }}>
@@ -230,21 +186,80 @@ export function LongerVersionDetail({
             fontWeight: 300,
           }}
         >
-          Listening in {lang === 'hi' ? 'Roman Hinglish' : 'English'}. Switch language from the masthead.
+          Each chapter opens with its full script and the same audio player as the main stories.
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            minHeight: 40,
+            margin: '4px 0 12px',
+          }}
+        >
+          <span style={{ flex: 1, fontFamily: font.body, fontSize: 11, color: t.muted, fontWeight: 300 }}>
+            {!dl.ready
+              ? 'Choose a chapter to begin.'
+              : allSaved
+                ? `All ${drafted} drafted chapters are saved on this device.`
+                : saved.done > 0
+                  ? `${saved.done} of ${saved.total} files saved.`
+                  : 'Save the drafted chapters for offline listening.'}
+          </span>
+          {dl.ready && !allSaved && (
+            <button
+              onClick={() => draftedChapters.forEach((chapter) => downloads.requestChapter(chapter.id))}
+              style={{
+                border: `1px solid ${t.ember}70`,
+                background: 'transparent',
+                color: t.ember,
+                borderRadius: 2,
+                padding: '8px 12px',
+                fontFamily: font.mono,
+                fontSize: 8.5,
+                letterSpacing: 1.5,
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                flex: '0 0 auto',
+              }}
+            >
+              Save all
+            </button>
+          )}
         </div>
 
         <div style={{ borderTop: `1px solid ${t.smoke}` }}>
           {version.chapters.map((chapter, index) => {
-            const src = chapter.audio?.[lang]
-            const active = activeId === chapter.id
-            const duration = chapter.duration?.[lang]
-            const pct = active && duration ? Math.min(100, (currentTime / duration) * 100) : 0
+            const ref = chapter.status === 'ready' ? chapterById(chapter.id) : undefined
+            const saved = progress[chapter.id]
+            const open = openId === chapter.id
+            const playbackLang = chapter.audio?.[lang]
+              ? lang
+              : chapter.audio?.en
+                ? 'en'
+                : chapter.audio?.hi
+                  ? 'hi'
+                  : undefined
+            const duration = playbackLang ? chapter.duration?.[playbackLang] : undefined
+            const ready = !!ref
+            const status = saved?.done
+              ? 'Finished'
+              : open
+                ? 'Open now'
+                : saved
+                  ? 'In progress'
+                  : chapter.status === 'ready'
+                    ? playbackLang && playbackLang !== lang
+                      ? 'English audio'
+                      : 'Not yet heard'
+                    : 'In preparation'
             return (
               <button
                 key={chapter.id}
-                onClick={() => toggle(chapter.id, src)}
-                disabled={!src}
-                aria-label={src ? `${active && playing ? 'Pause' : 'Play'} chapter ${index + 1}: ${chapter.title}` : `${chapter.title}, audio not ready`}
+                onClick={() => ref && onOpenChapter(ref)}
+                disabled={!ready}
+                aria-label={ready ? `Open chapter ${index + 1}: ${chapter.title}` : `${chapter.title}, in preparation`}
                 style={{
                   width: '100%',
                   display: 'flex',
@@ -255,8 +270,8 @@ export function LongerVersionDetail({
                   borderBottom: `1px solid ${t.smoke}`,
                   background: 'none',
                   textAlign: 'left',
-                  cursor: src ? 'pointer' : 'default',
-                  opacity: src ? 1 : 0.48,
+                  cursor: ready ? 'pointer' : 'default',
+                  opacity: ready ? 1 : 0.48,
                 }}
               >
                 <span
@@ -266,7 +281,7 @@ export function LongerVersionDetail({
                     fontFamily: font.mono,
                     fontSize: 9,
                     letterSpacing: 1,
-                    color: active ? t.ember : t.muted,
+                    color: open ? t.ember : t.muted,
                   }}
                 >
                   {String(index + 1).padStart(2, '0')}
@@ -278,7 +293,7 @@ export function LongerVersionDetail({
                       fontFamily: font.display,
                       fontSize: 19,
                       lineHeight: 1.2,
-                      color: active ? t.ember : t.bone,
+                      color: open ? t.ember : t.bone,
                     }}
                   >
                     {chapter.title}
@@ -296,47 +311,43 @@ export function LongerVersionDetail({
                   >
                     {chapter.reference}
                   </span>
-                  {active && (
-                    <span
-                      role="progressbar"
-                      aria-label={`${chapter.title} progress`}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={Math.round(pct)}
-                      style={{
-                        display: 'block',
-                        height: 2,
-                        background: t.smoke,
-                        marginTop: 10,
-                        maxWidth: 190,
-                      }}
-                    >
-                      <span style={{ display: 'block', width: `${pct}%`, height: '100%', background: t.ember }} />
-                    </span>
-                  )}
+                  <span
+                    style={{
+                      display: 'block',
+                      fontFamily: font.body,
+                      fontSize: 10.5,
+                      color: open ? t.ember : t.muted,
+                      marginTop: 5,
+                      fontWeight: 300,
+                    }}
+                  >
+                    {status}
+                    {duration ? ` · ${formatTime(duration)}` : ''}
+                  </span>
                 </span>
+                {ready && (
+                  <img
+                    src={thumbnailFor(chapter.id)}
+                    alt=""
+                    style={{
+                      width: 58,
+                      height: 44,
+                      objectFit: 'cover',
+                      borderRadius: 2,
+                      filter: 'saturate(0.7) brightness(0.9)',
+                      flex: '0 0 auto',
+                    }}
+                  />
+                )}
                 <span
                   style={{
                     flex: '0 0 auto',
                     display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-end',
-                    gap: 6,
-                    fontFamily: font.mono,
-                    fontSize: 7.5,
-                    letterSpacing: 1.1,
-                    color: src ? t.ash : t.muted,
-                    textTransform: 'uppercase',
+                    alignItems: 'center',
+                    color: ready ? t.ember : t.muted,
                   }}
                 >
-                  {src ? (
-                    active && playing ? <PauseIcon size={15} color={t.ember} /> : <PlayIcon size={15} color={t.ember} />
-                  ) : (
-                    <LockIcon size={13} color={t.muted} />
-                  )}
-                  <span>
-                    {src ? formatTime(duration) : chapter.status === 'ready' ? 'Audio pending' : 'In preparation'}
-                  </span>
+                  {ready ? <ChevronRight size={15} color={t.ember} /> : <LockIcon size={13} color={t.muted} />}
                 </span>
               </button>
             )

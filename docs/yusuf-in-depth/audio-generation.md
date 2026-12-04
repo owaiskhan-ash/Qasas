@@ -33,7 +33,9 @@ The script splits only at paragraph boundaries and verifies that joining the pas
 
 Both are masculine narration voices. Generate the numbered text files in order, save the MP3s beside them, and join the passages in that same order into the final file. Check that the finished file decodes and that its duration is reasonable before committing it.
 
-Keep long-form recordings under `public/audio/longer/`. They are intentionally **not** part of `public/audio/manifest.json`, the ordinary season shelf, search or autoplay.
+When a new recording is added, update its `audio` path and `duration` in `longerVersions` (`src/data/stories.ts`), then run `npm run build:audio`. The normal `npm run dev` and `npm run build` commands also refresh the manifest automatically. This is what makes the recording available to the shared player.
+
+Keep long-form recordings under `public/audio/longer/`. `scripts/build-audio.mjs` lists them in `public/audio/manifest.json` with explicit paths, so the shared player can use them. They stay out of the ordinary season shelf, counts, shuffle and normal autoplay sequence; long-form autoplay advances only to the next in-depth chapter.
 
 ## When a passage is declined
 

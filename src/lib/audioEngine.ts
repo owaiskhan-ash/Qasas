@@ -26,7 +26,7 @@ import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
 import { findSilences, lineUp } from './silences'
 
-type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
+type Clip = { file: string; scene: string | number; duration: number; lang?: Lang; path?: string }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
 type SceneInput = { id: string; text: string; textHi?: string; image?: string; recited?: { loc: string; text: string }[] }
 /**
@@ -528,6 +528,7 @@ class AudioEngine {
         file: hasAudio ? meta!.file : '',
         scene: s.id,
         lang: trackLang,
+        path: hasAudio ? meta!.path : undefined,
         // Real durations come from music-metadata; a scene with no audio is
         // held for a reading-time estimate instead.
         duration: hasAudio ? meta!.duration : Math.max(3, s.text.split(/\s+/).length / 2.5),
@@ -782,7 +783,7 @@ class AudioEngine {
   }
 
   private fileFor(clip: Clip) {
-    return `audio/${clip.lang ?? this.loadedLang}/${clip.file}`
+    return clip.path ?? `audio/${clip.lang ?? this.loadedLang}/${clip.file}`
   }
 
   /** Is the element streaming from the network, rather than reading the store? */

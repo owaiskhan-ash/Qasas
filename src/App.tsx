@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { chapterById, asset, type ChapterRef } from './data/stories'
+import { asset, type ChapterRef } from './data/stories'
+import { chapterById } from './data/longChapters'
 import { Home } from './screens/Home'
 import { Categories, StoryDetail } from './screens/Library'
 import { Search } from './screens/Search'
@@ -242,7 +243,13 @@ export default function App() {
           {route.name === 'tabs' && route.tab === 'library' && <LibraryTab onOpen={openChapter} />}
           {route.name === 'tabs' && route.tab === 'search' && <Search onOpenChapter={openChapter} />}
           {route.name === 'story' && <StoryDetail storyId={route.id} onBack={back} onOpenChapter={openChapter} />}
-          {route.name === 'longer' && <LongerVersionDetail versionId={route.id} onBack={back} />}
+          {route.name === 'longer' && (
+            <LongerVersionDetail
+              versionId={route.id}
+              onBack={back}
+              onOpenChapter={openChapter}
+            />
+          )}
           {route.name === 'settings' && <Settings onClose={back} />}
         </div>
 

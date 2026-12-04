@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef, Scene } from '../data/stories'
-import { asset, chapterById, nextChapter, roman } from '../data/stories'
+import { asset, roman } from '../data/stories'
+import { chapterById, nextChapter } from '../data/longChapters'
 import { verseText } from '../data/verses'
 import { usePlayer } from '../lib/usePlayer'
 import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
@@ -55,6 +56,9 @@ export function Player({
   const player = usePlayer(chapter, initialScene)
   const downloads = useDownloads()
   const { lang, setLang } = useLang()
+  // A long-form chapter can be published in one language before the other.
+  // Its script must always match the recording that will actually play.
+  const scriptLang: Lang = chapter.audioLanguages && !chapter.audioLanguages.includes(lang) ? 'en' : lang
   const { speed, size, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
@@ -238,7 +242,7 @@ export function Player({
           )}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {/* alternative languages, always visible: one tap to switch directly */}
-            {LANGS.filter((l) => l !== lang).map((alt) => (
+            {LANGS.filter((l) => l !== lang && (!chapter.audioLanguages || chapter.audioLanguages.includes(l))).map((alt) => (
               <button
                 key={alt}
                 onClick={() => setLang(alt)}
@@ -296,12 +300,26 @@ export function Player({
           scrollbarWidth: 'none',
         }}
       >
+        {scriptLang !== lang && (
+          <div
+            style={{
+              fontFamily: font.mono,
+              fontSize: 8,
+              letterSpacing: 1.4,
+              color: t.ember,
+              textTransform: 'uppercase',
+              marginBottom: 18,
+            }}
+          >
+            Hinglish audio is not ready · showing the English script and narration
+          </div>
+        )}
         {chapter.scenes.map((s, i) => {
           const active = i === player.sceneIndex
           const past = i < player.sceneIndex
           const spoken =
             active && highlight
-              ? readingIndex(shownText(s, lang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter))
+              ? readingIndex(shownText(s, scriptLang), player.elapsed - (player.sceneOffsets[i] ?? 0), playedLength(player, chapter))
               : -1
           return (
             <div
@@ -319,7 +337,7 @@ export function Player({
             >
               <SceneText
                 scene={s}
-                lang={lang}
+                lang={scriptLang}
                 active={active}
                 past={past}
                 spoken={spoken}
@@ -885,6 +903,9 @@ function SceneText({
     margin: 0,
     transition: 'color 600ms ease',
     textAlign: 'left',
+    // Long-form chapters keep their paragraph breaks; ordinary scenes have
+    // no newlines, so this leaves their appearance unchanged.
+    whiteSpace: 'pre-wrap',
   }
 
   // A single sentence is just a paragraph, and with the highlight off every

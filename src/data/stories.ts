@@ -41,6 +41,8 @@ export type Chapter = {
   scenes: Scene[]
   tint: [string, string]
   leftOut?: { claim: string; reason: string }[]
+  /** Languages that actually have a recording. Omitted means all of them. */
+  audioLanguages?: ('en' | 'hi')[]
 }
 
 export type Story = {
@@ -57,9 +59,10 @@ export type Story = {
 }
 
 /**
- * A long-form retelling in preparation. These are deliberately separate from
- * the playable seasons: a draft can be visible on the home screen without
- * leaking into the shelf, audio manifest, search, or autoplay queue.
+ * A long-form retelling in preparation. These stay separate from the ordinary
+ * season shelf and its counts, but a ready chapter uses the same script and
+ * audio player as any other chapter. Long-form chapters only autoplay into
+ * the next long-form chapter, never into a season night.
  */
 export type LongerChapter = {
   id: string
@@ -2966,8 +2969,11 @@ export const readyStories = stories.filter((s) => s.status === 'ready' && s.chap
 
 export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index: number }
 
-/** Night numerals, in one place. */
-export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const
+/** Night numerals, in one place. Long-form chapters can run to XVII. */
+export const roman = [
+  'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+  'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII',
+] as const
 
 export const allChapters: ChapterRef[] = stories.flatMap((s) =>
   s.status === 'ready'

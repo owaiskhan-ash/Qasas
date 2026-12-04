@@ -5,7 +5,7 @@
 
 **Qur’an:** 12:1–7
 
-**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app; kept outside the ordinary season and audio manifests.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
@@ -196,4 +196,4 @@ Aur khwaab se bhi upar saare jahaan ka Rabb tha: sab jaanne wala, bada hikmat wa
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-1.mp3` · 5:27 · masculine narration voice `voice-12`.
 - **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-1.mp3` · 6:03 · masculine narration voice `voice-13`.
-- Generated directly from the narration scripts above. Available under **Longer versions** in the app, and stored outside the playable season manifest so it cannot enter ordinary autoplay.
+- Generated directly from the narration scripts above. Available under **Longer versions** in the app. The recording is listed in the audio manifest with an explicit long-form path, but it stays outside the ordinary season shelf and autoplay sequence.

@@ -32,7 +32,7 @@ export function usePlayback() {
 
 const KEY = 'qasas.progress.v1'
 
-export type Progress = Record<string, { scene: number; at: number; done?: boolean }>
+export type Progress = Record<string, { scene: number; at: number; done?: boolean; elapsed?: number }>
 
 export function loadProgress(): Progress {
   try {
@@ -42,9 +42,17 @@ export function loadProgress(): Progress {
   }
 }
 
-export function saveProgress(chapterId: string, scene: number, done = false) {
+export function saveProgress(chapterId: string, scene: number, done = false, elapsed?: number) {
   const all = loadProgress()
-  all[chapterId] = { scene, at: Date.now(), done }
+  all[chapterId] = {
+    scene,
+    at: Date.now(),
+    done,
+    // A long-form chapter is one scene, so the scene number alone would send
+    // a reader back to the beginning of a five-minute recording. Keeping the
+    // chapter-level playhead lets it resume like a normal multi-scene night.
+    ...(typeof elapsed === 'number' && Number.isFinite(elapsed) ? { elapsed } : {}),
+  }
   try {
     localStorage.setItem(KEY, JSON.stringify(all))
   } catch {

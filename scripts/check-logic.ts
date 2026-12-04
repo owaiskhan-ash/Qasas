@@ -1,9 +1,11 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
 import { allChapters, longerVersions, readyStories, stories } from '../src/data/stories'
+import { allLongerChapters, chapterById, nextChapter } from '../src/data/longChapters'
 import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
+import { loadProgress, saveProgress } from '../src/lib/store'
 
 // Every story's script is checked, whether its season is currently unlocked.
 const scriptChapters = stories.flatMap((s) => s.chapters)
@@ -319,20 +321,63 @@ ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/
 ok('the hero blurb comes from data, not a literal', /\{featured\.blurb\}/.test(homeSrc))
 ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(homeSrc))
 
-// The long-form shelf is a way into a chapter list, not an inert draft badge.
-// Keep it separate from the ordinary season manifest: these recordings have
-// one file per chapter and are intentionally not part of autoplay or search.
+// The long-form shelf opens a chapter list, and each ready chapter uses the
+// same Player as a season night. It stays out of the ordinary season shelf and
+// counts, but it is not a separate audio implementation.
 const appSrcForLonger = fsMod.readFileSync('src/App.tsx', 'utf8')
 const yusufLong = longerVersions.find((version) => version.id === 'yusuf-in-depth')
+const longManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { path?: string }[]>
 ok('Yusuf in Depth opens a chapter list from home', /onOpenLongerVersion\(version\.id\)/.test(homeSrc))
 ok('the app routes longer versions to their own screen', /name: 'longer'/.test(appSrcForLonger) && /<LongerVersionDetail/.test(appSrcForLonger))
 ok('Yusuf in Depth has all 17 planned chapters', yusufLong?.chapters.length === 17)
-ok('the long-form draft count follows ready chapters', yusufLong?.chapters.filter((chapter) => chapter.status === 'ready').length === 3)
+const readyLonger = (yusufLong?.chapters ?? []).filter((chapter) => chapter.status === 'ready')
+ok('the long-form draft count follows ready chapters', readyLonger.length >= 3)
+ok('long-form chapters stay out of the ordinary season shelf', !allChapters.some((chapter) => chapter.storyId === 'yusuf-in-depth'))
+ok('every ready long-form chapter reaches the ordinary player',
+  allLongerChapters.length === readyLonger.length &&
+    allLongerChapters.every((chapter) =>
+      chapter.scenes.length === 1 &&
+      chapter.scenes[0].text.length > 1000 &&
+      !!chapter.scenes[0].textHi &&
+      chapter.audioLanguages?.includes('en'),
+    ),
+  `${allLongerChapters.length} ready`,
+)
+ok('the shared player lookup opens long-form chapters', chapterById('yusuf-in-depth-1')?.title === 'The Best of Stories')
+ok('long-form autoplay stays inside the collection', (() => {
+  const after2 = nextChapter('yusuf-in-depth-2')
+  const after3 = nextChapter('yusuf-in-depth-3')
+  return after2?.id === 'yusuf-in-depth-3' && (!after3 || after3.storyId === 'yusuf-in-depth')
+})())
+ok('the long-form chapter list opens the shared player', /onOpenChapter=\{openChapter\}/.test(appSrcForLonger) && /chapter=\{chapterById\(route\.chapterId\)/.test(appSrcForLonger))
 for (const chapter of yusufLong?.chapters ?? []) {
   for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
     ok(`long-form audio ships ${chapter.id} ${lang}`, fsMod.existsSync(`public/${src}`), src)
+    ok(`long-form manifest points at ${chapter.id} ${lang}`, longManifest[`${lang}/${chapter.id}`]?.[0]?.path === src)
   }
 }
+
+// A one-scene chapter cannot resume from a scene number. It must keep the
+// playhead too, or a cold open restarts the whole recording.
+const realLocalStorage = globalThis.localStorage
+try {
+  const values = new Map<string, string>()
+  globalThis.localStorage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => { values.set(key, value) },
+    removeItem: (key: string) => { values.delete(key) },
+  } as Storage
+  saveProgress('yusuf-in-depth-1', 0, false, 125)
+  const savedLong = loadProgress()['yusuf-in-depth-1']
+  ok('long-form progress keeps the playhead', savedLong?.scene === 0 && savedLong.elapsed === 125)
+} finally {
+  globalThis.localStorage = realLocalStorage
+}
+const usePlayerResumeSrc = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
+ok('a single-scene chapter resumes from its saved playhead',
+  /chapter\.scenes\.length === 1 && savedElapsed > 1/.test(usePlayerResumeSrc) &&
+    /saveProgress\(chapter\.id, snap\.sceneIndex, ended, snap\.elapsed\)/.test(usePlayerResumeSrc),
+)
 
 
 // 18. the removed sections must stay removed, and the widgets must exist.
@@ -489,8 +534,14 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
 
   const clips = (chapter: string, n: number) =>
     Array.from({ length: n }, (_, i) => ({ scene: i, file: `${chapter}-${i}.mp3`, duration: 10 }))
-  const manifest: Record<string, { scene: number; file: string; duration: number }[]> = {}
+  const manifest: Record<string, { scene: number; file: string; duration: number; path?: string }[]> = {}
   for (const c of allChapters) manifest[`en/${c.id}`] = clips(c.id, c.scenes.length)
+  manifest['en/yusuf-in-depth-1'] = [{
+    scene: 0,
+    file: 'yusuf-in-depth-1.mp3',
+    duration: 326.504,
+    path: 'audio/longer/en/yusuf-in-depth-1.mp3',
+  }]
   const fetched: string[] = []
   g.fetch = async (path: string) => {
     if (String(path).includes('manifest.json')) return { ok: true, json: async () => manifest }
@@ -696,6 +747,24 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
   ok('a season nobody opened is left alone',
     allChapters.filter((c) => c.storyId === 'adam').every((c) => planned.chapters[c.id].state !== 'saving') &&
       !fetched.some((p) => p.includes('audio/en/adam-')))
+
+  // Long-form recordings use the same engine, but their files live under
+  // audio/longer. The manifest path must survive into the download store and
+  // the element, or the shared player would look in audio/en and go silent.
+  const longEngine = new Engine()
+  await longEngine.load(
+    'yusuf-in-depth-1',
+    [{ id: 'yusuf-in-depth-1-script', text: 'Before there was a well, there was a dream.' }],
+    { title: 'Yusuf in Depth', album: 'Qasas in Depth' },
+  )
+  await idle()
+  await longEngine.play()
+  await pause(20)
+  const longEl = elOf(longEngine)
+  ok('long-form clips use their explicit manifest path',
+    fetched.includes('audio/longer/en/yusuf-in-depth-1.mp3'))
+  ok('long-form audio plays through the shared engine', longEl.src.startsWith('blob:'))
+  longEngine.pause()
 
   await downloads.clear()
   g.window = saved.window
@@ -1044,8 +1113,12 @@ ok(
 const siteHtml = fsMod.readFileSync('site/index.html', 'utf8')
 const audioManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { file: string; scene: number; duration: number }[]>
 const sceneTotal = allChapters.reduce((n, c) => n + c.scenes.length, 0)
+const seasonIds = new Set(allChapters.map((chapter) => chapter.id))
 const audioStats = Object.fromEntries(['en', 'hi'].map((lang) => {
-  const entries = Object.entries(audioManifest).filter(([key]) => key.startsWith(`${lang}/`))
+  const entries = Object.entries(audioManifest).filter(([key]) => {
+    const [entryLang, chapterId] = key.split('/')
+    return entryLang === lang && seasonIds.has(chapterId)
+  })
   return [lang, {
     clips: entries.flatMap(([, list]) => list).filter((clip) => clip.file && clip.duration > 0).length,
     seconds: entries.flatMap(([, list]) => list).reduce((n, clip) => n + clip.duration, 0),

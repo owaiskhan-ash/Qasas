@@ -7,11 +7,15 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
+    "build:long-scripts": "node scripts/build-long-scripts.mjs",
+    "build:audio": "node scripts/build-audio.mjs",
+    "predev": "npm run build:long-scripts && npm run build:audio",
+    "prebuild": "npm run build:long-scripts && npm run build:audio",
     "preview": "vite preview --host 0.0.0.0",
     "audio:yusuf": "node scripts/prepare-yusuf-audio.mjs",
     "sync:android": "npm run build && npx cap sync android",
     "apk": "npm run sync:android && cd android && ./gradlew assembleDebug",
-    "check": "vite-node scripts/check-logic.ts"
+    "check": "node scripts/build-long-scripts.mjs --check && vite-node scripts/check-logic.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
