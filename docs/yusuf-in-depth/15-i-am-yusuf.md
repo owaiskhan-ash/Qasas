@@ -119,7 +119,7 @@ Phir Yusuf ki tawajjoh us walid ki taraf jaati hai jo intezaar kar raha hai.
 
 “Meri yeh qameez le jao aur mere walid ke chehre par daal do. Woh phir se dekhne lagenge. Aur apne poore khandaan ko lekar mere paas aao.”
 
-Jis kahani ne kabhi jhooth le jaane ke liye qameez istemaal ki thi, ab wahi qameez khushkhabri le ja rahi hai. Jo libaas kabhi Ya‘qūb ke paas jhoothe khoon ke saath laaya gaya tha, uske baad unke khoe hue samajhe jaane wale bete ki taraf se ek aur libaas aayega.
+Jis kahani ne kabhi jhooth le jaane ke liye qameez istemaal ki thi, ab wahi qameez khushkhabri le ja rahi hai. Jo libaas kabhi Ya‘qūb ke paas jhoothe nishaan ke saath laaya gaya tha, uske baad unke khoe hue samajhe jaane wale bete ki taraf se ek aur libaas aayega.
 
 Bhai roti maangne aaye the. Lautte waqt yeh khabar le ja rahe hain ke Yusuf zinda hai.
 
@@ -129,7 +129,7 @@ Maaf karne ka ek andaaz yeh hota hai, “Main tumhein saza nahi dun ga, lekin tu
 
 Iska matlab yeh nahi ke har zakhm ek din mein bhar jaata hai, ya bharosa dobara banane ki zaroorat nahi hoti. Matlab yeh hai ke Yusuf zakhm ko ghar ka hukmran nahi banne dete.
 
-Bhaiyon ne kabhi kaha tha, “Yusuf ko qatl kar do, ya use kahin door phenk do.”
+Bhaiyon ne kabhi kaha tha, “Yusuf ko hamesha ke liye door kar do.”
 
 Ab Yusuf kehte hain, “Apne poore khandaan ko mere paas lao.”
 

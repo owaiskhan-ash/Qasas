@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:94–101
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration does not speculate about the family’s private journey or the identity of relatives beyond the cited verses.
 
@@ -87,7 +87,7 @@ Phir khushkhabri laane wala pohanchta hai aur qameez Ya‘qūb ke chehre par daa
 
 Woh kehte hain, “Kya maine tumse nahi kaha tha ke main Allah ki taraf se woh jaanta hoon jo tum nahi jaante?”
 
-Jo qameez kabhi jhootha khoon le gayi thi, uske baad ek qameez sach le aayi. Jis bete ko murda bataya gaya tha, woh zinda hai. Jis gham ka koi aakhir nazar nahi aata tha, usse woh rehm mili jo raaste mein thi.
+Jo qameez kabhi jhootha nishaan le gayi thi, uske baad ek qameez sach le aayi. Jis bete ke na hone ki khabar di gayi thi, woh zinda hai. Jis gham ka koi aakhir nazar nahi aata tha, usse woh rehm mili jo raaste mein thi.
 
 Unke bete kehte hain, “Aye hamare walid, hamare gunahon ki maafi maangein. Hum khata-kaar the.”
 
@@ -115,7 +115,7 @@ Yahi us dil ki alamat hai jo theek ho chuka ho. Woh dard ko yaad kar sakta hai, 
 
 Phir Yusuf ek aisi dua karte hain jo unke neeche ke takht se kahin zyada ahem hai.
 
-“Aye mere Rabb, Tune mujhe hukumat ka kuch hissa diya aur waqiat ki ta‘beer ka ilm sikhaya. Aasman aur zameen ke paida karne wale, Tu duniya aur aakhirat mein mera wali hai. Mujhe musalmaan ki maut de aur nek logon ke saath mila.”
+“Aye mere Rabb, Tune mujhe hukumat ka kuch hissa diya aur waqiat ki ta‘beer ka ilm sikhaya. Aasman aur zameen ke paida karne wale, Tu duniya aur aakhirat mein mera wali hai. Mujhe musalmaan rakhte hue apne paas bula aur nek logon ke saath mila.”
 
 Unhein ikhtiyar mila, ilm mila, khandaan mila. Unki aakhri darkhwast aur zameen nahi. Khoobsurat anjaam hai.
 
@@ -125,7 +125,7 @@ Khwab poora ho gaya, lekin Yusuf khwab ke andar hamesha rehne ki dua nahi karte.
 
 Kahani ki asli takmeel yahi hai: sirf khandaan ka milna nahi, balke markaz mein khade shakhs ka yeh jaanna ke sab kuch kisne diya.
 
-Sitaron ne Allah ke chahe hue matlab mein jhuk kar dikha diya. Walid ko beta mil gaya. Bhaiyon ko maafi mil gayi. Bhandaron ne bhookon ko khana diya.
+Sitaron ne Allah ke chahe hue matlab mein jhuk kar dikha diya. Walid ko beta mil gaya. Bhaiyon ko maafi mil gayi. Bhandaron ne zarooratmandon ko khana diya.
 
 Aur Yusuf, apni duniyavi taakat ki sabse unchi jagah par, ab bhi ek banda hai jo khoobsurat anjaam maang raha hai.
 
@@ -176,6 +176,6 @@ Aur Yusuf, apni duniyavi taakat ki sabse unchi jagah par, ab bhi ek banda hai jo
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-16.mp3` · 3:38 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
