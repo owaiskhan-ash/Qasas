@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:23–29
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`; the account remains non-graphic.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The account is kept non-graphic and does not add private details from later reports.
 
@@ -73,21 +73,21 @@ Sometimes the way out of a trial is not a clever argument. Sometimes it is a bod
 
 Jis ghar ne Yusuf ko panah di thi, wahi agle imtihaan ki jagah ban jaata hai.
 
-Jis aurat ke ghar mein woh rehte hain, woh unhein apni taraf kheenchne ki koshish karti hai. Woh darwaze band kar deti hai. Kamra private ho jaata hai. Bahaane tayyar hain. Aur jise woh apni taraf kheench rahi hai, woh ek aisa naujawan hai jo apne khandaan se door, usi ki authority ke neeche reh raha hai.
+Ghar ki malika unhein ghalat raaste par le jaane ki koshish karti hai. Woh darwaze band kar deti hai. Bahaane tayyar hain. Aur jise woh apni taraf kheench rahi hai, woh ek aisa naujawan hai jo apne khandaan se door, usi ki authority ke neeche reh raha hai.
 
-Phir woh kehti hai, “Idhar aao.”
+Phir woh kehti hai, “Aao.”
 
 Yusuf jawaab dete hain, “Main Allah ki panah maangta hoon. Woh mera malik hai, jisne meri rehne ki jagah achhi banayi. Zalim kabhi falah nahi paate.”
 
-Woh lamhe se sauda nahi karte. Yeh bhi nahi sochte ke kisi ko pata nahi chalega. Woh us Zaat ka naam lete hain jo har band darwaze ke peeche bhi haazir hai.
+Woh lamhe se samjhauta nahi karte. Yeh bhi nahi sochte ke kisi ko pata nahi chalega. Woh us Zaat ka naam lete hain jo har band darwaze ke peeche bhi haazir hai.
 
 Aur unhein ek amanat yaad hai. Ghar ke malik ne unke saath acha sulook kiya hai. Us amanat ko todna zulm hoga. Aur zulm kabhi falah nahi laata, chahe kamre se nikalne ka sabse aasaan raasta wahi kyun na lage.
 
-Qur’an phir us lamhe ki shadeed haqeeqat ke baare mein kuch bohot saaf kehta hai. Woh aurat qasd kar chuki thi, aur Yusuf bhi mailan mehsoos karte agar apne Rabb ki burhaan na dekhte. Allah ne unse burai aur behayai ko isliye taala ke woh Unke chune hue bandon mein se the.
+Qur’an phir us lamhe ki shadeed haqeeqat ke baare mein kuch bohot saaf kehta hai. Woh apne iraade par qaa’im thi. Yusuf bhi uski taraf mail mehsoos kar sakte the, lekin unke Rabb ki burhaan saamne thi. Allah ne unhein burai aur gunah se mehfooz rakha, kyunke woh Unke chune hue bandon mein se the.
 
-Aayat humse yeh imagine karwane ko nahi kehti ke Yusuf ne kuch mehsoos hi nahi kiya. Aayat humein yeh batati hai ke unki hifazat ki gayi. Unke Rabb ki burhaan ko humein describe ya draw karne ki zaroorat nahi. Hum jo dekhte hain woh result hai: Allah ne unhein had paar karne se rok liya.
+Aayat yeh nahi kehti ke Yusuf ne kuch mehsoos hi nahi kiya. Aayat humein yeh batati hai ke unki hifazat ki gayi. Unke Rabb ki burhaan ko humein describe ya draw karne ki zaroorat nahi. Hum jo dekhte hain woh result hai: Allah ne unhein had paar karne se rok liya.
 
-Kabhi imaan ka matlab seene ke andar toofan ka na hona nahi hota. Kabhi imaan yeh hota hai ke Allah aapke aur us darwaze ke darmiyaan, jise aapko kholna nahi chahiye, koi aur cheez mazboot kar dete hain.
+Kabhi imaan ka matlab dil ke andar toofan ka na hona nahi hota. Kabhi imaan yeh hota hai ke Allah aapke aur us darwaze ke darmiyaan, jise aapko kholna nahi chahiye, koi aur cheez mazboot kar dete hain.
 
 Yusuf bhaagte hain.
 
@@ -95,11 +95,11 @@ Dono darwaze ki taraf lapakte hain, aur woh peeche se unki qameez pakad leti hai
 
 Private lamha achanak public ho jaata hai.
 
-Woh pehle bolti hai. “Jis shakhs ne tumhari biwi ke saath burai ka irada kiya, uski saza qaid ya dardnaak azaab ke siwa aur kya ho sakti hai?”
+Woh pehle bolti hai. “Jis shakhs ne tumhare ghar mein burai ka irada kiya, uski saza qaid ya dardnaak azaab ke siwa aur kya ho sakti hai?”
 
-Ilzaam haqeeqat ko ulta kar deta hai. Jo khud unka peecha kar rahi thi, ab woh apne aap ko hifazat ka mustahiq dikhati hai.
+Ilzaam haqeeqat ko ulta kar deta hai. Jo khud unhein ghalat raaste par le jaane ki koshish kar rahi thi, ab woh apne aap ko hifazat ka mustahiq dikhati hai.
 
-Yusuf saaf kehte hain, “Usi ne mujhe apni taraf kheenchne ki koshish ki.”
+Yusuf saaf kehte hain, “Usi ne mujhe ghalat raaste par le jaane ki koshish ki.”
 
 Phir uske khandaan ka ek shaahid bolta hai. Qameez dekho. Agar woh aage se phati hai, toh aurat sach keh rahi hai. Agar peeche se phati hai, toh woh jhooth bol rahi hai.
 
@@ -164,6 +164,6 @@ Kabhi imtihaan se nikalne ka raasta koi chaalaak daleel nahi hota. Kabhi woh bha
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-6.mp3` · 3:30 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`; filtered passages were rephrased without making the account graphic.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

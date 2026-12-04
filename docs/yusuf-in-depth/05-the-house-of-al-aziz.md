@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
+**Audio:** English generated with `voice-14`. Roman Hinglish generated with the established `voice-13`; filtered passages were rephrased in the saved script before regeneration.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add private details from later reports.
 
@@ -125,5 +125,5 @@ Aur us ghar ke band darwazon ke peeche, ek bilkul mukhtalif qism ka imtihaan int
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-5.mp3` · 2:58 · masculine narration voice `voice-14`.
-- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-5.mp3` · 3:22 · masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
