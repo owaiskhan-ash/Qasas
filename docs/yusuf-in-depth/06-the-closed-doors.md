@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`; the account remains non-graphic.
+**Audio:** English and Roman Hinglish generated. Roman Hinglish uses the established `voice-13`; filtered passages were rephrased and split without making the account graphic.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The account is kept non-graphic and does not add private details from later reports.
 
@@ -165,5 +165,5 @@ Kabhi imtihaan se nikalne ka raasta koi chaalaak daleel nahi hota. Kabhi woh bha
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-6.mp3` · 3:30 · masculine narration voice `voice-14`.
-- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`; filtered passages were rephrased without making the account graphic.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-6.mp3` · 4:06 · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

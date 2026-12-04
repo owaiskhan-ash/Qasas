@@ -71,7 +71,7 @@ And He can turn a room full of plotting into the place where His servant finally
 
 Kahani ghar se bahar nikalti hai, lekin shehar se nahi.
 
-Shehar ki aurtein baatein karne lagti hain. “Al-‘Azīz ki biwi apne naujawan ghulam ko apni taraf kheenchne ki koshish kar rahi hai. Mohabbat ne use gehra asar kar diya hai. Hum to use saaf gumrahi mein dekh rahi hain.”
+Shehar ki aurtein baatein karne lagti hain. “Al-‘Azīz ki biwi apne naujawan naukar ko apni taraf bulane ki koshish kar rahi hai. Mohabbat ne use gehra asar kar diya hai. Hum to use saaf gumrahi mein dekh rahi hain.”
 
 Unke alfaaz fikr jaise lagte hain. Lekin agli aayatein dikhati hain ke gheebat aur neki ek cheez nahi. Unhone uski kamzori dekh li hai. Jald hi woh khud usi manzar se aazmaayi jayengi.
 
