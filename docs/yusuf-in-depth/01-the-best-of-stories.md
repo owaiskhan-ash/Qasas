@@ -1,10 +1,15 @@
 # Yūsuf in Depth
 ## Chapter 1: The Best of Stories
 
-**Section:** Qasas in Depth  
-**Qur’an:** 12:1–7  
-**Status:** Draft for review. Chapters only; no scene divisions. Not yet integrated into the app or audio manifest.  
+**Section:** Qasas in Depth
+
+**Qur’an:** 12:1–7
+
+**Status:** Draft for review. Chapters only; no scene divisions. Not yet integrated into the app or audio manifest.
+
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
+
+**Audio:** English generated. Roman Hinglish in progress.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. No additional names, ages, dates, or miracles are supplied from unverified reports.
 
@@ -188,3 +193,9 @@ Aur khwaab se bhi upar saare jahaan ka Rabb tha: sab jaanne wala, bada hikmat wa
 
 **Qur’an 12:7**  
 لَّقَدْ كَانَ فِى يُوسُفَ وَإِخْوَتِهِۦٓ ءَايَـٰتٌۭ لِّلسَّآئِلِينَ
+
+## Audio
+
+- **English:** `public/audio/longer/en/yusuf-in-depth-1.mp3` · 5:27 · masculine narration voice `voice-12`.
+- **Roman Hinglish:** in progress · masculine narration voice `voice-13`.
+- Generated directly from the narration scripts above. The audio is stored outside the playable season manifest and is not yet wired into the app.
