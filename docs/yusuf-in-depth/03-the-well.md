@@ -135,13 +135,13 @@ Lekin aayat bhaiyon par khatam nahi hoti. Allah par khatam hoti hai.
 
 Qafile se pehle, Misr se pehle, kisi darwaze ke khulne se pehle, kuen mein kuch utar aaya. Rassi nahi. Seedhi nahi. Waada.
 
-Tum zinda rahoge aur is baat ko kahoge. Tum unke saamne dobara khade hoge. Aur unhein pata bhi nahi chalega ke tum kaun ho.
+Tum zindagi paoge aur ek din is waqia ko bayaan karoge. Tum unke saamne dobara khade hoge. Aur unhein pata bhi nahi chalega ke tum kaun ho.
 
 Yusuf ko diya gaya pehla tasalli yeh nahi ke yeh sab kyun hua. Pehla tasalli yeh hai ke uski kahani yahin khatam nahi.
 
 Yeh baat isliye khaas hai kyunke hum aksar poora naqsha maangte hain, jabke pehle qadam ke liye bas thodi roshni chahiye hoti hai. Yusuf ko aage ke tamam saal nahi bataye gaye. Use bas yeh bataya gaya ke aakhri lafz kuen ka nahi hoga.
 
-Aur iski timing ki narmi dekhiye. Wahi us waqt aati hai jab bhai faisla kar ke use anjaam de chuke hain, insaani dhoke ki sabse gehri jagah par. Allah Yusuf se mahal mein baad mein baat nahi karta. Us jagah baat karta hai jise bhaiyon ne har rehmat se bahar samajh liya tha.
+Aur iski timing ki narmi dekhiye. Wahi us waqt aati hai jab bhai faisla kar ke use anjaam de chuke hain, insani bewafai ki sabse gehri jagah par. Allah Yusuf se mahal mein baad mein baat nahi karta. Us jagah baat karta hai jise bhaiyon ne har rehmat se bahar samajh liya tha.
 
 Allah ki parwah hamesha kuan rok nahi deti. Kabhi woh shakhs ke saath kuen ke andar milti hai.
 

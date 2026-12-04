@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:21–22
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add private details from later reports.
 
@@ -63,7 +63,7 @@ And behind the closed doors of that house, a very different kind of trial is wai
 
 Qafila aage barhta hai, aur Yusuf Misr pohanch jaate hain.
 
-Woh kisi shahzade ki tarah nahi pohanchte. Na unke saath fauj hai, na koi khat, na aisa khandani naam jo darwaze khol de. Woh ek aise ladke ki tarah pohanchte hain jise khareeda aur becha ja chuka hai.
+Woh kisi shahzade ki tarah nahi pohanchte. Na unke saath fauj hai, na koi khat, na aisa khandani naam jo darwaze khol de. Woh ek aise ladke ki tarah pohanchte hain jo ab kisi aur ke ikhtiyar mein hai.
 
 Lekin suniye, unhein khareedne wala shakhs apni biwi se kya kehta hai.
 
@@ -73,7 +73,7 @@ Yeh bohot bade zulm ke andar ek chhota sa jumla hai. Yusuf abhi bhi azaad nahi. 
 
 Kabhi hum Allah se poori situation badalne ko kehte hain, aur woh shuruaat kisi ek insaan ke lehje se karte hain.
 
-Kharidne wala ek kaam aane wala larka dekhta hai, shayad aisa bachcha bhi jise woh apna le-palak bana sake. Use poori kahani nahi dikhayi deti. Use nahi pata ke saamne khada ladka ek din mulk ke bhandaron par ikhtiyar paayega. Woh ghar ka faisla kar raha hai. Allah apne nabi ko qadam jamane ki jagah de rahe hain.
+Ghar ka maalik unmein kaam aane ki salahiyat dekhta hai, aur shayad farzand banane ka khayal bhi. Use poori kahani nahi dikhayi deti. Use nahi pata ke saamne khada ladka ek din mulk ke bhandaron par ikhtiyar paayega. Woh ghar ka faisla kar raha hai. Allah apne nabi ko qadam jamane ki jagah de rahe hain.
 
 “Aur isi tarah Humne Yusuf ko zameen mein qadam jamane ki jagah di, taake Hum unhein waqiat ki ta‘beer sikhayein. Aur Allah apne kaam par ghaalib hai, lekin aksar log nahi jaante.”
 
@@ -124,6 +124,6 @@ Aur us ghar ke band darwazon ke peeche, ek bilkul mukhtalif qism ka imtihaan int
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-5.mp3` · 2:58 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
