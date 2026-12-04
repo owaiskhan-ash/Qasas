@@ -1,6 +1,6 @@
 # Hūd (عليه السلام) — paired script draft
 
-**Status:** integrated in `src/data/stories.ts`, with paired English and Roman Hinglish scenes, citations, `leftOut` notes, six illustrations, and all 50 narration clips. **Locked for Season 2:** Hūd remains `status: 'soon'`, excluded from `readyStories` and `allChapters`, with no generated site page and no playback-manifest entries. Do not open it until the Season 2 release. This document remains the language-by-language source for audio production.
+**Status:** integrated in `src/data/stories.ts`, with paired English and Roman Hinglish scenes, citations, `leftOut` notes, six illustrations, and all 50 narration clips. **Unlocked on this test branch** so the complete story can be exercised in the app. Keep the Season 2 release decision separate from this test build.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is written for narration, not translated word-for-word. Neither version copies a published translation. Dialogue is a careful paraphrase of the cited meaning; it is not presented as a verbatim translation of the Qur’an.
 

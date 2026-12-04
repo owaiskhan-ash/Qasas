@@ -100,20 +100,23 @@ const shipped = new Set(fsMod.readdirSync('public/assets/scenes'))
 const missingArt = opens.filter((o) => !shipped.has(o))
 ok('every night opening image ships', missingArt.length === 0, missingArt.join(', '))
 
-// Hud is staged for Season 2. Keep its paired scripts, references, and art
-// validated while its lock keeps it out of the playable seasons list.
+// Hud is staged for Season 2. Its status controls whether this is a locked
+// staging build or an unlocked test build, so the same checks can verify both.
 const hudStory = stories.find((s) => s.id === 'hud')
 const hudChapters = hudStory?.chapters ?? []
 const hudScenes = hudChapters.flatMap((c) => c.scenes)
+const hudUnlocked = hudStory?.status === 'ready'
+const hudOnShelf = readyStories.some((s) => s.id === 'hud')
+const hudPlayableNights = allChapters.filter((c) => c.storyId === 'hud').length
 const hudMissingRefs = hudScenes.flatMap((s) => s.refs.filter((r) => r.degree === 'quran' && !verseText(r.loc)).map((r) => r.loc))
 const hudMissingArt = hudScenes.map((s) => s.image).filter((image) => !shipped.has(image))
 ok('Hud draft has five chapters and 25 scenes', hudChapters.length === 5 && hudScenes.length === 25, `${hudChapters.length} chapters, ${hudScenes.length} scenes`)
-ok('Hud stays locked for Season 2',
-  hudStory?.status === 'soon' &&
-    !readyStories.some((s) => s.id === 'hud') &&
-    !allChapters.some((c) => c.storyId === 'hud'))
-ok('locked Hud has no public site page or site artwork',
-  !fsMod.existsSync('site/stories/hud/index.html') && !fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg'))
+ok('Hud shelf and playable nights follow its status',
+  hudOnShelf === hudUnlocked && hudPlayableNights === (hudUnlocked ? hudChapters.length : 0),
+  `${hudStory?.status}, ${hudPlayableNights} playable nights`)
+ok('Hud site page and artwork follow its status',
+  fsMod.existsSync('site/stories/hud/index.html') === hudUnlocked &&
+    fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg') === hudUnlocked)
 ok('Hud draft has Roman Hinglish for every English scene', hudScenes.every((s) => !!s.textHi))
 const hudClips = hudChapters.flatMap((c) => c.scenes.flatMap((_, i) => [
   `public/audio/en/${c.id}-${i}.mp3`,
@@ -250,8 +253,10 @@ for (const c of allChapters) {
 ok('every shipped scene has narration in both languages', silent.length === 0,
   silent.length ? `${silent.length} silent: ${silent.slice(0, 6).join(' ')}...` : 'all clips present')
 ok('the manifest covers every night in both narration languages', allChapters.every((c) => manifest[`en/${c.id}`] && manifest[`hi/${c.id}`]))
-ok('locked Hud clips stay out of the playback manifest',
-  !Object.keys(manifest).some((key) => /^([a-z]+)\/hud-/.test(key)))
+const hudManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/hud-/.test(key))
+ok('Hud audio manifest entries follow its status',
+  hudManifestKeys.length === (hudUnlocked ? hudChapters.length * 2 : 0),
+  `${hudManifestKeys.length} entries`)
 const hiIncomplete: string[] = []
 for (const c of allChapters) {
   const list = manifest[`hi/${c.id}`]

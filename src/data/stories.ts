@@ -2811,9 +2811,9 @@ const hud: Story = {
   blurb: 'A people strong in the land, and a messenger who called them back to Allah.',
   cover: 'hud-ahqaf.png',
   accent: '#8A8578',
-  // Season 2 is deliberately locked. Keep it out of the playable shelf,
-  // generated site pages, and playback manifest until the release is opened.
-  status: 'soon',
+  // Unlocked on this branch for testing. Season 2 remains a separate release
+  // decision; do not merge this status change as a public release by accident.
+  status: 'ready',
   chapters: [hud1, hud2, hud3, hud4, hud5],
 }
 
