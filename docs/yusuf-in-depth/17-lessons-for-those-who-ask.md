@@ -213,6 +213,6 @@ Woh us Rabb ka tha jo har chapter mein unke saath tha, aur jo aaj bhi har sunne 
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-12`.
+- **English:** pending · planned masculine narration voice `voice-14`.
 - **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

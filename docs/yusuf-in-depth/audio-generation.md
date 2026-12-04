@@ -28,10 +28,18 @@ The script splits only at paragraph boundaries and verifies that joining the pas
 
 | Language | Voice | Final file |
 |---|---|---|
-| English | `voice-12` | `public/audio/longer/en/yusuf-in-depth-<n>.mp3` |
+| English, new recordings | `voice-14` | `public/audio/longer/en/yusuf-in-depth-<n>.mp3` |
 | Roman Hinglish | `voice-13` | `public/audio/longer/hi/yusuf-in-depth-<n>.mp3` |
 
-Both are masculine narration voices. Generate the numbered text files in order, save the MP3s beside them, and join the passages in that same order into the final file. Check that the finished file decodes and that its duration is reasonable before committing it.
+All three voices are masculine narration voices. `voice-13` is the established Roman Hinglish voice used by Chapters 1–3; do not substitute an automatically assigned voice. Chapters 1–3 English used `voice-12`; new English recordings use `voice-14`, selected in the latest audition. Generate the numbered text files in order, save the MP3s beside them, and join the passages in that same order into the final file. Check that the finished file decodes and that its duration is reasonable before committing it.
+
+To join the generated passages without re-encoding them:
+
+```bash
+node scripts/join-mp3.cjs public/audio/longer/en/yusuf-in-depth-<n>.mp3   art/audio-drafts/yusuf-in-depth/yusuf-in-depth-<n>/en/01.mp3   art/audio-drafts/yusuf-in-depth/yusuf-in-depth-<n>/en/02.mp3
+```
+
+List every passage in filename order. The helper removes each clip's local Info/Xing duration header, joins the audio frames, and writes the final MP3. Verify the result with `music-metadata` or the app's audio build before committing.
 
 When a new recording is added, update its `audio` path and `duration` in `longerVersions` (`src/data/stories.ts`), then run `npm run build:audio`. The normal `npm run dev` and `npm run build` commands also refresh the manifest automatically. This is what makes the recording available to the shared player.
 
@@ -48,5 +56,19 @@ A hosted speech service may apply its own content filter. Treat that as a speech
 | 1. The Best of Stories | 5:27 | 6:03 |
 | 2. The Brothers’ Plot | 4:24 | 4:31 |
 | 3. The Well | 3:57 | Pending |
+| 4. The Shirt and the Caravan | 5:03 | In progress |
+| 5. The House of al-‘Azīz | Pending | Pending |
+| 6. The Closed Doors | Pending | Pending |
+| 7. The Women of the City | Pending | Pending |
+| 8. The Prison and the Two Dreams | Pending | Pending |
+| 9. The King’s Dream | Pending | Pending |
+| 10. The Truth Before Freedom | Pending | Pending |
+| 11. The Storehouses of the Land | Pending | Pending |
+| 12. The Brothers Return | Pending | Pending |
+| 13. The Cup and the Search | Pending | Pending |
+| 14. The Father’s Grief | Pending | Pending |
+| 15. I Am Yūsuf | Pending | Pending |
+| 16. The Dream Fulfilled | Pending | Pending |
+| 17. Lessons for Those Who Ask | Pending | Pending |
 
-Chapter 3’s first Roman Hinglish pass was partly declined by the speech service. The script is complete and saved; its audio can be resumed at any time with the preparation command above.
+Chapter 3’s first Roman Hinglish pass was partly declined by the speech service. Chapter 4’s Hindi pass also needed one meaning-preserving rephrase, which was saved back into the script before regeneration.

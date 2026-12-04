@@ -176,6 +176,6 @@ Aur Misr mein, jis shakhs se woh milne wale hain, woh unse ek aisa sawaal karne 
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-12`.
+- **English:** pending · planned masculine narration voice `voice-14`.
 - **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

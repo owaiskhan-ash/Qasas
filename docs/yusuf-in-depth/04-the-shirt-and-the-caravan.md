@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending. No audio has been generated for this chapter yet.
+**Audio:** English generated with `voice-14`. Roman Hinglish in progress with the established `voice-13`; one filtered passage was rephrased in the script before regeneration.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration stays with the Qur’an’s restrained account and does not add graphic details from later reports.
 
@@ -129,7 +129,7 @@ Yeh us shakhs ka sabr nahi jo kuch mehsoos hi nahi karta. Ya‘qūb ne abhi wohi
 
 Lekin woh is dard ko apna agla jumla chunne nahi dete.
 
-Khoobsurat sabr ka matlab hamesha bahar se khamosh rehna nahi hota. Iska matlab hai ke dil zulm ko apna lehja nahi sikhne deta. Insaan jhooth ko dekh sakta hai, phir bhi jhootha banne se inkaar kar sakta hai. Zakhmi ho sakta hai, phir bhi paas khade kisi shakhs ko zakhm dene se bach sakta hai.
+Khoobsurat sabr ka matlab hamesha bahar se khamosh rehna nahi hota. Iska matlab hai ke dil zulm ko apna lehja nahi sikhne deta. Insaan jhooth ko dekh sakta hai, phir bhi jhootha banne se inkaar kar sakta hai. Takleef pohanch sakti hai, phir bhi paas khade kisi shakhs ko takleef dene se bach sakta hai.
 
 Aur dekhiye Ya‘qūb madad ke liye kis taraf dekhte hain. Apni is salahiyat par nahi ke woh unka pol khol dein. Is umeed par bhi nahi ke woh achanak maan jayenge. “Allah hi se madad maangi ja sakti hai.”
 
@@ -221,6 +221,6 @@ Na aansu. Na sikke. Na Misr ka raasta.
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-12`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-4.mp3` · 5:03 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
