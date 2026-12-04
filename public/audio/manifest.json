@@ -1128,5 +1128,21 @@
       "duration": 181.838,
       "path": "audio/longer/en/yusuf-in-depth-11.mp3"
     }
+  ],
+  "hi/yusuf-in-depth-11": [
+    {
+      "file": "yusuf-in-depth-11.mp3",
+      "scene": 0,
+      "duration": 208.584,
+      "path": "audio/longer/hi/yusuf-in-depth-11.mp3"
+    }
+  ],
+  "en/yusuf-in-depth-12": [
+    {
+      "file": "yusuf-in-depth-12.mp3",
+      "scene": 0,
+      "duration": 209.267,
+      "path": "audio/longer/en/yusuf-in-depth-12.mp3"
+    }
   ]
 }

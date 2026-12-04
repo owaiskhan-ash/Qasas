@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:58–68
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration does not add private dialogue between Yūsuf and his brothers beyond the cited verses.
 
@@ -79,7 +79,7 @@ Qur’an yeh nahi kehta ke Yusuf ne unki tauheen ki. Badle ki koi taqreer bhi na
 
 Woh yaad dilate hain ke woh poori naap dete hain aur mehmaan-nawazi mein behtareen hain. Lekin agar bhai ko nahi laoge, toh aage naap nahi milegi, aur tum mere qareeb bhi nahi aa paoge.
 
-Yusuf apna ikhtiyar unhein kuchalne ke liye istemaal nahi kar rahe. Woh use khandaan ki haqeeqat kholne ke liye istemaal kar rahe hain. Ghar par ek aur bhai hai, woh jo unki maa ka bhi bhai hai, aur Yusuf chahte hain ke use mehfooz taur par saamne laya jaye.
+Yusuf apne ikhtiyar ka galat istemaal nahi kar rahe. Woh use khandaan ki haqeeqat kholne ke liye istemaal kar rahe hain. Ghar par ek aur bhai hai, woh jo unki maa ka bhi bhai hai, aur Yusuf chahte hain ke use mehfooz taur par saamne laya jaye.
 
 Phir apne khadimon se kehte hain ke unka maal unke jholon mein rakh do, taake jab apne logon ke paas lautain toh use dekh lein, aur shayad phir aayein.
 
@@ -176,6 +176,6 @@ Aur jo shakhs unhein pehchan chuka hai, woh ab bhi intezaar kar raha hai.
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-12.mp3` · 3:29 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

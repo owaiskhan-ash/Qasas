@@ -9,7 +9,7 @@
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
+**Audio:** English and Roman Hinglish generated. Roman Hinglish uses the established `voice-13`; filtered passages were rephrased and split.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration does not add an exact system of government or private meetings beyond the cited verses.
 
@@ -141,5 +141,5 @@ Aur agla imtihaan sirf yeh nahi hoga ke Yusuf mulk chala sakte hain ya nahi. Imt
 ## Audio
 
 - **English:** `public/audio/longer/en/yusuf-in-depth-11.mp3` · 3:02 · masculine narration voice `voice-14`.
-- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
+- **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-11.mp3` · 3:29 · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
