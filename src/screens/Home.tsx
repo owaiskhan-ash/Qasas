@@ -232,11 +232,25 @@ export function Home({
             so the shape of the whole collection is visible before any tap.
             A tap opens that prophet's nights; it used to swap the hero in
             place, which left no way to choose a night from here. */}
+        <div style={{ marginTop: 20, marginBottom: 12 }}>
+          <SectionLabel>Select prophet</SectionLabel>
+          <div
+            style={{
+              fontFamily: font.body,
+              fontSize: 11.5,
+              color: t.muted,
+              marginTop: 5,
+              fontWeight: 300,
+            }}
+          >
+            Choose a prophet to begin listening.
+          </div>
+        </div>
         <div
           style={{
             display: 'flex',
             gap: 8,
-            marginTop: 18,
+            marginTop: 0,
             marginBottom: 22,
             overflowX: 'auto',
             scrollbarWidth: 'none',
