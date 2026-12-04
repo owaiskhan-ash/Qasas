@@ -75,9 +75,9 @@ Shehar ki aurtein baatein karne lagti hain. “Al-‘Azīz ki biwi apne naujawan
 
 Unke alfaaz fikr jaise lagte hain. Lekin agli aayatein dikhati hain ke gheebat aur neki ek cheez nahi. Unhone uski kamzori dekh li hai. Jald hi woh khud usi manzar se aazmaayi jayengi.
 
-Woh unki baatein sunti hai aur unhein apne ghar dawat deti hai. Ek mehfil tayyar karti hai, har aurat ko chaaku deti hai, phir Yusuf se kehti hai ke unke saamne aayein.
+Woh unki baatein sunti hai aur unhein apne ghar dawat deti hai. Ek mehfil tayyar karti hai, har aurat ko phal kaatne ka chaaku deti hai, phir Yusuf se kehti hai ke unke saamne aayein.
 
-Woh kamre mein daakhil hote hain, aur aurtein itni hairan hoti hain ke apne haath kaat leti hain. “Allah paak hai! Yeh koi insaan nahi. Yeh toh koi karīm farishta hai.”
+Woh kamre mein daakhil hote hain, aur aurtein itni hairan hoti hain ke apne haath zakhmi kar leti hain. “Allah paak hai! Yeh koi insaan nahi. Yeh toh koi karīm farishta hai.”
 
 Qur’an humse khubsurti ki ibadat karwane ko nahi keh raha. Yeh dikha raha hai ke kitni jaldi tanqeed karne walon se bhara kamra apna yaqeen kho sakta hai. Ek lamha pehle woh kisi aur ke be-ikhtiyar hone ki baat kar rahe the. Ab woh apne hi haathon par qaboo nahi rakh pa rahe.
 

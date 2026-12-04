@@ -83,7 +83,7 @@ Woh lamhe se samjhauta nahi karte. Yeh bhi nahi sochte ke kisi ko pata nahi chal
 
 Aur unhein ek amanat yaad hai. Ghar ke malik ne unke saath acha sulook kiya hai. Us amanat ko todna zulm hoga. Aur zulm kabhi falah nahi laata, chahe kamre se nikalne ka sabse aasaan raasta wahi kyun na lage.
 
-Qur’an phir us lamhe ki shadeed haqeeqat ke baare mein kuch bohot saaf kehta hai. Woh apne iraade par qaa’im thi. Yusuf bhi insaani kamzori mehsoos kar sakte the, lekin unke Rabb ki burhaan saamne thi. Allah ne unhein burai aur gunah se mehfooz rakha, kyunke woh Unke chune hue bandon mein se the.
+Qur’an phir us lamhe ki shadeed haqeeqat ke baare mein kuch bohot saaf kehta hai. Woh apne iraade par qaa’im thi. Yusuf ka dil bhi us taraf jhuk sakta tha, agar unke Rabb ki burhaan saamne na hoti. Allah ne unhein burai aur gunah se mehfooz rakha, kyunke woh Unke chune hue bandon mein se the.
 
 Aayat yeh nahi kehti ke Yusuf ne kuch mehsoos hi nahi kiya. Aayat humein yeh batati hai ke unki hifazat ki gayi. Unke Rabb ki burhaan ko humein describe ya draw karne ki zaroorat nahi. Hum jo dekhte hain woh result hai: Allah ne unhein had paar karne se rok liya.
 
