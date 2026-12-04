@@ -68,7 +68,7 @@ function weight(text: string): number {
     const core = tok.replace(/[^A-Za-zÀ-ɏ؀-ۿ]/g, '')
     w += 1 + core.length / 2
     if (/[.!?]["”]?$/.test(tok)) w += 5
-    else if (/[,;:—]["”]?$/.test(tok)) w += 2
+    else if (/[,;:\u2014]["”]?$/.test(tok)) w += 2
   }
   return w
 }

@@ -1,4 +1,4 @@
-# Hūd (عليه السلام) — paired script draft
+# Hūd (عليه السلام): paired script draft
 
 **Status:** integrated in `src/data/stories.ts`, with paired English and Roman Hinglish scenes, citations, `leftOut` notes, six illustrations, and all 50 narration clips. **Unlocked on this test branch** so the complete story can be exercised in the app. Keep the Season 2 release decision separate from this test build.
 
@@ -8,7 +8,7 @@ The five chapters follow a listening order through multiple Qur’anic retelling
 
 ---
 
-## Chapter I — A Brother to His People
+## Chapter I: A Brother to His People
 
 ### Scene 1 · Al-Aḥqāf
 **Qur’an:** 46:21; 7:65; 11:50
@@ -44,7 +44,7 @@ Unhone is da‘wat ke badle koi ujrat nahi maangi. Imaan ko sauda nahi banaya, a
 Then came an invitation with mercy in it: ask your Lord to forgive you, and turn back to Him. Hūd spoke of rain sent in abundance, and strength added to strength. The promise was not a licence for pride. It was a door back to gratitude, before strength became the only thing they trusted.
 
 **Roman Hinglish**  
-Phir maafi aur rujoo ki da‘wat aayi: apne Rabb se maghfirat maango, aur usi ki taraf palat aao. Hud ne baarish ki farawani aur quwwat mein izafe ka zikr kiya. Yeh waada takabbur ka bahaana nahi tha. Yeh shukr ki taraf lautne ka darwaza tha—isse pehle ki quwwat hi unka bharosa ban jaaye.
+Phir maafi aur rujoo ki da‘wat aayi: apne Rabb se maghfirat maango, aur usi ki taraf palat aao. Hud ne baarish ki farawani aur quwwat mein izafe ka zikr kiya. Yeh waada takabbur ka bahaana nahi tha. Yeh shukr ki taraf lautne ka darwaza tha, isse pehle ki quwwat hi unka bharosa ban jaaye.
 
 ### Scene 5 · A warning, and an adviser
 **Qur’an:** 7:67–68; 26:125–127; 46:21
@@ -57,7 +57,7 @@ Hud ne apne aap ko saare jahaan ke Rabb ka rasool aur apni qaum ka khairkhwah ba
 
 ---
 
-## Chapter II — Strength Is Not a God
+## Chapter II: Strength Is Not a God
 
 ### Scene 1 · After Nūḥ
 **Qur’an:** 7:69
@@ -72,10 +72,10 @@ Hud ne ‘Aad ko yaad dilaya ki woh Nuh ki qaum ke baad aaye the. Qur’an kehta
 **Qur’an:** 26:128
 
 **English**  
-The Qur’an asks about the landmarks they built on every height—as if making a mark on the horizon were enough. Hūd’s question is not an argument against skill or beauty. It asks what happens when building becomes vanity, and a people begin to build only to be seen.
+The Qur’an asks about the landmarks they built on every height, as if making a mark on the horizon were enough. Hūd’s question is not an argument against skill or beauty. It asks what happens when building becomes vanity, and a people begin to build only to be seen.
 
 **Roman Hinglish**  
-Qur’an un buland jagahon par banaye gaye nishaanon ke baare mein sawaal uthata hai—jaise door se nazar aana hi kaafi ho. Hud hunar ya khoobsurti ke khilaaf baat nahi kar rahe. Sawaal yeh hai: jab tameer dikhave mein badal jaaye, aur log sirf nazar aane ke liye banane lagen, tab kya hota hai?
+Qur’an un buland jagahon par banaye gaye nishaanon ke baare mein sawaal uthata hai, jaise door se nazar aana hi kaafi ho. Hud hunar ya khoobsurti ke khilaaf baat nahi kar rahe. Sawaal yeh hai: jab tameer dikhave mein badal jaaye, aur log sirf nazar aane ke liye banane lagen, tab kya hota hai?
 
 ### Scene 3 · As if forever
 **Qur’an:** 26:129
@@ -90,7 +90,7 @@ Hud un badi tameeron ka bhi zikr karte hain, jaise banane walon ko lagta ho ki w
 **Qur’an:** 26:132–134
 
 **English**  
-Their provision was not hidden: livestock, children, gardens, springs. Hūd names what the people already know they have. The point is not to shame them for receiving good things. It is to ask whether abundance has made them remember the Giver—or made them forget Him.
+Their provision was not hidden: livestock, children, gardens, springs. Hūd names what the people already know they have. The point is not to shame them for receiving good things. It is to ask whether abundance has made them remember the Giver, or made them forget Him.
 
 **Roman Hinglish**  
 Unki ne‘matein chhupi hui nahi thi: maweshi, aulaad, baagh aur chashme. Hud un cheezon ka naam lete hain jinse qaum khud waaqif thi. Maqsad yeh nahi ki ne‘mat milne par unhein sharminda kiya jaaye. Sawaal bas yeh hai: farawani ne dene wale ki yaad badhai, ya use bhula diya?
@@ -106,7 +106,7 @@ Qur’an unka ek sakht da‘wa sunata hai: humse zyada taaqatwar kaun hai? Hud y
 
 ---
 
-## Chapter III — The Message Rejected
+## Chapter III: The Message Rejected
 
 ### Scene 1 · They called him foolish
 **Qur’an:** 7:66–67
@@ -155,7 +155,7 @@ Hud kehte hain: tum sab mil kar jo chaaho tadbeer kar lo, mohlat bhi mat do. Phi
 
 ---
 
-## Chapter IV — The Cloud Over the Valley
+## Chapter IV: The Cloud Over the Valley
 
 ### Scene 1 · Bring what you warn us of
 **Qur’an:** 7:70–71; 26:135–138; 46:22
@@ -204,7 +204,7 @@ Ab tanbeeh sirf logon ke darmiyan kahi gayi baat nahi rahi. Woh aa chuki thi. Qu
 
 ---
 
-## Chapter V — The Wind, and Those Who Were Saved
+## Chapter V: The Wind, and Those Who Were Saved
 
 ### Scene 1 · A furious wind
 **Qur’an:** 41:16; 51:41–42; 54:18–20; 69:6
@@ -249,7 +249,7 @@ Riwayat ‘Aad par khatam nahi hoti. Qur’an kehta hai ki Allah ne Hud aur unke
 The Qur’an remembers ‘Ād through their rejection, their arrogance, and the warning that followed. It also names Hūd, the messenger who called them with patience and trust. The story leaves a question with every age: when strength, comfort, and old habits speak loudly, will we still hear the truth?
 
 **Roman Hinglish**  
-Qur’an ‘Aad ko unke inkaar, takabbur aur uske baad aayi tanbeeh ke saath yaad karta hai. Aur Hud ko bhi—us rasool ko jisne sabr aur tawakkul ke saath apni qaum ko pukara. Yeh kahani har daur se ek sawaal karti hai: jab taaqat, aaraam aur purani aadatein zor se bolen, kya hum phir bhi sach sunenge?
+Qur’an ‘Aad ko unke inkaar, takabbur aur uske baad aayi tanbeeh ke saath yaad karta hai. Aur Hud ko bhi, us rasool ko jisne sabr aur tawakkul ke saath apni qaum ko pukara. Yeh kahani har daur se ek sawaal karti hai: jab taaqat, aaraam aur purani aadatein zor se bolen, kya hum phir bhi sach sunenge?
 
 ---
 

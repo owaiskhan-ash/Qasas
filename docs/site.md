@@ -55,7 +55,7 @@ listing them.
 
 ### The hero art
 
-The hero painting is `art/og-image-raw.png` at 1376x768 — the one the page has
+The hero painting is `art/og-image-raw.png` at 1376x768 ,  the one the page has
 always shown. It is also the largest that painting exists at, so there is no 4K
 master to export. `node scripts/build-landing-art.mjs` builds a ladder instead,
 one frame per screen:
@@ -237,7 +237,7 @@ gitignored; only the script and the folders are tracked. Captions live in the
 ```
 node scripts/build-site.mjs
 npx --yes html-validate@9 --config .htmlvalidate.json site/index.html site/privacy.html site/terms.html site/404.html site/privacy/index.html site/terms/index.html
-grep -rn "—\|–" site/ --include=*.html --include=*.css --include=*.js
+grep -rnP '\x{2014}|\x{2013}' site/ --include=*.html --include=*.css --include=*.js
 ```
 
 The config file `.htmlvalidate.json` lives at the repository root. Every local
