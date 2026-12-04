@@ -5,11 +5,11 @@
 
 **Qur’an:** 12:50–53
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 
-**Audio:** English and Roman Hinglish pending.
+**Audio:** English generated with `voice-14`. Roman Hinglish is in production with the established `voice-13`.
 
 > Qur’anic dialogue in the narration is a careful rendering of the cited meaning, not a replacement for the verified Arabic verse or a published translation. The narration follows the Qur’an’s public clarification of Yūsuf’s innocence and does not add private court proceedings.
 
@@ -77,7 +77,7 @@ Badshah ta‘beer sunta hai aur hukm deta hai.
 
 Saalon se Yusuf kisi darwaze ke khulne ka intezaar kar rahe hain. Ab elchi unke saamne woh hukm lekar khada hai jo unki qaid khatam kar sakta hai. Woh bahar ja sakte hain.
 
-Lekin Yusuf kehte hain, “Apne malik ke paas laut jao aur unse un aurton ke baare mein poochho jinhone apne haath kaate the. Mera Rabb unki chaal ko khoob jaanta hai.”
+Lekin Yusuf kehte hain, “Apne malik ke paas laut jao aur unse un aurton ke baare mein poochho jinhone apne haath zakhmi kiye the. Mera Rabb unki chaal ko khoob jaanta hai.”
 
 Woh sawaal ko daba hua nahi rehne dete.
 
@@ -85,7 +85,7 @@ Yeh azaadi se inkaar nahi. Yeh is baat se inkaar hai ke azaadi sach ka badla ban
 
 Naam saaf karne aur badla lene mein farq hai, aur yeh kehna ke jhooth ko qaim nahi rehna chahiye. Yusuf aurton ki tauheen nahi chahte. Woh sirf yeh chahte hain ke sawaal poocha jaye.
 
-Toh badshah unhein bulata hai aur kehta hai, “Jab tumne Yusuf ko unki taraf kheenchne ki koshish ki thi, us waqt tumhara kya haal tha?”
+Toh badshah unhein bulata hai aur kehta hai, “Jab tumne Yusuf ko apni taraf bulane ki koshish ki thi, us waqt tumhara kya haal tha?”
 
 Woh kehti hain, “Allah paak hai! Humne usmein koi burai nahi jaani.”
 
@@ -152,6 +152,6 @@ Jo insaan mulk ki amanat lene wala hai, woh apne nafs par bharosa karne se pehle
 
 ## Audio
 
-- **English:** pending · planned masculine narration voice `voice-14`.
-- **Roman Hinglish:** pending · planned masculine narration voice `voice-13`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-10.mp3` · 3:06 · masculine narration voice `voice-14`.
+- **Roman Hinglish:** in progress · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.
