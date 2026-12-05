@@ -5,7 +5,7 @@
 
 **Qur’an:** 12:16–20
 
-**Status:** Script drafted for review. Chapters only; no scene divisions. Saved in Git before audio production; the app chapter remains **In preparation** until a recording is published.
+**Status:** Draft for review. Chapters only; no scene divisions. Available under **Longer versions** in the app with the same script and audio player as the main stories.
 
 **Languages:** English and conversational Roman Hinglish. The Hinglish is an adaptation for narration, not a word-for-word translation.
 

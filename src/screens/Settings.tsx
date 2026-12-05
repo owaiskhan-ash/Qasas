@@ -10,7 +10,7 @@ import { tick, press } from '../lib/haptics'
 import { downloads, useDownloads } from '../lib/downloads'
 
 /** Kept in step with package.json when a release is cut. */
-const APP_VERSION = '1.10.1'
+const APP_VERSION = '1.11.0'
 
 const formatBytes = (n: number) =>
   n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`
