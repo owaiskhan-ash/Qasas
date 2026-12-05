@@ -55,20 +55,20 @@ A hosted speech service may apply its own content filter. Treat that as a speech
 |---|---|---|
 | 1. The Best of Stories | 5:27 | 6:03 |
 | 2. The Brothers’ Plot | 4:24 | 4:31 |
-| 3. The Well | 3:57 | Pending |
-| 4. The Shirt and the Caravan | 5:03 | In progress |
-| 5. The House of al-‘Azīz | Pending | Pending |
-| 6. The Closed Doors | Pending | Pending |
-| 7. The Women of the City | Pending | Pending |
-| 8. The Prison and the Two Dreams | Pending | Pending |
-| 9. The King’s Dream | Pending | Pending |
-| 10. The Truth Before Freedom | Pending | Pending |
-| 11. The Storehouses of the Land | Pending | Pending |
-| 12. The Brothers Return | Pending | Pending |
-| 13. The Cup and the Search | Pending | Pending |
-| 14. The Father’s Grief | Pending | Pending |
-| 15. I Am Yūsuf | Pending | Pending |
-| 16. The Dream Fulfilled | Pending | Pending |
-| 17. Lessons for Those Who Ask | Pending | Pending |
+| 3. The Well | 3:57 | 4:26 |
+| 4. The Shirt and the Caravan | 5:03 | 5:47 |
+| 5. The House of al-‘Azīz | 2:58 | 3:22 |
+| 6. The Closed Doors | 3:30 | 4:06 |
+| 7. The Women of the City | 3:26 | 3:48 |
+| 8. The Prison and the Two Dreams | 3:56 | 4:25 |
+| 9. The King’s Dream | 3:18 | 3:38 |
+| 10. The Truth Before Freedom | 3:06 | 3:38 |
+| 11. The Storehouses of the Land | 3:02 | 3:29 |
+| 12. The Brothers Return | 3:29 | 3:58 |
+| 13. The Cup and the Search | 3:41 | 3:54 |
+| 14. The Father’s Grief | 3:18 | 3:43 |
+| 15. I Am Yūsuf | 3:14 | 3:16 |
+| 16. The Dream Fulfilled | 3:38 | 4:15 |
+| 17. Lessons for Those Who Ask | 4:37 | 4:58 |
 
-Chapter 3’s first Roman Hinglish pass was partly declined by the speech service. Chapter 4’s Hindi pass also needed one meaning-preserving rephrase, which was saved back into the script before regeneration.
+All 17 chapters are published in both languages. Chapter 3’s first Roman Hinglish pass was partly declined by the speech service. Chapter 4’s Hindi pass also needed one meaning-preserving rephrase, which was saved back into the script before regeneration. Later filtered passages were handled the same way: isolate the sentence, make the smallest meaning-preserving rephrase, update the saved script, and regenerate.

@@ -213,6 +213,6 @@ Woh us Rabb ka tha jo har chapter mein unke saath tha, aur jo aaj bhi har sunne 
 
 ## Audio
 
-- **English:** `public/audio/longer/en/yusuf-in-depth-17.mp3` · 4:31 · masculine narration voice `voice-14`.
+- **English:** `public/audio/longer/en/yusuf-in-depth-17.mp3` · 4:37 · masculine narration voice `voice-14`.
 - **Roman Hinglish:** `public/audio/longer/hi/yusuf-in-depth-17.mp3` · 4:58 · established masculine narration voice `voice-13`.
 - When generated, the recordings will be saved under `public/audio/longer/` and connected through `longerVersions` in `src/data/stories.ts`. Running `npm run build:audio` refreshes the shared player manifest.

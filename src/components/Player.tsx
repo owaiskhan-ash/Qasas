@@ -722,7 +722,7 @@ export function Player({
               })}
             </div>
           </div>
-          <span style={timeStyle}>{pad(player.duration)}</span>
+          <span style={timeStyle}>{pad(Math.round(player.duration))}</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 8 }}>

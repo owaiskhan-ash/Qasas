@@ -82,7 +82,13 @@ export function estimateSpan(text: string, span: QuoteSpan, duration: number): [
   return [(speechWeight(a) / total) * duration, (speechWeight(b) / total) * duration]
 }
 
-/** Split a script into the sentences the reader highlights. */
+/**
+ * Split a script into the sentences the reader highlights.
+ *
+ * A sentence that ends inside quotation marks has its closing quote after the
+ * punctuation. Include an optional straight or curly closing quote in the
+ * boundary so `.”` and `."` split just like a plain full stop.
+ */
 export function splitSentences(text: string): string[] {
-  return text.split(/(?<=[.!?。؟])\s+/).filter(Boolean)
+  return text.split(/(?<=[.!?。؟][”"]?)\s+/).filter(Boolean)
 }

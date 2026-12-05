@@ -2,7 +2,7 @@
 import { verseText, NUH_VERSES } from '../src/data/verses'
 import { allChapters, longerVersions, readyStories, stories } from '../src/data/stories'
 import { allLongerChapters, chapterById, nextChapter } from '../src/data/longChapters'
-import { estimateSpan, quoteSpans, speechSpans } from '../src/lib/quotes'
+import { estimateSpan, quoteSpans, speechSpans, splitSentences } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
 import { loadProgress, saveProgress } from '../src/lib/store'
@@ -1546,6 +1546,18 @@ ok('a quote yields one span between 0 and 1', (() => {
   return !!q && q.f0 > 0 && q.f0 < q.f1 && q.f1 < 1
 })())
 ok('curly quotes are found too', quoteSpans('He said, “I know what you do not know.”').length === 1)
+ok('a sentence ending in a curly closing quote splits from the next', (() => {
+  const parts = splitSentences('He said, “Go in peace.” Then the door opened.')
+  return parts.length === 2 && parts[0].endsWith('peace.”') && parts[1] === 'Then the door opened.'
+})())
+ok('a sentence ending in a straight closing quote splits from the next', (() => {
+  const parts = splitSentences('He said, "Go in peace." Then the door opened.')
+  return parts.length === 2 && parts[0].endsWith('peace."') && parts[1] === 'Then the door opened.'
+})())
+ok('a quoted sentence inside a paragraph keeps its own boundary', (() => {
+  const parts = splitSentences('The father said, “Indeed, I know.” The sons waited.')
+  return parts.length === 2 && parts[0] === 'The father said, “Indeed, I know.”'
+})())
 
 // Qur'anic wording read as narration, without quotation marks.
 const recited = scriptChapters.flatMap((c) =>

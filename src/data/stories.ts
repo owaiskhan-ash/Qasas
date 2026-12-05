@@ -2915,7 +2915,7 @@ export const longerVersions: LongerVersion[] = [
     subtitle: 'The Best of Stories',
     blurb: 'The whole surah, given room: the dream, the well, the prison, the reunion, and the lessons between.',
     cover: 'cover-yusuf.png',
-    status: 'writing',
+    status: 'ready',
     chapters: [
       {
         id: 'yusuf-in-depth-1',
@@ -3102,7 +3102,7 @@ export const longerVersions: LongerVersion[] = [
           en: 'audio/longer/en/yusuf-in-depth-17.mp3',
           hi: 'audio/longer/hi/yusuf-in-depth-17.mp3',
         },
-        duration: { en: 270.629, hi: 297.792 },
+        duration: { en: 276.637, hi: 297.792 },
       },
     ],
   },
