@@ -222,6 +222,37 @@ function loadIndex(): Promise<void> {
   return indexPromise
 }
 
+/**
+ * The paintings a device keeps can outlive the ones the app ships.
+ *
+ * A painting is stored for good, so a reader who opened the app while other
+ * artwork was in fashion would keep seeing it, whatever the server serves
+ * now. When the art changes, this version changes with it: every stored
+ * painting is let go of once, and the current ones are fetched again. Clips
+ * are left alone — they are large, and they have not changed.
+ */
+const ART_VERSION = 2
+const ART_KEY = 'qasas.art.v1'
+
+async function refreshArt(cache: Cache) {
+  let seen = 0
+  try {
+    seen = Number(localStorage.getItem(ART_KEY) ?? 0)
+  } catch {
+    seen = 0
+  }
+  if (seen === ART_VERSION) return
+  try {
+    for (const req of await cache.keys()) {
+      const path = relative(req.url)
+      if (path && isImage(path)) await cache.delete(req)
+    }
+    localStorage.setItem(ART_KEY, String(ART_VERSION))
+  } catch {
+    /* storage unavailable: the paintings are simply refreshed again next time */
+  }
+}
+
 async function readIndex() {
   let saved: Record<string, number> = {}
   try {
@@ -231,6 +262,7 @@ async function readIndex() {
   }
   const cache = await openCache()
   if (cache) {
+    await refreshArt(cache)
     try {
       const keys = await cache.keys()
       for (const req of keys) {
