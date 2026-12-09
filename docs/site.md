@@ -178,8 +178,41 @@ white road from a white light effect, and the check does not claim to; for the
 white-light scenes the verification is the eye. The doc is recording the limit
 rather than implying the number covers more than it does.
 
-`adam-light.png` is not Adam's. It is the Nūḥ season's opening frame, referenced
-twice inside the Nūḥ chapters, and was left untouched.
+`adam-light.png` was never Adam's. It belonged to the Nūḥ season, referenced
+five times inside the Nūḥ chapters, and the name is what made it look like
+Adam's. It has since been repainted as Nūḥ's and renamed `nuh-light.png`; the
+checks now fail if the old name comes back.
+
+### Nūḥ, and the opposite failure
+
+Nūḥ failed in the other direction. Its eight paintings were not warm like Hūd's,
+they were cold: grey-blue across the whole frame, with peaks of chroma between
+25 and 92. The oven was meant to be a burning thing and measured as a dull
+ember; the seams of the ark carried no light at all. A tint can be blue as
+easily as sepia, and the same whole-frame mean catches both.
+
+They are repainted and built by `node scripts/build-nuh-art.mjs` from
+`art/nuh/raw` at 1280x556, which is the size the set already shipped at.
+
+| Frame | Scene | The one colour |
+|---|---|---|
+| `cover-nuh` | the hull on black water | wood-amber along the seams |
+| `nuh-plain` | the long plain and its stones | cold green in the markers |
+| `nuh-rain` | the downpour | cyan caught in the falling water |
+| `nuh-surge` | the swells | pale cyan inside the water |
+| `nuh-ears` | the reeds bent by wind | magenta where the stems broke |
+| `nuh-oven` | the oven | ember-red in its mouth and cracks |
+| `nuh-judiyy` | the ridge in cloud | gold on the highest shoulder |
+| `nuh-ark` | the flank of the hull | amber seeping from the wet seams |
+| `nuh-light` | the settlement before dawn | gold from one open doorway |
+
+Two frames are **accepted below the lit-colour floor, by eye and on the record**.
+`nuh-surge` scores 1.5% at peak 107 and `nuh-plain` 0.3% at peak 203: both are
+pale light rather than saturated glow, and the surge is the one place in the set
+where the light is genuinely a wash over a whole swell. Tuning the saturation
+until the number passed made the surge worse twice — once turning the entire
+picture green-cyan — so the exception is written down in the build script rather
+than hidden by moving the threshold.
 
 ### Scrolling
 

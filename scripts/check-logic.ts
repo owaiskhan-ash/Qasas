@@ -243,6 +243,48 @@ ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => 
   ok('every Adam painting is monochrome, not tinted', tinted.length === 0, tinted.join(', ') || `${adamArt.length} frames, ${report.join(', ')}`)
 }
 
+// 10c. every Nūḥ painting is monochrome, not tinted — and Nūḥ's frame is Nūḥ's.
+//
+// Nūḥ failed in the opposite direction from Hūd. Its frames were not warm, they
+// were cold: grey-blue across the whole picture, with peaks of chroma between 25
+// and 92, so the oven fire and the seams of the ark were dull embers. Same guard
+// as Adam, same ceiling, because it is the whole-frame mean that catches a set
+// drifting in either direction.
+//
+// The second assertion is the one that matters for maintenance. The Nūḥ season
+// used to show a painting called adam-light.png. It was never Adam's; it was
+// referenced five times inside the Nūḥ chapters, and the name is exactly what
+// made it look like Adam's when this work started. It is now nuh-light.png, and
+// the check keeps the old name from coming back.
+{
+  const nuhArt = [...new Set(
+    stories.find((s) => s.id === 'nuh')?.chapters.flatMap((c) => c.scenes.map((s) => s.image)) ?? [],
+  )].filter((image) => fsMod.existsSync(`public/assets/scenes/${image}`))
+  const tinted: string[] = []
+  const report: string[] = []
+  for (const image of nuhArt) {
+    const { data, info } = await sharp(`public/assets/scenes/${image}`)
+      .resize(240).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+    const C = info.channels
+    const total = info.width * info.height
+    let sum = 0
+    for (let i = 0; i < total; i++) {
+      const k = i * C
+      sum += Math.max(data[k], data[k + 1], data[k + 2]) - Math.min(data[k], data[k + 1], data[k + 2])
+    }
+    const chroma = sum / total
+    report.push(`${image} ${chroma.toFixed(1)}`)
+    if (chroma > 18) tinted.push(`${image} ${chroma.toFixed(1)}`)
+  }
+  ok('every Nuh painting is monochrome, not tinted', tinted.length === 0, tinted.join(', ') || `${nuhArt.length} frames, ${report.join(', ')}`)
+
+  const nuhSources = `${fsMod.readFileSync('src/data/stories.ts', 'utf8')}`
+  ok('the Nuh season no longer borrows a frame named for Adam',
+    !nuhSources.includes("'adam-light") && !fsMod.existsSync('public/assets/scenes/adam-light.png') &&
+      nuhArt.includes('nuh-light.png'),
+    nuhArt.includes('nuh-light.png') ? 'nuh-light.png ships in its place' : 'nuh-light.png is missing')
+}
+
 // 10b. autoplay leaves a longer breath when the next night belongs to a
 // different prophet, while ordinary chapter changes keep the short gap.
 ok('the same prophet keeps the short autoplay gap', autoplayGap('nuh', 'nuh') === CHAPTER_GAP_MS)
