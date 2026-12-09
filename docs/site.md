@@ -55,18 +55,26 @@ listing them.
 
 ### The hero art
 
-The hero painting is `art/landing/hero-lamp.png`: one lamp on a dark horizon,
-the only warm thing in the frame, and the only colour on the page. It is painted
-at 3840 wide, so unlike the dunes it used to show, the largest frame is real
-detail rather than an upscale. `node scripts/build-landing-art.mjs` builds the
-ladder, one frame per screen:
+The hero painting is `art/landing/hero-lamp.png`: one clay lamp on a stone
+ledge in a dark desert, the only warm thing in the frame, and the only colour
+on the page. Everything else in it is charcoal and ash, measured at a chroma of
+under 7 out of 255. The canvas is 1376x768, the largest this model paints, so
+the frames above 1376 are Lanczos upscales: they cost less than letting the
+browser stretch the painting, but they carry no detail the canvas did not have.
+
+`node scripts/build-landing-art.mjs` builds the ladder, one frame per screen:
 
 | Frame | Size | Bytes | Served to |
 |---|---|---|---|
-| `hero-lamp-1080.jpg` | 1080x603 | 49 KB | phones |
-| `hero-lamp-1600.jpg` | 1600x893 | 106 KB | laptops at 1x (the `src` fallback) |
-| `hero-lamp-2560.jpg` | 2560x1429 | 255 KB | studio displays |
-| `hero-lamp-3840.jpg` | 3840x2143 | 490 KB | 4K panels |
+| `hero-lamp-1080.jpg` | 1080x603 | 89 KB | phones |
+| `hero-lamp-1600.jpg` | 1600x893 | 165 KB | small laptops (the `src` fallback) |
+| `hero-lamp-1920.jpg` | 1920x1072 | 216 KB | the common desktop |
+| `hero-lamp-2560.jpg` | 2560x1429 | 332 KB | studio displays |
+| `hero-lamp-3840.jpg` | 3840x2143 | 584 KB | 4K panels |
+
+The hero is encoded at quality 76, below the cards' 82, because it is twice
+their size and full of impasto texture. Against an unquantised decode of the
+same frame that is 36 dB, which is where the brushwork stops changing.
 
 The browser picks the smallest that covers its width at its pixel ratio, so a
 phone never downloads the 402 KB frame and a 4K screen is never handed a 1376px

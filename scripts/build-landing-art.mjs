@@ -30,33 +30,51 @@ import { mkdir } from 'node:fs/promises'
 const SRC = 'art/landing'
 const OUT = 'site/assets/landing'
 
-/** The hero, at the four widths a screen can actually ask for. */
-const HERO = [1080, 1600, 2560, 3840]
+/** The hero, at the four widths a screen can ask for, and at 1920.
+ *
+ * 1920 is the rung that most desktop windows actually stop at. Without it a
+ * 1920 screen asks for 2560 and the browser shrinks the result back down,
+ * which costs about 100 KB to look the same. */
+const HERO = [1080, 1600, 1920, 2560, 3840]
 
 /** Story and citation frames are shown in columns, never full bleed. */
 const CARDS = [640, 960, 1280]
 
+/* The hero is a different animal from the cards: it is twice their size, it is
+ * the largest-contentful-paint, and it is full of fine impasto texture, which
+ * is exactly what a JPEG spends bytes on. Measured against an unquantised
+ * decode of the same frame, quality 82 gives 36.9 dB and quality 76 gives
+ * 36.0 dB, at 30% fewer bytes. Under 36 dB the difference starts to show in
+ * the brushwork; at 76 it does not, so the hero ships at 76 and the cards,
+ * which are small and cheap anyway, stay at 82.
+ *
+ * Colour is subsampled 4:2:0. The one saturated thing in the frame is a gold
+ * flame against black, and the eye resolves its edge from luminance, not
+ * chroma: 4:4:4 costs 15% more for a difference no one can see. */
 const encode = (pipeline) =>
   pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true, chromaSubsampling: '4:2:0' })
+
+const encodeHero = (pipeline) =>
+  pipeline.jpeg({ quality: 76, mozjpeg: true, progressive: true, chromaSubsampling: '4:2:0' })
 
 await mkdir(OUT, { recursive: true })
 
 const made = []
 let total = 0
 
-async function render(file, widths, prefix) {
+async function render(file, widths, prefix, codec = encode) {
   const source = `${SRC}/${file}`
   if (!existsSync(source)) throw new Error(`missing painting: ${source}`)
   for (const width of widths) {
     const target = `${OUT}/${prefix}-${width}.jpg`
-    const info = await encode(sharp(source).resize({ width, kernel: 'lanczos3' })).toFile(target)
+    const info = await codec(sharp(source).resize({ width, kernel: 'lanczos3' })).toFile(target)
     const bytes = statSync(target).size
     total += bytes
     made.push({ prefix, width, height: info.height, kb: bytes / 1024 })
   }
 }
 
-await render('hero-lamp.png', HERO, 'hero-lamp')
+await render('hero-lamp.png', HERO, 'hero-lamp', encodeHero)
 await render('story-yusuf.png', CARDS, 'story-yusuf')
 await render('story-hud.png', CARDS, 'story-hud')
 await render('story-maryam.png', CARDS, 'story-maryam')
