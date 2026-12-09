@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./library.css";
-@import "./papercut.css";
-@import "./night.css";
+@import "./cards.css";
 
 :root {
   font-family: 'Nunito Sans Variable', system-ui, sans-serif;

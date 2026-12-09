@@ -1488,17 +1488,8 @@ for (const s of stories) {
   usedAppImages.add(s.cover)
   for (const c of s.chapters) for (const sc of c.scenes) usedAppImages.add(sc.image)
 }
-// Nested art (the night's own covers live in scenes/dark) is referenced by
-// path from the source rather than from a story record, so the source counts too.
-const appSource = fsMod
-  .readdirSync('src', { recursive: true })
-  .filter((f) => typeof f === 'string' && /\.(ts|tsx)$/.test(f))
-  .map((f) => fsMod.readFileSync(`src/${f}`, 'utf8'))
-  .join('\n')
-const shippedAppImages = fsMod
-  .readdirSync('public/assets/scenes', { recursive: true })
-  .filter((f): f is string => typeof f === 'string' && /\.png$/.test(f))
-const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f) && !appSource.includes(f))
+const shippedAppImages = fsMod.readdirSync('public/assets/scenes')
+const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f))
 ok('no unused scene paintings ship in public/assets/scenes', unusedAppImages.length === 0, unusedAppImages.join(', '))
 
 const siteHtmlAll = fsMod

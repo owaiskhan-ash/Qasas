@@ -8,8 +8,6 @@ import { loadProgress, clearProgress } from '../lib/store'
 import { allChapters, readyStories } from '../data/stories'
 import { tick, press } from '../lib/haptics'
 import { downloads, useDownloads } from '../lib/downloads'
-import { setAppearance, useAppearance, type Appearance } from '../lib/appearance'
-import { useTokens } from '../lib/tokens'
 
 /** Kept in step with package.json when a release is cut. */
 const APP_VERSION = '1.11.0'
@@ -29,8 +27,6 @@ export function Settings({ onClose }: { onClose: () => void }) {
   const sleep = useSleep()
   const kept = useKept()
   const saved = useDownloads()
-  const appearance = useAppearance()
-  const tk = useTokens()
   const [confirm, setConfirm] = useState<null | 'progress' | 'kept' | 'downloads'>(null)
 
   const started = Object.keys(loadProgress()).length
@@ -42,7 +38,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
   }, [])
 
   return (
-    <div className="settings-page" style={{ paddingBottom: 140 }}>
+    <div style={{ paddingBottom: 140 }}>
       {/* header */}
       <div
         style={{
@@ -52,15 +48,15 @@ export function Settings({ onClose }: { onClose: () => void }) {
           padding: '4px 24px 20px',
         }}
       >
-        <h1 style={{ fontFamily: font.display, fontSize: 40, color: tk.bone, margin: 0, letterSpacing: -0.8 }}>
+        <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
           Settings
         </h1>
         <button
           onClick={onClose}
           style={{
-            border: `1px solid ${tk.smoke}`,
+            border: `1px solid ${t.smoke}`,
             background: 'transparent',
-            color: tk.ash,
+            color: t.ash,
             borderRadius: 2,
             padding: '7px 13px',
             fontFamily: font.mono,
@@ -76,19 +72,6 @@ export function Settings({ onClose }: { onClose: () => void }) {
       </div>
 
       <div style={{ padding: '0 24px' }}>
-        {/* ── appearance ── */}
-        <Group label="Appearance">
-          <Choice
-            options={[
-              { id: 'light', label: 'Paper' },
-              { id: 'dark', label: 'Night' },
-            ]}
-            value={appearance}
-            onPick={(v) => setAppearance(v as Appearance)}
-          />
-          <Note>Paper is the layered day and its cut-out illustrations. Night brings back the dark reading room and the paintings it shipped with.</Note>
-        </Group>
-
         {/* ── language ── */}
         <Group label="Narration language">
           <Choice
@@ -197,12 +180,12 @@ export function Settings({ onClose }: { onClose: () => void }) {
             onChange={(v) => prefsStore.set('stereo', v)}
           />
           <div style={{ padding: '12px 0 4px' }}>
-            <div style={{ fontFamily: font.body, fontSize: 14, color: tk.bone, fontWeight: 400 }}>Reverence</div>
+            <div style={{ fontFamily: font.body, fontSize: 14, color: t.bone, fontWeight: 400 }}>Reverence</div>
             <div
               style={{
                 fontFamily: font.body,
                 fontSize: 11.5,
-                color: tk.muted,
+                color: t.muted,
                 lineHeight: 1.55,
                 margin: '3px 0 10px',
                 fontWeight: 300,
@@ -290,7 +273,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             style={{
               fontFamily: font.body,
               fontSize: 12.5,
-              color: tk.ash,
+              color: t.ash,
               lineHeight: 1.8,
               fontWeight: 300,
             }}
@@ -332,14 +315,14 @@ export function Settings({ onClose }: { onClose: () => void }) {
 
         {/* ── about ── */}
         <Group label="About">
-          <div style={{ fontFamily: font.display, fontSize: 26, color: tk.bone, lineHeight: 1.15, letterSpacing: -0.4 }}>
+          <div style={{ fontFamily: font.display, fontSize: 26, color: t.bone, lineHeight: 1.15, letterSpacing: -0.4 }}>
             Qasas
           </div>
           <div
             style={{
               fontFamily: font.arabic,
               fontSize: 19,
-              color: `${tk.ember}CC`,
+              color: `${t.ember}CC`,
               direction: 'rtl',
               marginTop: 6,
               marginBottom: 14,
@@ -348,7 +331,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             قصص الأنبياء
           </div>
 
-          <div style={{ fontFamily: font.body, fontSize: 13, color: tk.ash, lineHeight: 1.8, fontWeight: 300 }}>
+          <div style={{ fontFamily: font.body, fontSize: 13, color: t.ash, lineHeight: 1.8, fontWeight: 300 }}>
             Stories of the prophets and the righteous, told slowly across {stats.seasons} seasons:{' '}
             {readyStories.map((s) => s.prophet).join(', ')}. Each chapter is built to be listened to in the dark and
             ends somewhere it is possible to stop.
@@ -358,7 +341,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             style={{
               fontFamily: font.body,
               fontSize: 13,
-              color: tk.ash,
+              color: t.ash,
               lineHeight: 1.8,
               fontWeight: 300,
               marginTop: 12,
@@ -372,7 +355,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             style={{
               fontFamily: font.body,
               fontSize: 13,
-              color: tk.ash,
+              color: t.ash,
               lineHeight: 1.8,
               fontWeight: 300,
               marginTop: 12,
@@ -390,7 +373,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               gap: 24,
               marginTop: 20,
               paddingTop: 16,
-              borderTop: `1px solid ${tk.smoke}`,
+              borderTop: `1px solid ${t.smoke}`,
             }}
           >
             <Stat value={String(stats.seasons)} label="Seasons" />
@@ -399,7 +382,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             <Stat value={String(stats.citations)} label="Citations" />
           </div>
 
-          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: tk.muted, textTransform: 'uppercase', marginTop: 18 }}>
+          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.muted, textTransform: 'uppercase', marginTop: 18 }}>
             Version {APP_VERSION}
           </div>
         </Group>
@@ -430,7 +413,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               fontFamily: font.mono,
               fontSize: 8,
               letterSpacing: 3.4,
-              color: tk.muted,
+              color: t.muted,
               textTransform: 'uppercase',
               marginTop: 14,
             }}
@@ -459,7 +442,6 @@ export function Settings({ onClose }: { onClose: () => void }) {
 /* ── pieces ── */
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
-  const tk = useTokens()
   return (
     <div style={{ marginBottom: 34 }}>
       <div
@@ -467,10 +449,10 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
           fontFamily: font.mono,
           fontSize: 9,
           letterSpacing: 3,
-          color: tk.ember,
+          color: t.ember,
           textTransform: 'uppercase',
           paddingBottom: 10,
-          borderBottom: `1px solid ${tk.smoke}`,
+          borderBottom: `1px solid ${t.smoke}`,
           // engraved: the cut line, then the lip of light below it
           boxShadow: '0 1px 0 rgba(232,226,214,0.045)',
           marginBottom: 16,
@@ -492,7 +474,6 @@ function Choice<T extends string | number>({
   value: T
   onPick: (v: T) => void
 }) {
-  const tk = useTokens()
   return (
     <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
       {options.map((o) => {
@@ -503,9 +484,9 @@ function Choice<T extends string | number>({
             onClick={() => onPick(o.id)}
             aria-pressed={on}
             style={{
-              border: `1px solid ${on ? `${tk.ember}90` : tk.smoke}`,
-              background: on ? `${tk.ember}18` : 'transparent',
-              color: on ? tk.ember : tk.ash,
+              border: `1px solid ${on ? `${t.ember}90` : t.smoke}`,
+              background: on ? `${t.ember}18` : 'transparent',
+              color: on ? t.ember : t.ash,
               borderRadius: 2,
               padding: '9px 15px',
               fontFamily: font.mono,
@@ -535,7 +516,6 @@ function Toggle({
   on: boolean
   onChange: (v: boolean) => void
 }) {
-  const tk = useTokens()
   return (
     <button
       onClick={() => {
@@ -557,8 +537,8 @@ function Toggle({
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: font.body, fontSize: 14, color: tk.bone, fontWeight: 400 }}>{title}</div>
-        <div style={{ fontFamily: font.body, fontSize: 11.5, color: tk.muted, lineHeight: 1.55, marginTop: 3, fontWeight: 300 }}>
+        <div style={{ fontFamily: font.body, fontSize: 14, color: t.bone, fontWeight: 400 }}>{title}</div>
+        <div style={{ fontFamily: font.body, fontSize: 11.5, color: t.muted, lineHeight: 1.55, marginTop: 3, fontWeight: 300 }}>
           {detail}
         </div>
       </div>
@@ -568,8 +548,8 @@ function Toggle({
           width: 38,
           height: 21,
           borderRadius: 11,
-          border: `1px solid ${on ? `${tk.ember}90` : '#2A2723'}`,
-          background: on ? `${tk.ember}30` : 'transparent',
+          border: `1px solid ${on ? `${t.ember}90` : '#2A2723'}`,
+          background: on ? `${t.ember}30` : 'transparent',
           position: 'relative',
           marginTop: 2,
           transition: 'background 240ms ease, border-color 240ms ease',
@@ -585,7 +565,7 @@ function Toggle({
             width: 15,
             height: 15,
             borderRadius: '50%',
-            background: on ? tk.ember : tk.muted,
+            background: on ? t.ember : t.muted,
             transition: 'left 240ms cubic-bezier(.2,.7,.2,1), background 240ms ease',
           }}
         />
@@ -605,7 +585,6 @@ function Danger({
   armed: boolean
   onPress: () => void
 }) {
-  const tk = useTokens()
   return (
     <button
       onClick={onPress}
@@ -614,7 +593,7 @@ function Danger({
         width: '100%',
         textAlign: 'left',
         marginTop: 12,
-        border: `1px solid ${armed ? `${tk.blood}` : tk.smoke}`,
+        border: `1px solid ${armed ? `${t.blood}` : t.smoke}`,
         background: armed ? 'rgba(107,42,36,0.16)' : 'transparent',
         borderRadius: 2,
         padding: '12px 14px',
@@ -627,13 +606,13 @@ function Danger({
           fontFamily: font.mono,
           fontSize: 9,
           letterSpacing: 1.8,
-          color: armed ? '#C86A5E' : tk.ash,
+          color: armed ? '#C86A5E' : t.ash,
           textTransform: 'uppercase',
         }}
       >
         {label}
       </div>
-      <div style={{ fontFamily: font.body, fontSize: 11, color: tk.muted, marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>
+      <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>
         {detail}
       </div>
     </button>
@@ -641,16 +620,15 @@ function Danger({
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
-  const tk = useTokens()
   return (
     <div>
-      <div style={{ fontFamily: font.display, fontSize: 24, color: tk.bone, lineHeight: 1 }}>{value}</div>
+      <div style={{ fontFamily: font.display, fontSize: 24, color: t.bone, lineHeight: 1 }}>{value}</div>
       <div
         style={{
           fontFamily: font.mono,
           fontSize: 7.5,
           letterSpacing: 1.6,
-          color: tk.muted,
+          color: t.muted,
           textTransform: 'uppercase',
           marginTop: 5,
         }}
@@ -662,13 +640,12 @@ function Stat({ value, label }: { value: string; label: string }) {
 }
 
 function Note({ children }: { children: React.ReactNode }) {
-  const tk = useTokens()
   return (
     <div
       style={{
         fontFamily: font.body,
         fontSize: 11.5,
-        color: tk.muted,
+        color: t.muted,
         lineHeight: 1.65,
         marginTop: 11,
         fontWeight: 300,
