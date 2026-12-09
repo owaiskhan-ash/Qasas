@@ -648,22 +648,27 @@ section {
   opacity: 1;
 }
 
+/* The painting carries its own light: one lamp, low right, and a pool of gold
+   on the stone. The wash therefore leans left and to the top, over the dark
+   sky where the headline sits, and stays thin at the bottom right so the lamp
+   is never painted over. */
 .hero-art::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   background: linear-gradient(
-      to top,
-      #07080a 4%,
-      rgba(7, 8, 10, 0.9) 26%,
-      rgba(7, 8, 10, 0.42) 62%,
-      rgba(7, 8, 10, 0.72) 100%
+      to right,
+      rgba(7, 8, 10, 0.94) 0%,
+      rgba(7, 8, 10, 0.8) 34%,
+      rgba(7, 8, 10, 0.32) 62%,
+      rgba(7, 8, 10, 0.1) 100%
     ),
-    radial-gradient(
-      120% 80% at 78% 18%,
-      rgba(201, 162, 39, 0.11),
-      transparent 58%
+    linear-gradient(
+      to top,
+      rgba(7, 8, 10, 0.88) 0%,
+      rgba(7, 8, 10, 0.22) 34%,
+      rgba(7, 8, 10, 0.5) 100%
     );
 }
 
@@ -1404,6 +1409,131 @@ h1.hero-title {
   letter-spacing: 1.2px;
   line-height: 1.9;
   text-transform: uppercase;
+}
+
+/* ── story cards ─────────────────────────────────────────────────────────
+   The library is three paintings, not a list. Each frame is the story's own
+   object: the well's teal water, one gold crack in the ruins, the amber dates.
+   The title sits on a graduated shadow at the foot, the same rule the app's
+   chapter cards use. */
+.story-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 38px 0 0;
+  padding: 0;
+}
+
+.story-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  min-height: 300px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--coal);
+  color: var(--bone);
+  box-shadow: 0 18px 34px -22px #000;
+  transition: border-color 220ms ease;
+}
+
+.story-card__art,
+.story-card__shade {
+  position: absolute;
+  inset: 0;
+}
+
+.story-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.03);
+  transition: transform 900ms var(--ease);
+}
+
+.story-card__shade {
+  background: linear-gradient(
+    0deg,
+    #06070af7 0%,
+    #06070ae0 16%,
+    #06070a8c 34%,
+    #06070a1f 56%,
+    #06070a00 72%
+  );
+}
+
+.story-card__body {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: block;
+  padding: 0 18px 18px;
+}
+
+.story-card__n {
+  display: block;
+  font-family: var(--display);
+  font-size: 27px;
+  line-height: 1.1;
+  color: var(--bone);
+  text-shadow: 0 2px 10px #000c;
+}
+
+.story-card__t {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 300;
+  color: #c8c2b6;
+  text-shadow: 0 1px 6px #000;
+}
+
+.story-card__m {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(232, 226, 214, 0.14);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #a9a49a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover {
+    border-color: rgba(201, 162, 39, 0.42);
+  }
+  .story-card:hover .story-card__art img {
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 900px) {
+  .story-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .story-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .story-card {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card__art img {
+    transition: none;
+  }
+  .story-card:hover .story-card__art img {
+    transform: none;
+  }
 }
 
 .story-lines {

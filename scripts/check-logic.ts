@@ -1248,13 +1248,13 @@ ok(
 // across 3840 pixels and a phone downloaded a frame two and a half times wider
 // than it could show. It is now a ladder, one frame per screen width, and the
 // widest rung must reach 3840 or the top of the range is still being stretched.
-const heroLadder = (siteHtml.match(/hero-stars-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
+const heroLadder = (siteHtml.match(/hero-lamp-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
 ok('the hero offers four frames, one per screen width', heroLadder.length === 4, heroLadder.join(', '))
 ok('the widest hero frame covers a 4K screen', Math.max(...heroLadder) >= 3840, `${Math.max(...heroLadder)}px`)
 
 // Every rung must be a file that actually ships, at the width it claims.
 const heroFiles = fsMod.readdirSync('site/assets/landing')
-ok('every hero frame ships', heroLadder.every((w) => heroFiles.includes(`hero-stars-${w}.jpg`)), heroFiles.filter((f) => f.startsWith('hero-stars')).join(', '))
+ok('every hero frame ships', heroLadder.every((w) => heroFiles.includes(`hero-lamp-${w}.jpg`)), heroFiles.filter((f) => f.startsWith('hero-lamp')).join(', '))
 
 // The phone rung must be the smallest, or a phone pays for pixels it cannot
 // show: this is the whole point of the exercise.
@@ -1262,8 +1262,17 @@ ok('the smallest hero frame is for phones', Math.min(...heroLadder) === 1080, `$
 
 // A srcset rung with no file, or a file with no s descriptor, is a broken
 // candidate the browser silently drops.
-for (const name of heroFiles.filter((f) => /^hero-stars-\d+\.jpg$/.test(f))) {
+for (const name of heroFiles.filter((f) => /^hero-lamp-\d+\.jpg$/.test(f))) {
   ok(`${name} is declared in the page`, siteHtml.includes(name))
+}
+
+// The library is three paintings, one per story, and each must ship. A card
+// that falls back to no art is a broken frame on the front page.
+const storyCardArt = (siteHtml.match(/story-(?:yusuf|hud|maryam)-1280\.jpg/g) || [])
+ok('the library shows three painted story cards', storyCardArt.length === 3, `${storyCardArt.length} cards`)
+for (const story of ['yusuf', 'hud', 'maryam']) {
+  ok(`the ${story} card painting ships`,
+    heroFiles.includes(`story-${story}-1280.jpg`) && siteHtml.includes(`story-${story}-640.jpg`))
 }
 
 // Nothing may take control of the page's own scrolling. `scroll-behavior:

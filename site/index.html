@@ -157,28 +157,30 @@
       <section class="hero grain" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
           <!--
-            Four frames, one per screen: 1080 for a phone, 1600 for a laptop,
+            One painting, four sizes: 1080 for a phone, 1600 for a laptop,
             2560 for a studio display, 3840 for a 4K panel. The browser picks
             the smallest that covers its width at its pixel ratio, so a phone
-            never downloads the 402 KB 4K frame and a 4K screen is never handed
-            a 1376px painting to stretch across 3840 pixels.
+            never downloads the 490 KB 4K frame.
+
+            The painting is the page's one light. Everything in it is black and
+            white oil except the lamp on the stone, which is the only warm thing
+            in the frame. The headline sits in the dark part of the sky above
+            it, so the art needs no wash to stay readable.
           -->
           <img
             class="on"
-            src="assets/landing/hero-stars-1600.jpg"
+            src="assets/landing/hero-lamp-1600.jpg"
             srcset="
-              assets/landing/hero-stars-1080.jpg 1080w,
-              assets/landing/hero-stars-1600.jpg 1600w,
-              assets/landing/hero-stars-2560.jpg 2560w,
-              assets/landing/hero-stars-3840.jpg 3840w
+              assets/landing/hero-lamp-1080.jpg 1080w,
+              assets/landing/hero-lamp-1600.jpg 1600w,
+              assets/landing/hero-lamp-2560.jpg 2560w,
+              assets/landing/hero-lamp-3840.jpg 3840w
             "
             sizes="100vw"
             alt=""
             fetchpriority="high"
             decoding="async"
           />
-          <img src="assets/landing/well-m.jpg" alt="" loading="lazy" decoding="async" />
-          <img src="assets/landing/hall-m.jpg" alt="" loading="lazy" decoding="async" />
         </div>
 
         <div class="rail">
@@ -231,26 +233,77 @@
             and every line carries the source it came from.
           </p>
           <p class="audio-facts">89 scenes in each language · 28 min English audio · 29 min Hinglish audio</p>
-          <ul class="story-lines">
+          <ul class="story-cards">
             <li>
-              <a href="/stories/yusuf/">
-                <span class="n">Yūsuf</span>
-                <span class="t">The Best of Stories</span>
-                <span class="m">6 nights · 29 scenes · 59 citations</span>
+              <a href="/stories/yusuf/" class="story-card">
+                <span class="story-card__art">
+                  <img
+                    src="assets/landing/story-yusuf-960.jpg"
+                    srcset="
+                      assets/landing/story-yusuf-640.jpg 640w,
+                      assets/landing/story-yusuf-960.jpg 960w,
+                      assets/landing/story-yusuf-1280.jpg 1280w
+                    "
+                    sizes="(max-width: 720px) 92vw, 30vw"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="story-card__shade" aria-hidden="true"></span>
+                <span class="story-card__body">
+                  <span class="story-card__n">Yūsuf</span>
+                  <span class="story-card__t">The Best of Stories</span>
+                  <span class="story-card__m">6 nights · 29 scenes · 59 citations</span>
+                </span>
               </a>
             </li>
             <li>
-              <a href="/stories/hud/">
-                <span class="n">Hūd</span>
-                <span class="t">Strength Is Not a God</span>
-                <span class="m">5 nights · 25 scenes · 80 citations</span>
+              <a href="/stories/hud/" class="story-card">
+                <span class="story-card__art">
+                  <img
+                    src="assets/landing/story-hud-960.jpg"
+                    srcset="
+                      assets/landing/story-hud-640.jpg 640w,
+                      assets/landing/story-hud-960.jpg 960w,
+                      assets/landing/story-hud-1280.jpg 1280w
+                    "
+                    sizes="(max-width: 720px) 92vw, 30vw"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="story-card__shade" aria-hidden="true"></span>
+                <span class="story-card__body">
+                  <span class="story-card__n">Hūd</span>
+                  <span class="story-card__t">Strength Is Not a God</span>
+                  <span class="story-card__m">5 nights · 25 scenes · 80 citations</span>
+                </span>
               </a>
             </li>
             <li>
-              <a href="/stories/maryam/">
-                <span class="n">Maryam</span>
-                <span class="t">The Palm Tree</span>
-                <span class="m">7 nights · 35 scenes · 72 citations</span>
+              <a href="/stories/maryam/" class="story-card">
+                <span class="story-card__art">
+                  <img
+                    src="assets/landing/story-maryam-960.jpg"
+                    srcset="
+                      assets/landing/story-maryam-640.jpg 640w,
+                      assets/landing/story-maryam-960.jpg 960w,
+                      assets/landing/story-maryam-1280.jpg 1280w
+                    "
+                    sizes="(max-width: 720px) 92vw, 30vw"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="story-card__shade" aria-hidden="true"></span>
+                <span class="story-card__body">
+                  <span class="story-card__n">Maryam</span>
+                  <span class="story-card__t">The Palm Tree</span>
+                  <span class="story-card__m">7 nights · 35 scenes · 72 citations</span>
+                </span>
               </a>
             </li>
           </ul>
