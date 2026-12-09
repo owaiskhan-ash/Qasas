@@ -2978,6 +2978,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-4.mp3',
         },
         duration: { en: 303.36, hi: 347.448 },
+        art: {
+          image: 'yusuf-in-depth-04.png',
+          alt: 'A torn linen shirt stranded on sand, wide wolf tracks around it, a caravan on the horizon',
+        },
       },
       {
         id: 'yusuf-in-depth-5',
@@ -3049,6 +3053,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-9.mp3',
         },
         duration: { en: 197.616, hi: 217.824 },
+        art: {
+          image: 'yusuf-in-depth-09.png',
+          alt: 'Seven ears of gold wheat on a sill, lean cattle standing in the dream river beyond',
+        },
       },
       {
         id: 'yusuf-in-depth-10',
@@ -3060,6 +3068,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-10.mp3',
         },
         duration: { en: 185.652, hi: 218.232 },
+        art: {
+          image: 'yusuf-in-depth-10.png',
+          alt: 'A prison door standing open, its key in the lock, and gold dawn light on the straw',
+        },
       },
       {
         id: 'yusuf-in-depth-11',
@@ -3071,6 +3083,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-11.mp3',
         },
         duration: { en: 181.838, hi: 208.584 },
+        art: {
+          image: 'yusuf-in-depth-11.png',
+          alt: 'A stone storehouse of grain silos, one sack spilled and glowing amber',
+        },
       },
       {
         id: 'yusuf-in-depth-12',
@@ -3082,6 +3098,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-12.mp3',
         },
         duration: { en: 209.267, hi: 238.008 },
+        art: {
+          image: 'yusuf-in-depth-12.png',
+          alt: 'A granary scale and a saddlebag counter, the returned coins glowing silver',
+        },
       },
       {
         id: 'yusuf-in-depth-13',
@@ -3093,6 +3113,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-13.mp3',
         },
         duration: { en: 220.682, hi: 234.24 },
+        art: {
+          image: 'yusuf-in-depth-13.png',
+          alt: 'An opened saddlebag by a kneeling camel, a brass cup lying tipped in the dust',
+        },
       },
       {
         id: 'yusuf-in-depth-14',
@@ -3104,6 +3128,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-14.mp3',
         },
         duration: { en: 198.191, hi: 222.888 },
+        art: {
+          image: 'yusuf-in-depth-14.png',
+          alt: 'An empty chair and a walking staff, and one pearl white tear on the sill',
+        },
       },
       {
         id: 'yusuf-in-depth-15',
@@ -3115,6 +3143,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-15.mp3',
         },
         duration: { en: 193.855, hi: 196.176 },
+        art: {
+          image: 'yusuf-in-depth-15.png',
+          alt: 'A folded linen shirt with a gold embroidered hem, waiting on a granary counter',
+        },
       },
       {
         id: 'yusuf-in-depth-16',
@@ -3126,6 +3158,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-16.mp3',
         },
         duration: { en: 217.731, hi: 254.712 },
+        art: {
+          image: 'yusuf-in-depth-16.png',
+          alt: 'A palace colonnade at night under the same gold stars as the first dream',
+        },
       },
       {
         id: 'yusuf-in-depth-17',
