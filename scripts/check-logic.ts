@@ -358,14 +358,17 @@ const longArtMissing = (yusufLong?.chapters ?? [])
   .filter((chapter) => chapter.art)
   .map((chapter) => chapter.art!.image)
   .filter((image) => !shipped.has(image))
-// A chapter may still be waiting for its painting. What must hold is that a
-// chapter either has no art (the version cover stands in) or has art that
-// ships and is described. No chapter may point at a file that is not there.
+// Every chapter in the shelf is painted. A chapter without art silently falls
+// back to the version cover, which makes two chapters look like one story, so
+// that must be a failure rather than a state the app can drift back into.
+const longChaptersAll = yusufLong?.chapters ?? []
+const longUnpainted = longChaptersAll.filter((chapter) => !chapter.art).map((c) => c.id)
+ok('every long-form chapter has its own painting', longUnpainted.length === 0, longUnpainted.join(', '))
 ok('every long-form painting that is named ships',
   longArtMissing.length === 0, longArtMissing.join(', '))
-ok('the painted thumbnails cover the shelf as art arrives',
-  (yusufLong?.chapters ?? []).filter((chapter) => chapter.art).length >= 1,
-  `${(yusufLong?.chapters ?? []).filter((chapter) => chapter.art).length} painted`)
+ok('the painted thumbnails cover the shelf',
+  longChaptersAll.filter((chapter) => chapter.art).length === longChaptersAll.length,
+  `${longChaptersAll.filter((chapter) => chapter.art).length} painted`)
 ok('long-form thumbnails are distinct paintings',
   new Set((yusufLong?.chapters ?? []).filter((c) => c.art).map((c) => c.art!.image)).size ===
     (yusufLong?.chapters ?? []).filter((c) => c.art).length)

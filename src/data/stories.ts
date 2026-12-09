@@ -3173,6 +3173,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-17.mp3',
         },
         duration: { en: 276.637, hi: 297.792 },
+        art: {
+          image: 'yusuf-in-depth-17.png',
+          alt: 'An old well head beside an open blank book, a single gold thread between them',
+        },
       },
     ],
   },
