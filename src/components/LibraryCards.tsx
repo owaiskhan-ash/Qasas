@@ -89,13 +89,14 @@ export function ChapterCard({ chapter, onOpen, showStory = false, options = true
   const action = saved?.done ? 'Replay' : saved ? 'Resume' : 'Play'
 
   return (
-    <article className="chapter-card q-tile" data-current={chapterId === chapter.id ? 'true' : undefined}>
+    <article className="chapter-card chapter-card--wide q-tile" data-current={chapterId === chapter.id ? 'true' : undefined}>
       <button type="button" className="chapter-card__open" onClick={() => onOpen(chapter)} aria-label={`${action} ${chapter.storyTitle}, chapter ${chapter.index + 1}: ${chapter.title}`}>
-        <span className="chapter-card__art">
-          <img src={image} alt="" loading="lazy" decoding="async" />
-          <span className="chapter-card__number">{String(chapter.index + 1).padStart(2, '0')}</span>
-          <span className="chapter-card__play" aria-hidden="true"><PlayIcon size={20} /></span>
-        </span>
+        {/* The painting is the card. The text sits on its lower shadow, so the
+            frame is never cut in half by a solid panel. */}
+        <img className="chapter-card__img" src={image} alt="" loading="lazy" decoding="async" />
+        <span className="chapter-card__shade" aria-hidden="true" />
+        <span className="chapter-card__number">{String(chapter.index + 1).padStart(2, '0')}</span>
+        <span className="chapter-card__play" aria-hidden="true"><PlayIcon size={18} /></span>
         <span className="chapter-card__body">
           {showStory && <span className="chapter-card__collection">{chapter.storyTitle}</span>}
           <span className="chapter-card__title">{chapter.title}</span>

@@ -448,6 +448,17 @@ ok('opening a verse does not touch playback', !/openVerse[\s\S]{0,200}?(pause\(|
 // a night is unreachable at the bottom of the panel.
 const playerSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 const libraryCssSrc = fsMod.readFileSync('src/app/library.css', 'utf8')
+// The shelf card is a full-bleed painting with the title on a graduated
+// shadow. If the shadow is dropped the title sits on open brushwork and
+// becomes unreadable on light frames, and if the card goes back to a cropped
+// photo half the frame is lost. Both are pinned here.
+const cardsSrc = fsMod.readFileSync('src/components/LibraryCards.tsx', 'utf8')
+ok('the chapter card runs the painting full bleed',
+  /className="chapter-card chapter-card--wide/.test(cardsSrc))
+ok('the chapter card title sits on a graduated shadow',
+  /\.chapter-card--wide \.chapter-card__shade \{ position: absolute; inset: 0; background: linear-gradient\(0deg, #06070af7/.test(libraryCssSrc))
+ok('the full-bleed card still sizes itself from its frame',
+  /\.chapter-card--wide \.chapter-card__open \{[^}]*aspect-ratio: 4 \/ 3/.test(libraryCssSrc))
 ok('the script panel has a tail gutter', /\.script-panel\s*\{[^}]*padding:\s*20px 22px 92px/.test(libraryCssSrc))
 ok('the auto scroll is clamped to real scrollable height', /Math\.min\(Math\.max\(0, top\), max\)/.test(playerSrc))
 
