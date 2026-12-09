@@ -134,6 +134,53 @@ that loses its glow fails loudly rather than shipping grey. Every frame keeps
 die in the card. The Hūd landing card is `art/landing/story-hud.png`, repainted
 to the same rule and rebuilt by the landing script.
 
+### Adam, and the limit of a colour test
+
+Adam's twenty-four frames had a different fault. They were not warm; they were
+abstract. The angels were a field of glowing white columns, the refusal was the
+same columns bowing, the fire was a white rod, and two frames were a shaft of
+light falling on nothing. They read as light effects where the narration is
+describing places.
+
+They are repainted as places — a cut clay bank with a palm-sized hollow pressed
+out of it, two mounds side by side, an orchard at the boundary wall, broad
+leaves crushed over each other on wet ground — and built by
+`node scripts/build-adam-art.mjs` from `art/adam/raw` at 1280x543, which is the
+size the set already shipped at.
+
+The interesting part is what broke when the guard was ported across. The Hūd
+test looks for saturated pixels: a share above chroma 70 and a peak of 120.
+Adam has two white-light scenes, the stone ranks lit in their cracks and the
+pale road with its watchers, and **pure white is chroma 0**. Those frames are
+unmistakably luminescent and measure 0% colour, so the Hūd test would fail
+correct art.
+
+A luminance-excess metric was built to replace it — brightness against a local
+blur, which is what a glow physically is. It was rejected on evidence: it scored
+the old abstract frames *higher* (181, 167) than the repaint, because it measures
+brightness rather than whether a frame is somewhere you could stand. A check
+that prefers the thing you are replacing is worse than no check.
+
+So Adam is guarded by the whole-frame mean chroma instead, with a ceiling of 18:
+
+| Set | Mean chroma |
+|---|---|
+| the sepia Hūd frames, shipped by mistake | 24.0 |
+| the Hūd repaint | 10.6 |
+| Adam, repainted | 10.2 (range 3.2 to 15.9) |
+
+That catches the failure that actually happened — a whole set drifting warm —
+and it caught a real one on the way in: `adam-c1-decree` came out at 18.4, over
+the line, and was desaturated rather than given an exemption.
+
+It does not prove a frame has a glow. No cheap measurement distinguishes a lit
+white road from a white light effect, and the check does not claim to; for the
+white-light scenes the verification is the eye. The doc is recording the limit
+rather than implying the number covers more than it does.
+
+`adam-light.png` is not Adam's. It is the Nūḥ season's opening frame, referenced
+twice inside the Nūḥ chapters, and was left untouched.
+
 ### Scrolling
 
 The landing page has no scroll effects. Measured with headless Chromium at
