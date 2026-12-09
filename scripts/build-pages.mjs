@@ -31,6 +31,11 @@ const PLAY = 'https://play.google.com/store/apps/details?id=app.qasas.reader'
 const REPO = 'https://github.com/owaiskhan-ash/Qasas'
 const APP_ID = 'app.qasas.reader'
 
+/* Read the version rather than restating it. It was typed here as 1.9.0 and
+ * stayed there across three releases, so every generated footer advertised a
+ * build that had been superseded. */
+const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version
+
 /* The story pages lead with the painting that opens their first night, so the
  * share card and the page agree. Its size is read from the file rather than
  * assumed, because a wrong og:image:height makes some clients crop the art. */
@@ -245,7 +250,7 @@ ${readyStories
         </div>
 
         <div class="foot-base">
-          <p>Qasas · Version 1.9.0 · © <span id="year">2026</span></p>
+          <p>Qasas · Version ${VERSION} · © <span id="year">2026</span></p>
           <div class="legal">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
@@ -313,7 +318,7 @@ const APP = {
   url: `${ORIGIN}/`,
   downloadUrl: PLAY,
   installUrl: PLAY,
-  softwareVersion: '1.9.0',
+  softwareVersion: VERSION,
   datePublished: '2026-11-01',
   publisher: { '@id': `${ORIGIN}/#organization` },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
@@ -1059,7 +1064,7 @@ function llmsTxt() {
 ## Facts
 
 - Free. No subscription, no account, no sign-up, no advertising.
-- Android 7.0 and above. Version 1.9.0. Published at ${PLAY}.
+- Android 7.0 and above. Version ${VERSION}. Published at ${PLAY}.
 - Narrated in English, Hinglish (Roman script), scene for scene, in the same order. Neither is a summary of the other.
 - ${SITE_FACTS.citations} citations across ${SITE_FACTS.scenes} scenes, and ${SITE_FACTS.verses} distinct Qur'anic verses. A citation is shown beside the line as it is read.
 - ${LEFT_OUT} statements that could not be traced to those sources are named, with the reason, instead of being narrated.

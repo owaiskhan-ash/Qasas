@@ -1220,6 +1220,39 @@ ok('no heading level is skipped', skips.length === 0, skips.join(' ') || 'none')
 // The page must not still promise a seasons section in its own metadata.
 ok('the description does not promise a seasons section', !/Three seasons|Three prophets|Nineteen nights, every line/i.test(siteHtml))
 
+// 32b. the download the page offers must be the release it claims.
+//
+// The page sat at version 1.9.0 while the app was at 1.12.0, so the direct
+// download link pointed at a release three versions old. Every version the
+// page states, and the tag in the download URL, must match package.json and
+// the Android manifest.
+const pkg = JSON.parse(fsMod.readFileSync('package.json', 'utf8')) as { version: string }
+const gradleSrc = fsMod.readFileSync('android/app/build.gradle', 'utf8')
+const gradleVersion = gradleSrc.match(/versionName "([^"]+)"/)?.[1]
+ok('the app version matches package.json', gradleVersion === pkg.version, `${gradleVersion} vs ${pkg.version}`)
+const downloadTag = siteHtml.match(/releases\/download\/(v[\d.]+)\/qasas-debug\.apk/)?.[1]
+ok('the direct download points at the current release', downloadTag === `v${pkg.version}`, downloadTag ?? 'no link')
+const stated = Array.from(new Set((siteHtml.match(/Version ([\d.]+)/g) || []).map((m) => m.replace('Version ', ''))))
+ok('the page states the current version everywhere', stated.length > 0 && stated.every((v) => v === pkg.version), stated.join(', '))
+ok('the structured data states the current version',
+  new RegExp(`"softwareVersion": "${pkg.version.replace(/\./g, '\\.')}"`).test(siteHtml))
+const generatedPages = [
+  'privacy.html', 'terms.html', 'privacy/index.html', 'terms/index.html',
+  'night/index.html', 'stories/index.html', 'stories/hud/index.html',
+  'stories/maryam/index.html', 'stories/yusuf/index.html', 'llms.txt',
+]
+const stalePages = generatedPages.filter((f) => {
+  const text = fsMod.readFileSync(`site/${f}`, 'utf8')
+  return /Version 1\.\d+\.\d+/.test(text) && !text.includes(`Version ${pkg.version}`)
+})
+ok('every page states the current version', stalePages.length === 0, stalePages.join(', '))
+const staleSchema = generatedPages.filter((f) => {
+  const text = fsMod.readFileSync(`site/${f}`, 'utf8')
+  const m = text.match(/"softwareVersion": "([\d.]+)"/)
+  return m ? m[1] !== pkg.version : false
+})
+ok('every structured data block states the current version', staleSchema.length === 0, staleSchema.join(', '))
+
 // 33. the landing page must scroll cleanly.
 //
 // The faults, all of which showed up as "the scrolling has errors": a transform
