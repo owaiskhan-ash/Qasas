@@ -1850,8 +1850,8 @@ const maryam1: Chapter = {
   scenes: [
     scene(
       'm1-house',
-      'maryam-vow.png',
-      'Dark stone sanctuary doorway lit softly from within by an oil lamp, a veiled dark shadow standing quietly outside',
+      'maryam-c1s0.png',
+      'An ancient courtyard of mud brick and stone at dusk, one clay lamp glowing on the ledge',
       'The House of ʿImrān',
       "Maryam’s story begins before she is born. The Qur’an places her family alongside the families of Ādam, Nūḥ, and Ibrāhīm. Her mother was expecting a child when she made a promise to God: “My Lord, I have vowed to You what is in my womb. Please accept it from me.” She hoped the child would serve at the sanctuary. She could not yet know what that child’s life would become.",
       [Q('3:33'), Q('3:34'), Q('3:35')],
@@ -1892,8 +1892,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-pens',
-      'maryam-reeds.png',
-      'Dark stone sanctuary steps beside still water where cut reed pens rest in dim candlelight',
+      'maryam-c1s3.png',
+      'Reed pens and an inkwell on a low table, one fresh green reed lying across them',
       'The reeds',
       "The Qur’an says God accepted Maryam and gave her a good upbringing. When she was brought to the sanctuary, the people there disagreed about who should care for her. They cast their reed pens to decide. Zakariyyā was chosen. The Qur’an later reminds us that the Prophet was not there when they argued or cast lots. He could know this only through revelation.",
       [Q('3:37'), Q('3:44'), { work: 'Ṣaḥīḥ Muslim', loc: '2379', degree: 'sahih' }],
@@ -2044,8 +2044,8 @@ const maryam3: Chapter = {
   scenes: [
     scene(
       'm3-east',
-      'maryam-east.png',
-      'A vast dark Judean valley before sunrise with a tiny veiled dark shadow walking east toward a faint amber horizon',
+      'maryam-c3s0.png',
+      'A narrow arched window facing east, the dawn sky beyond it glowing rose gold',
       'Toward the east',
       "When Surah Maryam begins telling her story, Maryam has stepped away from her family. The Qur’an says she withdrew to an eastern place. She wanted time alone to worship, away from familiar voices and eyes. No crowd witnessed what happened next. The story begins in solitude, with Maryam and God.",
       [Q('19:16')],
@@ -2072,8 +2072,8 @@ const maryam3: Chapter = {
     ),
     scene(
       'm3-refuge',
-      'maryam-veil.png',
-      'Linen curtain shadowed in stone arches with a single golden shaft of light across bare floor',
+      'maryam-c3s2.png',
+      'The mouth of a rock cave under a vast night sky, one bright white star above the horizon',
       'The Most Merciful',
       "Maryam’s first response was to seek God’s protection. She said, “I seek refuge in the Most Merciful from you, if you fear God.” She did not know who the stranger was, but she appealed to God and to the man’s conscience. He answered at once: “I am only a messenger from your Lord. I have come to give you a pure son.”",
       [Q('19:18'), Q('19:19')],
@@ -2100,8 +2100,8 @@ const maryam3: Chapter = {
     ),
     scene(
       'm3-conceive',
-      'maryam-east.png',
-      'Lonely dark rocky road winding east toward a dim amber streak on the horizon',
+      'maryam-c3s4.png',
+      'A dry desert wadi between dark cliffs, the last amber light along the horizon',
       'A remote place',
       "The Qur’an speaks about Maryam’s pregnancy with care and few details. It says that she guarded her chastity, and that God breathed into her of His Spirit. Then the story moves forward: “She conceived him and withdrew with him to a distant place.” She had left her family before the announcement. Now she went farther away, where people could not watch or judge what God was bringing about.",
       [Q('19:22'), Q('21:91'), Q('66:12')],
@@ -2139,8 +2139,8 @@ const maryam4: Chapter = {
   scenes: [
     scene(
       'm4-labour',
-      'maryam-palm.png',
-      'A lone dark palm trunk under moonlight with a bowed black silhouette resting against its base in a dark valley',
+      'maryam-c4s0.png',
+      'The rough trunk of a date palm at dusk, a folded dark cloak on the sand below it',
       'The palm trunk',
       "The Qur’an shows Maryam at her most vulnerable beneath a date palm. She was in labour, alone, and frightened about returning to her people with a baby. In that pain she said, “I wish I had died before this and been forgotten.” These are not the words of someone asking for praise. They are the words of a person overwhelmed by what lies ahead.",
       [Q('19:23')],
@@ -2167,8 +2167,8 @@ const maryam4: Chapter = {
     ),
     scene(
       'm4-shake',
-      'maryam-palm.png',
-      'The tall rugged trunk of a palm at night in pale moonlight over dark sand',
+      'maryam-c4s2.png',
+      'Ripe dates fallen across the sand beneath a heavy hanging cluster of amber fruit',
       'Shake the trunk',
       "Then Maryam was told, “Shake the trunk of the palm tree toward you. It will drop fresh, ripe dates for you.” She had just given birth, and the trunk was far too heavy for her to move much. Still, she was asked to reach for it. The effort was hers to make; the dates came by God’s provision. The story lets both things be true at once.",
       [Q('19:25')],
