@@ -1272,6 +1272,17 @@ const staleSchema = generatedPages.filter((f) => {
 })
 ok('every structured data block states the current version', staleSchema.length === 0, staleSchema.join(', '))
 
+// 32b2. the download band is centred, so anything with a bullet must opt out.
+//
+// A list inside a centred block inherits the centring: the bullets stay on the
+// left edge and the wrapped lines drift away from them, which looks like a
+// layout fault rather than a style. The rule is that the band centres, and a
+// block that holds its own left edge says so.
+ok('the release notes declare their own alignment',
+  /\.release-notes\s*\{[^}]*text-align:\s*left/.test(fsMod.readFileSync('site/assets/site.css', 'utf8')))
+ok('the release notes are centred as a column',
+  /\.release-notes\s*\{[^}]*margin:\s*26px auto 0/.test(fsMod.readFileSync('site/assets/site.css', 'utf8')))
+
 // 32c. the wide-screen composition must still be in the stylesheets.
 //
 // The app is designed on a phone and the desktop rules are the ones that go
