@@ -100,6 +100,40 @@ The story cards, the citation painting and the player stills are built by the
 same script from `art/landing/story-*.png` and `cite-lamp.png`. The link card is
 not: it is composed and type-set by `build-og-image.mjs`.
 
+### The one glowing thing
+
+The painting rule is black-and-white oil with a single colour in the frame, and
+the colour is fluorescent: a neon pigment that looks lit from within and throws
+a faint halo onto the grey around it. It is not a sepia tint, a warm cast, or a
+graded photograph. The three story cards show it: Yūsuf's well with teal water,
+Maryam's palm with amber dates, and Hūd's colonnade with a gold gap between two
+columns.
+
+Hūd was the outlier. Its seven paintings shipped as sepia desert scenes, mean
+chroma between 13 and 28 out of 255 across the whole frame, which reads as a
+warm photograph rather than a painting with one lit object. They were repainted
+and are built by `node scripts/build-hud-art.mjs` from `art/hud/raw` into
+`public/assets/scenes` at 1280x714, with the story page's hook image at 1200
+wide:
+
+| Frame | Scene | The one colour |
+|---|---|---|
+| `cover-hud` | the plain before the ruins | amber, a low band on the horizon |
+| `hud-ahqaf` | the dunes of al-Aḥqāf | burnt orange, a thread in the troughs |
+| `hud-pillars` | the columns of Iram | copper, veined through the stone |
+| `hud-cloud` | the cloud over the valley | electric violet, inside the cloud |
+| `hud-rejection` | the settlement that refused | red, one monolith |
+| `hud-wind` | the wind that scoured them | acid ochre, in the driven sand |
+| `hud-after` | the rooms left empty | blue, in one dark interior |
+
+The script measures the colour it kept, as a share of pixels above chroma 70
+and the peak chroma, and warns when a frame comes back under 0.2%: a repaint
+that loses its glow fails loudly rather than shipping grey. Every frame keeps
+1.5% to 4.7% and a peak of 147 to 255, and the check is repeated against the
+16:11 crop the player actually draws, so the glow cannot survive the file and
+die in the card. The Hūd landing card is `art/landing/story-hud.png`, repainted
+to the same rule and rebuilt by the landing script.
+
 ### Scrolling
 
 The landing page has no scroll effects. Measured with headless Chromium at

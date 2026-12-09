@@ -153,6 +153,50 @@ ok('every Hud Qur’an citation resolves to Uthmani verse text', hudMissingRefs.
 ok('every Hud scene painting ships', hudMissingArt.length === 0, hudMissingArt.join(', '))
 ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => c.scenes[0]?.image)).size === hudChapters.length)
 
+// 10a. every Hūd painting keeps its one fluorescent thing.
+//
+// The rule is black-and-white oil with a single colour glowing inside the
+// frame. The set shipped once as sepia desert scenes and nothing caught it:
+// they were valid files with the right names and sizes, and a warm photograph
+// passes every structural check there is. So the check measures the paint.
+//
+// Two numbers per frame, both taken from the 16:11 crop the player actually
+// draws rather than the 16:9 master, because a glow can survive the file and
+// die in the card:
+//
+//   glow  the share of pixels above chroma 70 out of 255. A confident frame
+//         runs 1% to 5%; a sepia wash of the same darkness scores under 0.1%.
+//   peak  the most saturated pixel. Neon paint reaches 147 to 255; a tinted
+//         photograph tops out near 100.
+//
+// Both have to clear the floor, so neither an overall warm cast nor a single
+// stray hot pixel can pass for a lit object.
+{
+  const hudArt = [...new Set(hudScenes.map((s) => s.image))]
+  const sepia = hudArt.filter((image) => fsMod.existsSync(`public/assets/scenes/${image}`))
+  const lost: string[] = []
+  const report: string[] = []
+  for (const image of sepia) {
+    const { data, info } = await sharp(`public/assets/scenes/${image}`)
+      .resize(640, 440, { fit: 'cover', position: 'centre' })
+      .removeAlpha().raw().toBuffer({ resolveWithObject: true })
+    const C = info.channels
+    const total = info.width * info.height
+    let lit = 0
+    let peak = 0
+    for (let i = 0; i < total; i++) {
+      const k = i * C
+      const chroma = Math.max(data[k], data[k + 1], data[k + 2]) - Math.min(data[k], data[k + 1], data[k + 2])
+      if (chroma > 70) lit++
+      if (chroma > peak) peak = chroma
+    }
+    const share = lit / total
+    report.push(`${image} ${(share * 100).toFixed(1)}% / ${peak}`)
+    if (share < 0.005 || peak < 120) lost.push(`${image} ${(share * 100).toFixed(2)}% peak ${peak}`)
+  }
+  ok('every Hud painting keeps one fluorescent thing', lost.length === 0, lost.join(', ') || report.join(', '))
+}
+
 // 10b. autoplay leaves a longer breath when the next night belongs to a
 // different prophet, while ordinary chapter changes keep the short gap.
 ok('the same prophet keeps the short autoplay gap', autoplayGap('nuh', 'nuh') === CHAPTER_GAP_MS)
