@@ -419,29 +419,13 @@ section {
   border-bottom-color: var(--smoke);
 }
 
-/* The bar spans the window, because its ground must, but its contents sit
-   on the same axis as every band below it. Left to the window edge the
-   wordmark drifts a hundred pixels away from the headline it belongs to. */
-.nav {
-  padding-inline: 0;
-}
+/* The bar spans the window, because its ground must, but its contents sit on
+   the same axis as every band below it. Left to the window edge the wordmark
+   drifts a hundred pixels away from the headline it belongs to.
 
-/* Written out for each child rather than shared through a custom property:
-   a percentage in a custom property resolves against the element that
-   declares it, and these two are not the bar itself. */
-.nav > .wordmark,
-.nav > .nav-links {
-  --nav-inset: max(0px, (100% - var(--rail)) / 2);
-}
-
-.nav > .wordmark {
-  margin-inline-start: calc(var(--gut) + var(--nav-inset, 0px));
-}
-
-.nav > .nav-links {
-  margin-inline-end: calc(var(--gut) + var(--nav-inset, 0px));
-}
-
+   The inset is the part of the window outside the rail. It belongs in the
+   bar's padding, which is set further down where the safe areas are, and
+   not on the children, or the gutter would be spent twice. */
 .wordmark {
   display: flex;
   align-items: baseline;
@@ -2265,8 +2249,12 @@ td b {
 }
 
 .nav {
-  padding-left: calc(var(--gut) + var(--safe-l));
-  padding-right: calc(var(--gut) + var(--safe-r));
+  /* The same inset the wordmark and the links carry, so the bar's padding
+     and its children agree where the rail begins. On a wide screen this is
+     what keeps the wordmark on the headline's axis. */
+  --nav-inset: max(0px, (100% - var(--rail)) / 2);
+  padding-left: calc(var(--gut) + var(--safe-l) + var(--nav-inset));
+  padding-right: calc(var(--gut) + var(--safe-r) + var(--nav-inset));
   padding-top: calc(18px + env(safe-area-inset-top, 0px));
 }
 
