@@ -1286,7 +1286,7 @@ const wide = [
   ['the app column is a readable width', /--q-col:\s*min\(100%,\s*560px\)/.test(libraryCss)],
   ['a tall window gets rounded corners', /border-radius:\s*18px/.test(libraryCss)],
   ['the landing bands share one rail', /\.rail\s*\{[^}]*max-width:\s*var\(--rail\)[^}]*margin:\s*0 auto/.test(landingCss)],
-  ['the nav sits on the rail', /--nav-inset:\s*max\(0px,\s*\(100% - var\(--rail\)\)/.test(landingCss)],
+  ['the nav sits on the rail', /\.nav\s*\{[^}]*--nav-inset:[^}]*padding-left:\s*calc\(var\(--gut\)[^}]*--nav-inset/.test(landingCss)],
   ['the player is two even halves', /grid-template-columns:\s*1fr 1fr/.test(landingCss)],
   ['the phone is sized from the column', /@container rail[\s\S]*?\.device\s*\{[^}]*width:\s*min\(100%,\s*320px\)/.test(landingCss)],
 ]
