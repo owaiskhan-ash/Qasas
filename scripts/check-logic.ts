@@ -351,6 +351,31 @@ ok('long-form autoplay stays inside the collection', (() => {
   const after3 = nextChapter('yusuf-in-depth-3')
   return after2?.id === 'yusuf-in-depth-3' && (!after3 || after3.storyId === 'yusuf-in-depth')
 })())
+// Every long chapter is its own painting, described for a reader who cannot see
+// it, and that painting ships. Two chapters sharing one picture read as one
+// story, and an undescribed painting is invisible to a screen reader.
+const longArtMissing = (yusufLong?.chapters ?? [])
+  .filter((chapter) => chapter.art)
+  .map((chapter) => chapter.art!.image)
+  .filter((image) => !shipped.has(image))
+// A chapter may still be waiting for its painting. What must hold is that a
+// chapter either has no art (the version cover stands in) or has art that
+// ships and is described. No chapter may point at a file that is not there.
+ok('every long-form painting that is named ships',
+  longArtMissing.length === 0, longArtMissing.join(', '))
+ok('the painted thumbnails cover the shelf as art arrives',
+  (yusufLong?.chapters ?? []).filter((chapter) => chapter.art).length >= 1,
+  `${(yusufLong?.chapters ?? []).filter((chapter) => chapter.art).length} painted`)
+ok('long-form thumbnails are distinct paintings',
+  new Set((yusufLong?.chapters ?? []).filter((c) => c.art).map((c) => c.art!.image)).size ===
+    (yusufLong?.chapters ?? []).filter((c) => c.art).length)
+ok('every long-form thumbnail is described',
+  (yusufLong?.chapters ?? []).filter((c) => c.art).every((chapter) => (chapter.art?.alt ?? '').length > 12))
+ok('the player opens a long chapter on its own painting',
+  allLongerChapters.every((chapter) => {
+    const art = yusufLong?.chapters.find((c) => c.id === chapter.id)?.art
+    return !art || chapter.scenes[0]?.image === art.image
+  }))
 ok('the long-form chapter list opens the shared player', /onOpenChapter=\{openChapter\}/.test(appSrcForLonger) && /chapterById\(route\.chapterId\)/.test(appSrcForLonger) && /chapter=\{playerChapter\}/.test(appSrcForLonger))
 for (const chapter of yusufLong?.chapters ?? []) {
   for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
@@ -1487,6 +1512,11 @@ const usedAppImages = new Set<string>()
 for (const s of stories) {
   usedAppImages.add(s.cover)
   for (const c of s.chapters) for (const sc of c.scenes) usedAppImages.add(sc.image)
+}
+// Long-form chapters ship their own paintings too, outside the season shelf.
+for (const v of longerVersions) {
+  usedAppImages.add(v.cover)
+  for (const c of v.chapters) if (c.art) usedAppImages.add(c.art.image)
 }
 const shippedAppImages = fsMod.readdirSync('public/assets/scenes')
 const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f))

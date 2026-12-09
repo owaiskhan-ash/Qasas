@@ -71,6 +71,12 @@ export type LongerChapter = {
   status: 'writing' | 'ready'
   audio?: { en?: string; hi?: string }
   duration?: { en?: number; hi?: number }
+  /**
+   * The chapter's own painting. Black and white oil, with one vibrant hint of
+   * the chapter's central object. `alt` describes the painting for a reader who
+   * cannot see it. Chapters without one fall back to the version cover.
+   */
+  art?: { image: string; alt: string }
 }
 
 export type LongerVersion = {
@@ -2927,6 +2933,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-1.mp3',
         },
         duration: { en: 326.504, hi: 363.24 },
+        art: {
+          image: 'yusuf-in-depth-01.png',
+          alt: 'Eleven stars, a small sun and a crescent moon in gold above black dunes',
+        },
       },
       {
         id: 'yusuf-in-depth-2',
@@ -2938,6 +2948,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-2.mp3',
         },
         duration: { en: 264.229, hi: 270.504 },
+        art: {
+          image: 'yusuf-in-depth-02.png',
+          alt: 'A dagger wrapped in dark cloth on desert stone, its edge red',
+        },
       },
       {
         id: 'yusuf-in-depth-3',
@@ -2949,6 +2963,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-3.mp3',
         },
         duration: { en: 236.539, hi: 266.472 },
+        art: {
+          image: 'yusuf-in-depth-03.png',
+          alt: 'A rope and bucket above a well, its water glowing green far below',
+        },
       },
       {
         id: 'yusuf-in-depth-4',
@@ -2971,6 +2989,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-5.mp3',
         },
         duration: { en: 177.998, hi: 202.224 },
+        art: {
+          image: 'yusuf-in-depth-05.png',
+          alt: 'A lamp-lit Egyptian room with a cedar door, a chest, and a gold signet ring',
+        },
       },
       {
         id: 'yusuf-in-depth-6',
@@ -2982,6 +3004,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-6.mp3',
         },
         duration: { en: 209.946, hi: 245.664 },
+        art: {
+          image: 'yusuf-in-depth-06.png',
+          alt: 'A corridor of closed doors, a strip of torn linen, and cold moonlight',
+        },
       },
       {
         id: 'yusuf-in-depth-7',
@@ -2993,6 +3019,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-7.mp3',
         },
         duration: { en: 206.184, hi: 227.784 },
+        art: {
+          image: 'yusuf-in-depth-07.png',
+          alt: 'A dark banquet table with silver knives and one split scarlet pomegranate',
+        },
       },
       {
         id: 'yusuf-in-depth-8',
@@ -3004,6 +3034,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-8.mp3',
         },
         duration: { en: 236.069, hi: 264.768 },
+        art: {
+          image: 'yusuf-in-depth-08.png',
+          alt: 'A prison cell with bread and a cup, and a blue bird at the window',
+        },
       },
       {
         id: 'yusuf-in-depth-9',
