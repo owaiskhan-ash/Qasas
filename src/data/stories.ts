@@ -2333,8 +2333,8 @@ const maryam6: Chapter = {
   scenes: [
     scene(
       'm6-servant',
-      'maryam-cradle.png',
-      'Minimal dark impasto still life of a woven reed cradle corner and warm cream linen under muted golden light',
+      'maryam-c6s0.png',
+      'A carved wooden cradle in a stone courtyard at night, warm gold light spilling from it',
       'Servant of God',
       "The Prophet told his companions that only a few people had spoken as infants, and ʿĪsā was one of them. His first words were: “I am the servant of God. He has given me the Scripture and made me a prophet.” The crowd was looking at Maryam, ready to accuse her. Before speaking about his mother, ʿĪsā made clear who he was: a servant of God.",
       [Q('19:30'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3436', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2550', degree: 'sahih' }],
@@ -2347,8 +2347,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-mother',
-      'maryam-cradle.png',
-      'Soft amber light falling onto coarse linen wraps inside a shadowed cradle in dark stone stillness',
+      'maryam-c6s1.png',
+      'A woven rose madder shawl over a chair beside a cradle, an oil lamp on the table',
       'Dutiful to my mother',
       "Then ʿĪsā spoke about the life ahead of him. God had made him blessed, told him to pray and give charity, and made him dutiful to his mother for as long as he lived. In that courtyard, after Maryam had been accused, those words mattered. His care for her was part of what God had commanded him. He did not need to give a long defence; his words honoured her.",
       [Q('19:31'), Q('19:32')],
@@ -2375,8 +2375,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-truth',
-      'maryam-cradle.png',
-      'A corner of a wooden cradle and rolled parchment scrolls resting in deep nocturnal shadow',
+      'maryam-c6s3.png',
+      'A blank unrolled scroll on a stone table beside a carved gold seal',
       'Word of truth',
       "After the cradle speaks, Surah Maryam makes its point clear. ʿĪsā is the son of Maryam, and this is the truth people dispute. God does not have a son. When He decides something, He says, “Be,” and it is. The surah ends with a call to worship God alone. The same chapter that defends Maryam also makes clear who her son is, and who God is.",
       [Q('19:34'), Q('19:35'), Q('19:36')],
@@ -2389,8 +2389,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-shelter',
-      'maryam-sanctuary.png',
-      'Elevated misty hills catching early morning light above a still flowing stream',
+      'maryam-c6s4.png',
+      'A high plateau above a dark valley, springs and a stream glowing emerald green',
       'High ground',
       "The Qur’an describes ʿĪsā as a messenger and a word from God, and warns people not to go too far in religion. It also tells us that God sheltered Maryam and her son on high ground, with flowing water. Ibn Kathīr records different views about which place this was. The Qur’an does not name it, so we do not need to guess. What matters is that they were given refuge.",
       [Q('23:50'), Q('4:171'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 23:50', degree: 'tafsir' }],
@@ -2428,8 +2428,8 @@ const maryam7: Chapter = {
   scenes: [
     scene(
       'm7-human',
-      'maryam-dawn.png',
-      'Empty quiet stone prayer alcove at first dawn, warm light touching a folded dark veil and a fading oil lamp',
+      'maryam-c7s0.png',
+      'A low table with bread in an earthenware bowl, a clay cup and a dish of dates',
       'Both ate food',
       "Later in the Qur’an, Maryam’s story is brought back to ordinary human life. ʿĪsā was a messenger, and Maryam was a woman of truth. The verse adds that they both ate food. They knew hunger and the needs of daily life, just like other people. Their closeness to God did not make them less human. It showed what faithfulness can look like in a human life.",
       [Q('5:75'), Q('4:171')],
@@ -2442,8 +2442,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-example',
-      'maryam-dawn.png',
-      'Soft dawn amber across a stone ledge holding a folded veil, a dried palm frond, and a small oil lamp',
+      'maryam-c7s1.png',
+      'A single clay lamp burning steadily on a stone ledge in a dark niche',
       'A sign and example',
       "At the end of Surah al-Taḥrīm, Maryam is held up as an example for every believer. The Qur’an remembers that she guarded her chastity, believed in the words of her Lord and His scriptures, and remained devoted to Him. Another verse says that Maryam and her son were made a sign for all people. Her story is not only something from the past. It still offers a measure of faithfulness.",
       [Q('66:12'), Q('21:91')],
@@ -2456,8 +2456,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-best',
-      'maryam-chosen.png',
-      'Dark vaulted chamber with a veiled black silhouette kneeling quietly in stillness beside sunlit woven prayer rug',
+      'maryam-c7s2.png',
+      'A white bloom resting on folded manuscript cloth, luminous in the dark',
       'Best of her world',
       "Long after Maryam’s time, people still spoke of her with honour. In reports narrated by al-Bukhārī and Muslim, ʿAlī ibn Abī Ṭālib said he heard the Prophet name Maryam and Khadījah among the best of women. They lived in different times, but both stood close to revelation before others understood what was happening: Maryam beneath a palm tree, and Khadījah supporting the Prophet in Mecca.",
       [{ work: 'Ṣaḥīḥ al-Bukhārī', loc: '3432', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2430', degree: 'sahih' }],
@@ -2480,8 +2480,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-silence',
-      'maryam-dawn.png',
-      'A folded linen veil, a palm frond, and a dying oil flame on a stone prayer threshold at first light',
+      'maryam-c7s4.png',
+      'A quiet valley at dusk, a stream and palms, one far off lamp glowing in a distant window',
       'What stayed',
       "The Qur’an and the Prophet do not tell us where Maryam spent her final years, how old she was, or where she was buried. The story leaves those details open. What it does leave us with is enough: her mother’s promise, Maryam’s worship and courage, the pain beneath the palm tree, her silence in the courtyard, and the voice of her child. One day, the Qur’an says, God will address ʿĪsā and remind him of His favour upon him and his mother.",
       [Q('19:16'), Q('5:110'), Q('66:12')],
