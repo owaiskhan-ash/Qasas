@@ -28,15 +28,16 @@ export function MiniPlayer({
           borderRadius: 3,
           overflow: 'hidden',
           backdropFilter: 'blur(14px)',
-          boxShadow: '0 18px 40px -18px rgba(0,0,0,0.9)',
           animation: 'fadeIn 400ms ease both',
         }}
+        className="q-raise q-raise-3 q-press"
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px' }}>
           <img
             src={image}
             alt=""
             onClick={onOpen}
+            className="q-art"
             style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 2, cursor: 'pointer', filter: 'saturate(0.8)', flex: '0 0 auto' }}
           />
           <div onClick={onOpen} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}>
@@ -65,13 +66,14 @@ export function MiniPlayer({
               height: 38,
               borderRadius: '50%',
               border: `1px solid ${t.ember}70`,
-              background: 'transparent',
+              backgroundColor: 'transparent',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
               flex: '0 0 auto',
             }}
+            className="q-knob q-press"
           >
             {player.playing ? <PauseIcon size={15} color={t.ember} /> : <PlayIcon size={15} color={t.ember} />}
           </button>
@@ -108,6 +110,7 @@ export function MiniPlayer({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(player.progress * 100)}
+          className="q-well"
           style={{ height: 14, background: t.coal, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
         >
           <div style={{ position: 'relative', height: 2, width: '100%', background: '#211F1B' }}>

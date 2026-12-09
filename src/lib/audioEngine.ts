@@ -25,6 +25,7 @@ import { prefsStore } from './prefs'
 import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
 import { findSilences, lineUp } from './silences'
+import { trackTiming } from '../data/longTimings'
 
 type Clip = { file: string; scene: string | number; duration: number; lang?: Lang; path?: string }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
@@ -43,6 +44,8 @@ type Mark = {
   exact: boolean
   /** A clear pause follows the line, so a beat may be held after it too. */
   tail: boolean
+  /** True when the span comes from full-track clause alignment against the audio. */
+  aligned?: boolean
   /** The beat before the line has been held, or passed over. */
   held: boolean
   /** The beat after the line has been held, or passed over. */
@@ -141,7 +144,7 @@ class AudioEngine {
    * reader back at the start of the section they were in, losing however far
    * into it they had got.
    */
-  private resumeAfterLoad: { scene: number; offset: number; playing: boolean } | null = null
+  private resumeAfterLoad: { scene: number; offset: number; ratio?: number; playing: boolean } | null = null
   private scenesCache: SceneInput[] = []
   /** The scene texts, for the notification and the widget. Indexed by scene. */
   private sceneTexts: string[] = []
@@ -203,14 +206,20 @@ class AudioEngine {
    */
   private syncQuote() {
     const el = this.el
-    if (!el) return
+    if (!el || this.loading || !this.metaReady) return
     const marks = this.marks[this.snap.sceneIndex]
     const t = el.currentTime || 0
-    // A line that is lined up with the audio needs almost no margin. One that
-    // rests on the text estimate alone gets a generous one, because the
-    // estimate is about half a second out and a tail that is slightly
-    // generous never sounds wrong.
-    sanctuary.setQuote(!!marks?.some((m) => t >= m.start - (m.exact ? 0.65 : 0.85) && t <= m.end + (m.exact ? 0.4 : 0.5)))
+    // hallGain is a pre-convolver send, so aligned/exact quote edges only need
+    // a tiny cushion inside the surrounding pause (preventing narration before
+    // or after the quote from entering the hall). Unaligned short-clip fallback
+    // estimates keep a wider cushion.
+    sanctuary.setQuote(
+      !!marks?.some((m) => {
+        const pre = m.exact ? 0.08 : m.aligned ? 0.14 : 0.55
+        const post = m.tail ? 0.06 : m.aligned ? 0.14 : 0.45
+        return t >= m.start - pre && t <= m.end + post
+      }),
+    )
   }
 
   /**
@@ -253,12 +262,12 @@ class AudioEngine {
     if (ticket === this.loadTicket) this.armHolds()
   }
 
-  private pendingHold() {
-    return !!this.marks[this.snap.sceneIndex]?.some((m) => (m.exact && !m.held) || (m.tail && !m.rested))
+  private hasActiveMarks() {
+    return (this.marks[this.snap.sceneIndex]?.length ?? 0) > 0
   }
 
   private armHolds() {
-    if (this.holdTicker !== null || !this.snap.playing || !this.pendingHold()) return
+    if (this.holdTicker !== null || !this.snap.playing || !this.hasActiveMarks()) return
     if (typeof window === 'undefined' || typeof window.setInterval !== 'function') return
     this.holdTicker = window.setInterval(() => this.pulse(), HOLD_POLL_MS)
   }
@@ -269,24 +278,24 @@ class AudioEngine {
     this.holdTicker = null
   }
 
-  /** Watch the playhead for the next beat to hold. */
+  /** Watch the playhead for quote hall transitions and the next beat to hold. */
   private pulse() {
     const el = this.el
-    if (!el || this.holding || !this.snap.playing || this.loading || this.gapTimer !== null) return
+    if (!el || this.holding || !this.snap.playing || this.loading || this.gapTimer !== null || !this.metaReady) return
     const marks = this.marks[this.snap.sceneIndex]
-    if (!marks) {
+    if (!marks?.length) {
       this.disarmHolds()
       return
     }
     const t = el.currentTime || 0
-    // The element reports its time only a few times a second; while a beat is
-    // being watched for, the hall follows the playhead exactly.
+    // The element reports its time only ~4 times a second; polling at 20 ms
+    // keeps the hall send locked accurately to every quote start and end.
     this.syncQuote()
     for (const m of marks) {
       if (m.exact && !m.held) {
-        if (t > m.start + 0.25) {
-          // The reader arrived inside the line. A pause now would land in the
-          // middle of it, so this one is spent.
+        if (t > m.start - 0.015) {
+          // Already at or inside the first syllable; skip the hold so we never
+          // pause mid-word after a seek or timer hiccup.
           m.held = true
         } else if (t >= m.start - m.lead) {
           m.held = true
@@ -297,9 +306,8 @@ class AudioEngine {
         }
       }
       if (!m.tail || m.rested) continue
-      if (t > m.end + 0.1) {
-        // The reader is already past the line, or the watch fell behind the
-        // voice. A pause now would land in the narration after it.
+      if (t > m.end + 0.06) {
+        // Past the safe trailing-silence window; do not cut into narration.
         m.rested = true
         continue
       }
@@ -309,7 +317,9 @@ class AudioEngine {
         return
       }
     }
-    if (!this.pendingHold()) this.disarmHolds()
+    // Stop polling once the playhead is well past the final quote in this scene.
+    const last = marks[marks.length - 1]
+    if (t > last.end + 0.6) this.disarmHolds()
   }
 
   /** Hold the voice for a beat: just before a spoken line begins, or just after it ends. */
@@ -381,10 +391,11 @@ class AudioEngine {
     el.preload = 'auto'
 
     el.addEventListener('timeupdate', () => {
+      if (!this.metaReady && this.pendingOffset > 0) return
       const i = this.snap.sceneIndex
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
-      this.syncQuote()
+      if (this.snap.playing) this.syncQuote()
       // Five seconds of real progress means the clip is healthy again. The
       // counters are not cleared merely because the element reported that it
       // started: a clip that plays for a moment and jams again must still be
@@ -410,7 +421,14 @@ class AudioEngine {
       const i = this.snap.sceneIndex
       const base = this.offsets[i] ?? 0
       this.set({ elapsed: base + (el.currentTime || 0) })
-      this.syncQuote()
+      if (this.snap.playing) this.syncQuote()
+    })
+    el.addEventListener('seeked', () => {
+      if (!this.metaReady) return
+      const i = this.snap.sceneIndex
+      const base = this.offsets[i] ?? 0
+      this.set({ elapsed: base + (el.currentTime || 0) })
+      if (this.snap.playing) this.syncQuote()
     })
     el.addEventListener('ended', () => {
       // A clip we have already moved off can still have an ended queued. Only
@@ -493,6 +511,7 @@ class AudioEngine {
     this.disarmHolds()
     this.stopWatchdog()
     this.resumeWhenOnline = false
+    sanctuary.setQuote(false)
     this.el?.pause()
     this.ensureElement()
     // Two loads can overlap: the player and the mini player both mount, and a
@@ -534,17 +553,35 @@ class AudioEngine {
         duration: hasAudio ? meta!.duration : Math.max(3, s.text.split(/\s+/).length / 2.5),
       }
     })
-    // Where each spoken line falls, by the text alone. analyse() refines the
-    // clip that is actually played against its real silences.
-    this.marks = this.sceneTexts.map((t, i) => {
-      const dur = this.clips[i]?.duration ?? 0
-      const lines = speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text))
-      return lines.map((span) => {
-        const [start, end] = estimateSpan(t, span, dur)
-        return { start, end, exact: false, tail: false, held: false, rested: false, lead: 0.05 }
+    // Long-form single-clip chapters carry pre-aligned quote timings derived
+    // from full-track clause-to-silence alignment; short scene clips estimate
+    // from text and refine in analyse().
+    const preAligned = scenes.length === 1 ? trackTiming(chapterId, trackLang) : undefined
+    if (preAligned) {
+      this.marks = [
+        preAligned.quotes.map((q) => ({
+          start: q.start,
+          end: q.end,
+          exact: q.exact,
+          tail: q.tail,
+          aligned: true,
+          held: false,
+          rested: false,
+          lead: q.lead,
+        })),
+      ]
+      this.lined = [true]
+    } else {
+      this.marks = this.sceneTexts.map((t, i) => {
+        const dur = this.clips[i]?.duration ?? 0
+        const lines = speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text))
+        return lines.map((span) => {
+          const [start, end] = estimateSpan(t, span, dur)
+          return { start, end, exact: false, tail: false, held: false, rested: false, lead: 0.05 }
+        })
       })
-    })
-    this.lined = scenes.map(() => false)
+      this.lined = scenes.map(() => false)
+    }
 
     this.offsets = []
     let acc = 0
@@ -561,10 +598,15 @@ class AudioEngine {
     const resume = this.resumeAfterLoad
     this.resumeAfterLoad = null
     const startScene = resume ? Math.max(0, Math.min(resume.scene, this.clips.length - 1)) : 0
-    // Resume inside the scene, clamped to the new track: the other language's
-    // reading of the same scene can be a different length.
+    // Resume proportionally inside the scene: the other language's reading of
+    // a long-form chapter can differ by 30+ seconds.
     const sceneLen = this.clips[startScene]?.duration ?? 0
-    const offset = resume ? Math.max(0, Math.min(resume.offset, Math.max(0, sceneLen - 0.5))) : 0
+    const rawOffset = resume
+      ? typeof resume.ratio === 'number' && sceneLen > 0
+        ? resume.ratio * sceneLen
+        : resume.offset
+      : 0
+    const offset = resume ? Math.max(0, Math.min(rawOffset, Math.max(0, sceneLen - 0.5))) : 0
     this.set({
       duration: acc,
       ready: true,
@@ -841,6 +883,7 @@ class AudioEngine {
         if (this.metaReady) {
           try {
             el.currentTime = offset
+            this.pendingOffset = 0
           } catch {
             /* applied on loadedmetadata instead */
           }
@@ -877,8 +920,8 @@ class AudioEngine {
     // ahead of the playhead may be held again, and the lines are lined up
     // with the clip's real silences.
     for (const m of this.marks[index] ?? []) {
-      m.held = false
-      m.rested = false
+      m.held = offset >= m.start - m.lead
+      m.rested = offset >= m.end
     }
     this.armHolds()
     void this.analyse(index)
@@ -989,6 +1032,7 @@ class AudioEngine {
     this.cancelHold()
     this.disarmHolds()
     this.stopWatchdog()
+    sanctuary.setQuote(false)
     this.set({ playing: false })
     this.publish(false)
   }
@@ -1001,6 +1045,7 @@ class AudioEngine {
     this.disarmHolds()
     this.stopWatchdog()
     this.el?.pause()
+    sanctuary.setQuote(false)
     this.set({ playing: false })
     this.publish(false)
   }
@@ -1114,8 +1159,10 @@ class AudioEngine {
     const scene = this.snap.sceneIndex
     // Seconds into the current scene, so the switch resumes mid-sentence
     // rather than at the top of the section.
-    const offset = this.snap.elapsed - (this.offsets[scene] ?? 0)
-    this.resumeAfterLoad = { scene, offset, playing: wasPlaying }
+    const offset = Math.max(0, this.snap.elapsed - (this.offsets[scene] ?? 0))
+    const oldLen = this.clips[scene]?.duration ?? 0
+    const ratio = oldLen > 0 ? Math.max(0, Math.min(1, offset / oldLen)) : undefined
+    this.resumeAfterLoad = { scene, offset, ratio, playing: wasPlaying }
     void this.load(this.snap.chapterId, this.scenesCache, this.chapterMeta ?? undefined).then(() => {
       // load() already restored the scene and the offset within it; seeking to
       // the scene here again would throw that offset away.
@@ -1156,6 +1203,7 @@ class AudioEngine {
     this.cancelHold()
     this.disarmHolds()
     this.stopWatchdog()
+    sanctuary.setQuote(false)
   }
 
   private startGap(index: number, seconds: number) {

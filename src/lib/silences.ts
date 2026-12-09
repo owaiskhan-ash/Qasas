@@ -20,6 +20,7 @@ export type Silence = { from: number; to: number }
  */
 export function findSilences(samples: Float32Array, sampleRate: number, minSeconds = 0.04): Silence[] {
   const win = Math.max(1, Math.floor(sampleRate * 0.01))
+  const frameSec = win / sampleRate
   const frames = Math.floor(samples.length / win)
   if (frames < 2) return []
   const rms = new Float32Array(frames)
@@ -40,8 +41,8 @@ export function findSilences(samples: Float32Array, sampleRate: number, minSecon
     const quiet = f < frames && rms[f] < floor
     if (quiet && s < 0) s = f
     if (!quiet && s >= 0) {
-      const from = s * 0.01
-      const to = f * 0.01
+      const from = s * frameSec
+      const to = f * frameSec
       if (to - from >= minSeconds) out.push({ from, to })
       s = -1
     }

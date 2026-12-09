@@ -41,3 +41,8 @@ agent/skills/
 skills-lock.json
 .claude/skills/
 .arena-shots/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo

@@ -19,7 +19,8 @@ export const t = {
 
 export const font = {
   display: "'Amiri', Georgia, serif",
-  body: "'Nunito Sans', system-ui, sans-serif",
+  script: "'Source Serif 4 Variable', 'Amiri', Georgia, serif",
+  body: "'Nunito Sans Variable', 'Amiri', system-ui, sans-serif",
   mono: "'JetBrains Mono', ui-monospace, monospace",
   arabic: "'Amiri Quran', 'Amiri', serif",
 } as const

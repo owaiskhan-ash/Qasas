@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { chapterById } from '../data/longChapters'
+import { pushStatePatch } from './dbSync'
 
 /** A remembered scene, rather than a copy of the story text. */
 export type Moment = { chapterId: string; scene: number; at: number }
@@ -55,13 +56,43 @@ export const momentsStore = {
       ? moments.filter((m) => m.chapterId !== chapterId || m.scene !== scene)
       : [{ chapterId, scene, at: Date.now() }, ...moments]
     save()
+    pushStatePatch({ moments })
     emit()
     return !exists
   },
   remove(chapterId: string, scene: number) {
     moments = moments.filter((m) => m.chapterId !== chapterId || m.scene !== scene)
     save()
+    pushStatePatch({ moments })
     emit()
+  },
+  hydrateFromServer(serverMoments: Moment[]) {
+    if (!Array.isArray(serverMoments)) return
+    const valid = serverMoments.filter(
+      (m) =>
+        m &&
+        typeof m.chapterId === 'string' &&
+        !!chapterById(m.chapterId) &&
+        Number.isInteger(m.scene) &&
+        m.scene >= 0 &&
+        m.scene < chapterById(m.chapterId)!.scenes.length &&
+        typeof m.at === 'number',
+    )
+    if (valid.length === 0 && moments.length > 0) {
+      pushStatePatch({ moments })
+      return
+    }
+    if (valid.length > 0) {
+      const mergedMap = new Map<string, Moment>()
+      for (const item of [...moments, ...valid]) {
+        const key = `${item.chapterId}:${item.scene}`
+        const prev = mergedMap.get(key)
+        if (!prev || item.at > prev.at) mergedMap.set(key, item)
+      }
+      moments = Array.from(mergedMap.values()).sort((a, b) => b.at - a.at)
+      save()
+      emit()
+    }
   },
 }
 

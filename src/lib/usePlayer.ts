@@ -7,7 +7,7 @@ import { sleepStore, FADE_SECONDS } from './sleep'
 import type { Chapter, ChapterRef } from '../data/stories'
 
 /** Binds a chapter to the single shared audio engine. */
-export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: number) {
+export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: number, playOnOpen = false) {
   const snap = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
   const { lang } = useLang()
   const { speed } = usePrefs()
@@ -23,7 +23,10 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
   // only a real switch triggers a reload.
   const langSeen = useRef(lang)
   const live = useRef(snap)
-  live.current = snap
+
+  useEffect(() => {
+    live.current = snap
+  }, [snap])
 
   useEffect(() => {
     if (!chapter) return
@@ -44,7 +47,6 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     if (langSeen.current === lang) return
     langSeen.current = lang
     audio.reloadForLanguage()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang])
 
   // Reading speed follows the preference, including across clip changes.
@@ -76,17 +78,25 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     // engine knows where it is, and this hook can be mounted twice at once
     // (player and mini player) and remounted on every back press, so anything
     // that moves the playhead here rewinds a night the reader is inside.
-    if (snap.started) return
+    if (snap.started) {
+      // A chapter card is an explicit Play/Resume action. Merely expanding the
+      // mini-player is not, and must leave a deliberately paused chapter alone.
+      if (playOnOpen && resumed.current !== chapter.id) {
+        resumed.current = chapter.id
+        if (snap.progress >= 0.999) audio.seekTo(0)
+        if (!live.current.playing) void audio.play()
+      }
+      return
+    }
     if (resumed.current === chapter.id) return
     resumed.current = chapter.id
     const saved = loadProgress()[chapter.id]
     const savedElapsed = typeof saved?.elapsed === 'number' ? saved.elapsed : 0
-    // A one-scene long-form chapter has no scene number to resume from, so
-    // its saved playhead is the equivalent of the next scene in a normal night.
-    const midway = !!saved && !saved.done && (saved.scene > 0 || (chapter.scenes.length === 1 && savedElapsed > 1))
+    const midway = !!saved && !saved.done && (saved.scene > 0 || savedElapsed > 0.5)
     if (midway) {
-      if (saved.scene > 0) audio.cueScene(saved.scene)
-      else audio.seekTo(savedElapsed)
+      if (savedElapsed > 0) audio.seekTo(savedElapsed)
+      else audio.cueScene(saved.scene)
+      if (playOnOpen) void audio.play()
     } else if (!live.current.playing) {
       // Never restart on a re-mount. The player and the mini player each hold
       // their own instance of this hook, and reopening a night remounts both,
@@ -95,11 +105,12 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
       void audio.play()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapter, snap.ready, snap.chapterId, initialScene])
+  }, [chapter, snap.ready, snap.chapterId, initialScene, playOnOpen])
 
-  // Persist the reader's place whenever the scene advances.
+  // Persist only this chapter's snapshot; the old chapter may still be loaded
+  // for one render while the next recording is being prepared.
   useEffect(() => {
-    if (!chapter || !snap.ready) return
+    if (!chapter || !snap.ready || snap.chapterId !== chapter.id) return
     // Opening a night and walking away is not progress. Only write once the
     // reader has actually started: playing, moved off scene one, or a beat in.
     const started = snap.playing || snap.sceneIndex > 0 || snap.elapsed > 0.5
@@ -110,7 +121,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     // pause on that scene, so half a clip marked the night done.
     const ended = snap.sceneIndex >= last && snap.progress >= 0.999
     saveProgress(chapter.id, snap.sceneIndex, ended, snap.elapsed)
-  }, [chapter, snap.sceneIndex, snap.ready, snap.playing, snap.elapsed, snap.progress])
+  }, [chapter, snap.chapterId, snap.sceneIndex, snap.ready, snap.playing, snap.elapsed, snap.progress])
 
   // Sleep timer: fade the last stretch out, then stop. A 'night' timer stops
   // when the last scene of the current night has finished.

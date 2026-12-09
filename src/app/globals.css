@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "./library.css";
+
+:root {
+  font-family: 'Nunito Sans Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+  background: #07080A;
+
+  /* ── Depth tokens ──────────────────────────────────────────────
+   * One light source, from above and slightly forward. Everything
+   * raised catches it on its top edge; everything recessed loses it.
+   * The values are deliberately small: this is chiaroscuro, not chrome.
+   */
+  --q-bone: 232, 226, 214;
+  --q-ember: 201, 162, 39;
+
+  /* contact shadow first, then the soft cast, then the caught top edge */
+  --q-lift-1:
+    0 1px 1px rgba(0, 0, 0, 0.55),
+    0 3px 8px -4px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(var(--q-bone), 0.055);
+  --q-lift-2:
+    0 2px 3px rgba(0, 0, 0, 0.6),
+    0 16px 30px -14px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(var(--q-bone), 0.07);
+  --q-lift-3:
+    0 3px 5px rgba(0, 0, 0, 0.6),
+    0 30px 56px -20px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(var(--q-bone), 0.085);
+
+  /* a well is the inverse: dark at the top, a faint lip at the bottom */
+  --q-well:
+    inset 0 2px 5px rgba(0, 0, 0, 0.8),
+    inset 0 -1px 0 rgba(var(--q-bone), 0.05);
+
+  /* the sheen laid over any raised surface */
+  --q-sheen: linear-gradient(
+    178deg,
+    rgba(var(--q-bone), 0.06) 0%,
+    rgba(var(--q-bone), 0.018) 34%,
+    rgba(0, 0, 0, 0) 58%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #07080A;
+  color: #E8E2D6;
+}
+
+body {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+  transition: opacity 160ms ease;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* Display headings are pressed into the page rather than printed on it. */
+h1, h2 {
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.9),
+    0 -1px 0 rgba(var(--q-bone), 0.05);
+}
+
+:where(button, a, [tabindex], input, [role='button']):focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+:where(button, a, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Raised surfaces ─────────────────────────────────────────── */
+
+/*
+ * The sheen lives on ::before and the shadow on the element itself, because
+ * the screens set `background` inline. A pseudo-element can never be
+ * overridden by an inline style, so the light always lands.
+ */
+.q-raise {
+  position: relative;
+  box-shadow: var(--q-lift-2);
+}
+
+.q-raise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--q-sheen);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.q-raise-1 { box-shadow: var(--q-lift-1); }
+.q-raise-3 { box-shadow: var(--q-lift-3); }
+
+/* Recessed: search fields, progress tracks, anything cut into the ground. */
+.q-well { box-shadow: var(--q-well); }
+
+/* ── Physical controls ───────────────────────────────────────── */
+
+.q-press {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 240ms ease,
+    filter 240ms ease;
+  will-change: transform;
+}
+
+.q-press:active {
+  transform: translateY(1px) scale(0.986);
+}
+
+/* A card that meets the finger halfway: it lifts, then settles under it. */
+.q-tile {
+  transform: translateZ(0);
+  transition:
+    transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 340ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .q-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--q-lift-3);
+  }
+}
+
+.q-tile:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--q-lift-1);
+}
+
+/* Small mono chips: a hair of top light so they read as keys, not labels. */
+.q-chip {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 2px 5px -3px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 220ms ease;
+}
+
+.q-chip:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.7),
+    inset 0 -1px 0 rgba(var(--q-bone), 0.04);
+}
+
+/* ── Artwork ─────────────────────────────────────────────────── */
+
+/*
+ * Paintings sit in a frame, not on a page: a dark keyline holds the edge and
+ * a faint top highlight suggests the glass catching the light.
+ */
+.q-art {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(var(--q-bone), 0.1),
+    0 2px 6px -3px rgba(0, 0, 0, 0.9);
+}
+
+.q-art-lg {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(var(--q-bone), 0.12),
+    0 10px 26px -14px rgba(0, 0, 0, 0.95);
+}
+
+/* ── The frame, the bars, the stage ──────────────────────────── */
+
+/* The phone-shaped plate, lifted off the black surround it sits in. */
+.q-plate {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.9),
+    0 0 120px rgba(0, 0, 0, 0.95);
+}
+
+/*
+ * A single light raking down the whole app. ::before, not ::after, because
+ * .grain already owns ::after.
+ */
+.q-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Sit below the full-screen Player (z-index: 40) so the bottom shade never
+   * dims or muddies the narration script while reading. */
+  z-index: 35;
+  background:
+    radial-gradient(115% 62% at 50% -12%, rgba(var(--q-bone), 0.05), rgba(0, 0, 0, 0) 58%),
+    radial-gradient(150% 90% at 50% 112%, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 62%);
+}
+
+/* Bars float above the scrolling page: a lit top edge and a cast below. */
+.q-bar-top {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.05),
+    0 12px 26px -20px rgba(0, 0, 0, 1);
+}
+
+.q-bar-bottom {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.055),
+    0 -16px 30px -24px rgba(0, 0, 0, 1);
+}
+
+/*
+ * The player frame is a shallow stage. The paintings stay on the back wall;
+ * the meta and the transport come forward a little, which is the whole trick
+ * behind the parallax — nothing tilts, nothing spins.
+ */
+/*
+ * Only the foreground layers are moved; the paintings stay flat on the back
+ * wall. Nothing here asks an element to preserve 3D for its own children, so
+ * the crossfading artwork keeps compositing exactly as it did before.
+ */
+.q-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+}
+
+.q-fg-near { transform: translateZ(20px); }
+.q-fg-mid { transform: translateZ(11px); }
+
+/* A sheet sliding up from the floor of the stage. */
+.q-sheet {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.1),
+    0 -34px 64px -28px rgba(0, 0, 0, 0.98);
+}
+
+/*
+ * The play button: a low brass dome. Two insets do the work — light caught on
+ * the upper rim, shade pooled underneath — over the shadow it casts.
+ */
+.q-knob {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.16),
+    inset 0 -7px 14px -8px rgba(0, 0, 0, 0.95),
+    inset 0 0 22px -12px rgba(var(--q-ember), 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.7),
+    0 14px 26px -14px rgba(0, 0, 0, 0.95);
+  background-image:
+    radial-gradient(118% 118% at 50% 8%, rgba(var(--q-bone), 0.1), rgba(0, 0, 0, 0) 52%),
+    linear-gradient(180deg, rgba(23, 26, 30, 0.92), rgba(7, 8, 10, 0.96));
+}
+
+/* The switch knob in Settings: a small bead that rolls in a channel. */
+.q-bead {
+  box-shadow:
+    inset 0 1px 0 rgba(var(--q-bone), 0.35),
+    inset 0 -2px 3px -1px rgba(0, 0, 0, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.q-channel {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    inset 0 -1px 0 rgba(var(--q-bone), 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-press,
+  .q-tile,
+  .q-chip {
+    transition: none !important;
+  }
+
+  .q-tile:hover,
+  .q-press:active,
+  .q-tile:active,
+  .q-chip:active {
+    transform: none !important;
+  }
+}
