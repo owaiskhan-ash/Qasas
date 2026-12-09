@@ -197,6 +197,52 @@ ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => 
   ok('every Hud painting keeps one fluorescent thing', lost.length === 0, lost.join(', ') || report.join(', '))
 }
 
+// 10b. every Adam painting is monochrome with one lit thing, not a tint.
+//
+// Adam is guarded by a different measurement from Hūd, and the reason is worth
+// recording because it cost a false start. Two Adam scenes are white-light: the
+// stone ranks lit in their cracks, and the pale road with its watchers. Pure
+// white is chroma 0, so a saturation threshold — the Hūd test — measures those
+// frames at 0% colour and fails genuinely luminescent art. A luminance-excess
+// metric was tried instead and rejected: it scored the old abstract frames
+// higher than the repaint, because it measures brightness, not whether a frame
+// is somewhere you could stand.
+//
+// What does separate the two is the whole-frame mean chroma. A tinted
+// photograph is warm from edge to edge; a monochrome painting with one lit
+// object is neutral except at that object. Measured on the sets we have:
+//
+//   the sepia Hūd frames this project shipped by mistake   mean 24.0
+//   the Hūd repaint                                        mean 10.6
+//   Adam, repainted                                        mean ~10
+//
+// So the ceiling is 18. It cannot prove a frame has a glow — no cheap metric
+// distinguishes a lit white road from a white light effect, and this check does
+// not pretend to — but it does catch the failure that actually happened here,
+// a whole set drifting warm.
+{
+  const adamArt = [...new Set(
+    stories.find((s) => s.id === 'adam')?.chapters.flatMap((c) => c.scenes.map((s) => s.image)) ?? [],
+  )].filter((image) => fsMod.existsSync(`public/assets/scenes/${image}`))
+  const tinted: string[] = []
+  const report: string[] = []
+  for (const image of adamArt) {
+    const { data, info } = await sharp(`public/assets/scenes/${image}`)
+      .resize(240).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+    const C = info.channels
+    const total = info.width * info.height
+    let sum = 0
+    for (let i = 0; i < total; i++) {
+      const k = i * C
+      sum += Math.max(data[k], data[k + 1], data[k + 2]) - Math.min(data[k], data[k + 1], data[k + 2])
+    }
+    const chroma = sum / total
+    report.push(`${image} ${chroma.toFixed(1)}`)
+    if (chroma > 18) tinted.push(`${image} ${chroma.toFixed(1)}`)
+  }
+  ok('every Adam painting is monochrome, not tinted', tinted.length === 0, tinted.join(', ') || `${adamArt.length} frames, ${report.join(', ')}`)
+}
+
 // 10b. autoplay leaves a longer breath when the next night belongs to a
 // different prophet, while ordinary chapter changes keep the short gap.
 ok('the same prophet keeps the short autoplay gap', autoplayGap('nuh', 'nuh') === CHAPTER_GAP_MS)

@@ -58,3 +58,6 @@ art/maryam/raw/
 # Raw image generations for the Hūd scenes. Same arrangement as Maryam: the
 # graded frames are committed, the oversized raws are scratch.
 art/hud/raw/
+
+# Raw image generations for the Adam scenes. Same arrangement again.
+art/adam/raw/
