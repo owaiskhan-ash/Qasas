@@ -38,7 +38,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
   }, [])
 
   return (
-    <div style={{ paddingBottom: 140 }}>
+    <div className="settings-page" style={{ paddingBottom: 140 }}>
       {/* header */}
       <div
         style={{

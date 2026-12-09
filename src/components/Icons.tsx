@@ -147,3 +147,17 @@ export const CheckIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.9
     <path d="m5.5 12.5 4.2 4.2 8.8-9.4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
+
+export const BookIcon = ({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: P) => (
+  <svg {...base(size)} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+    <path d="M4 20.5V5.5" />
+    <path d="M8 7h8M8 10.5h5" />
+  </svg>
+)
+
+export const WaveIcon = ({ size = 14, color = 'currentColor' }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+    <path d="M3 12v0M7 9v6M11 6v12M15 8v8M19 10v4" />
+  </svg>
+)

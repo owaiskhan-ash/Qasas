@@ -303,3 +303,403 @@ h1, h2 {
     transform: none !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Papercut theme — the home and library screens as layered paper.
+   The night sky and sand come from assets/ui/bg-home.png on the
+   shell; every raised surface below is cream paper with soft shadow.
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --q-paper: #F5ECD9;
+  --q-paper-soft: #FBF4E6;
+  --q-sand: #E3C190;
+  --q-indigo: #2E3158;
+  --q-gold: #C9A24B;
+}
+
+html, body { background: #1B1D3A; color: #2B2B33; }
+.app-surround { background: #14162E; }
+.app-shell { background-color: #27284E; }
+
+.app-shell.q-plate::before {
+  background:
+    radial-gradient(120% 55% at 50% -8%, rgba(255, 248, 230, 0.14), rgba(255, 248, 230, 0) 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, rgba(120, 86, 40, 0.1) 100%);
+}
+
+/* The landscape belongs to the page, not the viewport: it scrolls away with
+   the story and leaves warm sand behind every list. */
+.app-content {
+  position: relative;
+  z-index: 0;
+  background-color: #DCB87F;
+}
+.app-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 848 / 1264;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(180deg, rgba(227, 193, 144, 0) 52%, rgba(227, 193, 144, 0.72) 74%, #E3C190 92%),
+    url('assets/ui/bg-home.png');
+  background-size: 100% 100%, 100% 100%;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+
+.grain::after { opacity: .04; }
+
+/* ── Header, over the night sky ─────────────────────────────── */
+.app-header { background: transparent; border-bottom: 0; box-shadow: none; }
+.app-brand > span:first-child {
+  color: #F6EDDA;
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+.app-brand > span:last-child { color: #E8C87C; font-size: 26px; }
+.language-button {
+  height: 32px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(20, 22, 50, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #A9C0D8, #8FA9C4);
+  color: #24304A;
+  font-weight: 600;
+  letter-spacing: .4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 10px -6px rgba(20, 22, 50, 0.6);
+}
+.app-icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(120, 90, 40, 0.25);
+  border-radius: 50%;
+  background: var(--q-paper);
+  color: #3C3F66;
+  box-shadow: 0 6px 14px -8px rgba(20, 22, 50, 0.7), inset 0 1px 0 #fff;
+}
+.app-header .app-icon-button.q-chip { background: var(--q-paper); color: #3C3F66; }
+
+/* ── Bottom navigation: a cream paper bar ───────────────────── */
+.app-nav {
+  margin: 0 10px calc(8px + env(safe-area-inset-bottom));
+  padding: 6px 8px 8px;
+  border-top: 0;
+  border-radius: 20px;
+  background: var(--q-paper);
+  box-shadow: 0 -10px 26px rgba(20, 22, 50, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.nav-button { color: #3C3F66; min-height: 48px; }
+.nav-button[aria-current='page'] { color: #A5761F; }
+.nav-button[aria-current='page'] .nav-button__icon {
+  background: rgba(201, 162, 75, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.4);
+}
+
+/* ── The page over the paper landscape ──────────────────────── */
+.library-page { color: #2B2B33; }
+.page-heading h1 {
+  color: #F8F0DE;
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -.6px;
+  text-shadow: 0 2px 14px rgba(20, 22, 50, 0.45);
+}
+.home-heading__sub { margin: 7px 0 0; color: rgba(248, 240, 222, 0.86); font-size: 13px; }
+.page-eyebrow { color: rgba(248, 240, 222, 0.75); }
+.section-heading h2 { color: var(--q-indigo); }
+.section-caption { color: #7A6A4E; }
+.text-link { color: #A5761F; }
+
+/* ── Hero: the well diorama on a paper card ─────────────────── */
+.feature-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  border: 1px solid rgba(120, 90, 40, 0.25);
+  border-radius: 18px;
+  background: var(--q-paper);
+  box-shadow: 0 18px 34px -18px rgba(20, 22, 50, 0.55);
+}
+.feature-chapter__art { position: relative; display: block; width: 100%; aspect-ratio: 16 / 11; overflow: hidden; background: #E9DCC0; }
+.feature-chapter__art > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-chapter__play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--q-paper-soft);
+  color: var(--q-indigo);
+  box-shadow: 0 6px 14px rgba(20, 22, 50, 0.35), inset 0 1px 0 #fff;
+}
+.feature-chapter__duration {
+  position: absolute;
+  left: 82px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(251, 244, 230, 0.92);
+  color: var(--q-indigo);
+  font-family: var(--q-mono-font);
+  font-size: 9px;
+  letter-spacing: .6px;
+}
+.feature-chapter__strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  background: var(--q-paper);
+}
+.feature-chapter__titles { display: block; min-width: 0; }
+.feature-chapter__title {
+  display: block;
+  color: var(--q-indigo);
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.feature-chapter__meta { display: block; margin-top: 4px; color: #6B5E45; font-size: 11px; }
+.feature-chapter__audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #DCE8F2;
+  color: var(--q-indigo);
+  font-family: var(--q-mono-font);
+  font-size: 8.5px;
+  letter-spacing: 1px;
+}
+.feature-chapter__progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--q-gold); }
+
+/* ── Story rail: paper cards with a cream strip ─────────────── */
+.story-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 46%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -22px;
+  padding: 2px 22px 8px;
+  scrollbar-width: none;
+}
+.story-rail > * { scroll-snap-align: start; }
+.story-card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  border: 1px solid rgba(120, 90, 40, 0.22);
+  border-radius: 14px;
+  background: var(--q-paper);
+  box-shadow: 0 10px 22px -14px rgba(20, 22, 50, 0.5);
+}
+.story-card__art { position: relative; display: block; width: 100%; aspect-ratio: 1 / 0.92; overflow: hidden; background: #E9DCC0; }
+.story-card__art > img { display: block; width: 100%; height: 100%; object-fit: cover; filter: none; }
+.story-card__arabic { top: 8px; right: 10px; font-size: 24px; color: rgba(248, 240, 222, 0.88); text-shadow: 0 2px 8px rgba(20, 22, 50, 0.5); }
+.story-card__badge {
+  left: 8px;
+  top: 8px;
+  border-color: rgba(120, 90, 40, 0.28);
+  background: rgba(251, 244, 230, 0.92);
+  color: #6B4A12;
+  backdrop-filter: none;
+}
+.story-card__body { position: static; inset: auto; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; background: var(--q-paper); }
+.story-card__title {
+  color: var(--q-indigo);
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-shadow: none;
+}
+.story-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 4px; color: #6B5E45; font-size: 10px; }
+.story-card__footer > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
+.story-card__arrow { color: #A5761F; border-color: rgba(165, 118, 31, 0.3); background: rgba(165, 118, 31, 0.08); }
+.story-card__progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--q-gold); }
+
+/* ── For tonight ────────────────────────────────────────────── */
+.tonight { margin-top: 4px; }
+.tonight-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(120, 90, 40, 0.22);
+  border-radius: 16px;
+  background: var(--q-paper);
+  color: var(--q-indigo);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -14px rgba(20, 22, 50, 0.5);
+}
+.tonight-card__art { width: 64px; height: 64px; flex: 0 0 auto; overflow: hidden; border-radius: 12px; background: #E9DCC0; }
+.tonight-card__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tonight-card__body { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.tonight-card__title { color: var(--q-indigo); font-family: 'Source Serif 4 Variable', Georgia, serif; font-size: 18px; font-weight: 500; }
+.tonight-card__meta { color: #6B5E45; font-size: 11px; }
+.tonight-card__play {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #DCE8F2;
+  color: var(--q-indigo);
+}
+
+/* ── Library cards, search and saved: the same paper ────────── */
+.chapter-card { border-color: rgba(120, 90, 40, 0.22); background: linear-gradient(155deg, #FBF4E6, #F0E3C8); box-shadow: 0 10px 22px -16px rgba(20, 22, 50, 0.5); }
+.chapter-card[data-current='true'] { border-color: rgba(201, 162, 75, 0.7); }
+.chapter-card__art { background: #E9DCC0; }
+.chapter-card__art::after { background: linear-gradient(0deg, rgba(245, 236, 217, 0.55), transparent 65%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.chapter-card__art > img { filter: none; }
+.chapter-card__number { border-color: rgba(120, 90, 40, 0.35); background: rgba(251, 244, 230, 0.9); color: #7A5A1E; }
+.chapter-card__play { border-color: rgba(201, 162, 75, 0.6); color: #7A5A1E; background: linear-gradient(160deg, #FFF9EC, #EFE0C2); box-shadow: inset 0 1px 0 #fff, 0 3px 7px rgba(20, 22, 50, 0.18); }
+.chapter-card__collection { color: #A5761F; }
+.chapter-card__title { color: var(--q-indigo); }
+.chapter-card__meta { color: #6B5E45; }
+.chapter-status { color: #A5761F; }
+.chapter-card__progress { background: #E2D2B0; }
+.chapter-card__progress > span { background: var(--q-gold); }
+.chapter-options__trigger { border-color: rgba(120, 90, 40, 0.3); background: rgba(251, 244, 230, 0.85); color: var(--q-indigo); }
+.chapter-options__panel { border-color: rgba(120, 90, 40, 0.3); background: var(--q-paper-soft); box-shadow: 0 8px 24px rgba(20, 22, 50, 0.25), inset 0 1px 0 #fff; }
+.chapter-options__panel button { color: var(--q-indigo); }
+.chapter-options__panel svg { color: #A5761F; }
+
+.collection-header { border-color: rgba(120, 90, 40, 0.28); background: #F0E3C8; }
+.collection-header__shade { background: linear-gradient(90deg, rgba(35, 37, 74, 0.55), rgba(35, 37, 74, 0.08)), linear-gradient(0deg, rgba(35, 37, 74, 0.6), transparent 90%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.collection-header h1 { color: #F8F0DE; text-shadow: 0 2px 10px rgba(20, 22, 50, 0.5); }
+.collection-header p { color: rgba(248, 240, 222, 0.9); }
+.collection-header p > span { color: rgba(232, 200, 124, 0.9); }
+.collection-play { border-color: rgba(248, 240, 222, 0.6); color: #F8F0DE; background: rgba(35, 37, 74, 0.35); }
+.download-all { color: #7A5A1E; }
+.collection-progress { color: #6B5E45; }
+.collection-progress__track { background: #DCC9A2; }
+.collection-progress__track > span { background: var(--q-gold); }
+.story-about { border-top-color: rgba(120, 90, 40, 0.25); }
+.story-about summary { color: #6B5E45; }
+.story-about summary > span { color: #A5761F; }
+.story-about p { color: #5A5344; }
+.back-link { color: #5A5344; }
+
+.library-search { border-color: rgba(120, 90, 40, 0.28); background: var(--q-paper-soft); color: #6B5E45; }
+.library-search input { color: var(--q-indigo); }
+.library-search input::placeholder { color: #9A8A6C; }
+.library-search > button { color: #6B5E45; }
+.filter-pill { border-color: rgba(120, 90, 40, 0.28); background: var(--q-paper); color: #5A5344; }
+.filter-pill[aria-pressed='true'] { border-color: rgba(201, 162, 75, 0.7); background: linear-gradient(170deg, #F7E7C3, #EBD6A9); color: #6B4A12; }
+.chapter-results-heading p { color: #6B5E45; }
+.chapter-results-heading select { background: var(--q-paper-soft); color: #5A5344; }
+.library-empty {
+  border: 1px solid rgba(120, 90, 40, 0.24);
+  border-radius: 18px;
+  background: var(--q-paper-soft);
+  color: #7A6A4E;
+  box-shadow: 0 14px 28px -20px rgba(20, 22, 50, 0.6), inset 0 1px 0 #fff;
+}
+.library-empty h2 { color: var(--q-indigo); }
+.library-empty p { color: #6B5E45; }
+.library-empty svg { color: #C9A24B; }
+.primary-small { border-color: rgba(165, 118, 31, 0.5); background: #EFE0C2; color: #6B4A12; }
+.scene-result { border-color: rgba(120, 90, 40, 0.22); background: var(--q-paper-soft); color: var(--q-indigo); }
+.scene-result__excerpt { color: #6B5E45; }
+.saved-verse { border-color: rgba(120, 90, 40, 0.25); background: var(--q-paper-soft); }
+.saved-verse__open { color: var(--q-indigo); }
+.saved-remove { border-color: rgba(120, 90, 40, 0.3); background: rgba(251, 244, 230, 0.85); color: #6B5E45; }
+
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover, .chapter-card:hover, .scene-result:hover { border-color: rgba(201, 162, 75, 0.7); }
+  .app-icon-button:hover { color: #F8F0DE; background: rgba(246, 237, 218, 0.2); }
+  .text-link:hover { color: #8A5F14; }
+  .chapter-card__open:hover .chapter-card__play { border-color: var(--q-gold); color: #6B4A12; }
+}
+
+.app-brand > span:first-child { padding-right: 12px; border-right: 1px solid rgba(246, 237, 218, 0.35); }
+
+/* Every list sits on a sheet of sand that begins under the page's heading, so
+   dark ink never lands on the night sky. The top of the sheet fades in, which
+   reads as the dunes continuing out of the landscape. */
+.library-page { position: relative; z-index: 0; --q-sheet-top: 548px; }
+.library-page::before {
+  content: '';
+  position: absolute;
+  top: var(--q-sheet-top);
+  left: -24px;
+  right: -24px;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(227, 193, 144, 0) 0, rgba(227, 193, 144, 0.9) 26px, #E3C190 52px, #DCB87F 100%);
+}
+.search-page { --q-sheet-top: 196px; }
+.saved-page { --q-sheet-top: 262px; }
+.browser-page { --q-sheet-top: 398px; }
+.chapter-results-heading p {
+  padding: 4px 11px;
+  border: 1px solid rgba(120, 90, 40, 0.22);
+  border-radius: 999px;
+  background: rgba(251, 244, 230, 0.92);
+  color: #6B4A12;
+}
+
+/* Settings keeps the night: an indigo panel behind the whole sheet, so the
+   light type and hairline rules of the original design stay legible. */
+.settings-page {
+  margin: -8px -12px 0;
+  padding: 8px 12px 140px;
+  background: linear-gradient(180deg, #27284E 0%, #2C2E55 45%, #34365E 100%);
+}
+
+/* Story pages start their sand under the cover, so the chapter list and its
+   heading sit on paper. */
+.collection-page { --q-sheet-top: 470px; }
+.back-link { color: #F3E7CC; text-shadow: 0 1px 8px rgba(20, 22, 50, 0.55); }
+.back-link:hover { color: #FFF6E2; }
+.download-all { color: #F3E7CC; text-shadow: 0 1px 8px rgba(20, 22, 50, 0.55); }
+.download-all svg { color: #E8C87C; }
+@media (hover: hover) and (pointer: fine) { .download-all:hover { color: #FFF6E2; } }
+
+.collection-header { min-height: 208px; border-radius: 18px; }
+.collection-page { --q-sheet-top: 292px; }
+.nav-button { position: relative; }
+.nav-button[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #D9B25C, #C0932F);
+  transform: translateX(-50%);
+}
+
+/* The download action sits on the sand under every story cover. */
+.download-all { color: #7A5A1E; text-shadow: none; }
+.download-all svg { color: #A5761F; }
+.download-all:disabled { color: #8A7A5A; }
