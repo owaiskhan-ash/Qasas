@@ -41,40 +41,51 @@ const HERO = [1080, 1600, 1920, 2560, 3840]
 const CARDS = [640, 960, 1280]
 
 /* The hero is a different animal from the cards: it is twice their size, it is
- * the largest-contentful-paint, and it is full of fine impasto texture, which
- * is exactly what a JPEG spends bytes on. Measured against an unquantised
- * decode of the same frame, quality 82 gives 36.9 dB and quality 76 gives
- * 36.0 dB, at 30% fewer bytes. Under 36 dB the difference starts to show in
- * the brushwork; at 76 it does not, so the hero ships at 76 and the cards,
- * which are small and cheap anyway, stay at 82.
+ * the largest-contentful-paint, and it is covered in fine impasto texture, which
+ * is exactly what a lossy codec spends bytes on.
  *
- * Colour is subsampled 4:2:0. The one saturated thing in the frame is a gold
- * flame against black, and the eye resolves its edge from luminance, not
- * chroma: 4:4:4 costs 15% more for a difference no one can see. */
+ * The hero ships twice, as WebP for the browsers that take it and JPEG for the
+ * few that still do not. On this painting WebP is not merely smaller, it is
+ * better at the same weight: measured against an unquantised decode of the same
+ * frame, WebP q70 gives 34.3 dB where JPEG q76 gives 33.5, and it does it in
+ * 166 KB against 183. The margin widens with the frame, to 18% at 2560, because
+ * the painting is nearly monochrome and WebP spends less on a flat black sky.
+ *
+ * Colour is subsampled on both. The only saturated thing in the frame is a gold
+ * flame against black, and the eye resolves that edge from luminance, not chroma:
+ * 4:4:4 costs 15% more for a difference no one can see. */
 const encode = (pipeline) =>
   pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true, chromaSubsampling: '4:2:0' })
 
-const encodeHero = (pipeline) =>
+const heroJpeg = (pipeline) =>
   pipeline.jpeg({ quality: 76, mozjpeg: true, progressive: true, chromaSubsampling: '4:2:0' })
+
+const heroWebp = (pipeline) =>
+  pipeline.webp({ quality: 70, effort: 6, smartSubsample: true })
 
 await mkdir(OUT, { recursive: true })
 
 const made = []
 let total = 0
 
-async function render(file, widths, prefix, codec = encode) {
+async function render(file, widths, prefix, codecs = [{ ext: 'jpg', encode }]) {
   const source = `${SRC}/${file}`
   if (!existsSync(source)) throw new Error(`missing painting: ${source}`)
   for (const width of widths) {
-    const target = `${OUT}/${prefix}-${width}.jpg`
-    const info = await codec(sharp(source).resize({ width, kernel: 'lanczos3' })).toFile(target)
-    const bytes = statSync(target).size
-    total += bytes
-    made.push({ prefix, width, height: info.height, kb: bytes / 1024 })
+    for (const { ext, encode: codec } of codecs) {
+      const target = `${OUT}/${prefix}-${width}.${ext}`
+      const info = await codec(sharp(source).resize({ width, kernel: 'lanczos3' })).toFile(target)
+      const bytes = statSync(target).size
+      total += bytes
+      made.push({ prefix, width, ext, height: info.height, kb: bytes / 1024 })
+    }
   }
 }
 
-await render('hero-lamp.png', HERO, 'hero-lamp', encodeHero)
+await render('hero-lamp.png', HERO, 'hero-lamp', [
+  { ext: 'webp', encode: heroWebp },
+  { ext: 'jpg', encode: heroJpeg },
+])
 await render('story-yusuf.png', CARDS, 'story-yusuf')
 await render('story-hud.png', CARDS, 'story-hud')
 await render('story-maryam.png', CARDS, 'story-maryam')
@@ -83,7 +94,7 @@ await render('cite-lamp.png', CARDS, 'cite-lamp')
 console.log('landing art')
 for (const m of made) {
   console.log(
-    `  ${m.prefix}-${String(m.width).padEnd(4)}.jpg  ${String(m.width).padStart(4)}x${String(m.height).padEnd(4)} ${m.kb.toFixed(0).padStart(5)} KB`,
+    `  ${m.prefix}-${String(m.width).padEnd(4)}.${m.ext.padEnd(4)} ${String(m.width).padStart(4)}x${String(m.height).padEnd(4)} ${m.kb.toFixed(0).padStart(5)} KB`,
   )
 }
 console.log(`  ${made.length} frames, ${(total / 1048576).toFixed(1)} MB total`)

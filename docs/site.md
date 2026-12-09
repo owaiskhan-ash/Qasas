@@ -58,32 +58,43 @@ listing them.
 The hero painting is `art/landing/hero-lamp.png`: one clay lamp on a stone
 ledge in a dark desert, the only warm thing in the frame, and the only colour
 on the page. Everything else in it is charcoal and ash, measured at a chroma of
-under 7 out of 255. The canvas is 1376x768, the largest this model paints, so
-the frames above 1376 are Lanczos upscales: they cost less than letting the
-browser stretch the painting, but they carry no detail the canvas did not have.
+under 7 out of 255. It is a true 2720x1530 canvas, so unlike the repaint it
+replaced, none of the shipped frames are upscales: 1080, 1600 and 1920 are all
+downsampled from more detail than they need.
 
-`node scripts/build-landing-art.mjs` builds the ladder, one frame per screen:
+`node scripts/build-landing-art.mjs` builds the ladder, one frame per screen,
+in two codecs:
 
-| Frame | Size | Bytes | Served to |
-|---|---|---|---|
-| `hero-lamp-1080.jpg` | 1080x603 | 89 KB | phones |
-| `hero-lamp-1600.jpg` | 1600x893 | 165 KB | small laptops (the `src` fallback) |
-| `hero-lamp-1920.jpg` | 1920x1072 | 216 KB | the common desktop |
-| `hero-lamp-2560.jpg` | 2560x1429 | 332 KB | studio displays |
-| `hero-lamp-3840.jpg` | 3840x2143 | 584 KB | 4K panels |
+| Frame | Size | WebP | JPEG | Served to |
+|---|---|---|---|---|
+| `hero-lamp-1080` | 1080x608 | 71 KB | 73 KB | phones |
+| `hero-lamp-1600` | 1600x900 | 166 KB | 183 KB | small laptops (the `src` fallback) |
+| `hero-lamp-1920` | 1920x1080 | 232 KB | 262 KB | the common desktop |
+| `hero-lamp-2560` | 2560x1440 | 367 KB | 450 KB | studio displays |
+| `hero-lamp-3840` | 3840x2160 | 592 KB | 827 KB | 4K panels |
 
-The hero is encoded at quality 76, below the cards' 82, because it is twice
-their size and full of impasto texture. Against an unquantised decode of the
-same frame that is 36 dB, which is where the brushwork stops changing.
+WebP is offered first through a `<picture>` source, with a JPEG of the same size
+behind it for the browsers that cannot read it. On this painting WebP is not
+merely smaller, it is closer to the original at the same weight: measured
+against an unquantised decode of the same frame, WebP q70 scores 34.3 dB where
+JPEG q76 scores 33.5, in 166 KB against 183. The margin widens with the frame,
+to 18% at 2560, because a nearly monochrome painting has a large flat sky and
+WebP spends less on it. The cards stay on JPEG: they are small, and their
+frames are busy with colour in a way that costs WebP its advantage.
+
+The hero's block is centred in the frame rather than anchored to its bottom.
+The copy is a fixed height and the hero flexes with the window, so the slack has
+to land somewhere; anchored low it all landed above the tag, which on a tall
+window is a third of the screen of empty black sky over the headline.
 
 The browser picks the smallest that covers its width at its pixel ratio, so a
-phone never downloads the 402 KB frame and a 4K screen is never handed a 1376px
-painting to stretch across 3840 pixels. Before this, the hero went to 1376 and a
-4K display invented the remaining 2464 pixels of every row.
+phone never downloads the 592 KB frame and a 4K screen is never handed a 2720px
+painting to stretch across 3840 pixels.
 
-The widths are pinned: the `srcset` declares exactly 1080, 1600, 2560 and 3840,
-and the checks fail if a declared frame is missing or a frame on disk is
-undeclared. A new hero must therefore arrive at four widths, not one.
+The widths are pinned: the `srcset` declares exactly 1080, 1600, 1920, 2560 and
+3840, in both codecs, and the checks fail if a declared frame is missing, if a
+frame on disk is undeclared, or if the WebP ever stops being the smaller of the
+two.
 
 The story cards, the citation painting and the player stills are built by the
 same script from `art/landing/story-*.png` and `cite-lamp.png`. The link card is

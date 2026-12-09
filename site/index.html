@@ -160,30 +160,50 @@
             One painting, five sizes: 1080 for a phone, 1600 for a small
             laptop, 1920 for the common desktop, 2560 for a studio display,
             3840 for a 4K panel. The browser picks the smallest that covers
-            its width at its pixel ratio, so a phone never downloads the 584 KB
+            its width at its pixel ratio, so a phone never downloads the 592 KB
             4K frame, and a 1920 window does not jump to 2560 and then shrink
             the result back down.
 
+            Each rung ships as WebP with a JPEG of the same size behind it.
+            WebP is not only smaller here, it is closer to the painting at the
+            same weight; the JPEG exists for the browsers that cannot read it,
+            and costs those browsers nothing because the source order means
+            they never request it.
+
             The painting is the page's one light. Everything in it is black and
             white oil except the lamp on the stone, which is the only warm thing
-            in the frame. The headline sits in the dark part of the sky above
-            it, so the art needs no wash to stay readable.
+            in the frame. The lamp sits low and near the centre, at 0.42 of the
+            width, so the type is placed against the empty sky above it and the
+            wash stays thin where the flame is.
           -->
-          <img
-            class="on"
-            src="assets/landing/hero-lamp-1600.jpg"
-            srcset="
-              assets/landing/hero-lamp-1080.jpg 1080w,
-              assets/landing/hero-lamp-1600.jpg 1600w,
-              assets/landing/hero-lamp-1920.jpg 1920w,
-              assets/landing/hero-lamp-2560.jpg 2560w,
-              assets/landing/hero-lamp-3840.jpg 3840w
-            "
-            sizes="100vw"
-            alt=""
-            fetchpriority="high"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="
+                assets/landing/hero-lamp-1080.webp 1080w,
+                assets/landing/hero-lamp-1600.webp 1600w,
+                assets/landing/hero-lamp-1920.webp 1920w,
+                assets/landing/hero-lamp-2560.webp 2560w,
+                assets/landing/hero-lamp-3840.webp 3840w
+              "
+              sizes="100vw"
+            />
+            <img
+              class="on"
+              src="assets/landing/hero-lamp-1600.jpg"
+              srcset="
+                assets/landing/hero-lamp-1080.jpg 1080w,
+                assets/landing/hero-lamp-1600.jpg 1600w,
+                assets/landing/hero-lamp-1920.jpg 1920w,
+                assets/landing/hero-lamp-2560.jpg 2560w,
+                assets/landing/hero-lamp-3840.jpg 3840w
+              "
+              sizes="100vw"
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         <div class="rail">

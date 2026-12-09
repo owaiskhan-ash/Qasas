@@ -633,7 +633,16 @@ section {
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: flex-end;
+  /* Centred, not bottom-anchored.
+   *
+   * The copy is a fixed block inside a frame that flexes with the window, so
+   * whatever slack the frame has has to go somewhere. Bottom-anchoring put all
+   * of it above the tag, and on a tall window that is a third of the screen of
+   * empty black sky sitting over the headline. Centring splits the slack, so
+   * the sky above reads as a margin instead of a gap, and the block still
+   * clears the lamp: on a 390x844 phone the copy ends 150px above the stone.
+   */
+  align-items: center;
   overflow: hidden;
   padding-top: 120px;
   padding-bottom: clamp(56px, 9vw, 104px);
@@ -644,6 +653,33 @@ section {
   inset: -10% 0 0 0;
   z-index: 0;
   overflow: hidden;
+}
+
+/* The painting is pinned by its bottom edge, not its centre.
+ *
+ * On a 16:9 window this is a no-op: the frame is cropped by nine percent at the
+ * top and the sky comes out at 1.36 times the size of the type block. Anywhere
+ * narrower and the crop starts eating the bottom, which is where the lamp is.
+ * Anchoring to the bottom keeps the stone ledge and the flame in shot and takes
+ * the whole crop out of the empty sky instead, which is the one part of the
+ * frame that can afford it. */
+.hero-art img {
+  object-position: 50% 100%;
+}
+
+/* A phone has no width to spare, so the cover crop there is brutal: a 16:9
+ * painting in a 390px column keeps 24% of the frame and throws the lamp off the
+ * right edge. Zooming out is the fix, not panning: with the box only a tenth
+ * taller than the viewport the image barely has to overflow, so the whole
+ * painting fits and the lamp stays in the picture. */
+@media (max-width: 760px) {
+  .hero-art {
+    inset: 0;
+  }
+
+  .hero-art img {
+    object-position: 50% 50%;
+  }
 }
 
 .hero-art img {
@@ -697,7 +733,7 @@ section {
   align-items: center;
   gap: 8px;
   padding: 5px 12px 5px 10px;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   border: 1px solid rgba(201, 162, 39, 0.34);
   background: rgba(201, 162, 39, 0.08);
   border-radius: 999px;
@@ -731,12 +767,24 @@ h1.hero-title {
 
 .hero .arabic {
   font-size: clamp(26px, 3.4vw, 36px);
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+/* The hero's rhythm is set a little tighter than the rest of the page because
+   its block is bottom-anchored: every pixel spent between the tag and the meta
+   row is a pixel the copy pushes up into the painting's empty sky, which is the
+   complaint the extra spacing caused. */
+.hero .eyebrow {
+  margin-bottom: 14px;
 }
 
 .hero-lede {
-  margin: 24px 0 34px;
+  margin: 20px 0 28px;
   max-width: 44ch;
+}
+
+.hero-meta {
+  margin-top: 28px;
 }
 
 .hero-actions {
