@@ -10,6 +10,9 @@ import { loadProgress, saveProgress } from '../src/lib/store'
 // Every story's script is checked, whether its season is currently unlocked.
 const scriptChapters = stories.flatMap((s) => s.chapters)
 
+// sharp is loaded once, before any check that samples a painting.
+const sharp = (await import('sharp')).default
+
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
   if (!cond) { fail++; console.log('FAIL', name, extra) } else console.log('ok  ', name, extra)
@@ -1220,6 +1223,74 @@ ok('no heading level is skipped', skips.length === 0, skips.join(' ') || 'none')
 // The page must not still promise a seasons section in its own metadata.
 ok('the description does not promise a seasons section', !/Three seasons|Three prophets|Nineteen nights, every line/i.test(siteHtml))
 
+// 31d. the hero is one colour, and the colour is the lamp.
+//
+// The rule for the whole set is black and white oil with a single coloured
+// thing, the object the scene turns on. A repainted hero that came back with a
+// blue sky would still pass every other check, so the frame is sampled: every
+// region away from the lamp must be near-neutral, and the lamp itself must not
+// be.
+{
+  const { data, info } = await sharp('art/landing/hero-lamp.png').raw().toBuffer({ resolveWithObject: true })
+  const W = info.width, H = info.height, C = info.channels
+  const region = (x0: number, y0: number, x1: number, y1: number) => {
+    let r = 0, g = 0, b = 0, n = 0
+    for (let y = Math.floor(y0 * H); y < y1 * H; y += 2)
+      for (let x = Math.floor(x0 * W); x < x1 * W; x += 2) {
+        const i = (y * W + x) * C
+        r += data[i]; g += data[i + 1]; b += data[i + 2]; n++
+      }
+    const [R, G, B] = [r / n, g / n, b / n]
+    return { chroma: Math.max(R, G, B) - Math.min(R, G, B), lum: (R + G + B) / 3 }
+  }
+  const quiet = [region(0, 0, 1, 0.18), region(0, 0.55, 0.2, 0.98), region(0.4, 0.5, 0.62, 0.68)]
+  const worst = Math.max(...quiet.map((r) => r.chroma))
+  ok('the hero is monochrome away from the lamp', worst < 12, `worst chroma ${worst.toFixed(1)}`)
+  const lamp = region(0.6, 0.53, 0.68, 0.63)
+  ok('the hero keeps one warm thing', lamp.chroma > worst + 6, `lamp chroma ${lamp.chroma.toFixed(1)}`)
+}
+
+// 31e. the headline stays readable on the new painting.
+//
+// The hero is a dark painting under a wash tuned when the painting changed, so
+// a repaint can quietly put a lit rock under the headline. This applies the two
+// gradients from .hero-art::before the way CSS does, finds the brightest pixel
+// in the region the headline occupies, and checks the contrast against the bone
+// colour the headline is set in. Large text needs 3:1.
+{
+  const { data, info } = await sharp('site/assets/landing/hero-lamp-1600.jpg')
+    .raw().toBuffer({ resolveWithObject: true })
+  const { width: W, height: H, channels: C } = info
+  const DARK = 8
+  const stops = (a: number[][]) => (t: number) => {
+    for (let i = 1; i < a.length; i++) {
+      if (t <= a[i][0]) {
+        const [t0, v0] = a[i - 1], [t1, v1] = a[i]
+        const f = t1 === t0 ? 0 : (t - t0) / (t1 - t0)
+        return v0 + (v1 - v0) * f
+      }
+    }
+    return a[a.length - 1][1]
+  }
+  const right = stops([[0, 0.94], [0.34, 0.8], [0.62, 0.32], [1, 0.1]])
+  const top = stops([[0, 0.88], [0.34, 0.22], [1, 0.5]])
+  const lin = (v: number) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  const lum = (r: number, g: number, b: number) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+  let worst = 0
+  for (let y = Math.floor(0.3 * H); y < 0.62 * H; y += 2) {
+    const a2 = top(1 - y / H)
+    for (let x = 0; x < 0.56 * W; x += 2) {
+      const i = (y * W + x) * C
+      const a1 = right(x / W)
+      const out = [0, 1, 2].map((k) => DARK * a1 + (DARK * a2 + data[i + k] * (1 - a2)) * (1 - a1))
+      worst = Math.max(worst, lum(out[0], out[1], out[2]))
+    }
+  }
+  const bone = lum(232, 226, 214)
+  const contrast = (Math.max(bone, worst) + 0.05) / (Math.min(bone, worst) + 0.05)
+  ok('the headline clears AA on the hero painting', contrast >= 3, `${contrast.toFixed(2)}:1`)
+}
+
 // 32a. the link card must be the size it says it is.
 //
 // WhatsApp and Slack size the unfurl from these tags, and a card that is a few
@@ -1227,7 +1298,6 @@ ok('the description does not promise a seasons section', !/Three seasons|Three p
 // path every page names.
 const ogWidth = Number(siteHtml.match(/og:image:width" content="(\d+)"/)?.[1])
 const ogHeight = Number(siteHtml.match(/og:image:height" content="(\d+)"/)?.[1])
-const sharp = (await import('sharp')).default
 const ogMeta = await sharp('site/assets/landing/og-image.jpg').metadata()
 ok('the link card is the size the page declares',
   ogMeta.width === ogWidth && ogMeta.height === ogHeight,
@@ -1332,7 +1402,14 @@ ok(
 // than it could show. It is now a ladder, one frame per screen width, and the
 // widest rung must reach 3840 or the top of the range is still being stretched.
 const heroLadder = (siteHtml.match(/hero-lamp-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
-ok('the hero offers four frames, one per screen width', heroLadder.length === 4, heroLadder.join(', '))
+// Five rungs, not four: 1920 is where a desktop window actually stops, and
+// without it a 1920 screen takes the 2560 frame and shrinks it back down,
+// paying 100 KB to look identical. The rungs are pinned so a rename or a
+// dropped frame fails rather than silently serving a worse one.
+const HERO_RUNGS = [1080, 1600, 1920, 2560, 3840]
+ok('the hero offers five frames, one per screen width',
+  heroLadder.length === HERO_RUNGS.length && HERO_RUNGS.every((w) => heroLadder.includes(w)),
+  heroLadder.join(', '))
 ok('the widest hero frame covers a 4K screen', Math.max(...heroLadder) >= 3840, `${Math.max(...heroLadder)}px`)
 
 // Every rung must be a file that actually ships, at the width it claims.

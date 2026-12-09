@@ -157,10 +157,12 @@
       <section class="hero grain" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
           <!--
-            One painting, four sizes: 1080 for a phone, 1600 for a laptop,
-            2560 for a studio display, 3840 for a 4K panel. The browser picks
-            the smallest that covers its width at its pixel ratio, so a phone
-            never downloads the 490 KB 4K frame.
+            One painting, five sizes: 1080 for a phone, 1600 for a small
+            laptop, 1920 for the common desktop, 2560 for a studio display,
+            3840 for a 4K panel. The browser picks the smallest that covers
+            its width at its pixel ratio, so a phone never downloads the 584 KB
+            4K frame, and a 1920 window does not jump to 2560 and then shrink
+            the result back down.
 
             The painting is the page's one light. Everything in it is black and
             white oil except the lamp on the stone, which is the only warm thing
@@ -173,6 +175,7 @@
             srcset="
               assets/landing/hero-lamp-1080.jpg 1080w,
               assets/landing/hero-lamp-1600.jpg 1600w,
+              assets/landing/hero-lamp-1920.jpg 1920w,
               assets/landing/hero-lamp-2560.jpg 2560w,
               assets/landing/hero-lamp-3840.jpg 3840w
             "
