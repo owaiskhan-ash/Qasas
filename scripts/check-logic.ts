@@ -180,11 +180,11 @@ ok(
   // The pending resume now carries the offset into the scene as well, so a
   // switch does not drop the reader back to the top of the section. Checked
   // behaviourally in check 26; this only guards the shape.
-  /reloadForLanguage\(\)[\s\S]{0,400}?this\.resumeAfterLoad = \{ scene, offset, playing: wasPlaying \}/.test(engineSrc),
+  /reloadForLanguage\(\) \{[\s\S]{0,500}?this\.resumeAfterLoad = \{ scene, offset, (?:ratio, )?playing: wasPlaying \}/.test(engineSrc),
 )
 ok(
   'load() applies the pending resume instead of scene zero',
-  /const resume = this\.resumeAfterLoad[\s\S]{0,500}?sceneIndex: startScene/.test(engineSrc),
+  /const resume = this\.resumeAfterLoad[\s\S]{0,900}?sceneIndex: startScene/.test(engineSrc),
 )
 
 
@@ -297,7 +297,7 @@ for (const c of allChapters) {
 ok(`all ${allChapters.length} nights ship Roman Hinglish text and a Hinglish audio clip`, hiIncomplete.length === 0, hiIncomplete.join(', '))
 ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
 const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
-ok('Player frame clips scaled Ken Burns painting inside 44vh', /height:\s*'44vh'[^}]*overflow:\s*'hidden'/.test(playerUiSrc))
+ok('Player frame clips scaled Ken Burns painting inside its stage', /height: longForm \? 'clamp\(210px, 32vh, 276px\)' : 'clamp\(240px, 36\.5vh, 320px\)'[^}]*overflow: 'hidden'/.test(playerUiSrc))
 const settingsSrc = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
 ok('Settings exposes Sanctuary echo and Stereo earphones toggles', /Sanctuary echo/.test(settingsSrc) && /Stereo earphones/.test(settingsSrc))
 ok('Player removes Cast drawer and exposes direct alternative language switches', !/Season Cast/.test(playerUiSrc) && /LANGS\.filter/.test(playerUiSrc))
@@ -313,18 +313,20 @@ ok('Search indexes Hinglish textHi alongside English', /scene\.textHi/.test(fsMo
 const homeSrc = fsMod.readFileSync('src/screens/Home.tsx', 'utf8')
 ok('the shelf has more than one ready season to show', readyStories.length >= 3, `${readyStories.length} ready`)
 ok('home renders the whole shelf, not index zero', /readyStories\.map\(/.test(homeSrc))
-// The real defect was not an index, it was content: the hero carried a literal
-// prophet name, a literal Arabic name and one season's blurb, so no amount of
-// data would ever change it. Assert the hero reads from the data instead.
-ok('home no longer pins the hero to the first season', /const featured = readyStories\.find\(/.test(homeSrc))
+// The real defect was not an index, it was content: the hero used to carry a
+// literal prophet name, a literal Arabic name and one season's blurb, so no
+// amount of data would ever change it. The card-first redesign replaced the
+// hero with FeatureChapter, which is fed a chapter, and the shelf is drawn
+// straight from the story data. Guard that shape rather than the pixels.
+ok('home no longer pins the hero to the first season', /const featured = resume \?\? allChapters\[0\]/.test(homeSrc))
 ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/.test(homeSrc))
-ok('the hero blurb comes from data, not a literal', /\{featured\.blurb\}/.test(homeSrc))
-ok('the hero season label is derived', /Season \{roman\[seasonIndex\]\}/.test(homeSrc))
+ok('every ready story is rendered from data', /readyStories\.map\(\(story\) => <StoryCard/.test(homeSrc) && /title=\{story\.prophet\}/.test(homeSrc))
+ok('the story card count is derived from the data', /count=\{story\.chapters\.length\}/.test(homeSrc))
 
 // The long-form shelf opens a chapter list, and each ready chapter uses the
 // same Player as a season night. It stays out of the ordinary season shelf and
 // counts, but it is not a separate audio implementation.
-const appSrcForLonger = fsMod.readFileSync('src/App.tsx', 'utf8')
+const appSrcForLonger = fsMod.readFileSync('src/QasasApp.tsx', 'utf8')
 const yusufLong = longerVersions.find((version) => version.id === 'yusuf-in-depth')
 const longManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { path?: string }[]>
 ok('Yusuf in Depth opens a chapter list from home', /onOpenLongerVersion\(version\.id\)/.test(homeSrc))
@@ -349,7 +351,7 @@ ok('long-form autoplay stays inside the collection', (() => {
   const after3 = nextChapter('yusuf-in-depth-3')
   return after2?.id === 'yusuf-in-depth-3' && (!after3 || after3.storyId === 'yusuf-in-depth')
 })())
-ok('the long-form chapter list opens the shared player', /onOpenChapter=\{openChapter\}/.test(appSrcForLonger) && /chapter=\{chapterById\(route\.chapterId\)/.test(appSrcForLonger))
+ok('the long-form chapter list opens the shared player', /onOpenChapter=\{openChapter\}/.test(appSrcForLonger) && /chapterById\(route\.chapterId\)/.test(appSrcForLonger) && /chapter=\{playerChapter\}/.test(appSrcForLonger))
 for (const chapter of yusufLong?.chapters ?? []) {
   for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
     ok(`long-form audio ships ${chapter.id} ${lang}`, fsMod.existsSync(`public/${src}`), src)
@@ -360,6 +362,12 @@ for (const chapter of yusufLong?.chapters ?? []) {
 // A one-scene chapter cannot resume from a scene number. It must keep the
 // playhead too, or a cold open restarts the whole recording.
 const realLocalStorage = globalThis.localStorage
+// loadProgress() and the state sync are guarded by `typeof window`, so the
+// store needs a window (and a fetch for the sync patch) in this Node run.
+const realWindow = (globalThis as unknown as { window?: unknown }).window
+const realFetch = globalThis.fetch
+;(globalThis as unknown as { window?: unknown }).window = {}
+globalThis.fetch = (async () => ({ ok: true, json: async () => ({}) })) as typeof fetch
 try {
   const values = new Map<string, string>()
   globalThis.localStorage = {
@@ -372,10 +380,12 @@ try {
   ok('long-form progress keeps the playhead', savedLong?.scene === 0 && savedLong.elapsed === 125)
 } finally {
   globalThis.localStorage = realLocalStorage
+  ;(globalThis as unknown as { window?: unknown }).window = realWindow
+  globalThis.fetch = realFetch
 }
 const usePlayerResumeSrc = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
 ok('a single-scene chapter resumes from its saved playhead',
-  /chapter\.scenes\.length === 1 && savedElapsed > 1/.test(usePlayerResumeSrc) &&
+  /if \(savedElapsed > 0\) audio\.seekTo\(savedElapsed\)/.test(usePlayerResumeSrc) &&
     /saveProgress\(chapter\.id, snap\.sceneIndex, ended, snap\.elapsed\)/.test(usePlayerResumeSrc),
 )
 
@@ -386,9 +396,12 @@ ok('a single-scene chapter resumes from its saved playhead',
 ok('home has no per-season chapters list', !/\{featured\.prophet\} · The Chapters/.test(homeSrc))
 ok('home has no themes grid', !/categories\.map\(/.test(homeSrc))
 ok('home has no per-season arc map', !/function SeasonMap/.test(homeSrc))
-for (const w of ['ArcWidget', 'VerseWidget', 'ShuffleWidget']) {
-  ok(`home renders ${w}`, new RegExp(`function ${w}\\(`).test(homeSrc) && new RegExp(`<${w}\\b`).test(homeSrc))
-}
+// The card-first redesign replaced the old Arc/Verse/Shuffle widgets with the
+// FeatureChapter hero and the story grid. What must stay true is that the home
+// screen offers the shelf and a way into a chapter, not that any one widget
+// survives.
+ok('home renders the feature chapter and the story grid', /<FeatureChapter\b/.test(homeSrc) && /<StoryCard\b/.test(homeSrc))
+ok('home hands its chapters to the shared player', /<FeatureChapter[\s\S]{0,200}?onOpen=\{onOpenChapter\}/.test(homeSrc))
 
 
 // 19. audio must only stop when the reader asks it to.
@@ -406,7 +419,8 @@ ok('opening a verse does not touch playback', !/openVerse[\s\S]{0,200}?(pause\(|
 // 20. the script scroller must leave room under the last block, or the tail of
 // a night is unreachable at the bottom of the panel.
 const playerSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
-ok('the script panel has a tail gutter', /padding: '(18|26)px 24px (9[0-9]|\d{3})px'/.test(playerSrc))
+const libraryCssSrc = fsMod.readFileSync('src/app/library.css', 'utf8')
+ok('the script panel has a tail gutter', /\.script-panel\s*\{[^}]*padding:\s*20px 22px 92px/.test(libraryCssSrc))
 ok('the auto scroll is clamped to real scrollable height', /Math\.min\(Math\.max\(0, top\), max\)/.test(playerSrc))
 
 
@@ -438,7 +452,7 @@ for (const [name, hex] of [
 ok('ember passes AA for its size class', contrast('#C9A227', ink) >= 4.5)
 
 // 22. the ad-hoc greys must not come back, since the token above replaced them.
-const uiFiles = ['src/App.tsx', ...['Home', 'Library', 'Search', 'Settings'].map((f) => `src/screens/${f}.tsx`),
+const uiFiles = ['src/QasasApp.tsx', ...['Home', 'Library', 'Search', 'Settings'].map((f) => `src/screens/${f}.tsx`),
   ...['Player', 'MiniPlayer', 'RefTag'].map((f) => `src/components/${f}.tsx`)]
 const strayGreys = uiFiles.filter((f) => /#5C5A56|#4A4844|#3F3D38|#57554F|#4E4B46/.test(fsMod.readFileSync(f, 'utf8')))
 ok('no off-palette greys remain', strayGreys.length === 0, strayGreys.join(' '))
@@ -446,7 +460,7 @@ ok('no off-palette greys remain', strayGreys.length === 0, strayGreys.join(' '))
 // 23. a theme must not offer a season that has not shipped. Tapping one opens a
 // page with nothing on it.
 const libSrc = fsMod.readFileSync('src/screens/Library.tsx', 'utf8')
-ok('the themes screen lists only ready seasons', /readyStories\.filter/.test(libSrc))
+ok('the themes screen lists only ready seasons', /readyStories\.map\(/.test(libSrc) && /longerVersions\.filter\(\(version\) => version\.status === 'ready'\)/.test(libSrc))
 
 
 // 24. the app must be operable without sight, and readable without perfect eyes.
@@ -467,7 +481,7 @@ const engineSrc2 = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
 const hookSrc = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
 ok('cueScene refuses to move a night that is under way', /cueScene\(index: number\)[\s\S]{0,120}?this\.snap\.started/.test(engineSrc2))
 ok('the engine tracks whether a night has started', /started: boolean/.test(engineSrc2) && /set\(\{ started: true \}\)/.test(engineSrc2))
-ok('the resume effect bails once a night is under way', /if \(snap\.started\) return/.test(hookSrc))
+ok('the resume effect bails once a night is under way', /if \(snap\.started\) \{[\s\S]{0,500}?return/.test(hookSrc))
 ok('load() resets started only for a new night', /ready: false, playing: false, started: false/.test(engineSrc2))
 
 
@@ -986,12 +1000,12 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
 // only the route that was left then skipped a page once two moves had been
 // made (prophet -> nights -> player -> back went to home), because the browser
 // reports the state of the entry it lands on.
-const appSrc = fsMod.readFileSync('src/App.tsx', 'utf8')
-ok('history entries record the route they stand for', /pushState\(\{[^}]*route: r[^}]*from: previous/.test(appSrc))
-ok('back restores that route', /setRoute\(state\?\.route \?\? state\?\.from/.test(appSrc))
+const appSrc = fsMod.readFileSync('src/QasasApp.tsx', 'utf8')
+ok('history entries record the route they stand for', /pushState\(\{[^}]*route: next[^}]*page: background/.test(appSrc))
+ok('back restores that route', /applyRoute\(entry\?\.route \?\? homeRoute, entry\?\.page/.test(appSrc))
 ok(
   'nothing routes every back press to the home tab',
-  !/onPop[\s\S]{0,240}?setRoute\(\{ name: 'tabs', tab: 'home' \}\)/.test(appSrc),
+  !/onPop[\s\S]{0,240}?applyRoute\(homeRoute\)/.test(appSrc),
 )
 
 // 29. two overlapping loads must not let the slower one win.
@@ -1428,8 +1442,7 @@ ok('usePlayer subscribes night sleep timer to audio updates', /audio\.subscribe\
 // player. Tapping a prophet used to swap the hero in place, so there was no
 // way to choose a night from the front door.
 const homeSrc2 = fsMod.readFileSync('src/screens/Home.tsx', 'utf8')
-const appSrc2 = fsMod.readFileSync('src/App.tsx', 'utf8')
-const storySrc = fsMod.readFileSync('src/screens/Library.tsx', 'utf8')
+const appSrc2 = fsMod.readFileSync('src/QasasApp.tsx', 'utf8')
 const settingsSrc2 = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
 const playerSrc2 = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 const hookSrc2 = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
@@ -1437,12 +1450,15 @@ const engineSrc4 = fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')
 const downloadsSrc = fsMod.readFileSync('src/lib/downloads.ts', 'utf8')
 
 ok('tapping a prophet on the shelf opens their nights',
-  /onClick=\{\(\) => onOpenStory\(s\.id\)\}/.test(homeSrc2) && !/setSelected/.test(homeSrc2))
+  /onOpen=\{\(\) => onOpenStory\(story\.id\)\}/.test(homeSrc2) && !/setSelected/.test(homeSrc2))
 ok('the home screen hands the prophet to the nights page',
-  /onOpenStory=\{\(id\) => push\(route, \{ name: 'story', id \}\)\}/.test(appSrc2))
-ok('the prophet in the hero opens their nights too', /onOpenStory\(featured\.id\)/.test(homeSrc2))
-ok('the nights page saves the season it shows', /downloads\.planStory\(story\.id\)/.test(storySrc))
-ok('choosing a night opens the player where it was left', /onOpenChapter\(ref, resume\)/.test(storySrc))
+  /onOpenStory=\{\(id\) => navigate\(\{ name: 'story', id \}\)\}/.test(appSrc2))
+ok('the hero opens the chapter it shows', /<FeatureChapter[\s\S]{0,200}?onOpen=\{onOpenChapter\}/.test(homeSrc2))
+const libraryCardsSrc = fsMod.readFileSync('src/components/LibraryCards.tsx', 'utf8')
+ok('the nights page saves the season it shows', /downloads\.planStory\(id\)/.test(libraryCardsSrc))
+ok('choosing a night opens the player where it was left',
+  /onClick=\{\(\) => onOpen\(chapter\)\}/.test(libraryCardsSrc) &&
+    /audio\.seekTo\(savedElapsed\)/.test(hookSrc2))
 ok('choosing a night that is already open does not move the playhead',
   /snap\.started && snap\.sceneIndex === initialScene/.test(hookSrc2) && /if \(!inside\) audio\.jumpToScene/.test(hookSrc2))
 ok('the player says when the next chapter is being saved', /Saving next chapter/.test(playerSrc2))
@@ -1525,10 +1541,10 @@ const oddQuotes = scriptChapters.flatMap((c) =>
   c.scenes.filter((s) => (s.text.match(/"/g)?.length ?? 0) % 2 !== 0).map((s) => `${c.id}/${s.id}`),
 )
 ok('every English scene opens and closes its quotation marks', oddQuotes.length === 0, oddQuotes.join(' '))
-ok('hall treatment starts before the line and eases in gradually',
-  /m\.exact \? 0\.65 : 0\.85/.test(engineSrc4) &&
-    /hallGain\.gain\.setTargetAtTime\(targetSend, now, open \? 0\.32 : 0\.6\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')) &&
-    /dryShelf\.gain\.setTargetAtTime\(targetLift, now, open \? 0\.4 : 0\.5\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')),
+ok('hall treatment starts before the line and eases in at the quote edges',
+  /m\.exact \? 0\.08 : m\.aligned \? 0\.14 : 0\.55/.test(engineSrc4) &&
+    /hallGain\.gain\.setTargetAtTime\(targetSend, now, open \? 0\.03 : 0\.035\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')) &&
+    /dryShelf\.gain\.setTargetAtTime\(targetLift, now, open \? 0\.07 : 0\.12\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')),
 )
 const adamChapters = scriptChapters.filter((c) => c.id.startsWith('adam-'))
 const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
@@ -1707,9 +1723,9 @@ ok('a line with no pause before it can still be followed by a beat', (() => {
 // backs the estimate.
 ok('the engine holds a beat of 0.3 seconds', /const HOLD_MS = 300\b/.test(engineSrc4))
 ok('the engine holds only at a line backed by a real silence', /m\.exact && !m\.held/.test(engineSrc4) && /m\.exact = true/.test(engineSrc4))
-ok('a beat that would land inside a line is spent, not held', /t > m\.start \+ 0\.25/.test(engineSrc4))
-ok('the engine holds a beat after a line too', /m\.tail && !m\.rested/.test(engineSrc4) && /t >= m\.end/.test(engineSrc4))
-ok('a beat that would land in the narration is spent, not held', /t > m\.end \+ 0\.1/.test(engineSrc4))
+ok('a beat that would land inside a line is spent, not held', /t > m\.start - 0\.015/.test(engineSrc4))
+ok('the engine holds a beat after a line too', /if \(!m\.tail \|\| m\.rested\) continue/.test(engineSrc4) && /t >= m\.end/.test(engineSrc4))
+ok('a beat that would land in the narration is spent, not held', /t > m\.end \+ 0\.06/.test(engineSrc4))
 
 // Reading speed: a new reader starts at 1x. The old 0.8x default migrates;
 // explicit choices at other speeds stay intact.
@@ -1937,9 +1953,11 @@ ok('a speed this build does not offer is not lifted', liftSpeed(2) === null && l
   ok('the element is paused for the beat after the line', await until(() => el(a).paused && el(a).pauseCalls === 2))
   ok('and plays again after it', await until(() => !el(a).paused && el(a).playCalls === 3) && am.rested)
   ok('the beat after the line lasts 0.3 seconds', el(a).resumedAt - el(a).pausedAt >= 295 && el(a).resumedAt - el(a).pausedAt < 700, `${el(a).resumedAt - el(a).pausedAt} ms`)
-  // The timer that watches for beats runs on for one more tick, then stops.
+  // The watch stays armed so the hall can close on the quote's end, and stops
+  // once the playhead is past the last quote in the scene.
+  el(a).currentTime = am.end + 0.7
   pulse(a)
-  ok('the watch stops once both beats are spent', peek(a).holdTicker === null)
+  ok('the watch stops once the playhead is past the last quote', peek(a).holdTicker === null)
 
   // A reader who lands inside the line, or who is already past it, gets no
   // beat: a pause there would cut into a word.
@@ -1949,13 +1967,13 @@ ok('a speed this build does not offer is not lifted', liftSpeed(2) === null && l
   pulse(b)
   await nap(60)
   ok('a reader who arrives inside the line gets no beat before it', el(b).pauseCalls === 0 && bm.held)
-  el(b).currentTime = bm.end + 0.4
+  el(b).currentTime = bm.end + 0.7
   pulse(b)
   await nap(60)
   ok('nor one after it, once the narration has moved on', el(b).pauseCalls === 0 && bm.rested && peek(b).holdTicker === null)
   // Going back to the top of the clip puts both beats ahead of the playhead again.
   b.seek(0)
-  await until(() => peek(b).holdTicker !== null)
+  await until(() => !bm.held && !bm.rested && peek(b).holdTicker !== null)
   ok('going back before the line offers both beats again', !bm.held && !bm.rested)
   el(b).currentTime = bm.start - bm.lead
   pulse(b)
@@ -1965,13 +1983,18 @@ ok('a speed this build does not offer is not lifted', liftSpeed(2) === null && l
   // No pause anywhere in the clip: the estimate is not trusted with anything.
   const c = await open([])
   const cm = mark(c)
-  ok('a clip with no pause in it gets no beat at all', !cm.exact && !cm.tail && peek(c).holdTicker === null)
+  ok('a clip with no pause in it gets no beat at all', !cm.exact && !cm.tail)
   el(c).currentTime = estStart
   pulse(c)
   el(c).currentTime = estEnd
   pulse(c)
   await nap(60)
   ok('and the voice is never paused', el(c).pauseCalls === 0)
+  // With nothing to hold, the watch only stops once the playhead is past the
+  // last estimated line.
+  el(c).currentTime = estEnd + 0.7
+  pulse(c)
+  ok('and the watch stops once the playhead is past the estimate', peek(c).holdTicker === null)
 
   // A pause before the line, and a breath in the middle of it: the breath is
   // not the end of the line, so nothing is held after it.
