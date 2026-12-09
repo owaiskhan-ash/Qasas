@@ -120,6 +120,7 @@
 .miniplayer { position: absolute; left: 10px; right: 10px; bottom: 82px; z-index: 30; }
 .miniplayer__card { overflow: hidden; border-radius: 14px; animation: fadeIn 400ms ease both; }
 .miniplayer__row { display: flex; align-items: center; gap: 11px; padding: 10px 12px; }
+.miniplayer__art-btn { border: 0; padding: 0; background: none; flex: 0 0 auto; cursor: pointer; line-height: 0; border-radius: 3px; }
 .miniplayer__art { width: 44px; height: 44px; flex: 0 0 auto; object-fit: cover; cursor: pointer; }
 .miniplayer__body { flex: 1; min-width: 0; cursor: pointer; }
 .miniplayer__kicker { font-family: var(--q-mono-font); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; }

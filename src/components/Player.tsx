@@ -122,6 +122,29 @@ export function Player({
   // Paintings already on the device are shown from there, so the night keeps
   // its pictures with no signal.
   const paintings = useImageUrls(chapter.scenes.map((s) => s.image))
+
+  /**
+   * Only the paintings around the current scene are mounted.
+   *
+   * The stage used to render every frame of the night at once. The scenes are
+   * 520 KB of PNG each, so opening the heaviest night pulled 3.3 MB before the
+   * narration began, and the browser decoded all of it. Two frames are kept
+   * ahead so the next one has arrived by the time the crossfade starts, and the
+   * previous one stays mounted because the outgoing painting has to be on
+   * screen for the 1400ms fade — unmounting it would cut to black instead.
+   *
+   * This changes what is mounted, not what is held: downloads.focus() keeps
+   * every painting of the open night warm in memory, so offline playback is
+   * unaffected. Reading a frame back out of the blob store is a local read.
+   */
+  const mounted = useMemo(() => {
+    const keep = new Set<number>()
+    for (let i = player.sceneIndex - 1; i <= player.sceneIndex + 2; i++) {
+      if (i >= 0 && i < chapter.scenes.length) keep.add(i)
+    }
+    return keep
+  }, [player.sceneIndex, chapter.scenes.length])
+
   const sceneImage = useImageUrl(scene?.image ?? 'stars.png')
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
   const queuedNext = queue.length ? chapterById(queue[0]) : undefined
@@ -310,26 +333,29 @@ export function Player({
           overflow: 'hidden',
         }}
       >
-        {chapter.scenes.map((s, i) => (
-          <img
-            key={i}
-            src={paintings[i]}
-            alt={s.alt}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              opacity: i === player.sceneIndex ? 1 : 0,
-              transform: i === player.sceneIndex ? 'scale(1.06)' : 'scale(1.12)',
-              transition: crossfade
-                ? 'opacity 1400ms cubic-bezier(.4,0,.1,1), transform 16000ms linear'
-                : 'opacity 0ms linear',
-              filter: 'saturate(0.9) contrast(1.06)',
-            }}
-          />
-        ))}
+        {chapter.scenes.map((s, i) =>
+          mounted.has(i) ? (
+            <img
+              key={i}
+              src={paintings[i]}
+              alt={s.alt}
+              decoding="async"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: i === player.sceneIndex ? 1 : 0,
+                transform: i === player.sceneIndex ? 'scale(1.06)' : 'scale(1.12)',
+                transition: crossfade
+                  ? 'opacity 1400ms cubic-bezier(.4,0,.1,1), transform 16000ms linear'
+                  : 'opacity 0ms linear',
+                filter: 'saturate(0.9) contrast(1.06)',
+              }}
+            />
+          ) : null,
+        )}
 
         <div
           style={{

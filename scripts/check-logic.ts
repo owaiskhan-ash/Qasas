@@ -437,6 +437,32 @@ ok(`all ${allChapters.length} nights ship Roman Hinglish text and a Hinglish aud
 ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
 const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 ok('Player frame clips scaled Ken Burns painting inside its stage', /height: longForm \? 'clamp\(210px, 32vh, 276px\)' : 'clamp\(240px, 36\.5vh, 320px\)'[^}]*overflow: 'hidden'/.test(playerUiSrc))
+
+// 39a. the player mounts a window of paintings, not the whole night.
+//
+// Every frame used to be mounted at once. The scene art is about 520 KB of PNG
+// each, so the heaviest night pulled 3.3 MB before narration began. The stage now
+// mounts the current scene plus one behind and two ahead — the previous one has
+// to stay for the 1400ms crossfade, and the ones ahead have to have arrived by
+// the time their turn comes.
+//
+// The guard is structural on purpose: it reads the window expression out of the
+// player and fails if the map stops being gated, so the full set cannot quietly
+// come back. It also checks the accessor is still held for the whole night by
+// downloads.focus(), which is what makes reading a frame back a local read and
+// keeps offline playback intact.
+{
+  const windowed = /const mounted = useMemo\(/.test(playerUiSrc) &&
+    /sceneIndex - 1; i <= player\.sceneIndex \+ 2/.test(playerUiSrc) &&
+    /mounted\.has\(i\)/.test(playerUiSrc)
+  ok('the player mounts only a window of paintings', windowed,
+    windowed ? 'current, one behind, two ahead' : 'the whole night is mounted at once again')
+
+  const downloadsSrc = fsMod.readFileSync('src/lib/downloads.ts', 'utf8')
+  const holdsWholeNight = /focus\(chapterId: string[\s\S]*?pathsFor\(chapterId, lang\)/.test(downloadsSrc)
+  ok('downloads.focus still holds every painting of the open night', holdsWholeNight,
+    holdsWholeNight ? 'windowed mounting stays a local read' : 'focus no longer holds the night')
+}
 const settingsSrc = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
 ok('Settings exposes Sanctuary echo and Stereo earphones toggles', /Sanctuary echo/.test(settingsSrc) && /Stereo earphones/.test(settingsSrc))
 ok('Player removes Cast drawer and exposes direct alternative language switches', !/Season Cast/.test(playerUiSrc) && /LANGS\.filter/.test(playerUiSrc))
