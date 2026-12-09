@@ -1416,6 +1416,34 @@ h1.hero-title {
    object: the well's teal water, one gold crack in the ruins, the amber dates.
    The title sits on a graduated shadow at the foot, the same rule the app's
    chapter cards use. */
+/* The citation block opens with the painting that carries its argument: a lamp
+   over a blank page. The page is empty because nothing is invented into it. */
+.cite-art {
+  margin: 0 0 18px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--coal);
+}
+
+.cite-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.92);
+}
+
+.cite-art figcaption {
+  padding: 11px 14px 13px;
+  border-top: 1px solid var(--hair);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: #a9a49a;
+}
+
 .story-cards {
   list-style: none;
   display: grid;
