@@ -13,6 +13,10 @@ const scriptChapters = stories.flatMap((s) => s.chapters)
 // sharp is loaded once, before any check that samples a painting.
 const sharp = (await import('sharp')).default
 
+// The hero's primary codec. Declared up here because checks that sample the
+// hero need it long before the ladder is read.
+const HERO_EXT = 'webp'
+
 let fail = 0
 const ok = (name: string, cond: boolean, extra = '') => {
   if (!cond) { fail++; console.log('FAIL', name, extra) } else console.log('ok  ', name, extra)
@@ -1228,26 +1232,59 @@ ok('the description does not promise a seasons section', !/Three seasons|Three p
 // The rule for the whole set is black and white oil with a single coloured
 // thing, the object the scene turns on. A repainted hero that came back with a
 // blue sky would still pass every other check, so the frame is sampled: every
-// region away from the lamp must be near-neutral, and the lamp itself must not
-// be.
+// region away from the lamp must be near-neutral, and the lamp must not be.
+//
+// The lamp is found rather than hard-coded. Every hero painting has one warm
+// mass, and pinning a rectangle to where it sat in the last one is how this
+// check quietly starts sampling the wrong patch of sky after a repaint.
 {
-  const { data, info } = await sharp('art/landing/hero-lamp.png').raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp('art/landing/hero-lamp.png').removeAlpha()
+    .resize(680).raw().toBuffer({ resolveWithObject: true })
   const W = info.width, H = info.height, C = info.channels
-  const region = (x0: number, y0: number, x1: number, y1: number) => {
+  const at = (x: number, y: number) => {
+    const i = (y * W + x) * C
+    return [data[i], data[i + 1], data[i + 2]]
+  }
+  const chromaOf = (x: number, y: number) => { const [r, g, b] = at(x, y); return Math.max(r, g, b) - Math.min(r, g, b) }
+
+  // the warm mass: bright and saturated
+  let sx = 0, sy = 0, hits = 0
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const [r, g, b] = at(x, y)
+    if (Math.max(r, g, b) - Math.min(r, g, b) > 90 && (r + g) / 2 > 150) { sx += x; sy += y; hits++ }
+  }
+  const lx = sx / hits / W, ly = sy / hits / H
+  ok('the hero has one lit object to measure', hits > 200, `${hits} warm px at ${lx.toFixed(2)},${ly.toFixed(2)}`)
+
+  // Regions that are NOT the lamp: the corners and the sky between them.
+  const boxes: [number, number, number, number][] = [
+    [0, 0, 1, 0.18],       // sky, top band
+    [0, 0.55, 0.22, 0.98], // left rock
+    [0.78, 0.55, 1, 0.98], // right rock
+    [0.30, 0.20, 0.70, 0.40], // sky just above the flame
+  ]
+  const region = ([x0, y0, x1, y1]: [number, number, number, number]) => {
     let r = 0, g = 0, b = 0, n = 0
     for (let y = Math.floor(y0 * H); y < y1 * H; y += 2)
       for (let x = Math.floor(x0 * W); x < x1 * W; x += 2) {
-        const i = (y * W + x) * C
-        r += data[i]; g += data[i + 1]; b += data[i + 2]; n++
+        const p = at(x, y); r += p[0]; g += p[1]; b += p[2]; n++
       }
-    const [R, G, B] = [r / n, g / n, b / n]
-    return { chroma: Math.max(R, G, B) - Math.min(R, G, B), lum: (R + G + B) / 3 }
+    const R = r / n, G = g / n, B = b / n
+    return Math.max(R, G, B) - Math.min(R, G, B)
   }
-  const quiet = [region(0, 0, 1, 0.18), region(0, 0.55, 0.2, 0.98), region(0.4, 0.5, 0.62, 0.68)]
-  const worst = Math.max(...quiet.map((r) => r.chroma))
+  const worst = Math.max(...boxes.map(region))
   ok('the hero is monochrome away from the lamp', worst < 12, `worst chroma ${worst.toFixed(1)}`)
-  const lamp = region(0.6, 0.53, 0.68, 0.63)
-  ok('the hero keeps one warm thing', lamp.chroma > worst + 6, `lamp chroma ${lamp.chroma.toFixed(1)}`)
+
+  // The lamp itself, sampled around where it was found.
+  let lit = 0, n = 0
+  for (let y = Math.floor((ly - 0.06) * H); y < (ly + 0.06) * H; y++)
+    for (let x = Math.floor((lx - 0.05) * W); x < (lx + 0.05) * W; x++) { lit += chromaOf(x, y); n++ }
+  const lamp = lit / n
+  ok('the hero keeps one warm thing', lamp > worst + 20, `lamp chroma ${lamp.toFixed(1)} at ${lx.toFixed(2)},${ly.toFixed(2)}`)
+
+  // And it has to be reachable: a lamp at the far edge is cropped off on a
+  // phone, which leaves the frame with no light in it at all.
+  ok('the lamp is not at the edge of the frame', lx > 0.2 && lx < 0.8, `x ${lx.toFixed(2)}`)
 }
 
 // 31e. the headline stays readable on the new painting.
@@ -1258,7 +1295,8 @@ ok('the description does not promise a seasons section', !/Three seasons|Three p
 // in the region the headline occupies, and checks the contrast against the bone
 // colour the headline is set in. Large text needs 3:1.
 {
-  const { data, info } = await sharp('site/assets/landing/hero-lamp-1600.jpg')
+  // The WebP is what a modern browser paints, so the contrast is measured on it.
+  const { data, info } = await sharp(`site/assets/landing/hero-lamp-1600.${HERO_EXT}`)
     .raw().toBuffer({ resolveWithObject: true })
   const { width: W, height: H, channels: C } = info
   const DARK = 8
@@ -1289,6 +1327,37 @@ ok('the description does not promise a seasons section', !/Three seasons|Three p
   const bone = lum(232, 226, 214)
   const contrast = (Math.max(bone, worst) + 0.05) / (Math.min(bone, worst) + 0.05)
   ok('the headline clears AA on the hero painting', contrast >= 3, `${contrast.toFixed(2)}:1`)
+}
+
+// 31f. the hero's copy is centred, and the lamp stays in shot.
+//
+// The copy block is a fixed height inside a frame that grows with the window, so
+// whatever slack there is has to go somewhere. Anchored to the bottom it all
+// piled up above the tag, and on a tall window that was a third of the screen of
+// empty black sky over the headline. Centring splits it.
+{
+  // Read here rather than shared: the whole-file \`sheet\` binding is
+  // declared further down and would be a temporal dead zone from here.
+  const sheet = fsMod.readFileSync('site/assets/site.css', 'utf8')
+  // Slice the first .hero rule, brace to brace. Stopping at the first '}' would
+  // cut inside a comment that contains one; the depth counter cannot be fooled
+  // that way.
+  const heroAt = sheet.search(/\n\.hero \{/)
+  let depth = 0, heroEnd = heroAt
+  for (let i = sheet.indexOf('{', heroAt); i < sheet.length; i++) {
+    if (sheet[i] === '{') depth++
+    else if (sheet[i] === '}' && --depth === 0) { heroEnd = i; break }
+  }
+  const heroBlock = sheet.slice(heroAt, heroEnd)
+  ok('the hero copy is vertically centred, not bottom-anchored', /align-items:\s*center/.test(heroBlock), heroBlock.match(/align-items:\s*\w+/)?.[0] ?? 'none')
+
+  // object-position on the image is what keeps the lamp in frame on a phone,
+  // where the cover crop is tight enough to throw it off the right edge.
+  ok('the hero art is anchored so the lamp survives the crop', /object-position:\s*50% 100%/.test(sheet), 'object-position: 50% 100%')
+
+  // A phone gets the looser box: no 10% overhang, so the whole painting fits.
+  const phoneBlock = sheet.slice(sheet.indexOf('@media (max-width: 760px)'), sheet.indexOf('@media (max-width: 760px)') + 600)
+  ok('the hero art does not overhang on a phone', /\.hero-art\s*\{[^}]*inset:\s*0/.test(phoneBlock), 'inset: 0')
 }
 
 // 32a. the link card must be the size it says it is.
@@ -1402,6 +1471,7 @@ ok(
 // than it could show. It is now a ladder, one frame per screen width, and the
 // widest rung must reach 3840 or the top of the range is still being stretched.
 const heroLadder = (siteHtml.match(/hero-lamp-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
+
 // Five rungs, not four: 1920 is where a desktop window actually stops, and
 // without it a 1920 screen takes the 2560 frame and shrinks it back down,
 // paying 100 KB to look identical. The rungs are pinned so a rename or a
@@ -1414,7 +1484,33 @@ ok('the widest hero frame covers a 4K screen', Math.max(...heroLadder) >= 3840, 
 
 // Every rung must be a file that actually ships, at the width it claims.
 const heroFiles = fsMod.readdirSync('site/assets/landing')
-ok('every hero frame ships', heroLadder.every((w) => heroFiles.includes(`hero-lamp-${w}.jpg`)), heroFiles.filter((f) => f.startsWith('hero-lamp')).join(', '))
+ok('every hero frame ships',
+  heroLadder.every((w) => heroFiles.includes(`hero-lamp-${w}.jpg`) && heroFiles.includes(`hero-lamp-${w}.webp`)),
+  heroFiles.filter((f) => f.startsWith('hero-lamp')).join(', '))
+
+// WebP is offered first, so a browser that can read it never fetches the JPEG.
+// If the order ever flips, every client pays for the larger file.
+const pictureStart = siteHtml.indexOf('<picture>')
+const pictureEnd = siteHtml.indexOf('</picture>', pictureStart)
+const pictureBlock = siteHtml.slice(pictureStart, pictureEnd)
+ok('the hero offers WebP before JPEG',
+  pictureStart > -1 && pictureBlock.indexOf('type="image/webp"') > -1 &&
+  pictureBlock.indexOf('type="image/webp"') < pictureBlock.indexOf('<img'),
+  `${pictureEnd - pictureStart} chars of picture markup`)
+
+// The WebP has to actually be the smaller of the two, or there is no point
+// shipping it. Measured, not assumed: 4% at 1080 and 18% at 2560 on this
+// painting.
+{
+  const pairs = heroLadder.map((w) => {
+    const webp = fsMod.statSync(`site/assets/landing/hero-lamp-${w}.webp`).size
+    const jpg = fsMod.statSync(`site/assets/landing/hero-lamp-${w}.jpg`).size
+    return { w, webp, jpg, saving: 1 - webp / jpg }
+  })
+  const mid = pairs.find((p) => p.w === 1920)!
+  ok('WebP is smaller than the JPEG it stands in for', mid.webp < mid.jpg,
+    `1920: ${(mid.webp / 1024).toFixed(0)} KB vs ${(mid.jpg / 1024).toFixed(0)} KB, ${(mid.saving * 100).toFixed(0)}% lighter`)
+}
 
 // The phone rung must be the smallest, or a phone pays for pixels it cannot
 // show: this is the whole point of the exercise.
@@ -1422,7 +1518,7 @@ ok('the smallest hero frame is for phones', Math.min(...heroLadder) === 1080, `$
 
 // A srcset rung with no file, or a file with no s descriptor, is a broken
 // candidate the browser silently drops.
-for (const name of heroFiles.filter((f) => /^hero-lamp-\d+\.jpg$/.test(f))) {
+for (const name of heroFiles.filter((f) => /^hero-lamp-\d+\.(jpg|webp)$/.test(f))) {
   ok(`${name} is declared in the page`, siteHtml.includes(name))
 }
 
