@@ -1,0 +1,155 @@
+/* ══════════════════════════════════════════════════════════════
+   Structure shared by both appearances.
+   The cards were rebuilt with an art layer and a paper strip; these are
+   the bones of that markup, so the night can dress them the same way.
+   ══════════════════════════════════════════════════════════════ */
+
+.story-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 46%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -22px;
+  padding: 2px 22px 8px;
+  scrollbar-width: none;
+}
+.story-rail > * { scroll-snap-align: start; }
+
+.story-card { display: flex; flex-direction: column; min-width: 0; }
+.story-card__art { position: relative; display: block; width: 100%; overflow: hidden; background: #E9DCC0; }
+.story-card__art > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-card__body { display: flex; flex-direction: column; gap: 3px; }
+.story-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.story-card__footer > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
+
+.feature-chapter { display: flex; flex-direction: column; align-items: stretch; }
+.feature-chapter__art { position: relative; display: block; width: 100%; aspect-ratio: 16 / 11; overflow: hidden; background: #E9DCC0; }
+.feature-chapter__art > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-chapter__play { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; }
+.feature-chapter__duration { position: absolute; left: 82px; bottom: 24px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; }
+.feature-chapter__strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 16px; }
+.feature-chapter__titles { display: block; min-width: 0; }
+.feature-chapter__title { display: block; }
+.feature-chapter__meta { display: block; margin-top: 4px; }
+.feature-chapter__audio { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; }
+.feature-chapter__progress { position: absolute; left: 0; bottom: 0; height: 3px; }
+
+.tonight { margin-top: 4px; }
+.tonight-card { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border-radius: 16px; text-align: left; cursor: pointer; }
+.tonight-card__art { width: 64px; height: 64px; flex: 0 0 auto; overflow: hidden; border-radius: 12px; background: #E9DCC0; }
+.tonight-card__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tonight-card__body { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.tonight-card__play { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; }
+
+/* ══════════════════════════════════════════════════════════════
+   Night — the UI the app shipped with.
+   The paper day restyles the same markup; these rules put the original
+   cinematic night back for every piece of chrome that was rebuilt.
+   ══════════════════════════════════════════════════════════════ */
+
+[data-theme='dark'] .story-card {
+  position: relative;
+  display: block;
+  height: 173px;
+  border: 1px solid #e8e2d620;
+  border-radius: 12px;
+  background: #131518;
+  box-shadow: var(--q-lift-2);
+}
+[data-theme='dark'] .story-card__art { position: absolute; inset: 0; aspect-ratio: auto; }
+[data-theme='dark'] .story-card__art > img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) brightness(.94); }
+[data-theme='dark'] .story-card__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #08090bf5 0%, #08090ba3 32%, #07080a10 75%, #08090b36);
+  box-shadow: inset 0 1px 0 #f4e7bf1c, inset 0 0 0 1px #0004;
+}
+[data-theme='dark'] .story-card__body { position: absolute; inset: auto 13px 12px; padding: 0; background: none; }
+[data-theme='dark'] .story-card__title { color: var(--q-text); font-family: var(--q-display-font); font-size: 27px; font-weight: 400; text-shadow: 0 2px 8px #0007; }
+[data-theme='dark'] .story-card__footer { color: #bab4a6; font-size: 10px; }
+[data-theme='dark'] .story-card__arrow { width: 23px; height: 23px; color: #d0b371; border: 1px solid #cfb16f40; border-radius: 50%; background: #18171055; }
+[data-theme='dark'] .story-card__progress { height: 2px; background: #b89a4a; }
+
+[data-theme='dark'] .feature-chapter {
+  position: relative;
+  display: block;
+  min-height: 172px;
+  border: 1px solid #b69a502e;
+  border-radius: 13px;
+  background: #111314;
+  box-shadow: var(--q-lift-2);
+}
+[data-theme='dark'] .feature-chapter__art { position: absolute; inset: 0; aspect-ratio: auto; }
+[data-theme='dark'] .feature-chapter__art > img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .85; }
+[data-theme='dark'] .feature-chapter__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #0c0d10f8 0%, #0a0b0eb0 38%, #0b0c0e15 78%);
+}
+[data-theme='dark'] .feature-chapter__play {
+  left: auto;
+  right: 16px;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid #c6a24b8a;
+  background: #14161acc;
+  color: #e2bd66;
+  box-shadow: inset 0 1px 0 #e8d5a823, 0 3px 7px #0008;
+}
+[data-theme='dark'] .feature-chapter__duration { left: 14px; right: auto; top: 14px; bottom: auto; background: #08090bd1; color: #ddc28a; border: 1px solid #ddcfab36; }
+[data-theme='dark'] .feature-chapter__strip { position: absolute; inset: auto 0 0 0; padding: 44px 86px 15px 18px; background: none; }
+[data-theme='dark'] .feature-chapter__title { color: var(--q-text); font-family: var(--q-display-font); font-weight: 400; font-size: 26px; }
+[data-theme='dark'] .feature-chapter__meta { color: #c1baac; }
+[data-theme='dark'] .feature-chapter__audio { background: #191710ba; color: #e0c68b; border: 1px solid #cab3774d; }
+[data-theme='dark'] .feature-chapter__progress { height: 2px; background: #c9a34f; }
+
+[data-theme='dark'] .tonight-card {
+  border: 1px solid #e8e2d61f;
+  border-radius: 13px;
+  background: linear-gradient(155deg, #14161a, #0e1013);
+  color: var(--q-text);
+  box-shadow: var(--q-lift-1);
+}
+[data-theme='dark'] .tonight-card__art { border-radius: 9px; }
+[data-theme='dark'] .tonight-card__title { color: var(--q-text); font-family: var(--q-display-font); font-weight: 400; }
+[data-theme='dark'] .tonight-card__meta { color: #b3ac9e; }
+[data-theme='dark'] .tonight-card__play { background: #191710cc; color: #e2bd66; border: 1px solid #c6a24b70; }
+
+[data-theme='dark'] .settings-page { margin: 0; padding: 0 0 140px; background: none; }
+
+/* ── Mini player ────────────────────────────────────────────── */
+.miniplayer { position: absolute; left: 10px; right: 10px; bottom: 82px; z-index: 30; }
+.miniplayer__card { overflow: hidden; border-radius: 14px; animation: fadeIn 400ms ease both; }
+.miniplayer__row { display: flex; align-items: center; gap: 11px; padding: 10px 12px; }
+.miniplayer__art { width: 44px; height: 44px; flex: 0 0 auto; object-fit: cover; cursor: pointer; }
+.miniplayer__body { flex: 1; min-width: 0; cursor: pointer; }
+.miniplayer__kicker { font-family: var(--q-mono-font); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; }
+.miniplayer__title { font-family: var(--q-display-font); font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.miniplayer__play { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; cursor: pointer; }
+.miniplayer__skip { border: 0; background: none; padding: 0; cursor: pointer; font-family: var(--q-mono-font); font-size: 8.5px; letter-spacing: 1px; }
+.miniplayer__open { border: 0; background: none; display: flex; align-items: center; padding: 0; cursor: pointer; }
+.miniplayer__track { height: 14px; display: flex; align-items: center; cursor: pointer; }
+.miniplayer__rail { position: relative; height: 2px; width: 100%; }
+.miniplayer__fill { position: absolute; inset: 0; transition: width 300ms linear; }
+
+[data-theme='dark'] .miniplayer__card { background: rgba(14, 16, 19, 0.97); border: 1px solid #171a1e; backdrop-filter: blur(14px); box-shadow: 0 18px 34px -18px #000; }
+[data-theme='dark'] .miniplayer__art { border-radius: 3px; filter: saturate(0.8); }
+[data-theme='dark'] .miniplayer__kicker { color: #c9a227; }
+[data-theme='dark'] .miniplayer__title { color: #e8e2d6; }
+[data-theme='dark'] .miniplayer__play { border: 1px solid #c9a22770; background: transparent; color: #c9a227; }
+[data-theme='dark'] .miniplayer__skip { color: #8c8a85; }
+[data-theme='dark'] .miniplayer__open { color: #7e7b74; }
+[data-theme='dark'] .miniplayer__track { background: #0e1013; }
+[data-theme='dark'] .miniplayer__rail { background: #211f1b; }
+[data-theme='dark'] .miniplayer__fill { background: #c9a227; }
+
+/* The night hero keeps the original single line of type: no audio chip. */
+[data-theme='dark'] .feature-chapter__audio { display: none; }
+[data-theme='dark'] .feature-chapter__strip { padding-right: 18px; }

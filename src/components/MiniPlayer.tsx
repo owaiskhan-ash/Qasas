@@ -1,11 +1,15 @@
 import type { ChapterRef } from '../data/stories'
 import { roman } from '../data/stories'
-import { font, t } from '../lib/theme'
-import { PauseIcon, PlayIcon, ChevronRight } from './Icons'
+import { ChevronRight, PauseIcon, PlayIcon } from './Icons'
 import { usePlayer } from '../lib/usePlayer'
 import { useImageUrl } from '../lib/downloads'
 
-
+/**
+ * The strip that keeps the chapter being read within reach.
+ *
+ * By day it is a slip of cream paper with the scene glued to its edge; by
+ * night it goes back to the smoked glass the app shipped with.
+ */
 export function MiniPlayer({
   chapter,
   withTabBar = true,
@@ -20,84 +24,19 @@ export function MiniPlayer({
   const image = useImageUrl(scene.image)
 
   return (
-    <div style={{ position: 'absolute', left: 10, right: 10, bottom: withTabBar ? 82 : 16, zIndex: 30 }}>
-      <div
-        style={{
-          background: 'rgba(14,16,19,0.97)',
-          border: `1px solid ${t.smoke}`,
-          borderRadius: 3,
-          overflow: 'hidden',
-          backdropFilter: 'blur(14px)',
-          animation: 'fadeIn 400ms ease both',
-        }}
-        className="q-raise q-raise-3 q-press"
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px' }}>
-          <img
-            src={image}
-            alt=""
-            onClick={onOpen}
-            className="q-art"
-            style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 2, cursor: 'pointer', filter: 'saturate(0.8)', flex: '0 0 auto' }}
-          />
-          <div onClick={onOpen} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}>
-            <div style={{ fontFamily: font.mono, fontSize: 8, letterSpacing: 2, color: t.ember, textTransform: 'uppercase' }}>
-              Chapter {roman[chapter.index]}
-            </div>
-            <div
-              style={{
-                fontFamily: font.display,
-                fontSize: 17,
-                color: t.bone,
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                marginTop: 1,
-              }}
-            >
-              {chapter.title}
-            </div>
+    <div className="miniplayer" style={{ bottom: withTabBar ? 82 : 16 }}>
+      <div className="miniplayer__card q-press">
+        <div className="miniplayer__row">
+          <img src={image} alt="" onClick={onOpen} className="miniplayer__art" />
+          <div className="miniplayer__body" onClick={onOpen}>
+            <div className="miniplayer__kicker">Chapter {roman[chapter.index]}</div>
+            <div className="miniplayer__title">{chapter.title}</div>
           </div>
-          <button
-            onClick={player.toggle}
-            aria-label={player.playing ? 'Pause' : 'Play'}
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: '50%',
-              border: `1px solid ${t.ember}70`,
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              flex: '0 0 auto',
-            }}
-            className="q-knob q-press"
-          >
-            {player.playing ? <PauseIcon size={15} color={t.ember} /> : <PlayIcon size={15} color={t.ember} />}
+          <button onClick={player.toggle} aria-label={player.playing ? 'Pause' : 'Play'} className="miniplayer__play q-knob">
+            {player.playing ? <PauseIcon size={15} /> : <PlayIcon size={15} />}
           </button>
-          <button
-            onClick={() => player.skip(-15)}
-            aria-label="Back 15 seconds"
-            style={{
-              border: 'none',
-              background: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              cursor: 'pointer',
-              padding: 0,
-              fontFamily: font.mono,
-              fontSize: 8.5,
-              letterSpacing: 1,
-              color: t.ash,
-            }}
-          >
-            15
-          </button>
-          <button onClick={onOpen} aria-label="Open" style={{ border: 'none', background: 'none', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: 0 }}>
-            <ChevronRight size={15} color={t.muted} />
-          </button>
+          <button onClick={() => player.skip(-15)} aria-label="Back 15 seconds" className="miniplayer__skip">15</button>
+          <button onClick={onOpen} aria-label="Open" className="miniplayer__open"><ChevronRight size={15} /></button>
         </div>
         {/* the progress line is the scrubber: a 14px tall hit area on a 2px rule */}
         <div
@@ -110,19 +49,10 @@ export function MiniPlayer({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(player.progress * 100)}
-          className="q-well"
-          style={{ height: 14, background: t.coal, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+          className="miniplayer__track"
         >
-          <div style={{ position: 'relative', height: 2, width: '100%', background: '#211F1B' }}>
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: `${player.progress * 100}%`,
-                background: t.ember,
-                transition: 'width 300ms linear',
-              }}
-            />
+          <div className="miniplayer__rail">
+            <div className="miniplayer__fill" style={{ width: `${player.progress * 100}%` }} />
           </div>
         </div>
       </div>

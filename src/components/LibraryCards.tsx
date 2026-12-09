@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { ChapterRef } from '../data/stories'
 import { useImageUrl, useDownloads, downloads } from '../lib/downloads'
+import { coverFor, heroArtFor, useAppearance } from '../lib/appearance'
 import { audio } from '../lib/audioEngine'
 import { useLang } from '../lib/lang'
 import { usePlayback, useProgress } from '../lib/store'
@@ -27,7 +28,8 @@ export function StoryCard({
   completed?: number
   onOpen: () => void
 }) {
-  const image = useImageUrl(cover)
+  const appearance = useAppearance()
+  const image = useImageUrl(coverFor(cover, appearance))
   return (
     <button type="button" className="story-card q-tile" onClick={onOpen} aria-label={`${title}, ${count} chapters. View chapters`}>
       <span className="story-card__art">
@@ -47,21 +49,14 @@ export function StoryCard({
   )
 }
 
-/** The papercut art for a featured chapter, matched to its story. */
-function heroArt(chapter: ChapterRef, fallback: string | undefined) {
-  if (chapter.storyId === 'yusuf') return 'assets/ui/hero-well.png'
-  if (chapter.storyId === 'maryam') return 'assets/scenes/cover-maryam.png'
-  if (chapter.storyId === 'hud') return 'assets/scenes/cover-hud.png'
-  return fallback
-}
-
 export function FeatureChapter({ chapter, resume, onOpen }: { chapter: ChapterRef; resume: boolean; onOpen: OpenChapter }) {
   const progress = useProgress()
   const { lang } = useLang()
+  const appearance = useAppearance()
   const sceneImage = useImageUrl(chapter.scenes[0]?.image)
   const seconds = chapterSeconds(chapter.id, lang)
   const percent = chapterPercent(chapter, progress[chapter.id], seconds)
-  const image = heroArt(chapter, sceneImage)
+  const image = heroArtFor(chapter.storyId, sceneImage, appearance)
   const minutes = Math.max(1, Math.round(seconds / 60))
   return (
     <button type="button" className="feature-chapter q-tile" onClick={() => onOpen(chapter)} aria-label={`${resume ? 'Resume' : 'Play'} ${chapter.title}`}>
@@ -206,7 +201,8 @@ export function ChapterCollection({ id, title, subtitle, cover, chapters, about,
 }) {
   const progress = useProgress()
   const { lang } = useLang()
-  const image = useImageUrl(cover)
+  const appearance = useAppearance()
+  const image = useImageUrl(coverFor(cover, appearance))
   const dl = useDownloads()
   const [downloadError, setDownloadError] = useState(false)
   const completed = chapters.filter((chapter) => progress[chapter.id]?.done).length

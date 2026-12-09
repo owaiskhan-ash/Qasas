@@ -11,7 +11,11 @@ import { Search } from './screens/Search'
 import { Settings } from './screens/Settings'
 import { Player } from './components/Player'
 import { MiniPlayer } from './components/MiniPlayer'
-import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon, SettingsIcon, BackIcon } from './components/Icons'
+import {
+  HomeIcon, GridIcon, BookmarkIcon, SearchIcon, SettingsIcon, BackIcon,
+  HomeSolidIcon, GridSolidIcon, BookmarkSolidIcon, SearchSolidIcon, GearSolidIcon, SunIcon, MoonIcon,
+} from './components/Icons'
+import { toggleAppearance, useAppearance } from './lib/appearance'
 import { playback, usePlayback, hydrateProgressFromServer } from './lib/store'
 import { useLang, nextLang, langStore } from './lib/lang'
 import { keptStore } from './lib/kept'
@@ -152,6 +156,10 @@ export default function App() {
     }
   }, [openChapter])
 
+  const appearance = useAppearance()
+  const paper = appearance === 'light'
+  const navIcon = (paperIcon: ReactNode, nightIcon: ReactNode) => (paper ? paperIcon : nightIcon)
+
   const showPlayerChapters = () => {
     if (!playerChapter) return
     const id = playerChapter.storyId
@@ -165,7 +173,10 @@ export default function App() {
           {page.name === 'settings' ? <button type="button" className="app-icon-button q-chip" aria-label="Back" onClick={back}><BackIcon size={18} /></button> : <button type="button" className="app-brand" onClick={() => goTab('home')} aria-label="Qasas home"><span>QASAS</span><span lang="ar" dir="rtl">قصص</span></button>}
           <div className="app-header__actions">
             <button type="button" className="language-button q-chip" onClick={() => setLang(nextLang(lang))} aria-label={`Narration: ${lang === 'en' ? 'English' : 'Hinglish'}. Switch language`}>{lang === 'en' ? 'EN' : 'HI'}</button>
-            <button type="button" className="app-icon-button" aria-label="Settings" onClick={() => { if (page.name !== 'settings') navigate({ name: 'settings' }) }}><SettingsIcon size={19} /></button>
+            <button type="button" className="app-icon-button appearance-button" onClick={toggleAppearance} aria-label={paper ? 'Switch to the dark appearance' : 'Switch to the light appearance'} title={paper ? 'Dark appearance' : 'Light appearance'}>
+              {paper ? <MoonIcon size={17} /> : <SunIcon size={17} />}
+            </button>
+            <button type="button" className="app-icon-button" aria-label="Settings" onClick={() => { if (page.name !== 'settings') navigate({ name: 'settings' }) }}>{paper ? <GearSolidIcon size={19} /> : <SettingsIcon size={19} />}</button>
           </div>
         </header>}
 
@@ -182,10 +193,10 @@ export default function App() {
         {!onPlayerScreen && activeChapter && <MiniPlayer chapter={activeChapter} withTabBar onOpen={() => navigate({ name: 'player', chapterId: activeChapter.id, autoPlay: false })} />}
 
         {!onPlayerScreen && <nav className="app-nav q-bar-bottom" aria-label="Main navigation">
-          <NavButton icon={<HomeIcon size={21} strokeWidth={1.6} />} label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
-          <NavButton icon={<GridIcon size={21} strokeWidth={1.6} />} label="Chapters" active={activeTab === 'chapters'} onClick={() => goTab('chapters')} />
-          <NavButton icon={<BookmarkIcon size={21} strokeWidth={1.6} />} label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
-          <NavButton icon={<SearchIcon size={21} strokeWidth={1.6} />} label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
+          <NavButton icon={navIcon(<HomeSolidIcon size={21} />, <HomeIcon size={21} strokeWidth={1.6} />)} label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
+          <NavButton icon={navIcon(<GridSolidIcon size={21} />, <GridIcon size={21} strokeWidth={1.6} />)} label="Chapters" active={activeTab === 'chapters'} onClick={() => goTab('chapters')} />
+          <NavButton icon={navIcon(<BookmarkSolidIcon size={21} />, <BookmarkIcon size={21} strokeWidth={1.6} />)} label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
+          <NavButton icon={navIcon(<SearchSolidIcon size={21} />, <SearchIcon size={21} strokeWidth={1.6} />)} label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
         </nav>}
 
         {route.name === 'player' && playerChapter && <Player key={playerChapter.id} chapter={playerChapter} initialScene={route.sceneIndex} autoPlayOnOpen={route.autoPlay} onClose={back} onShowChapters={showPlayerChapters} onOpenChapter={(id) => { const chapter = chapterById(id); if (chapter) openChapter(chapter, 0) }} />}

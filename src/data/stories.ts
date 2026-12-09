@@ -3130,7 +3130,7 @@ export const nextChapter = (id: string): ChapterRef | undefined => {
   return i >= 0 && i < allChapters.length - 1 ? allChapters[i + 1] : undefined
 }
 
-export const asset = (name: string) => `assets/scenes/${name}`
+export const asset = (name: string) => (name.startsWith('assets/') ? name : `assets/scenes/${name}`)
 
 /** Degree label + colour for the inline citation tags. */
 export const degreeStyle: Record<string, { label: string; color: string }> = {

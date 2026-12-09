@@ -1,10 +1,11 @@
-import { allChapters, longerVersions, readyStories } from '../data/stories'
+import { allChapters, longerVersions, readyStories, asset } from '../data/stories'
 import { playbackChapters } from '../data/longChapters'
 import { useProgress } from '../lib/store'
 import { chapterSeconds } from '../lib/catalog'
 import { useLang } from '../lib/lang'
 import { FeatureChapter, SectionHeading, StoryCard, type OpenChapter } from '../components/LibraryCards'
 import { ChevronRight, PlayIcon } from '../components/Icons'
+import { coverFor, tonightArtFor, useAppearance } from '../lib/appearance'
 
 export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowseChapters }: {
   onOpenChapter: OpenChapter
@@ -14,6 +15,7 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
 }) {
   const progress = useProgress()
   const { lang } = useLang()
+  const appearance = useAppearance()
   const resume = [...playbackChapters]
     .filter((chapter) => progress[chapter.id] && !progress[chapter.id].done)
     .sort((a, b) => progress[b.id].at - progress[a.id].at)[0]
@@ -49,7 +51,7 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
             return <StoryCard
               key={version.id}
               title={version.title}
-              cover={version.id === 'yusuf-in-depth' ? '../ui/cover-in-depth.png' : version.cover}
+              cover={coverFor(version.id === 'yusuf-in-depth' ? 'well.png' : version.cover, appearance)}
               label="In depth"
               count={chapters.length}
               completed={chapters.filter((chapter) => progress[chapter.id]?.done).length}
@@ -65,7 +67,7 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
         </SectionHeading>
         <button type="button" className="tonight-card q-tile" onClick={() => onOpenChapter(tonight)} aria-label={`Before you sleep: ${tonight.title}, ${tonightMinutes} minutes`}>
           <span className="tonight-card__art">
-            <img src="assets/ui/tonight.png" alt="" loading="lazy" decoding="async" />
+            <img src={asset(tonightArtFor(tonight.scenes[0]?.image, appearance) ?? '')} alt="" loading="lazy" decoding="async" />
           </span>
           <span className="tonight-card__body">
             <span className="tonight-card__title">Before you sleep</span>
