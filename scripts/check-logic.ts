@@ -1272,6 +1272,26 @@ const staleSchema = generatedPages.filter((f) => {
 })
 ok('every structured data block states the current version', staleSchema.length === 0, staleSchema.join(', '))
 
+// 32c. the wide-screen composition must still be in the stylesheets.
+//
+// The app is designed on a phone and the desktop rules are the ones that go
+// missing without anyone noticing, because on a phone the page still looks
+// right. These assert the rules that hold the page on its axis are present,
+// not that they are correct: a screenshot still has to be looked at.
+const libraryCss = fsMod.readFileSync('src/app/library.css', 'utf8')
+const landingCss = fsMod.readFileSync('site/assets/site.css', 'utf8')
+const wide = [
+  ['the app has a desktop breakpoint', /@media\s*\(min-width:\s*720px\)[\s\S]*?\.app-shell\s*\{/.test(libraryCss)],
+  ['the app is centred on a wide screen', /\.app-surround\s*\{[^}]*align-items:\s*center/.test(libraryCss)],
+  ['the app column is a readable width', /--q-col:\s*min\(100%,\s*560px\)/.test(libraryCss)],
+  ['a tall window gets rounded corners', /border-radius:\s*18px/.test(libraryCss)],
+  ['the landing bands share one rail', /\.rail\s*\{[^}]*max-width:\s*var\(--rail\)[^}]*margin:\s*0 auto/.test(landingCss)],
+  ['the nav sits on the rail', /--nav-inset:\s*max\(0px,\s*\(100% - var\(--rail\)\)/.test(landingCss)],
+  ['the player is two even halves', /grid-template-columns:\s*1fr 1fr/.test(landingCss)],
+  ['the phone is sized from the column', /@container rail[\s\S]*?\.device\s*\{[^}]*width:\s*min\(100%,\s*320px\)/.test(landingCss)],
+]
+for (const [name, cond] of wide) ok(name, cond as boolean)
+
 // 33. the landing page must scroll cleanly.
 //
 // The faults, all of which showed up as "the scrolling has errors": a transform

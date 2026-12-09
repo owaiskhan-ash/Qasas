@@ -623,3 +623,110 @@
   .rise, .drift, .vrs { animation: none !important; }
   .q-fg-near, .q-fg-mid { transform: none !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   A computer.
+
+   The app is built for a phone: a 480px shell, a nav pinned to the
+   bottom edge, a mini player pinned above it. On a laptop that left a
+   narrow strip of content in a black field, with the nav and the mini
+   player stretched across the whole window instead of over the app.
+
+   So on a wide screen the column stays one column and is centred, the
+   way a record player is one object on a table rather than a room.
+   What changes is the frame around it: a seam down either side, a
+   shadow under the shell, the rail of cards still breaking its margins
+   to the edge of the column, and the chrome aligned to that column
+   instead of to the window.
+   ══════════════════════════════════════════════════════════════ */
+
+.app-shell {
+  /* The content column. Rails break out of it with a negative margin, so
+     it has to be a length both the page and the rail can read. */
+  --q-gutter: 22px;
+  --q-col: min(100%, 480px);
+}
+
+@media (min-width: 720px) {
+  .app-surround {
+    /* Enough vertical rhythm to show the shell as an object, but never so
+       much that the content has to squeeze: the shell may fill the height. */
+    padding-block: clamp(0px, 4vh, 40px);
+    align-items: center;
+  }
+
+  /* Overscroll and the drag bar would otherwise show the page behind the
+     app, which breaks the object on the desk. */
+  .app-content,
+  .app-header,
+  .app-nav {
+    background: #07080a;
+  }
+
+  .app-shell {
+    height: min(100%, 940px);
+    max-width: var(--q-col);
+    border-inline: 1px solid #17181c;
+    box-shadow:
+      0 40px 90px -30px #000,
+      0 0 0 1px #0b0c0e;
+  }
+
+  .app-header {
+    padding-inline: var(--q-gutter);
+  }
+
+  .library-page {
+    padding-inline: var(--q-gutter);
+  }
+
+  /* The rail keeps its bleed, measured from the column rather than the
+     window, and is clipped at the seam so no card can stick past it. */
+  .story-rail,
+  .chapter-rail {
+    margin-inline: calc(var(--q-gutter) * -1);
+    padding-inline: var(--q-gutter);
+    scroll-padding-inline: var(--q-gutter);
+  }
+
+  /* Two story cards to a row instead of a card and a slice of the next,
+     so the rail at rest looks deliberate rather than cut off. The width is
+     the full bleed, not the content box, or the two cards would not add up
+     to the row they sit in. */
+  .story-rail {
+    grid-auto-columns: calc(((100% + var(--q-gutter) * 2) - 12px) / 2);
+  }
+}
+
+/* A maximised window is not a tablet screen, and the phone layout on a
+   1440px monitor is a ribbon with a third of the screen empty either side.
+   The shell keeps its one column and gets a little wider, the chapter grid
+   takes two cards to a row as it already does, and the page is still
+   centred. The nav gets the same seam as the shell so it reads as part of
+   the object rather than a bar across the desk. */
+@media (min-width: 1024px) {
+  .app-shell {
+    --q-col: min(100%, 560px);
+    --q-gutter: 24px;
+  }
+
+  .app-nav {
+    padding-inline: var(--q-gutter);
+  }
+
+  .library-page {
+    padding-bottom: 132px;
+  }
+
+  .page-heading h1 {
+    font-size: 42px;
+  }
+}
+
+/* Tall monitors: let the shell breathe without ever touching the edge. */
+@media (min-width: 720px) and (min-height: 1000px) {
+  .app-shell {
+    height: min(100% - 32px, 1000px);
+    border-radius: 18px;
+  }
+}
