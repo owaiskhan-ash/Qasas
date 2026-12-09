@@ -234,9 +234,12 @@ class SanctuaryAudioGraph {
       tailConvolver.connect(echoGain)
       echoGain.connect(splitter)
 
-      source.connect(hallConvolver)
-      hallConvolver.connect(hallGain)
-      hallGain.connect(splitter)
+      // Wire hallGain as a pre-convolver send so only quoted words enter the
+      // hall: narration before a quote never leaks in when the send opens, and
+      // the quote's own tail rings out cleanly without washing over the next line.
+      source.connect(hallGain)
+      hallGain.connect(hallConvolver)
+      hallConvolver.connect(splitter)
 
       source.connect(airConvolver)
       airConvolver.connect(airGain)
@@ -358,17 +361,23 @@ class SanctuaryAudioGraph {
     const targetSend = open ? send : 0
     const targetLift = open ? liftDb : 0
 
+    if (typeof hallGain.gain.cancelAndHoldAtTime === 'function') {
+      hallGain.gain.cancelAndHoldAtTime(now)
+      dryShelf.gain.cancelAndHoldAtTime(now)
+    } else {
+      hallGain.gain.cancelScheduledValues(now)
+      dryShelf.gain.cancelScheduledValues(now)
+    }
     if (immediate) {
       hallGain.gain.value = targetSend
       dryShelf.gain.value = targetLift
       return
     }
-    // Begin easing in during the lead-in before a line, not on its first
-    // syllable. The extra pre-roll in audioEngine gives this curve time to
-    // settle, so the voice does not suddenly jump into the room. Let the tail
-    // go slowly under the next line rather than cutting it off.
-    hallGain.gain.setTargetAtTime(targetSend, now, open ? 0.32 : 0.6)
-    dryShelf.gain.setTargetAtTime(targetLift, now, open ? 0.4 : 0.5)
+    // Because hallGain feeds the convolver input, open and close it briskly
+    // inside the silence surrounding a quote (smooth enough to be click-free).
+    // The 2.8 s convolver impulse itself carries the quote's natural tail.
+    hallGain.gain.setTargetAtTime(targetSend, now, open ? 0.03 : 0.035)
+    dryShelf.gain.setTargetAtTime(targetLift, now, open ? 0.07 : 0.12)
   }
 }
 

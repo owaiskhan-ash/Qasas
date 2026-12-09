@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { chapterById } from '../data/longChapters'
+import { deleteStateTarget, pushStatePatch } from './dbSync'
 
 const KEY = 'qasas.queue.v1'
 
@@ -28,10 +29,14 @@ function emit() {
   listeners.forEach((listener) => listener())
 }
 
-function replace(next: string[]) {
+function replace(next: string[], sync = true) {
   if (queue.length === next.length && queue.every((id, i) => id === next[i])) return
   queue = next
   save()
+  if (sync) {
+    if (next.length === 0) deleteStateTarget('queue')
+    else pushStatePatch({ queue: next })
+  }
   emit()
 }
 
@@ -59,6 +64,17 @@ export const queueStore = {
   },
   clear() {
     replace([])
+  },
+  hydrateFromServer(serverQueue: string[]) {
+    if (!Array.isArray(serverQueue)) return
+    const valid = [...new Set(serverQueue.filter((id): id is string => typeof id === 'string' && !!chapterById(id)))]
+    if (valid.length === 0 && queue.length > 0) {
+      pushStatePatch({ queue })
+      return
+    }
+    if (valid.length > 0 && queue.length === 0) {
+      replace(valid, false)
+    }
   },
 }
 

@@ -1,17 +1,15 @@
-import { Haptics, ImpactStyle } from '@capacitor/haptics'
 import { prefsStore } from './prefs'
 
 /**
- * Haptics, but never a hard dependency.
- *
- * On Android this gives the app the physical weight it needs: a tick at a scene
- * change, a firmer one when a verse is revealed. In the browser, or on any
- * device without a vibrator, every call resolves quietly to nothing.
+ * Haptics using the standard Web Vibration API when available.
+ * In browsers or devices without a vibrator, every call resolves quietly.
  */
 
-const safe = async (fn: () => Promise<void>) => {
+const vibrate = (ms: number) => {
   try {
-    await fn()
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(ms)
+    }
   } catch {
     /* no haptics available; silently continue */
   }
@@ -20,11 +18,11 @@ const safe = async (fn: () => Promise<void>) => {
 /** Short, light tick. Used for scene changes. */
 export const tick = () => {
   if (!prefsStore.get().haptics) return
-  void safe(() => Haptics.impact({ style: ImpactStyle.Light }))
+  vibrate(8)
 }
 
 /** Slightly firmer. Used for meaningful moments like keeping a verse. */
 export const press = () => {
   if (!prefsStore.get().haptics) return
-  void safe(() => Haptics.impact({ style: ImpactStyle.Medium }))
+  vibrate(18)
 }

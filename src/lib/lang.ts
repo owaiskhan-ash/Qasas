@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { pushStatePatch } from './dbSync'
 
 /** Narration language. Clips live at audio/<lang>/<chapter>-<n>.mp3 */
 export type Lang = 'en' | 'hi'
@@ -26,7 +27,7 @@ const listeners = new Set<() => void>()
 
 export const langStore = {
   get: () => current,
-  set(l: Lang) {
+  set(l: Lang, sync = true) {
     if (l === current) return
     current = l
     try {
@@ -34,7 +35,19 @@ export const langStore = {
     } catch {
       /* ignore */
     }
+    if (sync) pushStatePatch({ lang: l })
     listeners.forEach((f) => f())
+  },
+  hydrateFromServer(serverLang: unknown) {
+    if (serverLang === 'en' || serverLang === 'hi') {
+      try {
+        if (!localStorage.getItem(KEY)) {
+          this.set(serverLang, false)
+        }
+      } catch {
+        this.set(serverLang, false)
+      }
+    }
   },
   subscribe(f: () => void) {
     listeners.add(f)
@@ -43,6 +56,6 @@ export const langStore = {
 }
 
 export function useLang() {
-  const lang = useSyncExternalStore(langStore.subscribe, langStore.get, langStore.get)
+  const lang = useSyncExternalStore(langStore.subscribe, langStore.get, () => 'en' as const)
   return { lang, setLang: (l: Lang) => langStore.set(l) }
 }

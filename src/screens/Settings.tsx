@@ -65,6 +65,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             textTransform: 'uppercase',
             cursor: 'pointer',
           }}
+          className="q-chip"
         >
           Done
         </button>
@@ -98,6 +99,21 @@ export function Settings({ onClose }: { onClose: () => void }) {
             onPick={(v) => prefsStore.setSpeed(v as Speed)}
           />
           <Note>Applies immediately, and to every chapter after this one.</Note>
+        </Group>
+
+        <Group label="Script font">
+          <Choice
+            options={[
+              { id: 'serif', label: 'Serif' },
+              { id: 'sans', label: 'Sans' },
+            ]}
+            value={prefs.scriptFont}
+            onPick={(v) => {
+              prefsStore.set('scriptFont', v as 'serif' | 'sans')
+              void tick()
+            }}
+          />
+          <Note>Book serif pairs with the story titles and italicises spoken lines; sans keeps strokes even.</Note>
         </Group>
 
         <Group label="Script size">
@@ -437,6 +453,8 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
           textTransform: 'uppercase',
           paddingBottom: 10,
           borderBottom: `1px solid ${t.smoke}`,
+          // engraved: the cut line, then the lip of light below it
+          boxShadow: '0 1px 0 rgba(232,226,214,0.045)',
           marginBottom: 16,
         }}
       >
@@ -477,6 +495,7 @@ function Choice<T extends string | number>({
               textTransform: 'uppercase',
               cursor: 'pointer',
             }}
+            className="q-chip"
           >
             {o.label}
           </button>
@@ -535,8 +554,10 @@ function Toggle({
           marginTop: 2,
           transition: 'background 240ms ease, border-color 240ms ease',
         }}
+        className="q-channel"
       >
         <span
+          className="q-bead"
           style={{
             position: 'absolute',
             top: 2,
@@ -578,6 +599,7 @@ function Danger({
         padding: '12px 14px',
         cursor: 'pointer',
       }}
+      className="q-raise q-raise-1 q-press"
     >
       <div
         style={{
