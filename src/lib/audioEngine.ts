@@ -26,6 +26,7 @@ import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
 import { findSilences, lineUp } from './silences'
 import { trackTiming } from '../data/longTimings'
+import { sceneTiming } from '../data/seasonTimings'
 
 type Clip = { file: string; scene: string | number; duration: number; lang?: Lang; path?: string }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
@@ -554,9 +555,11 @@ class AudioEngine {
       }
     })
     // Long-form single-clip chapters carry pre-aligned quote timings derived
-    // from full-track clause-to-silence alignment; short scene clips estimate
-    // from text and refine in analyse().
+    // from full-track clause-to-silence alignment. Multi-scene season chapters
+    // have the same kind of timings per scene (seasonTimings.json); a scene
+    // without them estimates from text and is refined in analyse().
     const preAligned = scenes.length === 1 ? trackTiming(chapterId, trackLang) : undefined
+    const seasonAligned = scenes.length > 1 ? sceneTiming(chapterId, trackLang) : undefined
     if (preAligned) {
       this.marks = [
         preAligned.quotes.map((q) => ({
@@ -572,15 +575,35 @@ class AudioEngine {
       ]
       this.lined = [true]
     } else {
+      const linesPerScene = this.sceneTexts.map((t, i) =>
+        speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text)),
+      )
       this.marks = this.sceneTexts.map((t, i) => {
+        const pre = seasonAligned?.scenes?.[i]
+        const lines = linesPerScene[i]
+        // Only trust a precomputed track that still matches this scene's text.
+        if (pre && pre.quotes.length === lines.length) {
+          return pre.quotes.map((q) => ({
+            start: q.start,
+            end: q.end,
+            exact: q.exact,
+            tail: q.tail,
+            aligned: true,
+            held: false,
+            rested: false,
+            lead: q.lead,
+          }))
+        }
         const dur = this.clips[i]?.duration ?? 0
-        const lines = speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text))
         return lines.map((span) => {
           const [start, end] = estimateSpan(t, span, dur)
           return { start, end, exact: false, tail: false, held: false, rested: false, lead: 0.05 }
         })
       })
-      this.lined = scenes.map(() => false)
+      this.lined = linesPerScene.map((lines, i) => {
+        const pre = seasonAligned?.scenes?.[i]
+        return !!pre && pre.quotes.length === lines.length
+      })
     }
 
     this.offsets = []

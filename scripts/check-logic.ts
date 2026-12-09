@@ -1546,6 +1546,37 @@ ok('hall treatment starts before the line and eases in at the quote edges',
     /hallGain\.gain\.setTargetAtTime\(targetSend, now, open \? 0\.03 : 0\.035\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')) &&
     /dryShelf\.gain\.setTargetAtTime\(targetLift, now, open \? 0\.07 : 0\.12\)/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')),
 )
+
+// 39b. Season chapters (Maryam, Hud, Yusuf) carry audio-aligned quote and
+// sentence timings, computed offline from the clips themselves, so the hall
+// opens on the voice instead of on the text estimate. A track that no longer
+// matches its scene's text must fall back to the estimate, never be applied.
+const seasonTimings = JSON.parse(fsMod.readFileSync('src/data/seasonTimings.json', 'utf8')) as Record<
+  string,
+  { scenes: { quotes: unknown[]; sentences: unknown[] }[] }
+>
+const seasonProblems: string[] = []
+for (const lang of ['en', 'hi']) {
+  for (const story of readyStories) {
+    for (const chapter of story.chapters) {
+      const key = `${lang}/${chapter.id}`
+      const track = seasonTimings[key]
+      if (!track) { seasonProblems.push(`missing ${key}`); continue }
+      if (track.scenes.length !== chapter.scenes.length) seasonProblems.push(`scenes ${key}`)
+      chapter.scenes.forEach((scene, i) => {
+        const text = lang === 'hi' ? scene.textHi ?? '' : scene.text
+        if (track.scenes[i].quotes.length !== quoteSpans(text).length) seasonProblems.push(`quotes ${key}/${i}`)
+        if (track.scenes[i].sentences.length !== splitSentences(text).length) seasonProblems.push(`sentences ${key}/${i}`)
+      })
+    }
+  }
+}
+ok('every ready season chapter has audio-aligned timings', seasonProblems.length === 0, seasonProblems.slice(0, 6).join(' '))
+ok('Maryam ships precomputed hall timings', !!seasonTimings['en/maryam-1'] && !!seasonTimings['hi/maryam-1'])
+ok('the engine uses the precomputed season timings',
+  /sceneTiming\(chapterId, trackLang\)/.test(engineSrc4) && /pre\.quotes\.length === lines\.length/.test(engineSrc4))
+ok('the player follows the precomputed season sentences',
+  /sceneTiming\(chapter\.id, scriptLang\)/.test(playerSrc2) && /longTiming\?\.sentences \?\? sceneSentences/.test(playerSrc2))
 const adamChapters = scriptChapters.filter((c) => c.id.startsWith('adam-'))
 const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
   quoteSpans(s.text).length === quoteSpans(s.textHi ?? '').length ? [] : [`${c.id}/${i}`],

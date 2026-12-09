@@ -4,6 +4,7 @@ import { asset, roman } from '../data/stories'
 import { chapterById, nextChapter } from '../data/longChapters'
 import { verseText } from '../data/verses'
 import { trackTiming } from '../data/longTimings'
+import { sceneTiming } from '../data/seasonTimings'
 import { speechWeight, splitSentences, splitStyledParagraphs, type SentenceRun } from '../lib/quotes'
 import { usePlayer } from '../lib/usePlayer'
 import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
@@ -102,13 +103,20 @@ export function Player({
     () => (longForm ? trackTiming(chapter.id, scriptLang) : undefined),
     [longForm, chapter.id, scriptLang],
   )
+  // Season chapters carry the same audio-aligned sentence timings per scene,
+  // so the spoken line keeps pace with the voice instead of the text estimate.
+  const seasonTimingForChapter = useMemo(
+    () => (longForm ? undefined : sceneTiming(chapter.id, scriptLang)),
+    [longForm, chapter.id, scriptLang],
+  )
+  const sceneSentences = seasonTimingForChapter?.scenes?.[player.sceneIndex]?.sentences
   const activeText = scene ? shownText(scene, scriptLang) : ''
   const activeParts = useMemo(() => splitSentences(activeText), [activeText])
   const activeSceneElapsed = player.elapsed - (player.sceneOffsets[player.sceneIndex] ?? 0)
   const activeSceneDuration = playedLength(player, chapter)
   const activeSpoken = useMemo(
-    () => (highlight && scene ? readingIndex(activeParts, activeSceneElapsed, activeSceneDuration, longTiming?.sentences) : -1),
-    [highlight, scene, activeParts, activeSceneElapsed, activeSceneDuration, longTiming],
+    () => (highlight && scene ? readingIndex(activeParts, activeSceneElapsed, activeSceneDuration, longTiming?.sentences ?? sceneSentences) : -1),
+    [highlight, scene, activeParts, activeSceneElapsed, activeSceneDuration, longTiming, sceneSentences],
   )
   const momentSaved = moments.some((m) => m.chapterId === chapter.id && m.scene === player.sceneIndex)
   // Paintings already on the device are shown from there, so the night keeps
