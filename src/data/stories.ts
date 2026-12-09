@@ -2361,8 +2361,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-peace',
-      'maryam-sanctuary.png',
-      'Loose misty hills at early dawn with faint amber horizon and calm water shimmering below',
+      'maryam-c6s2.png',
+      'A single clay oil lamp on a stone ledge, its flame small and utterly still',
       'Peace upon me',
       "ʿĪsā’s words ended with a prayer for peace: “Peace be upon me the day I was born, the day I die, and the day I am raised alive.” Birth, death, and resurrection: the whole human journey, held in one sentence. Maryam had kept silent in the courtyard. Her son spoke, and God cleared her name without her having to break her vow.",
       [Q('19:33')],
@@ -2466,8 +2466,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-perfection',
-      'maryam-vow.png',
-      'Stone sanctuary doorway warmed by a single oil lamp while a pure black silhouette stands quietly in prayer',
+      'maryam-c7s3.png',
+      'A small oval pebble on a workbench, one thin vein of gold along its curve',
       'Perfection',
       "In another report narrated by al-Bukhārī and Muslim, the Prophet said that many men reached perfection, while among women it was reached by Āsiyah, the wife of Firʿawn, and Maryam, the daughter of ʿImrān. But honour does not mean worship. The Prophet also warned people not to praise him beyond what was true, as Christians had done with ʿĪsā. He said, “I am God’s servant, so call me God’s servant and messenger.”",
       [
