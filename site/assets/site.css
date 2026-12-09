@@ -1443,6 +1443,18 @@ h1.hero-title {
   line-height: 2.1;
 }
 
+/* The caps line is a spec strip, one line of it. What the build contains is a
+   sentence, and set in monospace and uppercase it was a second shout above the
+   notes below it. */
+.dl-detail {
+  margin: 10px auto 0;
+  max-width: 52ch;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #a9a39a;
+}
+
 /* ── footer ────────────────────────────────────────────────────────────── */
 .audio-facts {
   margin: 22px 0 -12px;
@@ -1462,10 +1474,14 @@ h1.hero-title {
 /* What a new build actually changes. The page used to state a version and a
    date and nothing else, which told a returning reader nothing. */
 .release-notes {
-  margin-top: 26px;
+  /* The band is centred, so a list inside it needs its column centred and its
+     text returned to the left. Left alone it inherits the centring: bullets
+     stay on the left edge while the wrapped lines float away from them. */
+  max-width: 640px;
+  margin: 26px auto 0;
   padding-top: 18px;
   border-top: 1px solid var(--hair);
-  max-width: 640px;
+  text-align: left;
 }
 
 .release-notes__k {
