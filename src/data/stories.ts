@@ -1864,8 +1864,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-birth',
-      'maryam-chosen.png',
-      'A dark vaulted sanctuary room, a diagonal shaft of light over a prayer mat with a veiled black shadow kneeling beside it',
+      'maryam-c1s1.png',
+      'A wooden cradle in a dim stone room, a folded rose pink garment resting inside',
       'A female',
       "When the baby was born, Maryam’s mother had a daughter, not the son she had expected. She said, “My Lord, I have delivered a girl.” The Qur’an reminds us that God knew exactly what He had given her. Her mother named the child Maryam, asked God to protect her and her descendants, and placed them in His care. That was the beginning of Maryam’s life in the sanctuary.",
       [Q('3:36')],
@@ -1878,8 +1878,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-refuge',
-      'maryam-vow.png',
-      'Warm oil-lamp glow inside an arched stone threshold while a silent dark figure stands in stillness outside',
+      'maryam-c1s2.png',
+      'A frayed prayer shawl laid over a bench, a pale light resting in its folds',
       'Untouched',
       "Maryam’s mother prayed beside her newborn daughter. The Prophet later told Abū Hurayrah that every child is touched by Shayṭān at birth, except Maryam and her son. Abū Hurayrah then recalled her mother’s prayer: “I place her and her descendants in Your protection from Shayṭān, the outcast.” The Qur’an records that prayer. The Prophet’s words tell us that it was answered.",
       [Q('3:36'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3431', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2366', degree: 'sahih' }],
@@ -1906,8 +1906,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-mihrab',
-      'maryam-mihrab.png',
-      'Inside a stone prayer chamber with an oil lamp beside a woven bowl of fresh fruit and a dark standing figure at the arch',
+      'maryam-c1s4.png',
+      'A prayer chamber with a niche, and a woven basket of figs and dates glowing on the ledge',
       'In the chamber',
       "Maryam grew up in the prayer chamber, away from the noise outside. Whenever Zakariyyā came to see her, he found food with her. He asked, “Maryam, where did this come from?” She answered, “It is from God. God provides for whoever He wills, without limit.” Seeing this strengthened Zakariyyā’s hope. He turned to God and asked for a child of his own, even though he and his wife were old.",
       [Q('3:37'), Q('3:38'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:37', degree: 'tafsir' }],
@@ -1949,8 +1949,8 @@ const maryam2: Chapter = {
   scenes: [
     scene(
       'm2-chosen',
-      'maryam-chosen.png',
-      'A veiled dark shadow kneeling in stillness beside an illuminated prayer rug in an empty stone chamber',
+      'maryam-c2s0.png',
+      'An empty stone niche and a hanging brass lamp, gold light falling from above',
       'Chosen and purified',
       "Years went by, and Maryam kept worshipping in the sanctuary. Then the angels spoke to her: “Maryam, God has chosen you, purified you, and chosen you above the women of all worlds.” Ibn Kathīr explains that the choosing is mentioned twice: first for her devotion and purity, and again for the special sign she would be given. Long before that moment, Maryam had been faithful in private, with no crowd there to see it.",
       [Q('3:42'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:42', degree: 'tafsir' }],
@@ -1963,8 +1963,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-devotion',
-      'maryam-tidings.png',
-      'Starlight streaming through an arched stone window onto a folded linen prayer cloth and a clay lamp',
+      'maryam-c2s1.png',
+      'A woven prayer mat unrolled on stone, its border glowing jade green',
       'Stand, prostrate, bow',
       "Being honoured did not mean Maryam could simply rest. The angels gave her an instruction: “Maryam, remain devoted to your Lord. Prostrate and bow with those who bow.” Later, the Qur’an describes her as one of the deeply obedient. Her strength was not about making a name for herself. It grew through a life of worship, one prayer at a time.",
       [Q('3:43'), Q('66:12')],
@@ -1977,8 +1977,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-word',
-      'maryam-tidings.png',
-      'A stone prayer room at night lit by one arched window opening to stars and a small oil flame',
+      'maryam-c2s2.png',
+      'A white lily lying across folded linen on a ledge, luminous in the dark',
       'A Word from Him',
       "Then the angels brought Maryam news that would change her life. God would give her a son, the Messiah, ʿĪsā. He would be honoured in this world and the next, and close to God. They told her he would speak in the cradle and as an adult, and that God would teach him scripture and wisdom. Before he was born, he was already known as ʿĪsā, son of Maryam.",
       [Q('3:45'), Q('3:46'), Q('3:48')],
@@ -1991,8 +1991,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-question',
-      'maryam-chosen.png',
-      'Dark stone arches and a veiled black silhouette seated beside a quiet shaft of light',
+      'maryam-c2s3.png',
+      'A brass bowl of still water on stone, the water a deep sapphire blue',
       'No man has touched me',
       "Maryam heard the news, then asked the question anyone might ask: “My Lord, how can I have a child when no man has touched me?” She was not rejecting God’s power. She was trying to understand what she had just been told. The Qur’an gives her question plainly, and it gives us the answer too: God can bring about what people cannot explain.",
       [Q('3:47')],
@@ -2005,8 +2005,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-decree',
-      'maryam-tidings.png',
-      'Moonlight cutting across an empty stone floor beside a quiet prayer cloth',
+      'maryam-c2s4.png',
+      'A seed split open on dark soil, a pale gold shoot rising from it',
       'Be, and it is',
       "The answer was simple: God creates whatever He wills. When He decides something, He says, “Be,” and it is. Later, the Qur’an compares ʿĪsā’s creation to Ādam’s: God created Ādam from dust, then said, “Be,” and he was. The story asks us to see that a miracle does not limit God. He created Ādam without parents, and He created ʿĪsā with a mother and no father.",
       [Q('3:47'), Q('3:59')],
