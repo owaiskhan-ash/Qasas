@@ -8,6 +8,7 @@ One static site, one hand-written page and three generators. It lives in
 | `scripts/build-pages.mjs` | the story pages, the story index, the night page, `sitemap.xml`, `llms.txt`, `robots.txt` | the script, the audio, or a page template changes |
 | `scripts/build-site.mjs` | the nested `/privacy/` and `/terms/` copies | a policy changes |
 | `scripts/build-landing-art.mjs` | the hero frames | the hero painting changes |
+| `scripts/build-og-image.mjs` | `assets/landing/og-image.jpg`, the link card | the counts, the wording, or the type change |
 
 Nothing in the generated set is typed by hand. The counts on the pages ("291
 citations", "18 nights", "28 minutes") are computed from `src/data/stories.ts`
@@ -54,32 +55,31 @@ listing them.
 
 ### The hero art
 
-The hero painting is `art/og-image-raw.png` at 1376x768 ,  the one the page has
-always shown. It is also the largest that painting exists at, so there is no 4K
-master to export. `node scripts/build-landing-art.mjs` builds a ladder instead,
-one frame per screen:
+The hero painting is `art/landing/hero-lamp.png`: one lamp on a dark horizon,
+the only warm thing in the frame, and the only colour on the page. It is painted
+at 3840 wide, so unlike the dunes it used to show, the largest frame is real
+detail rather than an upscale. `node scripts/build-landing-art.mjs` builds the
+ladder, one frame per screen:
 
 | Frame | Size | Bytes | Served to |
 |---|---|---|---|
-| `hero-stars-1080.jpg` | 1080x603 | 44 KB | phones |
-| `hero-stars-1600.jpg` | 1600x893 | 90 KB | laptops at 1x (the `src` fallback) |
-| `hero-stars-2560.jpg` | 2560x1429 | 207 KB | studio displays |
-| `hero-stars-3840.jpg` | 3840x2143 | 402 KB | 4K panels |
+| `hero-lamp-1080.jpg` | 1080x603 | 49 KB | phones |
+| `hero-lamp-1600.jpg` | 1600x893 | 106 KB | laptops at 1x (the `src` fallback) |
+| `hero-lamp-2560.jpg` | 2560x1429 | 255 KB | studio displays |
+| `hero-lamp-3840.jpg` | 3840x2143 | 490 KB | 4K panels |
 
 The browser picks the smallest that covers its width at its pixel ratio, so a
 phone never downloads the 402 KB frame and a 4K screen is never handed a 1376px
 painting to stretch across 3840 pixels. Before this, the hero went to 1376 and a
 4K display invented the remaining 2464 pixels of every row.
 
-The 3840 frame is an upscale of the best art that exists. It resamples better
-than the browser stretching it (Lanczos, once, at build time) but it carries no
-detail the painting did not have. If a larger master is ever painted, put it in
-`art/`, point `SOURCE` in the script at it, and re-run: the widths do not change.
+The widths are pinned: the `srcset` declares exactly 1080, 1600, 2560 and 3840,
+and the checks fail if a declared frame is missing or a frame on disk is
+undeclared. A new hero must therefore arrive at four widths, not one.
 
-The two frames behind the hero in the reel (`well`, `hall`) are not built here.
-Their source paintings are not in the repository, only the 1376px JPEGs that
-ship, so the script deliberately leaves them alone rather than rebuild them from
-the wrong picture.
+The story cards, the citation painting and the player stills are built by the
+same script from `art/landing/story-*.png` and `cite-lamp.png`. The link card is
+not: it is composed and type-set by `build-og-image.mjs`.
 
 ### Scrolling
 
