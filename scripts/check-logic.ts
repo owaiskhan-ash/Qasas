@@ -1220,6 +1220,25 @@ ok('no heading level is skipped', skips.length === 0, skips.join(' ') || 'none')
 // The page must not still promise a seasons section in its own metadata.
 ok('the description does not promise a seasons section', !/Three seasons|Three prophets|Nineteen nights, every line/i.test(siteHtml))
 
+// 32a. the link card must be the size it says it is.
+//
+// WhatsApp and Slack size the unfurl from these tags, and a card that is a few
+// pixels off gets letterboxed or cropped. The image also has to exist at the
+// path every page names.
+const ogWidth = Number(siteHtml.match(/og:image:width" content="(\d+)"/)?.[1])
+const ogHeight = Number(siteHtml.match(/og:image:height" content="(\d+)"/)?.[1])
+const sharp = (await import('sharp')).default
+const ogMeta = await sharp('site/assets/landing/og-image.jpg').metadata()
+ok('the link card is the size the page declares',
+  ogMeta.width === ogWidth && ogMeta.height === ogHeight,
+  `${ogMeta.width}x${ogMeta.height} vs ${ogWidth}x${ogHeight}`)
+
+const ogPaths = Array.from(new Set(
+  (siteHtml.match(/og:image" content="[^"]*?\/assets\/([^"]+)"/g) || [])
+    .map((m) => m.replace(/.*\/assets\//, '').replace(/"$/, ''))))
+const missingOg = ogPaths.filter((f) => !fsMod.existsSync(`site/assets/${f}`))
+ok('the link card exists where the page points', ogPaths.length > 0 && missingOg.length === 0, missingOg.join(', '))
+
 // 32b. the download the page offers must be the release it claims.
 //
 // The page sat at version 1.9.0 while the app was at 1.12.0, so the direct

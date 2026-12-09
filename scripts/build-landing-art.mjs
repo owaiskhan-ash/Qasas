@@ -14,9 +14,9 @@
  *   story-maryam.png -> story-maryam-{640,960,1280}.jpg       (the palm, amber dates)
  *   cite-lamp.png    -> cite-lamp-{640,960,1280}.jpg          (the lamp on a blank page)
  *
- * Provenance: the older hero painting, art/og-image-raw.png (the dunes with
- * eleven stars), still ships as og-image.jpg for link cards. It is no longer
- * the hero: the lamp is.
+ * The link card is not built here. art/og-image-raw.png (the dunes with eleven
+ * stars) is composed and type-set separately by build-og-image.mjs, because it
+ * needs shaped Arabic and the card states counts that come from the data.
  *
  * Progressive and mozjpeg, because the hero is the largest-contentful-paint
  * and its bytes are on the critical path. Quality 82 is where this art stops
