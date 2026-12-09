@@ -8,7 +8,7 @@ import { useLang } from '../lib/lang'
 import { usePlayback, useProgress } from '../lib/store'
 import { queueStore, useQueue } from '../lib/queue'
 import { chapterPercent, chapterSeconds, clock } from '../lib/catalog'
-import { BackIcon, CheckIcon, ChevronRight, ClockIcon, DownloadIcon, PlayIcon } from './Icons'
+import { BackIcon, BookIcon, CheckIcon, ChevronRight, ClockIcon, DownloadIcon, PlayIcon, WaveIcon } from './Icons'
 
 export type OpenChapter = (chapter: ChapterRef, sceneIndex?: number) => void
 
@@ -30,14 +30,15 @@ export function StoryCard({
   const image = useImageUrl(cover)
   return (
     <button type="button" className="story-card q-tile" onClick={onOpen} aria-label={`${title}, ${count} chapters. View chapters`}>
-      <img src={image} alt="" loading="lazy" decoding="async" />
-      <span className="story-card__shade" />
-      {arabic && <span className="story-card__arabic" lang="ar" dir="rtl" aria-hidden="true">{arabic}</span>}
-      {label && <span className="story-card__badge">{label}</span>}
+      <span className="story-card__art">
+        <img src={image} alt="" loading="lazy" decoding="async" />
+        {arabic && <span className="story-card__arabic" lang="ar" dir="rtl" aria-hidden="true">{arabic}</span>}
+        {label && <span className="story-card__badge">{label}</span>}
+      </span>
       <span className="story-card__body">
         <span className="story-card__title">{title}</span>
         <span className="story-card__footer">
-          <span>{count} chapters{completed > 0 ? ` · ${completed} finished` : ''}</span>
+          <span><BookIcon size={13} /> {count} chapters{completed > 0 ? ` · ${completed} finished` : ''}</span>
           <span className="story-card__arrow" aria-hidden="true"><ChevronRight size={14} /></span>
         </span>
       </span>
@@ -52,16 +53,21 @@ export function FeatureChapter({ chapter, resume, onOpen }: { chapter: ChapterRe
   const image = useImageUrl(chapter.scenes[0]?.image)
   const seconds = chapterSeconds(chapter.id, lang)
   const percent = chapterPercent(chapter, progress[chapter.id], seconds)
+  const minutes = Math.max(1, Math.round(seconds / 60))
   return (
     <button type="button" className="feature-chapter q-tile" onClick={() => onOpen(chapter)} aria-label={`${resume ? 'Resume' : 'Play'} ${chapter.title}`}>
-      <img src={image} alt="" fetchPriority="high" />
-      <span className="feature-chapter__shade" />
-      <span className="feature-chapter__body">
-        <span className="card-eyebrow">{resume ? 'Continue listening' : 'Start here'}</span>
-        <span className="feature-chapter__title">{chapter.title}</span>
-        <span className="feature-chapter__meta">{chapter.storyTitle} <span>·</span> Ch. {String(chapter.index + 1).padStart(2, '0')} <span>·</span> {clock(seconds)}</span>
+      <span className="feature-chapter__art">
+        <img src={image} alt="" fetchPriority="high" />
+        <span className="feature-chapter__play" aria-hidden="true"><PlayIcon size={26} /></span>
+        <span className="feature-chapter__duration"><ClockIcon size={13} /> {minutes} MIN</span>
       </span>
-      <span className="feature-chapter__play q-knob" aria-hidden="true"><PlayIcon size={24} /></span>
+      <span className="feature-chapter__strip">
+        <span className="feature-chapter__titles">
+          <span className="feature-chapter__title">{chapter.title}</span>
+          <span className="feature-chapter__meta">The story of {chapter.storyTitle} (AS)</span>
+        </span>
+        <span className="feature-chapter__audio" aria-hidden="true"><WaveIcon size={15} /> AUDIO</span>
+      </span>
       {resume && <span className="feature-chapter__progress" style={{ width: `${percent}%` }} />}
     </button>
   )

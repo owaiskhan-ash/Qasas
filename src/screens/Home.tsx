@@ -1,8 +1,10 @@
-import { allChapters, longerVersions, readyStories } from '../data/stories'
+import { allChapters, longerVersions, readyStories, asset } from '../data/stories'
 import { playbackChapters } from '../data/longChapters'
 import { useProgress } from '../lib/store'
-import { ChapterCard, FeatureChapter, SectionHeading, StoryCard, type OpenChapter } from '../components/LibraryCards'
-import { ChevronRight } from '../components/Icons'
+import { chapterSeconds } from '../lib/catalog'
+import { useLang } from '../lib/lang'
+import { FeatureChapter, SectionHeading, StoryCard, type OpenChapter } from '../components/LibraryCards'
+import { ChevronRight, PlayIcon } from '../components/Icons'
 
 export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowseChapters }: {
   onOpenChapter: OpenChapter
@@ -11,29 +13,28 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
   onBrowseChapters: () => void
 }) {
   const progress = useProgress()
+  const { lang } = useLang()
   const resume = [...playbackChapters]
     .filter((chapter) => progress[chapter.id] && !progress[chapter.id].done)
     .sort((a, b) => progress[b.id].at - progress[a.id].at)[0]
   const featured = resume ?? allChapters[0]
-  const firstChapters = readyStories.flatMap((story) => {
-    const chapter = allChapters.find((item) => item.storyId === story.id)
-    return chapter ? [chapter] : []
-  })
+  const tonight = allChapters[0]
+  const tonightMinutes = Math.max(1, Math.round(chapterSeconds(tonight.id, lang) / 60))
 
   return (
     <div className="library-page home-page">
-      <header className="page-heading">
-        <span className="page-eyebrow">Stories, told slowly</span>
+      <header className="page-heading home-heading">
         <h1>A story awaits.</h1>
+        <p className="home-heading__sub">Listen to timeless stories.</p>
       </header>
 
       {featured && <FeatureChapter chapter={featured} resume={!!resume} onOpen={onOpenChapter} />}
 
-      <section aria-label="Browse stories">
-        <SectionHeading title="Browse stories">
-          <button type="button" className="text-link" onClick={onBrowseChapters}>All chapters <ChevronRight size={13} /></button>
+      <section aria-label="Popular stories">
+        <SectionHeading title="Popular stories">
+          <button type="button" className="text-link" onClick={onBrowseChapters}>See all <ChevronRight size={13} /></button>
         </SectionHeading>
-        <div className="story-grid">
+        <div className="story-rail">
           {readyStories.map((story) => <StoryCard
             key={story.id}
             title={story.prophet}
@@ -58,11 +59,20 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
         </div>
       </section>
 
-      <section className="first-chapters" aria-label="First chapters">
-        <SectionHeading title="Begin a new story"><span className="section-caption">Chapter one</span></SectionHeading>
-        <div className="chapter-rail">
-          {firstChapters.map((chapter) => <ChapterCard key={chapter.id} chapter={chapter} onOpen={onOpenChapter} showStory options={false} />)}
-        </div>
+      <section className="tonight" aria-label="For tonight">
+        <SectionHeading title="For tonight">
+          <button type="button" className="text-link" onClick={onBrowseChapters}>See all <ChevronRight size={13} /></button>
+        </SectionHeading>
+        <button type="button" className="tonight-card q-tile" onClick={() => onOpenChapter(tonight)} aria-label={`Before you sleep: ${tonight.title}, ${tonightMinutes} minutes`}>
+          <span className="tonight-card__art">
+            <img src={asset(tonight.scenes[0]?.image ?? '')} alt="" loading="lazy" decoding="async" />
+          </span>
+          <span className="tonight-card__body">
+            <span className="tonight-card__title">Before you sleep</span>
+            <span className="tonight-card__meta">A calming tale · {tonightMinutes} min</span>
+          </span>
+          <span className="tonight-card__play" aria-hidden="true"><PlayIcon size={20} /></span>
+        </button>
       </section>
     </div>
   )
