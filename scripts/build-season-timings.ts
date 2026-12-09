@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { MPEGDecoder } from 'mpg123-decoder'
-import { readyStories } from '../src/data/stories'
+import { stories } from '../src/data/stories'
 import type { Lang } from '../src/lib/lang'
 
 /**
@@ -406,20 +406,22 @@ async function main() {
   let exactStarts = 0
   let tails = 0
   for (const lang of ['en', 'hi'] as Lang[]) {
-    for (const story of readyStories) {
+    for (const story of stories) {
       for (const chapter of story.chapters) {
         const key = `${lang}/${chapter.id}`
         const clips = manifest[key]
-        if (!clips) continue
         const scenes: SceneTiming[] = []
         for (let i = 0; i < chapter.scenes.length; i++) {
-          const clip = clips.find((c) => c.scene === i)
+          // Locked seasons (Adam, Nuh) are not in the playback manifest yet,
+          // but their clips follow the same <chapter>-<scene>.mp3 convention.
+          const clip = clips?.find((c) => c.scene === i)
+          const file = clip?.file ?? `${chapter.id}-${i}.mp3`
           const text = lang === 'hi' ? chapter.scenes[i].textHi ?? '' : chapter.scenes[i].text
-          if (!clip?.file || !text) {
+          if (!text) {
             scenes.push({ quotes: [], sentences: [] })
             continue
           }
-          const path = `public/audio/${lang}/${clip.file}`
+          const path = `public/audio/${lang}/${file}`
           if (!existsSync(path)) {
             console.warn(`missing ${path}`)
             scenes.push({ quotes: [], sentences: [] })

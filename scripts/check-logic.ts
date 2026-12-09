@@ -1557,7 +1557,7 @@ const seasonTimings = JSON.parse(fsMod.readFileSync('src/data/seasonTimings.json
 >
 const seasonProblems: string[] = []
 for (const lang of ['en', 'hi']) {
-  for (const story of readyStories) {
+  for (const story of stories) {
     for (const chapter of story.chapters) {
       const key = `${lang}/${chapter.id}`
       const track = seasonTimings[key]
@@ -1571,8 +1571,9 @@ for (const lang of ['en', 'hi']) {
     }
   }
 }
-ok('every ready season chapter has audio-aligned timings', seasonProblems.length === 0, seasonProblems.slice(0, 6).join(' '))
+ok('every season chapter has audio-aligned timings', seasonProblems.length === 0, seasonProblems.slice(0, 6).join(' '))
 ok('Maryam ships precomputed hall timings', !!seasonTimings['en/maryam-1'] && !!seasonTimings['hi/maryam-1'])
+ok('the locked seasons ship timings too', !!seasonTimings['en/adam-1'] && !!seasonTimings['hi/nuh-1'])
 ok('the engine uses the precomputed season timings',
   /sceneTiming\(chapterId, trackLang\)/.test(engineSrc4) && /pre\.quotes\.length === lines\.length/.test(engineSrc4))
 ok('the player follows the precomputed season sentences',
