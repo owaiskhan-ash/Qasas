@@ -11,21 +11,18 @@ import {
 
 const longScripts = longScriptData as Record<string, { en: string; hi: string }>
 
-/** Story-led art already in the app, chosen to match each long chapter. */
-const longerArt: Record<string, { image: string; alt: string }> = {
-  'yusuf-in-depth-1': {
-    image: 'stars.png',
-    alt: 'Eleven stars, the sun and the moon above a dark horizon',
-  },
-  'yusuf-in-depth-2': {
-    image: 'shirt.png',
-    alt: 'A torn linen garment on dark wet stone',
-  },
-  'yusuf-in-depth-3': {
-    image: 'well.png',
-    alt: 'A deep well opening onto a small circle of sky',
-  },
-}
+/**
+ * Every long chapter carries its own painting: a black and white oil scene in
+ * which one object of the chapter glows in colour. Older drafts fell back to
+ * art borrowed from the season, which made two chapters look like one story.
+ */
+const longerArt: Record<string, { image: string; alt: string }> = Object.fromEntries(
+  longerVersions.flatMap((version) =>
+    version.chapters
+      .filter((chapter) => chapter.art)
+      .map((chapter) => [chapter.id, chapter.art!] as const),
+  ),
+)
 
 /** Expand a citation such as 12:1–7 into the verses the player can reveal. */
 function quranRefs(reference: string): Ref[] {

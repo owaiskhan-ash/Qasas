@@ -71,6 +71,12 @@ export type LongerChapter = {
   status: 'writing' | 'ready'
   audio?: { en?: string; hi?: string }
   duration?: { en?: number; hi?: number }
+  /**
+   * The chapter's own painting. Black and white oil, with one vibrant hint of
+   * the chapter's central object. `alt` describes the painting for a reader who
+   * cannot see it. Chapters without one fall back to the version cover.
+   */
+  art?: { image: string; alt: string }
 }
 
 export type LongerVersion = {
@@ -1844,8 +1850,8 @@ const maryam1: Chapter = {
   scenes: [
     scene(
       'm1-house',
-      'maryam-vow.png',
-      'Dark stone sanctuary doorway lit softly from within by an oil lamp, a veiled dark shadow standing quietly outside',
+      'maryam-c1s0.png',
+      'An ancient courtyard of mud brick and stone at dusk, one clay lamp glowing on the ledge',
       'The House of ʿImrān',
       "Maryam’s story begins before she is born. The Qur’an places her family alongside the families of Ādam, Nūḥ, and Ibrāhīm. Her mother was expecting a child when she made a promise to God: “My Lord, I have vowed to You what is in my womb. Please accept it from me.” She hoped the child would serve at the sanctuary. She could not yet know what that child’s life would become.",
       [Q('3:33'), Q('3:34'), Q('3:35')],
@@ -1858,8 +1864,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-birth',
-      'maryam-chosen.png',
-      'A dark vaulted sanctuary room, a diagonal shaft of light over a prayer mat with a veiled black shadow kneeling beside it',
+      'maryam-c1s1.png',
+      'A wooden cradle in a dim stone room, a folded rose pink garment resting inside',
       'A female',
       "When the baby was born, Maryam’s mother had a daughter, not the son she had expected. She said, “My Lord, I have delivered a girl.” The Qur’an reminds us that God knew exactly what He had given her. Her mother named the child Maryam, asked God to protect her and her descendants, and placed them in His care. That was the beginning of Maryam’s life in the sanctuary.",
       [Q('3:36')],
@@ -1872,8 +1878,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-refuge',
-      'maryam-vow.png',
-      'Warm oil-lamp glow inside an arched stone threshold while a silent dark figure stands in stillness outside',
+      'maryam-c1s2.png',
+      'A frayed prayer shawl laid over a bench, a pale light resting in its folds',
       'Untouched',
       "Maryam’s mother prayed beside her newborn daughter. The Prophet later told Abū Hurayrah that every child is touched by Shayṭān at birth, except Maryam and her son. Abū Hurayrah then recalled her mother’s prayer: “I place her and her descendants in Your protection from Shayṭān, the outcast.” The Qur’an records that prayer. The Prophet’s words tell us that it was answered.",
       [Q('3:36'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3431', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2366', degree: 'sahih' }],
@@ -1886,8 +1892,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-pens',
-      'maryam-reeds.png',
-      'Dark stone sanctuary steps beside still water where cut reed pens rest in dim candlelight',
+      'maryam-c1s3.png',
+      'Reed pens and an inkwell on a low table, one fresh green reed lying across them',
       'The reeds',
       "The Qur’an says God accepted Maryam and gave her a good upbringing. When she was brought to the sanctuary, the people there disagreed about who should care for her. They cast their reed pens to decide. Zakariyyā was chosen. The Qur’an later reminds us that the Prophet was not there when they argued or cast lots. He could know this only through revelation.",
       [Q('3:37'), Q('3:44'), { work: 'Ṣaḥīḥ Muslim', loc: '2379', degree: 'sahih' }],
@@ -1900,8 +1906,8 @@ const maryam1: Chapter = {
     ),
     scene(
       'm1-mihrab',
-      'maryam-mihrab.png',
-      'Inside a stone prayer chamber with an oil lamp beside a woven bowl of fresh fruit and a dark standing figure at the arch',
+      'maryam-c1s4.png',
+      'A prayer chamber with a niche, and a woven basket of figs and dates glowing on the ledge',
       'In the chamber',
       "Maryam grew up in the prayer chamber, away from the noise outside. Whenever Zakariyyā came to see her, he found food with her. He asked, “Maryam, where did this come from?” She answered, “It is from God. God provides for whoever He wills, without limit.” Seeing this strengthened Zakariyyā’s hope. He turned to God and asked for a child of his own, even though he and his wife were old.",
       [Q('3:37'), Q('3:38'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:37', degree: 'tafsir' }],
@@ -1943,8 +1949,8 @@ const maryam2: Chapter = {
   scenes: [
     scene(
       'm2-chosen',
-      'maryam-chosen.png',
-      'A veiled dark shadow kneeling in stillness beside an illuminated prayer rug in an empty stone chamber',
+      'maryam-c2s0.png',
+      'An empty stone niche and a hanging brass lamp, gold light falling from above',
       'Chosen and purified',
       "Years went by, and Maryam kept worshipping in the sanctuary. Then the angels spoke to her: “Maryam, God has chosen you, purified you, and chosen you above the women of all worlds.” Ibn Kathīr explains that the choosing is mentioned twice: first for her devotion and purity, and again for the special sign she would be given. Long before that moment, Maryam had been faithful in private, with no crowd there to see it.",
       [Q('3:42'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 3:42', degree: 'tafsir' }],
@@ -1957,8 +1963,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-devotion',
-      'maryam-tidings.png',
-      'Starlight streaming through an arched stone window onto a folded linen prayer cloth and a clay lamp',
+      'maryam-c2s1.png',
+      'A woven prayer mat unrolled on stone, its border glowing jade green',
       'Stand, prostrate, bow',
       "Being honoured did not mean Maryam could simply rest. The angels gave her an instruction: “Maryam, remain devoted to your Lord. Prostrate and bow with those who bow.” Later, the Qur’an describes her as one of the deeply obedient. Her strength was not about making a name for herself. It grew through a life of worship, one prayer at a time.",
       [Q('3:43'), Q('66:12')],
@@ -1971,8 +1977,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-word',
-      'maryam-tidings.png',
-      'A stone prayer room at night lit by one arched window opening to stars and a small oil flame',
+      'maryam-c2s2.png',
+      'A white lily lying across folded linen on a ledge, luminous in the dark',
       'A Word from Him',
       "Then the angels brought Maryam news that would change her life. God would give her a son, the Messiah, ʿĪsā. He would be honoured in this world and the next, and close to God. They told her he would speak in the cradle and as an adult, and that God would teach him scripture and wisdom. Before he was born, he was already known as ʿĪsā, son of Maryam.",
       [Q('3:45'), Q('3:46'), Q('3:48')],
@@ -1985,8 +1991,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-question',
-      'maryam-chosen.png',
-      'Dark stone arches and a veiled black silhouette seated beside a quiet shaft of light',
+      'maryam-c2s3.png',
+      'A brass bowl of still water on stone, the water a deep sapphire blue',
       'No man has touched me',
       "Maryam heard the news, then asked the question anyone might ask: “My Lord, how can I have a child when no man has touched me?” She was not rejecting God’s power. She was trying to understand what she had just been told. The Qur’an gives her question plainly, and it gives us the answer too: God can bring about what people cannot explain.",
       [Q('3:47')],
@@ -1999,8 +2005,8 @@ const maryam2: Chapter = {
     ),
     scene(
       'm2-decree',
-      'maryam-tidings.png',
-      'Moonlight cutting across an empty stone floor beside a quiet prayer cloth',
+      'maryam-c2s4.png',
+      'A seed split open on dark soil, a pale gold shoot rising from it',
       'Be, and it is',
       "The answer was simple: God creates whatever He wills. When He decides something, He says, “Be,” and it is. Later, the Qur’an compares ʿĪsā’s creation to Ādam’s: God created Ādam from dust, then said, “Be,” and he was. The story asks us to see that a miracle does not limit God. He created Ādam without parents, and He created ʿĪsā with a mother and no father.",
       [Q('3:47'), Q('3:59')],
@@ -2038,8 +2044,8 @@ const maryam3: Chapter = {
   scenes: [
     scene(
       'm3-east',
-      'maryam-east.png',
-      'A vast dark Judean valley before sunrise with a tiny veiled dark shadow walking east toward a faint amber horizon',
+      'maryam-c3s0.png',
+      'A narrow arched window facing east, the dawn sky beyond it glowing rose gold',
       'Toward the east',
       "When Surah Maryam begins telling her story, Maryam has stepped away from her family. The Qur’an says she withdrew to an eastern place. She wanted time alone to worship, away from familiar voices and eyes. No crowd witnessed what happened next. The story begins in solitude, with Maryam and God.",
       [Q('19:16')],
@@ -2052,8 +2058,8 @@ const maryam3: Chapter = {
     ),
     scene(
       'm3-screen',
-      'maryam-veil.png',
-      'A heavy linen curtain in a stone room with a veiled black shadow behind it and warm light crossing the floor',
+      'maryam-c3s1.png',
+      'A heavy woven goat hair curtain tied back across a stone doorway, one clay lamp burning beside it',
       'A screen',
       "Maryam put a screen between herself and the people around her. Then God sent His Spirit to her. Ibn Kathīr identifies the Spirit as the angel Jibrīl, who appeared to her as a well-formed man. Imagine being alone behind a screen, then seeing a stranger appear. Maryam did not know who he was, and she had no one nearby to call for help.",
       [Q('19:17'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:17', degree: 'tafsir' }],
@@ -2066,8 +2072,8 @@ const maryam3: Chapter = {
     ),
     scene(
       'm3-refuge',
-      'maryam-veil.png',
-      'Linen curtain shadowed in stone arches with a single golden shaft of light across bare floor',
+      'maryam-c3s2.png',
+      'The mouth of a rock cave under a vast night sky, one bright white star above the horizon',
       'The Most Merciful',
       "Maryam’s first response was to seek God’s protection. She said, “I seek refuge in the Most Merciful from you, if you fear God.” She did not know who the stranger was, but she appealed to God and to the man’s conscience. He answered at once: “I am only a messenger from your Lord. I have come to give you a pure son.”",
       [Q('19:18'), Q('19:19')],
@@ -2080,8 +2086,8 @@ const maryam3: Chapter = {
     ),
     scene(
       'm3-chaste',
-      'maryam-chosen.png',
-      'Dark vaulted chamber, a single window beam touching a woven prayer mat beside a shadowed figure',
+      'maryam-c3s3.png',
+      'A folded linen garment on a stone ledge, its pale cloth catching a soft ivory light',
       'Nor was I unchaste',
       "Maryam was still trying to understand. She asked, “How can I have a son when no man has touched me, and I have not been unchaste?” Jibrīl told her that this was what her Lord had decreed. God would make the child a sign for people and a mercy from Him. It was already decided. Maryam’s question was honest, and the answer met it directly.",
       [Q('19:20'), Q('19:21')],
@@ -2094,8 +2100,8 @@ const maryam3: Chapter = {
     ),
     scene(
       'm3-conceive',
-      'maryam-east.png',
-      'Lonely dark rocky road winding east toward a dim amber streak on the horizon',
+      'maryam-c3s4.png',
+      'A dry desert wadi between dark cliffs, the last amber light along the horizon',
       'A remote place',
       "The Qur’an speaks about Maryam’s pregnancy with care and few details. It says that she guarded her chastity, and that God breathed into her of His Spirit. Then the story moves forward: “She conceived him and withdrew with him to a distant place.” She had left her family before the announcement. Now she went farther away, where people could not watch or judge what God was bringing about.",
       [Q('19:22'), Q('21:91'), Q('66:12')],
@@ -2133,8 +2139,8 @@ const maryam4: Chapter = {
   scenes: [
     scene(
       'm4-labour',
-      'maryam-palm.png',
-      'A lone dark palm trunk under moonlight with a bowed black silhouette resting against its base in a dark valley',
+      'maryam-c4s0.png',
+      'The rough trunk of a date palm at dusk, a folded dark cloak on the sand below it',
       'The palm trunk',
       "The Qur’an shows Maryam at her most vulnerable beneath a date palm. She was in labour, alone, and frightened about returning to her people with a baby. In that pain she said, “I wish I had died before this and been forgotten.” These are not the words of someone asking for praise. They are the words of a person overwhelmed by what lies ahead.",
       [Q('19:23')],
@@ -2147,8 +2153,8 @@ const maryam4: Chapter = {
     ),
     scene(
       'm4-stream',
-      'maryam-stream.png',
-      'Thick dark brushstrokes hinting at a palm root where a narrow stream of water catches amber starlight',
+      'maryam-c4s1.png',
+      'A thin stream threading between dark stones beneath a date palm, a narrow ribbon of deep teal',
       'A stream beneath you',
       "Maryam wanted to disappear. Instead, help came: “Do not grieve. Your Lord has placed a stream beneath you.” Ibn Kathīr records two views about who spoke: it may have been Jibrīl, or the newborn ʿĪsā. The verse does not tell us which. It keeps our attention on what Maryam needed right then: comfort, water, and a little relief before she faced the people.",
       [Q('19:24'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:24', degree: 'tafsir' }],
@@ -2161,8 +2167,8 @@ const maryam4: Chapter = {
     ),
     scene(
       'm4-shake',
-      'maryam-palm.png',
-      'The tall rugged trunk of a palm at night in pale moonlight over dark sand',
+      'maryam-c4s2.png',
+      'Ripe dates fallen across the sand beneath a heavy hanging cluster of amber fruit',
       'Shake the trunk',
       "Then Maryam was told, “Shake the trunk of the palm tree toward you. It will drop fresh, ripe dates for you.” She had just given birth, and the trunk was far too heavy for her to move much. Still, she was asked to reach for it. The effort was hers to make; the dates came by God’s provision. The story lets both things be true at once.",
       [Q('19:25')],
@@ -2175,8 +2181,8 @@ const maryam4: Chapter = {
     ),
     scene(
       'm4-comfort',
-      'maryam-dates.png',
-      'Muted dark oil painting of ripe amber dates resting on coarse cloth beside an earthen cup under a palm trunk',
+      'maryam-c4s3.png',
+      'A woven basket, a clay cup and dates on flat stone beside the stream, one date glowing amber',
       'Cool your eye',
       "Next came three gentle instructions: “Eat, drink, and be at ease.” Maryam had been through labour alone. Before she had to return to her people, she was given time to rest beside the stream, eat some dates, and drink water. The Qur’an does not rush past her needs. It shows care for her body and her heart.",
       [Q('19:26')],
@@ -2189,8 +2195,8 @@ const maryam4: Chapter = {
     ),
     scene(
       'm4-vow',
-      'maryam-dates.png',
-      'Fresh fallen dates and a dark earthenware bowl half buried in nocturnal impasto shadow',
+      'maryam-c4s4.png',
+      'A clay water jar and a folded cloth beneath a palm at night, a small glow at the jar mouth',
       'A fast of silence',
       "Once Maryam had eaten and rested, she was told what to do if she met anyone: “I have vowed a fast to the Most Merciful, so I will not speak to anyone today.” Ibn Kathīr explains that this was a fast from speaking, as practised by some earlier people. Maryam would not have to argue her case. When she returned, her child would speak for himself.",
       [Q('19:26'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:26', degree: 'tafsir' }],
@@ -2232,8 +2238,8 @@ const maryam5: Chapter = {
   scenes: [
     scene(
       'm5-walk',
-      'maryam-return.png',
-      'Loose twilight painting of vague ancient stone arches in mist, a lone black cloaked silhouette holding a shadow bundle facing faint waiting shadows',
+      'maryam-c5s0.png',
+      'A road out of the wilderness toward distant pale walls catching the first warm gold light',
       'Carrying him',
       "Maryam did not stay hidden. She picked up her baby and went back to her people in daylight. The Qur’an puts it simply: she came to them carrying him. She was walking back into the very place where people would see her and ask questions. Maryam had no speech ready to defend herself. She went anyway, trusting the vow she had been given.",
       [Q('19:27')],
@@ -2246,8 +2252,8 @@ const maryam5: Chapter = {
     ),
     scene(
       'm5-charge',
-      'maryam-return.png',
-      'Misty stone arches in dusk brushwork with a lone dark silhouette carrying a swaddled shadow bundle before dim figures',
+      'maryam-c5s1.png',
+      'A narrow empty street of pale stone houses, one shutter holding a cold blade of blue light',
       'An unprecedented thing',
       "The accusations came quickly. They said, “Maryam, you have done something terrible.” They knew her as someone devoted to worship, but now they saw a baby in her arms and judged her. Another verse calls what people said about her a tremendous slander. Their words spread, and Maryam stood there without answering them.",
       [Q('19:27'), Q('4:156')],
@@ -2260,8 +2266,8 @@ const maryam5: Chapter = {
     ),
     scene(
       'm5-harun',
-      'maryam-return.png',
-      'Distant featureless standing silhouettes emerging out of heavy dusk fog beneath half-suggested arches',
+      'maryam-c5s2.png',
+      'A carved unlettered name board above a doorway, one medallion glowing muted gold',
       'O sister of Hārūn',
       "Then they appealed to her family’s name: “Sister of Hārūn, your father was not a bad man, and your mother was not unchaste.” Later, in Najrān, people asked al-Mughīrah ibn Shuʿbah how Maryam could be called Hārūn’s sister when Mūsā’s brother lived much earlier. The Prophet explained that people used to name themselves after prophets and righteous people. Her accusers were using her family’s honour against her.",
       [Q('19:28'), { work: 'Ṣaḥīḥ Muslim', loc: '2135', degree: 'sahih' }],
@@ -2274,8 +2280,8 @@ const maryam5: Chapter = {
     ),
     scene(
       'm5-gesture',
-      'maryam-point.png',
-      'Dark stone courtyard oil painting where a flat black veiled silhouette stands silently pointing toward an empty woven cradle',
+      'maryam-c5s3.png',
+      'A cast brass hand mounted on a stone wall, pointing, with a small lamp below it',
       'She pointed',
       "Maryam said nothing. She did not argue or try to defend her family’s name. She kept the vow of silence she had been given beneath the palm tree. Instead, she pointed to her baby. It was a quiet act of trust: she left her defence to God, and let the child become the witness.",
       [Q('19:29')],
@@ -2288,8 +2294,8 @@ const maryam5: Chapter = {
     ),
     scene(
       'm5-cradle',
-      'maryam-point.png',
-      'Warm lamp light illuminating woven cradle linen beside dark shadowed stone arches',
+      'maryam-c5s4.png',
+      'A wooden cradle alone at night in a stone courtyard, a soft warm glow resting inside it',
       'In the cradle',
       "Her silence only made the people angrier. They said, “How can we speak to a baby in the cradle?” They thought Maryam was mocking them. But their question opened the way for what came next. They had rejected every ordinary explanation. Now the baby they had pointed to would answer them.",
       [Q('19:29'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 19:29', degree: 'tafsir' }],
@@ -2327,8 +2333,8 @@ const maryam6: Chapter = {
   scenes: [
     scene(
       'm6-servant',
-      'maryam-cradle.png',
-      'Minimal dark impasto still life of a woven reed cradle corner and warm cream linen under muted golden light',
+      'maryam-c6s0.png',
+      'A carved wooden cradle in a stone courtyard at night, warm gold light spilling from it',
       'Servant of God',
       "The Prophet told his companions that only a few people had spoken as infants, and ʿĪsā was one of them. His first words were: “I am the servant of God. He has given me the Scripture and made me a prophet.” The crowd was looking at Maryam, ready to accuse her. Before speaking about his mother, ʿĪsā made clear who he was: a servant of God.",
       [Q('19:30'), { work: 'Ṣaḥīḥ al-Bukhārī', loc: '3436', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2550', degree: 'sahih' }],
@@ -2341,8 +2347,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-mother',
-      'maryam-cradle.png',
-      'Soft amber light falling onto coarse linen wraps inside a shadowed cradle in dark stone stillness',
+      'maryam-c6s1.png',
+      'A woven rose madder shawl over a chair beside a cradle, an oil lamp on the table',
       'Dutiful to my mother',
       "Then ʿĪsā spoke about the life ahead of him. God had made him blessed, told him to pray and give charity, and made him dutiful to his mother for as long as he lived. In that courtyard, after Maryam had been accused, those words mattered. His care for her was part of what God had commanded him. He did not need to give a long defence; his words honoured her.",
       [Q('19:31'), Q('19:32')],
@@ -2355,8 +2361,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-peace',
-      'maryam-sanctuary.png',
-      'Loose misty hills at early dawn with faint amber horizon and calm water shimmering below',
+      'maryam-c6s2.png',
+      'A single clay oil lamp on a stone ledge, its flame small and utterly still',
       'Peace upon me',
       "ʿĪsā’s words ended with a prayer for peace: “Peace be upon me the day I was born, the day I die, and the day I am raised alive.” Birth, death, and resurrection: the whole human journey, held in one sentence. Maryam had kept silent in the courtyard. Her son spoke, and God cleared her name without her having to break her vow.",
       [Q('19:33')],
@@ -2369,8 +2375,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-truth',
-      'maryam-cradle.png',
-      'A corner of a wooden cradle and rolled parchment scrolls resting in deep nocturnal shadow',
+      'maryam-c6s3.png',
+      'A blank unrolled scroll on a stone table beside a carved gold seal',
       'Word of truth',
       "After the cradle speaks, Surah Maryam makes its point clear. ʿĪsā is the son of Maryam, and this is the truth people dispute. God does not have a son. When He decides something, He says, “Be,” and it is. The surah ends with a call to worship God alone. The same chapter that defends Maryam also makes clear who her son is, and who God is.",
       [Q('19:34'), Q('19:35'), Q('19:36')],
@@ -2383,8 +2389,8 @@ const maryam6: Chapter = {
     ),
     scene(
       'm6-shelter',
-      'maryam-sanctuary.png',
-      'Elevated misty hills catching early morning light above a still flowing stream',
+      'maryam-c6s4.png',
+      'A high plateau above a dark valley, springs and a stream glowing emerald green',
       'High ground',
       "The Qur’an describes ʿĪsā as a messenger and a word from God, and warns people not to go too far in religion. It also tells us that God sheltered Maryam and her son on high ground, with flowing water. Ibn Kathīr records different views about which place this was. The Qur’an does not name it, so we do not need to guess. What matters is that they were given refuge.",
       [Q('23:50'), Q('4:171'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 23:50', degree: 'tafsir' }],
@@ -2422,8 +2428,8 @@ const maryam7: Chapter = {
   scenes: [
     scene(
       'm7-human',
-      'maryam-dawn.png',
-      'Empty quiet stone prayer alcove at first dawn, warm light touching a folded dark veil and a fading oil lamp',
+      'maryam-c7s0.png',
+      'A low table with bread in an earthenware bowl, a clay cup and a dish of dates',
       'Both ate food',
       "Later in the Qur’an, Maryam’s story is brought back to ordinary human life. ʿĪsā was a messenger, and Maryam was a woman of truth. The verse adds that they both ate food. They knew hunger and the needs of daily life, just like other people. Their closeness to God did not make them less human. It showed what faithfulness can look like in a human life.",
       [Q('5:75'), Q('4:171')],
@@ -2436,8 +2442,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-example',
-      'maryam-dawn.png',
-      'Soft dawn amber across a stone ledge holding a folded veil, a dried palm frond, and a small oil lamp',
+      'maryam-c7s1.png',
+      'A single clay lamp burning steadily on a stone ledge in a dark niche',
       'A sign and example',
       "At the end of Surah al-Taḥrīm, Maryam is held up as an example for every believer. The Qur’an remembers that she guarded her chastity, believed in the words of her Lord and His scriptures, and remained devoted to Him. Another verse says that Maryam and her son were made a sign for all people. Her story is not only something from the past. It still offers a measure of faithfulness.",
       [Q('66:12'), Q('21:91')],
@@ -2450,8 +2456,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-best',
-      'maryam-chosen.png',
-      'Dark vaulted chamber with a veiled black silhouette kneeling quietly in stillness beside sunlit woven prayer rug',
+      'maryam-c7s2.png',
+      'A white bloom resting on folded manuscript cloth, luminous in the dark',
       'Best of her world',
       "Long after Maryam’s time, people still spoke of her with honour. In reports narrated by al-Bukhārī and Muslim, ʿAlī ibn Abī Ṭālib said he heard the Prophet name Maryam and Khadījah among the best of women. They lived in different times, but both stood close to revelation before others understood what was happening: Maryam beneath a palm tree, and Khadījah supporting the Prophet in Mecca.",
       [{ work: 'Ṣaḥīḥ al-Bukhārī', loc: '3432', degree: 'sahih' }, { work: 'Ṣaḥīḥ Muslim', loc: '2430', degree: 'sahih' }],
@@ -2460,8 +2466,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-perfection',
-      'maryam-vow.png',
-      'Stone sanctuary doorway warmed by a single oil lamp while a pure black silhouette stands quietly in prayer',
+      'maryam-c7s3.png',
+      'A small oval pebble on a workbench, one thin vein of gold along its curve',
       'Perfection',
       "In another report narrated by al-Bukhārī and Muslim, the Prophet said that many men reached perfection, while among women it was reached by Āsiyah, the wife of Firʿawn, and Maryam, the daughter of ʿImrān. But honour does not mean worship. The Prophet also warned people not to praise him beyond what was true, as Christians had done with ʿĪsā. He said, “I am God’s servant, so call me God’s servant and messenger.”",
       [
@@ -2474,8 +2480,8 @@ const maryam7: Chapter = {
     ),
     scene(
       'm7-silence',
-      'maryam-dawn.png',
-      'A folded linen veil, a palm frond, and a dying oil flame on a stone prayer threshold at first light',
+      'maryam-c7s4.png',
+      'A quiet valley at dusk, a stream and palms, one far off lamp glowing in a distant window',
       'What stayed',
       "The Qur’an and the Prophet do not tell us where Maryam spent her final years, how old she was, or where she was buried. The story leaves those details open. What it does leave us with is enough: her mother’s promise, Maryam’s worship and courage, the pain beneath the palm tree, her silence in the courtyard, and the voice of her child. One day, the Qur’an says, God will address ʿĪsā and remind him of His favour upon him and his mother.",
       [Q('19:16'), Q('5:110'), Q('66:12')],
@@ -2927,6 +2933,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-1.mp3',
         },
         duration: { en: 326.504, hi: 363.24 },
+        art: {
+          image: 'yusuf-in-depth-01.png',
+          alt: 'Eleven stars, a small sun and a crescent moon in gold above black dunes',
+        },
       },
       {
         id: 'yusuf-in-depth-2',
@@ -2938,6 +2948,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-2.mp3',
         },
         duration: { en: 264.229, hi: 270.504 },
+        art: {
+          image: 'yusuf-in-depth-02.png',
+          alt: 'A dagger wrapped in dark cloth on desert stone, its edge red',
+        },
       },
       {
         id: 'yusuf-in-depth-3',
@@ -2949,6 +2963,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-3.mp3',
         },
         duration: { en: 236.539, hi: 266.472 },
+        art: {
+          image: 'yusuf-in-depth-03.png',
+          alt: 'A rope and bucket above a well, its water glowing green far below',
+        },
       },
       {
         id: 'yusuf-in-depth-4',
@@ -2960,6 +2978,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-4.mp3',
         },
         duration: { en: 303.36, hi: 347.448 },
+        art: {
+          image: 'yusuf-in-depth-04.png',
+          alt: 'A torn linen shirt stranded on sand, wide wolf tracks around it, a caravan on the horizon',
+        },
       },
       {
         id: 'yusuf-in-depth-5',
@@ -2971,6 +2993,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-5.mp3',
         },
         duration: { en: 177.998, hi: 202.224 },
+        art: {
+          image: 'yusuf-in-depth-05.png',
+          alt: 'A lamp-lit Egyptian room with a cedar door, a chest, and a gold signet ring',
+        },
       },
       {
         id: 'yusuf-in-depth-6',
@@ -2982,6 +3008,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-6.mp3',
         },
         duration: { en: 209.946, hi: 245.664 },
+        art: {
+          image: 'yusuf-in-depth-06.png',
+          alt: 'A corridor of closed doors, a strip of torn linen, and cold moonlight',
+        },
       },
       {
         id: 'yusuf-in-depth-7',
@@ -2993,6 +3023,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-7.mp3',
         },
         duration: { en: 206.184, hi: 227.784 },
+        art: {
+          image: 'yusuf-in-depth-07.png',
+          alt: 'A dark banquet table with silver knives and one split scarlet pomegranate',
+        },
       },
       {
         id: 'yusuf-in-depth-8',
@@ -3004,6 +3038,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-8.mp3',
         },
         duration: { en: 236.069, hi: 264.768 },
+        art: {
+          image: 'yusuf-in-depth-08.png',
+          alt: 'A prison cell with bread and a cup, and a blue bird at the window',
+        },
       },
       {
         id: 'yusuf-in-depth-9',
@@ -3015,6 +3053,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-9.mp3',
         },
         duration: { en: 197.616, hi: 217.824 },
+        art: {
+          image: 'yusuf-in-depth-09.png',
+          alt: 'Seven ears of gold wheat on a sill, lean cattle standing in the dream river beyond',
+        },
       },
       {
         id: 'yusuf-in-depth-10',
@@ -3026,6 +3068,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-10.mp3',
         },
         duration: { en: 185.652, hi: 218.232 },
+        art: {
+          image: 'yusuf-in-depth-10.png',
+          alt: 'A prison door standing open, its key in the lock, and gold dawn light on the straw',
+        },
       },
       {
         id: 'yusuf-in-depth-11',
@@ -3037,6 +3083,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-11.mp3',
         },
         duration: { en: 181.838, hi: 208.584 },
+        art: {
+          image: 'yusuf-in-depth-11.png',
+          alt: 'A stone storehouse of grain silos, one sack spilled and glowing amber',
+        },
       },
       {
         id: 'yusuf-in-depth-12',
@@ -3048,6 +3098,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-12.mp3',
         },
         duration: { en: 209.267, hi: 238.008 },
+        art: {
+          image: 'yusuf-in-depth-12.png',
+          alt: 'A granary scale and a saddlebag counter, the returned coins glowing silver',
+        },
       },
       {
         id: 'yusuf-in-depth-13',
@@ -3059,6 +3113,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-13.mp3',
         },
         duration: { en: 220.682, hi: 234.24 },
+        art: {
+          image: 'yusuf-in-depth-13.png',
+          alt: 'An opened saddlebag by a kneeling camel, a brass cup lying tipped in the dust',
+        },
       },
       {
         id: 'yusuf-in-depth-14',
@@ -3070,6 +3128,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-14.mp3',
         },
         duration: { en: 198.191, hi: 222.888 },
+        art: {
+          image: 'yusuf-in-depth-14.png',
+          alt: 'An empty chair and a walking staff, and one pearl white tear on the sill',
+        },
       },
       {
         id: 'yusuf-in-depth-15',
@@ -3081,6 +3143,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-15.mp3',
         },
         duration: { en: 193.855, hi: 196.176 },
+        art: {
+          image: 'yusuf-in-depth-15.png',
+          alt: 'A folded linen shirt with a gold embroidered hem, waiting on a granary counter',
+        },
       },
       {
         id: 'yusuf-in-depth-16',
@@ -3092,6 +3158,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-16.mp3',
         },
         duration: { en: 217.731, hi: 254.712 },
+        art: {
+          image: 'yusuf-in-depth-16.png',
+          alt: 'A palace colonnade at night under the same gold stars as the first dream',
+        },
       },
       {
         id: 'yusuf-in-depth-17',
@@ -3103,6 +3173,10 @@ export const longerVersions: LongerVersion[] = [
           hi: 'audio/longer/hi/yusuf-in-depth-17.mp3',
         },
         duration: { en: 276.637, hi: 297.792 },
+        art: {
+          image: 'yusuf-in-depth-17.png',
+          alt: 'An old well head beside an open blank book, a single gold thread between them',
+        },
       },
     ],
   },

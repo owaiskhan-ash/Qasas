@@ -351,6 +351,34 @@ ok('long-form autoplay stays inside the collection', (() => {
   const after3 = nextChapter('yusuf-in-depth-3')
   return after2?.id === 'yusuf-in-depth-3' && (!after3 || after3.storyId === 'yusuf-in-depth')
 })())
+// Every long chapter is its own painting, described for a reader who cannot see
+// it, and that painting ships. Two chapters sharing one picture read as one
+// story, and an undescribed painting is invisible to a screen reader.
+const longArtMissing = (yusufLong?.chapters ?? [])
+  .filter((chapter) => chapter.art)
+  .map((chapter) => chapter.art!.image)
+  .filter((image) => !shipped.has(image))
+// Every chapter in the shelf is painted. A chapter without art silently falls
+// back to the version cover, which makes two chapters look like one story, so
+// that must be a failure rather than a state the app can drift back into.
+const longChaptersAll = yusufLong?.chapters ?? []
+const longUnpainted = longChaptersAll.filter((chapter) => !chapter.art).map((c) => c.id)
+ok('every long-form chapter has its own painting', longUnpainted.length === 0, longUnpainted.join(', '))
+ok('every long-form painting that is named ships',
+  longArtMissing.length === 0, longArtMissing.join(', '))
+ok('the painted thumbnails cover the shelf',
+  longChaptersAll.filter((chapter) => chapter.art).length === longChaptersAll.length,
+  `${longChaptersAll.filter((chapter) => chapter.art).length} painted`)
+ok('long-form thumbnails are distinct paintings',
+  new Set((yusufLong?.chapters ?? []).filter((c) => c.art).map((c) => c.art!.image)).size ===
+    (yusufLong?.chapters ?? []).filter((c) => c.art).length)
+ok('every long-form thumbnail is described',
+  (yusufLong?.chapters ?? []).filter((c) => c.art).every((chapter) => (chapter.art?.alt ?? '').length > 12))
+ok('the player opens a long chapter on its own painting',
+  allLongerChapters.every((chapter) => {
+    const art = yusufLong?.chapters.find((c) => c.id === chapter.id)?.art
+    return !art || chapter.scenes[0]?.image === art.image
+  }))
 ok('the long-form chapter list opens the shared player', /onOpenChapter=\{openChapter\}/.test(appSrcForLonger) && /chapterById\(route\.chapterId\)/.test(appSrcForLonger) && /chapter=\{playerChapter\}/.test(appSrcForLonger))
 for (const chapter of yusufLong?.chapters ?? []) {
   for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
@@ -420,6 +448,17 @@ ok('opening a verse does not touch playback', !/openVerse[\s\S]{0,200}?(pause\(|
 // a night is unreachable at the bottom of the panel.
 const playerSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 const libraryCssSrc = fsMod.readFileSync('src/app/library.css', 'utf8')
+// The shelf card is a full-bleed painting with the title on a graduated
+// shadow. If the shadow is dropped the title sits on open brushwork and
+// becomes unreadable on light frames, and if the card goes back to a cropped
+// photo half the frame is lost. Both are pinned here.
+const cardsSrc = fsMod.readFileSync('src/components/LibraryCards.tsx', 'utf8')
+ok('the chapter card runs the painting full bleed',
+  /className="chapter-card chapter-card--wide/.test(cardsSrc))
+ok('the chapter card title sits on a graduated shadow',
+  /\.chapter-card--wide \.chapter-card__shade \{ position: absolute; inset: 0; background: linear-gradient\(0deg, #06070af7/.test(libraryCssSrc))
+ok('the full-bleed card still sizes itself from its frame',
+  /\.chapter-card--wide \.chapter-card__open \{[^}]*aspect-ratio: 4 \/ 3/.test(libraryCssSrc))
 ok('the script panel has a tail gutter', /\.script-panel\s*\{[^}]*padding:\s*20px 22px 92px/.test(libraryCssSrc))
 ok('the auto scroll is clamped to real scrollable height', /Math\.min\(Math\.max\(0, top\), max\)/.test(playerSrc))
 
@@ -1181,6 +1220,39 @@ ok('no heading level is skipped', skips.length === 0, skips.join(' ') || 'none')
 // The page must not still promise a seasons section in its own metadata.
 ok('the description does not promise a seasons section', !/Three seasons|Three prophets|Nineteen nights, every line/i.test(siteHtml))
 
+// 32b. the download the page offers must be the release it claims.
+//
+// The page sat at version 1.9.0 while the app was at 1.12.0, so the direct
+// download link pointed at a release three versions old. Every version the
+// page states, and the tag in the download URL, must match package.json and
+// the Android manifest.
+const pkg = JSON.parse(fsMod.readFileSync('package.json', 'utf8')) as { version: string }
+const gradleSrc = fsMod.readFileSync('android/app/build.gradle', 'utf8')
+const gradleVersion = gradleSrc.match(/versionName "([^"]+)"/)?.[1]
+ok('the app version matches package.json', gradleVersion === pkg.version, `${gradleVersion} vs ${pkg.version}`)
+const downloadTag = siteHtml.match(/releases\/download\/(v[\d.]+)\/qasas-debug\.apk/)?.[1]
+ok('the direct download points at the current release', downloadTag === `v${pkg.version}`, downloadTag ?? 'no link')
+const stated = Array.from(new Set((siteHtml.match(/Version ([\d.]+)/g) || []).map((m) => m.replace('Version ', ''))))
+ok('the page states the current version everywhere', stated.length > 0 && stated.every((v) => v === pkg.version), stated.join(', '))
+ok('the structured data states the current version',
+  new RegExp(`"softwareVersion": "${pkg.version.replace(/\./g, '\\.')}"`).test(siteHtml))
+const generatedPages = [
+  'privacy.html', 'terms.html', 'privacy/index.html', 'terms/index.html',
+  'night/index.html', 'stories/index.html', 'stories/hud/index.html',
+  'stories/maryam/index.html', 'stories/yusuf/index.html', 'llms.txt',
+]
+const stalePages = generatedPages.filter((f) => {
+  const text = fsMod.readFileSync(`site/${f}`, 'utf8')
+  return /Version 1\.\d+\.\d+/.test(text) && !text.includes(`Version ${pkg.version}`)
+})
+ok('every page states the current version', stalePages.length === 0, stalePages.join(', '))
+const staleSchema = generatedPages.filter((f) => {
+  const text = fsMod.readFileSync(`site/${f}`, 'utf8')
+  const m = text.match(/"softwareVersion": "([\d.]+)"/)
+  return m ? m[1] !== pkg.version : false
+})
+ok('every structured data block states the current version', staleSchema.length === 0, staleSchema.join(', '))
+
 // 33. the landing page must scroll cleanly.
 //
 // The faults, all of which showed up as "the scrolling has errors": a transform
@@ -1209,13 +1281,13 @@ ok(
 // across 3840 pixels and a phone downloaded a frame two and a half times wider
 // than it could show. It is now a ladder, one frame per screen width, and the
 // widest rung must reach 3840 or the top of the range is still being stretched.
-const heroLadder = (siteHtml.match(/hero-stars-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
+const heroLadder = (siteHtml.match(/hero-lamp-(\d+)\.jpg (\d+)w/g) || []).map((m) => Number(m.match(/-(\d+)\./)?.[1]))
 ok('the hero offers four frames, one per screen width', heroLadder.length === 4, heroLadder.join(', '))
 ok('the widest hero frame covers a 4K screen', Math.max(...heroLadder) >= 3840, `${Math.max(...heroLadder)}px`)
 
 // Every rung must be a file that actually ships, at the width it claims.
 const heroFiles = fsMod.readdirSync('site/assets/landing')
-ok('every hero frame ships', heroLadder.every((w) => heroFiles.includes(`hero-stars-${w}.jpg`)), heroFiles.filter((f) => f.startsWith('hero-stars')).join(', '))
+ok('every hero frame ships', heroLadder.every((w) => heroFiles.includes(`hero-lamp-${w}.jpg`)), heroFiles.filter((f) => f.startsWith('hero-lamp')).join(', '))
 
 // The phone rung must be the smallest, or a phone pays for pixels it cannot
 // show: this is the whole point of the exercise.
@@ -1223,8 +1295,17 @@ ok('the smallest hero frame is for phones', Math.min(...heroLadder) === 1080, `$
 
 // A srcset rung with no file, or a file with no s descriptor, is a broken
 // candidate the browser silently drops.
-for (const name of heroFiles.filter((f) => /^hero-stars-\d+\.jpg$/.test(f))) {
+for (const name of heroFiles.filter((f) => /^hero-lamp-\d+\.jpg$/.test(f))) {
   ok(`${name} is declared in the page`, siteHtml.includes(name))
+}
+
+// The library is three paintings, one per story, and each must ship. A card
+// that falls back to no art is a broken frame on the front page.
+const storyCardArt = (siteHtml.match(/story-(?:yusuf|hud|maryam)-1280\.jpg/g) || [])
+ok('the library shows three painted story cards', storyCardArt.length === 3, `${storyCardArt.length} cards`)
+for (const story of ['yusuf', 'hud', 'maryam']) {
+  ok(`the ${story} card painting ships`,
+    heroFiles.includes(`story-${story}-1280.jpg`) && siteHtml.includes(`story-${story}-640.jpg`))
 }
 
 // Nothing may take control of the page's own scrolling. `scroll-behavior:
@@ -1487,6 +1568,11 @@ const usedAppImages = new Set<string>()
 for (const s of stories) {
   usedAppImages.add(s.cover)
   for (const c of s.chapters) for (const sc of c.scenes) usedAppImages.add(sc.image)
+}
+// Long-form chapters ship their own paintings too, outside the season shelf.
+for (const v of longerVersions) {
+  usedAppImages.add(v.cover)
+  for (const c of v.chapters) if (c.art) usedAppImages.add(c.art.image)
 }
 const shippedAppImages = fsMod.readdirSync('public/assets/scenes')
 const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f))

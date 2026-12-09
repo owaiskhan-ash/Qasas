@@ -46,3 +46,11 @@ skills-lock.json
 .next/
 out/
 *.tsbuildinfo
+
+# Raw image generations for Yusuf in Depth thumbnails. The graded frames are
+# committed under public/assets/scenes; the oversized raws are scratch.
+art/yusuf-in-depth/raw/
+
+# Raw image generations for the Maryam scenes. The graded frames are
+# committed under public/assets/scenes; the oversized raws are scratch.
+art/maryam/raw/
