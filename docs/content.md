@@ -1,6 +1,8 @@
 # Content model
 
-`src/data/stories.ts` is the single source of truth for the reader and audio build. Each scene carries its English narration (`text`) and conversational Roman Hinglish (`textHi`), alongside its caption, citations, any Uthmani verse, and `leftOut` notes. The Hinglish follows the English story and its sources, but is written naturally for contemporary Desi listeners rather than translated word for word.
+Ready stories in `src/data/stories.ts` are the source of truth for the reader and audio build. Each released scene carries English narration (`text`) and conversational Roman Hinglish (`textHi`), alongside its caption, citations, any Uthmani verse, and `leftOut` notes. The Hinglish follows the English story and its sources, but is written naturally for contemporary Desi listeners rather than translated word for word.
+
+The Iblīs collection is an explicit English-first draft exception: its 24 chapters live in `src/data/iblis.ts`, are staged as `soon`, and are previewable but not in the main player. The English narration voice is selected; the first two chapters have per-scene audio controls in the script preview while the remaining scenes and artwork are prepared. It has no Hinglish text or audio yet. See `docs/iblis-sources.md` for its Qur’an-only scope and review guardrails.
 
 Audio files live in `public/audio/en/` and `public/audio/hi/`; `scripts/build-audio.mjs` reads their durations into `public/audio/manifest.json`. Adam 1–7's Hinglish clips have been recut from the current Roman Hinglish scripts with the selected Hindi narration voice.
 

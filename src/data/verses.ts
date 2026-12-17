@@ -1,3 +1,7 @@
+import iblisVerseData from './iblis-verses.json' with { type: 'json' }
+
+const IBLIS_VERSES: Record<string, string> = iblisVerseData
+
 /**
  * Qur'an 12 (Yusuf), Uthmani text.
  *
@@ -459,10 +463,24 @@ export const HUD_VERSES: Record<string, string> = {
  * form through the same explicit 12:* branch.
  */
 export function verseText(loc: string): string | undefined {
+  const range = loc.match(/^(\d+):(\d+)-(\d+)$/)
+  if (range) {
+    const [, surah, firstRaw, lastRaw] = range
+    const first = Number(firstRaw)
+    const last = Number(lastRaw)
+    if (last < first || last - first > 30) return undefined
+    const verses: string[] = []
+    for (let ayah = first; ayah <= last; ayah++) {
+      const verse = verseText(`${surah}:${ayah}`)
+      if (!verse) return undefined
+      verses.push(verse)
+    }
+    return verses.join(' ')
+  }
   if (HUD_VERSES[loc]) return HUD_VERSES[loc]
-  const y = loc.match(/12:(\d+)/)
+  const y = loc.match(/^12:(\d+)$/)
   if (y) return YUSUF_VERSES[Number(y[1])]
   const n = loc.match(/^(\d+):(\d+)$/)
   if (n && NUH_VERSES[loc]) return NUH_VERSES[loc]
-  return adamVerse(loc) ?? (n ? MARYAM_VERSES[loc] : undefined)
+  return adamVerse(loc) ?? IBLIS_VERSES[loc] ?? (n ? MARYAM_VERSES[loc] : undefined)
 }
