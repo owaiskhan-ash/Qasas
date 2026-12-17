@@ -153,6 +153,48 @@ ok('every Hud Qur’an citation resolves to Uthmani verse text', hudMissingRefs.
 ok('every Hud scene painting ships', hudMissingArt.length === 0, hudMissingArt.join(', '))
 ok('Hud chapter opening paintings are distinct', new Set(hudChapters.map((c) => c.scenes[0]?.image)).size === hudChapters.length)
 
+// The Iblis script is a staged English-first draft: only an explicitly
+// scoped opening audio preview is public; the main player waits for full
+// narration and symbolic artwork.
+const iblisDraft = stories.find((story) => story.id === 'iblis')
+const iblisChapters = iblisDraft?.chapters ?? []
+const iblisScenes = iblisChapters.flatMap((chapter) => chapter.scenes)
+const iblisBadRefs = iblisScenes.flatMap((scene) => scene.refs
+  .filter((ref) => ref.work !== 'Qur’an' || ref.degree !== 'quran' || !verseText(ref.loc))
+  .map((ref) => `${scene.id}:${ref.work} ${ref.loc}`))
+const iblisVerseDrift = iblisScenes.flatMap((scene) => {
+  if (!scene.verse) return []
+  const loc = scene.verse.ref.replace(/^Qur[’']an\s+/, '')
+  const full = verseText(loc)
+  return full && full.includes(scene.verse.arabic) ? [] : [`${scene.id}:${loc}`]
+})
+const iblisManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, unknown>
+const iblisExpectedPreviewAudio = iblisChapters.slice(0, 2)
+  .flatMap((chapter) => chapter.scenes.map((_, index) => `${chapter.id}-${index}.mp3`))
+  .sort()
+const iblisPublicEnAudio = fsMod.readdirSync('public/audio/en').filter((file) => file.startsWith('iblis-')).sort()
+const iblisPublicHiAudio = fsMod.readdirSync('public/audio/hi').filter((file) => file.startsWith('iblis-'))
+ok('Iblis has a complete 24-chapter, five-scene script',
+  iblisChapters.length === 24 && iblisChapters.every((chapter) => chapter.scenes.length === 5),
+  `${iblisChapters.length} chapters · ${iblisScenes.length} scenes`)
+ok('every Iblis citation is a resolvable Qur’an reference', iblisBadRefs.length === 0, iblisBadRefs.slice(0, 8).join(' '))
+ok('Iblis Arabic verse cards are exact Uthmani substrings', iblisVerseDrift.length === 0, iblisVerseDrift.join(' '))
+ok('every Iblis chapter names what the source does not establish',
+  iblisChapters.every((chapter) => (chapter.leftOut?.length ?? 0) > 0))
+ok('Iblis remains staged until full narration and artwork are ready',
+  iblisDraft?.status === 'soon' && !readyStories.some((story) => story.id === 'iblis') &&
+    !allChapters.some((chapter) => chapter.storyId === 'iblis') &&
+    Object.keys(iblisManifest).every((key) => !key.endsWith('/iblis') && !key.includes('/iblis-')))
+ok('only the opening ten Iblis scenes ship as English preview clips',
+  iblisPublicEnAudio.join('|') === iblisExpectedPreviewAudio.join('|') && iblisPublicHiAudio.length === 0,
+  `${iblisPublicEnAudio.length} English · ${iblisPublicHiAudio.length} Hinglish`)
+ok('the Iblis script preview exposes per-scene audio controls',
+  /iblisAudioPreviewChapters/.test(fsMod.readFileSync('src/screens/Categories.tsx', 'utf8')) &&
+    /className="iblis-script-audio"/.test(fsMod.readFileSync('src/screens/Categories.tsx', 'utf8')))
+ok('the Iblis category is separate and opens the chapter script preview',
+  libraryCategories.some((category) => category.id === 'iblis' && category.status === 'available') &&
+    /categoryId === 'iblis' && <IblisScriptPreview/.test(fsMod.readFileSync('src/screens/Categories.tsx', 'utf8')))
+
 // 10a. every Hūd painting keeps its one fluorescent thing.
 //
 // The rule is black-and-white oil with a single colour glowing inside the
@@ -1936,8 +1978,9 @@ const seasonTimings = JSON.parse(fsMod.readFileSync('src/data/seasonTimings.json
   { scenes: { quotes: unknown[]; sentences: unknown[] }[] }
 >
 const seasonProblems: string[] = []
+const storiesWithAudioTimings = stories.filter((story) => story.id !== 'iblis')
 for (const lang of ['en', 'hi']) {
-  for (const story of stories) {
+  for (const story of storiesWithAudioTimings) {
     for (const chapter of story.chapters) {
       const key = `${lang}/${chapter.id}`
       const track = seasonTimings[key]

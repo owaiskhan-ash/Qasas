@@ -1,3 +1,5 @@
+import { iblisStory } from './iblis.ts'
+
 /**
  * Qasas: the script.
  *
@@ -2857,6 +2859,7 @@ export const stories: Story[] = [
     chapters: [nuh1, nuh2, nuh3, nuh4, nuh5, nuh6],
   },
   hud,
+  iblisStory,
   {
     id: 'musa',
     title: 'The Burning Bush',
