@@ -159,18 +159,18 @@ const iblisChapters = iblisDraft?.chapters ?? []
 const iblisScenes = iblisChapters.flatMap((chapter) => chapter.scenes)
 const iblisBadRefs = iblisScenes.flatMap((scene) => scene.refs
   .filter((ref) => !(ref.degree === 'quran' && ref.work === 'Qur’an' && verseText(ref.loc)) &&
-    !(ref.degree === 'sahih' && ref.work === 'Ṣaḥīḥ Muslim' && /^(?:2996|2610a)$/.test(ref.loc)) &&
+    !(ref.degree === 'sahih' && ((ref.work === 'Ṣaḥīḥ Muslim' && /^(?:776|2996|2813b|81a|134a|132a)$/.test(ref.loc)) || (ref.work === 'Ṣaḥīḥ al-Bukhārī' && /^(?:1142|2311|3276|3281|3282)$/.test(ref.loc)))) &&
     !(ref.degree === 'tafsir' && ref.work === 'Tafsīr Ibn Kathīr' && verseText(ref.loc.replace(/^on /, ''))))
   .map((ref) => `${scene.id}:${ref.work} ${ref.loc}`))
 const iblisManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { file: string; scene: number; duration: number }[]>
 const iblisPublicAudio = ['en', 'hi'].flatMap((lang) => fsMod.readdirSync(`public/audio/${lang}`).filter((file) => file.startsWith('iblis-')))
-ok('Iblis follows the Yusuf cadence: six chapters and 29 English scenes',
-  iblisChapters.map((chapter) => chapter.scenes.length).join(',') === '5,5,5,5,4,5' &&
+ok('Iblis has twelve English chapters',
+  iblisChapters.length === 12 && iblisChapters.every((chapter) => chapter.scenes.length === 3) &&
   iblisScenes.every((scene) => !!scene.text.trim() && !scene.textHi),
   `${iblisChapters.length} chapters · ${iblisScenes.length} scenes`)
-ok('Iblis resolves Qur’an citations and labels sahih hadith and tafsir separately',
+ok('Iblis resolves Qur’an citations and labels sahih hadith separately',
   iblisBadRefs.length === 0 && iblisScenes.every((scene) => scene.refs.length > 0) &&
-  ['quran', 'sahih', 'tafsir'].every((degree) => iblisScenes.some((scene) => scene.refs.some((ref) => ref.degree === degree))),
+  ['quran', 'sahih'].every((degree) => iblisScenes.some((scene) => scene.refs.some((ref) => ref.degree === degree))),
   iblisBadRefs.join(' '))
 ok('every Iblis chapter names what the source does not establish',
   iblisChapters.every((chapter) => (chapter.leftOut?.length ?? 0) > 0))
@@ -182,14 +182,14 @@ ok('Iblis is addressable by the shared player outside the Prophets shelf',
   !readyStories.some((story) => story.id === 'iblis') &&
   !allChapters.some((chapter) => chapter.storyId === 'iblis') &&
   iblisChapters.every((chapter) => chapterById(chapter.id)?.storyId === 'iblis') &&
-  playableChapters.filter((chapter) => chapter.storyId === 'iblis').length === 6)
-const iblisFirst = chapterById('iblis-1')!
+  playableChapters.filter((chapter) => chapter.storyId === 'iblis').length === 12)
+const iblisFirst = chapterById('iblis-v3-1')!
 const yusufFirst = chapterById('yusuf-1')!
 ok('Iblis intra-season next and queue do not cross into Prophets autoplay',
-  nextChapter('iblis-1')?.id === 'iblis-2' && nextChapter('iblis-6') === undefined &&
+  nextChapter('iblis-v3-1')?.id === 'iblis-v3-2' && nextChapter('iblis-v3-12') === undefined &&
   nextChapter(allChapters.at(-1)!.id) === undefined &&
-  nextQueuedChapter(iblisFirst, ['yusuf-2', 'iblis-3'])?.id === 'iblis-3' &&
-  nextQueuedChapter(yusufFirst, ['iblis-3', 'yusuf-2'])?.id === 'yusuf-2')
+  nextQueuedChapter(iblisFirst, ['yusuf-2', 'iblis-v3-3'])?.id === 'iblis-v3-3' &&
+  nextQueuedChapter(yusufFirst, ['iblis-v3-3', 'yusuf-2'])?.id === 'yusuf-2')
 ok('Iblis plays English without changing the preferred language for other stories',
   chapterNarrationLanguage(iblisFirst, 'hi') === 'en' &&
   chapterNarrationLanguage(iblisFirst, 'en') === 'en' &&
@@ -206,6 +206,10 @@ ok('Iblis has exactly one measured English clip per matching scene and no Hingli
         fsMod.existsSync(`public/audio/en/${clip.file}`))
   }),
   `${iblisPublicAudio.length} English clips`)
+ok('Iblis chapter audio runs three to four minutes', iblisChapters.every((chapter) => {
+  const seconds = (iblisManifest[`en/${chapter.id}`] ?? []).reduce((sum, clip) => sum + clip.duration, 0)
+  return seconds >= 180 && seconds <= 240
+}))
 const categorySource = fsMod.readFileSync('src/screens/Categories.tsx', 'utf8')
 const sharedPlayerSource = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
 const playerAppSource = fsMod.readFileSync('src/QasasApp.tsx', 'utf8')
@@ -223,14 +227,14 @@ ok('Iblis uses shared playback with script citations and a fixed English indicat
   sharedPlayerSource.includes('English narration only') &&
   /chapterNarrationLanguage\(chapterById\(chapterId\), langStore.get\(\)\)/.test(fsMod.readFileSync('src/lib/audioEngine.ts', 'utf8')))
 
-const apkWorkflow = fsMod.readFileSync('.github/workflows/build-apk.yml', 'utf8')
-ok('Iblis collection, chapters, and both public APK release titles credit elevenlabs.io',
-  !!iblisDraft?.narrationCredit?.includes('elevenlabs.io') &&
+ok('Iblis collection credits the new AI narration',
+  iblisDraft?.narrationCredit === 'AI-generated English narration' &&
   iblisChapters.every((chapter) => chapter.narrationCredit === iblisDraft.narrationCredit) &&
   categorySource.includes('titleCredit={iblisStory.narrationCredit}') &&
-  sharedPlayerSource.includes('{chapter.narrationCredit}') &&
-  apkWorkflow.includes('QASAS_RELEASE_AUDIO_CREDIT= · Iblīs narration by elevenlabs.io') &&
-  apkWorkflow.split('--title ').slice(1).filter((line) => line.split('\n')[0].includes('QASAS_RELEASE_AUDIO_CREDIT')).length === 2)
+  sharedPlayerSource.includes('{chapter.narrationCredit}'))
+ok('Iblis dialogue is marked for hall echo',
+  iblisChapters.every((chapter) => chapter.scenes.some((scene) => quoteSpans(scene.text).length > 0)) &&
+  iblisScenes.every((scene) => (scene.text.match(/"/g)?.length ?? 0) % 2 === 0))
 
 // 10a. every Hūd painting keeps its one fluorescent thing.
 //

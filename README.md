@@ -25,7 +25,7 @@ Yusuf, six nights:
 
 Screens: **Home · Categories · Story · Player · Mini-player · Kept · Search · Settings**
 
-**Iblīs · The First Refusal** is a separate English-only collection with 29 scenes across six chapters. The John Doe narration was generated on the ElevenLabs Free plan and is credited to [elevenlabs.io](https://elevenlabs.io/). These recordings are for noncommercial use only; their inclusion in the repository and APK does not grant an unrestricted audio license or permission for commercial use. See [Iblīs sources and recording notes](docs/iblis-sources.md).
+**Iblīs · The First Refusal** is a separate English-only collection with 12 chapters of about three to four minutes each. Its AI-generated narration accompanies a script sourced to the Qur’an and ṣaḥīḥ hadith; quoted dialogue is English paraphrase. See [Iblīs sources and recording notes](docs/iblis-sources.md).
 
 ## The idea: images that follow the voice
 
