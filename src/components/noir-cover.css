@@ -22,3 +22,6 @@
   filter:grayscale(1) brightness(2.7) sepia(1) saturate(6) hue-rotate(-35deg);
   mask-image:radial-gradient(ellipse 22% 32% at 61% 62%,black 28%,transparent);
 }
+/* Yusuf artwork has its color accents baked in; don't mask them away. */
+.noir-cover[data-art^="yusuf-c"] img {filter:none}
+.noir-cover[data-art^="yusuf-c"] .cover-light {display:none}

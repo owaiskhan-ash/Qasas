@@ -1,6 +1,6 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
-import { allChapters, chapterById, chapterNarrationLanguage, nextChapter, nextQueuedChapter, playableChapters, readyStories, stories } from '../src/data/stories'
+import { categories, allChapters, chapterById, chapterNarrationLanguage, nextChapter, nextQueuedChapter, playableChapters, readyStories, stories } from '../src/data/stories'
 import { libraryCategories } from '../src/data/libraryCategories'
 import { estimateSpan, quoteSpans, speechSpans, splitSentences } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
@@ -130,15 +130,15 @@ ok('Hud shelf and playable nights follow its status',
 ok('Hud site page and artwork follow its status',
   fsMod.existsSync('site/stories/hud/index.html') === hudUnlocked &&
     fsMod.existsSync('site/assets/scenes/hud-ahqaf.jpg') === hudUnlocked)
-for (const id of ['adam', 'nuh']) {
-  const lockedStory = stories.find((s) => s.id === id)
-  ok(`${id} is locked`,
-    lockedStory?.status === 'soon' &&
-      !readyStories.some((s) => s.id === id) &&
-      !allChapters.some((c) => c.storyId === id))
-}
-ok('locked Adam and Nuh have no public site pages',
-  !fsMod.existsSync('site/stories/adam/index.html') && !fsMod.existsSync('site/stories/nuh/index.html'))
+const adamStory = stories.find((s) => s.id === 'adam')
+ok('Adam is unlocked with seven playable chapters',
+  adamStory?.status === 'ready' && readyStories.some((s) => s.id === 'adam') &&
+    allChapters.filter((c) => c.storyId === 'adam').length === 7)
+const nuhStory = stories.find((s) => s.id === 'nuh')
+ok('Nuh remains locked', nuhStory?.status === 'soon' &&
+  !readyStories.some((s) => s.id === 'nuh') && !allChapters.some((c) => c.storyId === 'nuh'))
+ok('site pages follow Adam and Nuh availability',
+  fsMod.existsSync('site/stories/adam/index.html') && !fsMod.existsSync('site/stories/nuh/index.html'))
 ok('Hud draft has Roman Hinglish for every English scene', hudScenes.every((s) => !!s.textHi))
 const hudClips = hudChapters.flatMap((c) => c.scenes.flatMap((_, i) => [
   `public/audio/en/${c.id}-${i}.mp3`,
@@ -499,8 +499,8 @@ const hudManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/hud-/.te
 ok('Hud audio manifest entries follow its status',
   hudManifestKeys.length === (hudUnlocked ? hudChapters.length * 2 : 0),
   `${hudManifestKeys.length} entries`)
-const lockedManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/(adam|nuh)-/.test(key))
-ok('locked Adam and Nuh clips stay out of the playback manifest',
+const lockedManifestKeys = Object.keys(manifest).filter((key) => /^[a-z]+\/nuh-/.test(key))
+ok('locked Nuh clips stay out of the playback manifest',
   lockedManifestKeys.length === 0, lockedManifestKeys.join(', '))
 const hiIncomplete: string[] = []
 for (const c of allChapters) {
@@ -1984,6 +1984,9 @@ for (const s of stories) {
   usedAppImages.add(s.cover)
   for (const c of s.chapters) for (const sc of c.scenes) usedAppImages.add(sc.image)
 }
+// Category art and the player's fallback / Yusuf card art are also used.
+for (const category of categories) usedAppImages.add(category.image)
+usedAppImages.add('stars.png')
 const shippedAppImages = fsMod.readdirSync('public/assets/scenes')
 const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f))
 ok('no unused scene paintings ship in public/assets/scenes', unusedAppImages.length === 0, unusedAppImages.join(', '))
