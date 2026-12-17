@@ -116,33 +116,6 @@
 .tonight-card__meta { color: #b3ac9e; }
 .tonight-card__play { background: #191710cc; color: #e2bd66; border: 1px solid #c6a24b70; }
 
-/* ── Mini player ────────────────────────────────────────────── */
-.miniplayer { position: absolute; left: 10px; right: 10px; bottom: 82px; z-index: 30; }
-.miniplayer__card { overflow: hidden; border-radius: 14px; animation: fadeIn 400ms ease both; }
-.miniplayer__row { display: flex; align-items: center; gap: 11px; padding: 10px 12px; }
-.miniplayer__art-btn { border: 0; padding: 0; background: none; flex: 0 0 auto; cursor: pointer; line-height: 0; border-radius: 3px; }
-.miniplayer__art { width: 44px; height: 44px; flex: 0 0 auto; object-fit: cover; cursor: pointer; }
-.miniplayer__body { flex: 1; min-width: 0; cursor: pointer; }
-.miniplayer__kicker { font-family: var(--q-mono-font); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; }
-.miniplayer__title { font-family: var(--q-display-font); font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-.miniplayer__play { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; cursor: pointer; }
-.miniplayer__skip { border: 0; background: none; padding: 0; cursor: pointer; font-family: var(--q-mono-font); font-size: 8.5px; letter-spacing: 1px; }
-.miniplayer__open { border: 0; background: none; display: flex; align-items: center; padding: 0; cursor: pointer; }
-.miniplayer__track { height: 14px; display: flex; align-items: center; cursor: pointer; }
-.miniplayer__rail { position: relative; height: 2px; width: 100%; }
-.miniplayer__fill { position: absolute; inset: 0; transition: width 300ms linear; }
-
-.miniplayer__card { background: rgba(14, 16, 19, 0.97); border: 1px solid #171a1e; backdrop-filter: blur(14px); box-shadow: 0 18px 34px -18px #000; }
-.miniplayer__art { border-radius: 3px; filter: saturate(0.8); }
-.miniplayer__kicker { color: #c9a227; }
-.miniplayer__title { color: #e8e2d6; }
-.miniplayer__play { border: 1px solid #c9a22770; background: transparent; color: #c9a227; }
-.miniplayer__skip { color: #8c8a85; }
-.miniplayer__open { color: #7e7b74; }
-.miniplayer__track { background: #0e1013; }
-.miniplayer__rail { background: #211f1b; }
-.miniplayer__fill { background: #c9a227; }
-
 /* The hero keeps the original single line of type: no audio chip. */
 .feature-chapter__audio { display: none; }
 .feature-chapter__strip { padding-right: 18px; }

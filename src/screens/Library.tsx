@@ -62,6 +62,7 @@ export function StoryDetail({ storyId, onBack, onOpenChapter }: {
   return <ChapterCollection
     id={story.id}
     title={story.prophet}
+    arabic={story.arabic}
     subtitle={story.title}
     cover={story.cover}
     chapters={allChapters.filter((chapter) => chapter.storyId === story.id)}

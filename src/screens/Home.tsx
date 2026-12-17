@@ -1,3 +1,7 @@
+import { tick } from '../lib/haptics'
+import { NoirCover } from '../components/NoirCover'
+import { useRef, useState } from 'react'
+import './home.css'
 import { allChapters, readyStories, asset } from '../data/stories'
 import { useProgress } from '../lib/store'
 import { chapterSeconds } from '../lib/catalog'
@@ -16,17 +20,34 @@ export function Home({ onOpenChapter, onOpenStory, onBrowseCategories }: {
     .filter((chapter) => progress[chapter.id] && !progress[chapter.id].done)
     .sort((a, b) => progress[b.id].at - progress[a.id].at)[0]
   const featured = resume ?? allChapters[0]
+  const rail = useRef<HTMLDivElement>(null)
+  const [slide, setSlide] = useState(0)
+  const chapters = [featured, ...readyStories
+    .filter(story => story.id !== featured.storyId)
+    .map(story => allChapters.find(c => c.storyId === story.id)!)]
   const tonight = allChapters[0]
   const tonightMinutes = Math.max(1, Math.round(chapterSeconds(tonight.id, lang) / 60))
 
   return (
     <div className="library-page home-page">
-      <header className="page-heading home-heading">
-        <h1>A story awaits.</h1>
-        <p className="home-heading__sub">Listen to timeless stories.</p>
-      </header>
-
-      {featured && <FeatureChapter chapter={featured} resume={!!resume} onOpen={onOpenChapter} />}
+      <section className="marquee" aria-label="Featured stories" aria-roledescription="carousel">
+        <div className="marquee-track" ref={rail} onScroll={event => {
+          const track = event.currentTarget
+          setSlide(Math.round(track.scrollLeft / track.clientWidth))
+        }}>
+          {chapters.map((chapter, i) =>
+            <FeatureChapter key={chapter.storyId} chapter={chapter} resume={i === 0 && !!resume} onOpen={onOpenChapter} active={slide === i} onDetails={() => onOpenStory(chapter.storyId)} />
+          )}
+        </div>
+        <div className="marquee-pages">
+          {chapters.map((chapter, i) => <button key={chapter.id} aria-label={`Show ${chapter.storyTitle}`}
+            aria-current={i === slide} onClick={() => {
+              tick()
+              const track = rail.current
+              if (track) track.scrollTo({left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+            }} />)}
+        </div>
+      </section>
 
       <section aria-label="Popular stories">
         <SectionHeading title="Popular stories">
@@ -38,6 +59,7 @@ export function Home({ onOpenChapter, onOpenStory, onBrowseCategories }: {
             title={story.prophet}
             arabic={story.arabic}
             cover={story.cover}
+            illuminated
             count={story.chapters.length}
             completed={story.chapters.filter((chapter) => progress[chapter.id]?.done).length}
             onOpen={() => onOpenStory(story.id)}
@@ -49,13 +71,13 @@ export function Home({ onOpenChapter, onOpenStory, onBrowseCategories }: {
         <SectionHeading title="For tonight">
           <button type="button" className="text-link" onClick={onBrowseCategories}>See all <ChevronRight size={13} /></button>
         </SectionHeading>
-        <button type="button" className="tonight-card q-tile" onClick={() => onOpenChapter(tonight)} aria-label={`Before you sleep: ${tonight.title}, ${tonightMinutes} minutes`}>
+        <button type="button" className="tonight-card q-tile" onClick={() => onOpenChapter(tonight)} aria-label={`Before you sleep: ${tonight.title}, ${tonightMinutes} min`}>
           <span className="tonight-card__art">
-            <img src={asset(tonight.scenes[0]?.image ?? '')} alt="" loading="lazy" decoding="async" />
+            <NoirCover image={asset(tonight.scenes[0].image)} art={tonight.scenes[0].image} />
           </span>
           <span className="tonight-card__body">
-            <span className="tonight-card__title">Before you sleep</span>
-            <span className="tonight-card__meta">A calming tale · {tonightMinutes} min</span>
+            <span className="tonight-card__title">{tonight.title}</span>
+            <span className="tonight-card__meta">{tonight.storyTitle} · {tonightMinutes} min</span>
           </span>
           <span className="tonight-card__play" aria-hidden="true"><PlayIcon size={20} /></span>
         </button>

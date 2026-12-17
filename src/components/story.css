@@ -1,0 +1,67 @@
+.app-shell:has(.collection-page) .app-header {
+  position:absolute; inset:0 0 auto; border:none; box-shadow:none;
+  background:linear-gradient(#050608df,transparent);
+  padding-inline:18px;
+}
+.app-shell:has(.collection-page) .app-header button {
+  color:#f2eee5; background:#09090b87; border:1px solid #fff2;
+  backdrop-filter:blur(9px); border-radius:24px; min-height:38px; min-width:38px;
+}
+.app-shell:has(.collection-page) .app-content {scroll-padding-top:64px}
+.library-page.collection-page {padding:0 0 25px; --gutter:clamp(17px,5.4vw,24px)}
+.story-poster {position:relative; isolation:isolate; padding-top:clamp(158px,26svh,255px)}
+.poster-art {position:absolute; inset:0 0 auto; height:calc(clamp(158px,26svh,255px) + 110px); overflow:hidden; z-index:-1}
+.poster-art::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,#0003,transparent 25%,transparent 45%,#07080a75 61%,#07080aef 89%,#07080a),
+    linear-gradient(70deg,#0009,transparent 65%);
+}
+.poster-art [data-art="cover-yusuf.png"] img {object-position:62% 50%}
+.poster-art [data-art="cover-yusuf.png"] .cover-light {
+  mask-image:radial-gradient(ellipse 35% 32% at 79% 58%,black 38%,transparent);
+  filter:saturate(4.3) brightness(1.32);
+}
+.poster-art [data-art="cover-hud.png"] .cover-light {filter:saturate(2.6) brightness(1.6)}
+.poster-art [data-art="cover-maryam.png"] {height:77%}
+.poster-art [data-art="cover-maryam.png"] .cover-light {filter:saturate(2.1) brightness(1.6)}
+.poster-art [data-art="cover-maryam.png"]::after {
+  content:"";position:absolute;inset:0;background:linear-gradient(transparent 85%,#07080a)
+}
+.poster-credits,.episodes {padding-inline:var(--gutter)}
+.poster-name {display:flex;gap:20px;align-items:baseline;text-shadow:0 3px 14px #000}
+.poster-name h1 {font:normal clamp(50px,8.6svh,69px)/1 var(--q-display-font); color:#fff8ea; margin:0}
+.poster-name span {font:normal 34px/1 Amiri; color:#ffda88;text-shadow:0 0 17px #ffc15077,0 1px 8px #000}
+.poster-subtitle,.episode-number {font:10px/1.6 var(--q-mono-font); color:#e8bf71; text-transform:uppercase; letter-spacing:1.8px}
+.poster-credits p {font-size:14px;line-height:1.48;color:#d2d0cb;margin:10px 0 0; text-wrap:pretty}
+.poster-play {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%; min-height:46px; margin:17px 0 0; border-radius:24px;
+  font:760 14px var(--q-body-font); color:#1d1408; cursor:pointer;
+  background:linear-gradient(110deg,#f6dda3,#e6b95f);
+  box-shadow:0 4px 22px #eaba5221,inset 0 1px #ffeec2;
+}
+.episodes .section-heading {margin:17px 0 2px}
+.episodes .section-heading h2 {font:normal 22px/1.25 Amiri}
+.episodes .download-all {color:#e4c17a; font-size:11px; gap:6px}
+.episode {position:relative; border-top:1px solid #ffffff17; display:flex; align-items:center; gap:6px}
+.episode button {cursor:pointer}
+.episode-open {flex:1; min-width:0; display:flex;align-items:center;gap:15px;text-align:left;padding:13px 0}
+.episode-still {flex:none; width:37%; aspect-ratio:1.65; position:relative; overflow:hidden; border-radius:8px; border:1px solid #fff2}
+.episode-icon {position:absolute; inset:0; margin:auto; display:grid;place-items:center; width:30px;height:30px;border-radius:50%; background:#08080888;color:#fff4db;border:1px solid #fff7}
+.episode-progress {position:absolute;bottom:0;left:0;height:3px;background:#e6c074}
+.episode-number {font-size:9px;letter-spacing:1.5px}
+.episode-copy {display:grid;gap:4px;min-width:0}
+.episode-title {font:normal 21px/1.1 Amiri; color:#f4eee5; text-wrap:pretty}
+.episode-time {display:flex;align-items:center;gap:10px;font:10px var(--q-mono-font);color:#b8b6b3}
+.episode-time span {font:11px var(--q-body-font);color:#dcbc77}
+.episode[data-current=true] .episode-still {border-color:#dfbc72}
+.episode .chapter-options {position:relative;inset:auto}
+.episode .chapter-options__trigger {width:40px;height:44px;border:0;background:transparent}
+.episode .chapter-options[data-open=true] {z-index:5}
+.episode:last-child .chapter-options__panel {top:auto;bottom:40px}
+@media(prefers-reduced-motion:no-preference) {
+  .poster-art .noir-cover {animation:poster-focus 1.8s cubic-bezier(.18,.62,.3,1) both}
+  .poster-name {animation:poster-appear .75s ease-out both}
+  @keyframes poster-focus {from {transform:scale(1.08);opacity:.45}}
+  @keyframes poster-appear {from {opacity:0;transform:translateY(9px)}}
+}

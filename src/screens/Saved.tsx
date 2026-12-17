@@ -1,3 +1,4 @@
+import { NoirCover } from '../components/NoirCover'
 import { useState, type ReactNode } from 'react'
 import { asset, chapterById } from '../data/stories'
 import { verseText } from '../data/verses'
@@ -61,7 +62,7 @@ export function Saved({ onOpen, onBrowse }: { onOpen: OpenChapter; onBrowse: () 
           if (!chapter || !scene) return null
           return <article key={`${moment.chapterId}:${moment.scene}`} className="chapter-card saved-moment q-tile">
             <button type="button" className="chapter-card__open" onClick={() => onOpen(chapter, moment.scene)} aria-label={`Play saved moment: ${scene.caption}`}>
-              <span className="chapter-card__art"><img src={asset(scene.image)} alt="" loading="lazy" /><span className="chapter-card__play"><PlayIcon size={20} /></span></span>
+              <span className="chapter-card__art"><NoirCover image={asset(scene.image)} art={scene.image} /><span className="chapter-card__play"><PlayIcon size={20} /></span></span>
               <span className="chapter-card__body"><span className="chapter-card__collection">{chapter.storyTitle} · Ch. {chapter.index + 1}</span><span className="chapter-card__title">{scene.caption}</span><span className="chapter-card__meta">Scene {moment.scene + 1}</span></span>
             </button>
             <button type="button" className="saved-remove" aria-label={`Remove saved moment ${scene.caption}`} onClick={() => momentsStore.remove(moment.chapterId, moment.scene)}><CloseIcon size={15} /></button>

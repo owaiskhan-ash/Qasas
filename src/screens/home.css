@@ -1,0 +1,103 @@
+.app-shell:has(.home-page) .app-header {
+  position:absolute; inset:0 0 auto; border:none; box-shadow:none;
+  background:linear-gradient(#050608ed,#05060887 60%,transparent);
+}
+.app-shell:has(.home-page) .app-header button {color:#eee8de}
+.library-page.home-page {padding:0 0 28px}
+.home-page > section:not(.marquee) {padding-inline:21px}
+.home-page .story-rail {margin-inline:-21px; padding-inline:21px; scroll-padding-inline:21px}
+.home-page .section-heading {margin:4px 0 4px}
+.home-page .section-heading h2 {font:normal 24px/1.2 var(--q-display-font)}
+.marquee {position:relative; isolation:isolate}
+.marquee-track {
+  display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+}
+.marquee-slide {
+  flex:none; width:100%; position:relative; overflow:hidden; isolation:isolate;
+  height:clamp(352px,56svh,505px); scroll-snap-align:center; scroll-snap-stop:always;
+  display:flex; align-items:flex-end; justify-content:center; text-align:center;
+}
+.marquee-slide .noir-cover {height:66%;z-index:-2}
+.marquee-slide .noir-cover[data-art="cover-maryam.png"] {height:46%;top:0}
+.marquee-slide .noir-cover[data-art="stars.png"] {height:min(61%,74vw);top:1%}
+.marquee-slide .noir-cover[data-art="stars.png"] img {filter:grayscale(1) brightness(1.65) contrast(1.15)}
+.marquee-slide::before {
+  content:"";position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(transparent 33%,#07080a55 43%,#07080a 61%),
+    radial-gradient(ellipse at 50% 35%,transparent 31%,#07080a99 75%);
+}
+.marquee-slide:has([data-art="cover-maryam.png"])::before {
+  background:linear-gradient(transparent 32%,#07080a55 40%,#07080a 46%);
+}
+.marquee-copy {width:100%; padding:0 18px 34px; text-shadow:0 2px 12px #000}
+.marquee-meta {font:10px var(--q-mono-font); color:#f3cf84; text-transform:uppercase; letter-spacing:2px}
+.marquee-meta span {margin:0 5px}
+.marquee-copy h1 {font:normal clamp(46px,7.2svh,66px)/1.12 var(--q-display-font);margin:6px 0 0;color:#fff9ed}
+.marquee-copy p {
+  color:#e1ded9; font-size:14px; line-height:1.34; margin:0 auto 11px; max-width:275px;
+  text-wrap:balance; min-height:2.8em; display:grid; align-items:center;
+}
+.marquee-play {
+  color:#1c1306; font:750 14px var(--q-body-font); border-radius:30px; cursor:pointer;
+  background:linear-gradient(115deg,#f9dfa1,#dfb35d); position:relative; overflow:hidden;
+  box-shadow:inset 0 1px #fff3c2,0 3px 24px #d5972526; display:inline-flex;
+  align-items:center; justify-content:center; gap:9px; min-height:43px; padding:0 25px;
+}
+.marquee-progress {position:absolute;left:0;bottom:0;height:4px;background:#96631a}
+.marquee-pages {position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex}
+.marquee-pages button {width:29px;height:34px;cursor:pointer;display:grid;place-items:center}
+.marquee-pages button::before {content:"";height:4px;width:6px;background:#525154;border-radius:3px}
+.marquee-pages button[aria-current=true]::before {background:#f3cd7d;width:23px;box-shadow:0 0 8px #ffb84266}
+.home-page .tonight-card__art {position:relative;width:84px;height:56px}
+@media(prefers-reduced-motion:no-preference) {
+  .marquee-slide:not([inert]) .noir-cover {animation:home-pan 22s ease-in-out alternate infinite}
+  .marquee-slide:not([inert]) .noir-cover g:nth-child(odd) {animation:glimmer 4s ease-in-out infinite alternate}
+  @keyframes home-pan {to {transform:scale(1.075) translateX(-1%)}}
+  @keyframes glimmer {from {opacity:.58} to {opacity:1}}
+}
+.home-page .marquee-meta { text-shadow:0 1px 4px #000,0 0 12px #000 }
+.app-shell:has(.home-page) .app-content {scroll-padding-top:70px}
+.marquee-actions {display:flex;justify-content:center;align-items:center;gap:10px}
+.marquee-info {
+  display:grid;place-items:center; width:43px;height:43px;cursor:pointer;
+  border-radius:50%;color:#eee9dc;border:1px solid #fff3;background:#ffffff0c;
+}
+.home-page .story-rail {
+  grid-auto-columns:calc((100% - 20px)/3); gap:10px;
+  padding-top:3px; padding-bottom:12px;
+}
+.home-page .story-card {
+  height:clamp(133px,22svh,185px);border:1px solid #fff2;border-radius:13px;
+  box-shadow:0 4px 9px #0005;
+}
+.home-page .story-card__art::after {
+  background:linear-gradient(#0006,transparent 27%,transparent 42%,#030405cc 74%,#07080af5)
+}
+.home-page .story-card__body {inset:auto 6px 12px;text-align:center;gap:1px}
+.home-page .story-card__footer {justify-content:center; font-size:10.5px;color:#cdc7bc}
+.home-page .story-card__footer > span:first-child {display:block;text-wrap:balance}
+.home-page .story-card__arrow,.home-page .story-card__footer svg {display:none}
+.home-page .story-card__arabic {font-size:24px;color:#ffe0a2;z-index:2;top:12px;right:10px;line-height:1}
+.home-page .story-card__title {font-size:clamp(21px,6.4vw,27px);line-height:1.06;letter-spacing:-.45px;margin:0}
+.home-page .story-card [data-art="cover-maryam.png"] img {object-position:47% center}
+.home-page .story-card [data-art="cover-maryam.png"] {height:74%;mask-image:linear-gradient(black 80%,transparent)}
+.home-page .story-card [data-art="cover-maryam.png"] .cover-light {filter:brightness(1.65) saturate(2)}
+.home-page .story-card [data-art="cover-hud.png"] {height:88%;mask-image:linear-gradient(black 70%,transparent)}
+.home-page .story-card [data-art="cover-hud.png"] .cover-light {filter:saturate(2.8) brightness(1.9)}
+.home-page .story-card [data-art="cover-yusuf.png"] img {object-position:61% center}
+.home-page .story-card [data-art="cover-yusuf.png"] .cover-light {
+  mask-image:radial-gradient(ellipse 48% 31% at 72% 57%,black 38%,transparent);
+  filter:brightness(1.43) saturate(4)
+}
+.home-page .text-link {color:#ecc67d;font-size:12px}
+.home-page .tonight-card {border-radius:14px;background:linear-gradient(110deg,#191919,#101114)}
+.home-page .tonight-card__title {font-size:20px;line-height:1.15}
+.app-shell:has(.mini) .marquee-slide {height:clamp(322px,49svh,465px)}
+.app-shell:has(.mini) .home-page .story-card {height:clamp(125px,19svh,173px)}
+@media(max-height:730px) {
+  .marquee-copy h1 {font-size:43px}
+  .marquee-copy p {font-size:13px;margin-bottom:8px;min-height:2.55em}
+  .marquee-meta {font-size:10px}
+  .marquee-copy {padding-bottom:32px}
+}

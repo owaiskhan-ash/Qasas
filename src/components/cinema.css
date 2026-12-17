@@ -1,0 +1,132 @@
+.noir {
+  position:absolute; inset:0; z-index:40; display:flex; flex-direction:column;
+  background:#060709; color:#fff8ec; overflow:hidden; --light:#ffbd42;
+  --gold:#f1ce87; --soft:#c5c3bd;
+}
+.noir[data-story=iblis] { --light:#ff5514 }
+.noir[data-story=maryam] { --light:#49efbf }
+.noir[data-story=hud] { --light:#ff962f }
+.noir-art,.noir-frame,.noir-motion,.noir-motion img,.noir-motion svg,.noir-art::after,.noir-surface {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.noir-art { overflow:hidden; transition:opacity .65s; pointer-events:none }
+.noir-frame { opacity:0; transition-property:opacity }
+.noir-frame[data-active=true] { opacity:1 }
+.noir-motion { height:76%; isolation:isolate }
+.noir-motion img { filter:grayscale(1) contrast(1.1) brightness(1.18) }
+.noir-motion::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 22% 19% at 54% 46%,var(--light),transparent);
+  mix-blend-mode:overlay;
+}
+.noir-motion[data-art="stars.png"]::after,.noir-motion[data-art="adam-c1-clay.png"]::after {display:none}
+/* Fit the entire arc of stars even on a tall phone. Keep image and light
+   overlay in the same frame so they track together during the camera move. */
+.noir-motion[data-art="stars.png"] .noir-cover {
+  top:50%; height:min(100%,74vw,355px); transform:translateY(-50%);
+  mask-image:linear-gradient(transparent,black 20%,black 79%,transparent);
+}
+.noir-frame[data-active=true] .noir-motion[data-art="stars.png"] {animation-name:star-drift}
+@keyframes star-drift {to {transform:scale(1.055)}}
+.noir-motion[data-art="stars.png"] img {filter:grayscale(1) brightness(1.65) contrast(1.12)}
+.noir-motion svg.clay-light {
+  left:65%; transform:translateX(-65%); width:auto; min-width:100%; max-width:none;
+  aspect-ratio:1280/543; fill:none; stroke:#ffe09a; stroke-width:2.3; stroke-linecap:round;
+  filter:drop-shadow(0 0 3px #ff5800) drop-shadow(0 0 8px #ff4900) drop-shadow(0 0 15px #ff5500);
+}
+.noir-frame[data-active=true] .noir-motion { animation:noir-drift 26s ease-in-out infinite alternate }
+@keyframes noir-drift { to {transform:scale(1.105) translateX(-1.2%)} }
+.noir-art::after {
+  content:""; background:linear-gradient(#030406e8, #04040577 15%, transparent 30%,transparent 41%,#060709b8 55%,#060709 75%);
+}
+.noir-surface { background:none; border:0; cursor:pointer }
+.noir-top,.noir-transport,.noir-subtitles,.noir-listen {position:relative;transition:opacity .35s,transform .55s}
+.noir-top {
+  display:grid;grid-template-columns:42px 1fr 42px; align-items:start; gap:7px;
+  padding:max(18px,env(safe-area-inset-top)) 17px 0;
+}
+.noir-top button,.noir-top .noir-language {
+  display:grid;place-items:center; border-radius:50%;width:42px;height:42px;
+  color:#f8f4e8; border:1px solid #ffffff38;
+  background:#07080a66;backdrop-filter:blur(12px);
+}
+.noir button {cursor:pointer}
+.noir-language {font:12px var(--q-mono-font);letter-spacing:1px}
+.noir-title {text-align:center;pointer-events:none;text-shadow:0 2px 12px #000;min-width:0}
+.noir-title span {font:10px var(--q-mono-font);letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
+.noir-title h1 {font:clamp(27px,4.6svh,37px)/1.12 Amiri; margin:5px 0 0;text-wrap:balance}
+.noir-title small {display:block;font-size:10px;color:#f1e8d5}
+.noir-subtitles {
+  margin:auto 0 0; text-align:center; padding:0 6% clamp(24px,5vh,50px); line-height:1.43;
+  text-wrap:balance; text-shadow:0 2px 5px #000,0 1px 16px #000; pointer-events:none; min-height:0;
+}
+.noir-subtitles div {animation:noir-caption .3s ease-out}
+@keyframes noir-caption {from {opacity:0;transform:translateY(4px)}}
+.noir[data-idle=true] :is(.noir-top,.noir-transport,.noir-listen) {opacity:0;pointer-events:none}
+.noir[data-idle=true] .noir-subtitles {transform:translateY(125px);transition-delay:.14s}
+.noir[data-mode=Listen] .noir-art {opacity:.52}
+.noir[data-mode=Listen][data-idle=true] .noir-art {opacity:.16}
+.noir-listen {pointer-events:none;margin:auto; text-align:center;font:24px/1.2 Amiri; text-shadow:0 2px 5px #000; padding:12px}
+.noir-listen div {display:flex; align-items:center; justify-content:center; gap:5px; margin-bottom:14px}
+.noir-listen i {width:2px;border-radius:4px;background:var(--gold);box-shadow:0 0 8px #ffac2c99}
+.noir-listen[data-playing=true] i {animation:listen-pulse 1s ease-in-out alternate infinite}
+@keyframes listen-pulse {to{transform:scaleY(.2)}}
+.noir[data-mode="Read Along"] .noir-motion {height:32%}
+.noir[data-mode="Read Along"] .noir-art::after {background:linear-gradient(#000c,#0006 12%,#07080a 28%)}
+.noir[data-mode="Read Along"] .noir-top {padding-bottom:clamp(20px,5vh,60px);background:linear-gradient(transparent 50%,#07080a)}
+.noir-transport {flex:none;padding:8px 20px calc(18px + env(safe-area-inset-bottom));transition-delay:.15s}
+.noir[data-idle=true] .noir-transport {transition-delay:0s}
+.noir-tools,.noir-modes,.noir-settings,.noir-times,.noir-buttons {display:flex;align-items:center}
+.noir-tools {gap:12px;margin-bottom:5px}
+.noir-modes {flex:1;padding:3px;background:#ffffff0d;border:1px solid #ffffff16;border-radius:30px}
+.noir-modes button {
+  font-size:12px; font-weight:650; color:var(--soft); padding:9px 2px; border-radius:22px;
+  white-space:nowrap;flex:1;line-height:1.3;
+}
+.noir-modes button:nth-child(2) {flex:1.25}
+.noir-modes button[aria-pressed=true] {color:var(--gold);background:#f5cf8421;box-shadow:inset 0 0 0 1px #edca8144}
+.noir-settings {gap:6px;min-height:44px;justify-content:center;color:#e6e2da;font-size:13px;font-weight:650}
+.noir-settings[data-timer=true] {color:var(--gold)}
+.noir-seek {height:32px;position:relative;display:grid;align-items:center}
+.noir-track {position:relative;height:3px;margin:0 6px;background:#ffffff36;border-radius:4px}
+.noir-track span {display:block;height:100%;background:var(--gold);box-shadow:0 0 8px #eeb44677}
+.noir-track i {position:absolute;width:2px;height:7px;top:-2px;background:#c8bc9e;border-radius:3px}
+.noir-seek input {position:absolute;inset:0;appearance:none;width:100%;height:100%;margin:0;background:transparent;cursor:pointer;touch-action:none}
+.noir-seek input::-webkit-slider-thumb {appearance:none;width:12px;height:12px;background:#ffdd90;box-shadow:0 0 14px #ffb635aa;border-radius:50%}
+.noir-seek input::-moz-range-thumb {width:12px;height:12px;background:#ffdd90;box-shadow:0 0 14px #ffb635aa;border-radius:50%;border:0}
+.noir-times {justify-content:space-between;color:var(--soft);font:11px var(--q-mono-font);margin:-3px 2px 12px;pointer-events:none}
+.noir-times span:nth-child(2) {color:#c7b68e;letter-spacing:1.7px;font-size:9px;text-transform:uppercase}
+.noir-buttons {justify-content:space-between}
+.noir-buttons button {display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;min-height:46px;gap:4px;font-size:10px;font-weight:600;color:var(--soft)}
+.noir-buttons button[aria-pressed=true] {color:var(--gold)}
+.noir-buttons button[aria-pressed=true] path {fill:currentColor}
+.noir-buttons .noir-play {
+  position:relative;width:66px;height:66px;border-radius:50%;color:#211805;
+  background:linear-gradient(135deg,#fff0c3,#e2af50);
+  box-shadow:inset 0 1px 1px #ffffffaa,0 2px 24px #ffbf442e;
+}
+.noir-sleep {position:absolute;inset:-5px;border:1px solid var(--gold);border-radius:50%}
+.noir-sheet {max-height:95%;overflow-y:auto;overscroll-behavior:contain}
+.noir-sheet .q-chip {letter-spacing:.3px!important;font-size:11px!important;padding:10px 11px!important}
+.noir-sheet > div > div {flex-wrap:wrap}
+.noir-sheet > div > div:first-child {color:#c8bfac!important;font-size:10px!important}
+@media(max-width:355px) {
+  .noir-transport {padding-inline:12px}
+  .noir-tools {gap:7px}
+  .noir-modes button {font-size:11px}
+  .noir-top {padding-inline:12px}
+  .noir-title span {letter-spacing:1px;font-size:9px}
+}
+@media(max-height:600px) {
+  .noir-title h1 {font-size:24px}
+  .noir-top {padding-top:max(8px,env(safe-area-inset-top))}
+  .noir[data-mode="Read Along"] .noir-top {padding-bottom:8px}
+  .noir-subtitles {padding-bottom:8px}
+  .noir-subtitles div {font-size:17px!important}
+  .noir-tools {margin:0}
+  .noir-transport {padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .noir-buttons .noir-play {width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .noir * {animation:none!important;transition:none!important}
+}
