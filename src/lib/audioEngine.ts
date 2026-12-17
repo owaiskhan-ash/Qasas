@@ -26,6 +26,7 @@ import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
 import { findSilences, lineUp } from './silences'
 import { sceneTiming } from '../data/seasonTimings'
+import { chapterById, chapterNarrationLanguage } from '../data/stories'
 
 type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
@@ -503,7 +504,7 @@ class AudioEngine {
     scenes: SceneInput[],
     meta?: { title: string; album: string; cover?: string },
   ) {
-    const lang = langStore.get()
+    const lang = chapterNarrationLanguage(chapterById(chapterId), langStore.get())
     if (this.snap.chapterId === chapterId && this.snap.ready && lang === this.loadedLang) return
     this.stopGap()
     this.cancelCue()
@@ -525,7 +526,7 @@ class AudioEngine {
     if (ticket !== this.loadTicket) return
 
     this.scenesCache = scenes
-    this.loadedLang = langStore.get()
+    this.loadedLang = chapterNarrationLanguage(chapterById(chapterId), langStore.get())
     const rawFound = (this.clipsByChapter[`${this.loadedLang}/${chapterId}`] ??
       this.clipsByChapter[chapterId] ??
       []) as Clip[]
@@ -1157,6 +1158,7 @@ class AudioEngine {
   /** Re-load the current chapter in a new narration language. */
   reloadForLanguage() {
     if (!this.snap.chapterId || !this.scenesCache.length) return
+    if (chapterNarrationLanguage(chapterById(this.snap.chapterId), langStore.get()) === this.loadedLang) return
     const wasPlaying = this.snap.playing
     const scene = this.snap.sceneIndex
     // Seconds into the current scene, so the switch resumes mid-sentence

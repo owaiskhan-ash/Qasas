@@ -1,4 +1,4 @@
-import { iblisStory } from './iblis.ts'
+import { iblisStory, iblisScriptChapters } from './iblis.ts'
 
 /**
  * Qasas: the script.
@@ -15,7 +15,7 @@ import { iblisStory } from './iblis.ts'
  *   weak          ONLY ever appears in `leftOut`, never in narration
  */
 
-export type Ref = { work: string; loc: string; degree?: 'quran' | 'sahih' | 'hasan' | 'tafsir' }
+export type Ref = { work: string; loc: string; degree?: 'quran' | 'sahih' | 'hasan' | 'tafsir'; url?: string }
 
 export type Scene = {
   id: string
@@ -45,6 +45,7 @@ export type Chapter = {
   leftOut?: { claim: string; reason: string }[]
   /** Languages that actually have a recording. Omitted means all of them. */
   audioLanguages?: ('en' | 'hi')[]
+  narrationCredit?: string
 }
 
 export type Story = {
@@ -57,6 +58,8 @@ export type Story = {
   cover: string
   accent: string
   status: 'ready' | 'soon'
+  section?: 'unseen'
+  narrationCredit?: string
   chapters: Chapter[]
 }
 
@@ -2886,7 +2889,7 @@ export const stories: Story[] = [
   },
 ]
 
-export const readyStories = stories.filter((s) => s.status === 'ready' && s.chapters.length > 0)
+export const readyStories = stories.filter((s) => s.status === 'ready' && s.section !== 'unseen' && s.chapters.length > 0)
 
 export type ChapterRef = Chapter & { storyId: string; storyTitle: string; index: number }
 
@@ -2896,16 +2899,36 @@ export const roman = [
   'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII',
 ] as const
 
-export const allChapters: ChapterRef[] = stories.flatMap((s) =>
-  s.status === 'ready'
-    ? s.chapters.map((c, i) => ({ ...c, storyId: s.id, storyTitle: s.prophet, index: i }))
-    : [],
+export const allChapters: ChapterRef[] = readyStories.flatMap((story) =>
+  story.chapters.map((chapter, index) => ({ ...chapter, storyId: story.id, storyTitle: story.prophet, index })),
 )
 
-export const chapterById = (id: string): ChapterRef | undefined => allChapters.find((c) => c.id === id)
+/** Shared playback can address Iblīs without adding it to the Prophets shelf. */
+export const playableChapters: ChapterRef[] = [
+  ...allChapters,
+  ...(iblisStory.status === 'ready' ? iblisScriptChapters : []),
+]
+
+export const chapterById = (id: string): ChapterRef | undefined => playableChapters.find((c) => c.id === id)
+const isUnseenChapter = (chapter: ChapterRef) => chapter.storyId === iblisStory.id
 export const nextChapter = (id: string): ChapterRef | undefined => {
-  const i = allChapters.findIndex((c) => c.id === id)
-  return i >= 0 && i < allChapters.length - 1 ? allChapters[i + 1] : undefined
+  const chapter = chapterById(id)
+  if (!chapter) return undefined
+  const order = isUnseenChapter(chapter) ? iblisScriptChapters : allChapters
+  const i = order.findIndex((c) => c.id === id)
+  return i >= 0 ? order[i + 1] : undefined
+}
+
+/** Explicitly queued chapters still stay within the active playback shelf. */
+export const nextQueuedChapter = (current: ChapterRef, queue: readonly string[]): ChapterRef | undefined =>
+  queue.map(chapterById).find((c): c is ChapterRef =>
+    !!c && c.id !== current.id && isUnseenChapter(c) === isUnseenChapter(current),
+  )
+
+export function chapterNarrationLanguage(chapter: Pick<Chapter, 'audioLanguages'> | undefined, preferred: 'en' | 'hi') {
+  return chapter?.audioLanguages && !chapter.audioLanguages.includes(preferred)
+    ? chapter.audioLanguages[0] ?? preferred
+    : preferred
 }
 
 export const asset = (name: string) => `assets/scenes/${name}`

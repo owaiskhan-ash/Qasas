@@ -64,7 +64,7 @@ export function FeatureChapter({ chapter, resume, onOpen }: { chapter: ChapterRe
       <span className="feature-chapter__strip">
         <span className="feature-chapter__titles">
           <span className="feature-chapter__title">{chapter.title}</span>
-          <span className="feature-chapter__meta">The story of {chapter.storyTitle} (AS)</span>
+          <span className="feature-chapter__meta">The story of {chapter.storyTitle}{chapter.storyId === 'iblis' ? '' : ' (AS)'}</span>
         </span>
         <span className="feature-chapter__audio" aria-hidden="true"><WaveIcon size={15} /> AUDIO</span>
       </span>
@@ -186,13 +186,14 @@ export function ChapterGrid({ chapters, onOpen, showStory = false, options = tru
   return <div className="chapter-grid">{chapters.map((chapter) => <ChapterCard key={chapter.id} chapter={chapter} onOpen={onOpen} showStory={showStory} options={options} />)}</div>
 }
 
-export function ChapterCollection({ id, title, subtitle, cover, chapters, about, onBack, onOpen }: {
+export function ChapterCollection({ id, title, subtitle, cover, chapters, about, titleCredit, onBack, onOpen }: {
   id: string
   title: string
   subtitle: string
   cover: string
   chapters: ChapterRef[]
   about: string
+  titleCredit?: string
   onBack: () => void
   onOpen: OpenChapter
 }) {
@@ -233,7 +234,7 @@ export function ChapterCollection({ id, title, subtitle, cover, chapters, about,
         <div className="collection-header__shade" />
         <div className="collection-header__body">
           <span className="card-eyebrow">{subtitle}</span>
-          <h1>{title}</h1>
+          <h1>{title}{titleCredit && <span className="narration-title-credit">{titleCredit}</span>}</h1>
           <p>{chapters.length} chapters <span>·</span> {Math.round(duration / 60)} min</p>
         </div>
         {start && <button type="button" className="collection-play q-knob q-press" onClick={() => onOpen(start)} aria-label={`${resume ? 'Continue' : 'Play'} ${title}`}><PlayIcon size={23} /></button>}

@@ -12,9 +12,12 @@ import { font, t } from '../lib/theme'
 export function RefTag({ r }: { r: Ref }) {
   const d = r.degree ? degreeStyle[r.degree] : undefined
   const colour = d?.color ?? t.ash
+  const Tag = r.url ? 'a' : 'span'
   return (
-    <span
+    <Tag
       title={`${r.work} ${r.loc}${d ? ` · ${d.label}` : ''}`}
+      {...(r.url ? { href: r.url, target: '_blank', rel: 'noreferrer' } : {})}
+      onClick={r.url ? (event) => event.stopPropagation() : undefined}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -33,6 +36,7 @@ export function RefTag({ r }: { r: Ref }) {
         whiteSpace: 'nowrap',
         verticalAlign: 'middle',
         textTransform: 'uppercase',
+        textDecoration: r.url ? 'underline' : undefined,
       }}
     >
       <span
@@ -46,7 +50,7 @@ export function RefTag({ r }: { r: Ref }) {
         }}
       />
       {r.work} {r.loc}
-    </span>
+    </Tag>
   )
 }
 
