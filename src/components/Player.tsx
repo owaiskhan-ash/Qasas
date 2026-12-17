@@ -89,10 +89,10 @@ export function Player({
   const [sheet, setSheet] = useState(false)
   const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string; english?: string } | null>(null)
   const [share, setShare] = useState<'idle' | 'working' | 'shared' | 'downloaded' | 'failed'>('idle')
-  const [offVoice, setOffVoice] = useState(false)
+  const [readingAhead, setReadingAhead] = useState(false)
   const lastScene = useRef(-1)
-  const lastSpoken = useRef<{ scene: number; index: number; lang: Lang; size: number; scriptFont: ScriptFont } | null>(null)
-  const userScrollUntil = useRef(0)
+  const lastSpoken = useRef<{ scene: number; lang: Lang; size: number; scriptFont: ScriptFont } | null>(null)
+  const followingNarration = useRef(true)
   const textRef = useRef<HTMLDivElement>(null)
 
   const singleScene = chapter.scenes.length === 1
@@ -162,6 +162,9 @@ export function Player({
     if (lastScene.current === player.sceneIndex) return
     const first = lastScene.current === -1
     lastScene.current = player.sceneIndex
+    if (!first) void tick()
+    // A new clip never takes the reader away from a manually chosen passage.
+    if (!followingNarration.current) return
     const panel = textRef.current
     const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"]`)
     if (panel && node) {
@@ -178,22 +181,15 @@ export function Player({
       const max = Math.max(0, panel.scrollHeight - panel.clientHeight)
       panel.scrollTo({
         top: Math.min(Math.max(0, top), max),
-        behavior: first ? 'auto' : 'smooth',
+        behavior: first || prefersReducedMotion() ? 'auto' : 'smooth',
       })
-      setOffVoice(false)
     }
-    if (!first) void tick()
   }, [player.sceneIndex])
 
   // Keep the lit sentence in view through a long single-scene recording, where
   // sceneIndex stays at zero for the whole narration.
   useEffect(() => {
-    if (!highlight || !player.ready || activeSpoken < 0) {
-      // Reset this transient scroll indicator when highlighting is unavailable.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setOffVoice(false)
-      return
-    }
+    if (!highlight || !player.ready || activeSpoken < 0 || !followingNarration.current) return
     const panel = textRef.current
     const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"] [data-w="${activeSpoken}"]`)
     if (!panel || !node) return
@@ -202,17 +198,10 @@ export function Player({
     const initial = !prev
     const sceneChanged = !prev || prev.scene !== player.sceneIndex
     const contextChanged = !!prev && (prev.lang !== scriptLang || prev.size !== size || prev.scriptFont !== scriptFont)
-    const jumped = !!prev && !sceneChanged && Math.abs(activeSpoken - prev.index) > 3
-    lastSpoken.current = { scene: player.sceneIndex, index: activeSpoken, lang: scriptLang, size, scriptFont }
+    lastSpoken.current = { scene: player.sceneIndex, lang: scriptLang, size, scriptFont }
 
     // On multi-scene chapters, let the scene-level scroll own the start of a newly entered scene.
     if (!singleScene && sceneChanged && activeSpoken === 0) return
-
-    if (initial || jumped || contextChanged) {
-      userScrollUntil.current = 0
-    } else if (Date.now() < userScrollUntil.current) {
-      return
-    }
 
     const panelRect = panel.getBoundingClientRect()
     const nodeRect = node.getBoundingClientRect()
@@ -227,18 +216,11 @@ export function Player({
     const tallSentence = nodeRect.height > viewH * 0.52
 
     const outOfBand = relTop < topLimit || relBottom > bottomLimit || (tallSentence && relTop > anchor + 16)
-    if (!outOfBand && !contextChanged) {
-      setOffVoice(false)
-      return
-    }
-    if (initial && activeSpoken === 0 && relTop >= 0 && relBottom <= viewH) {
-      setOffVoice(false)
-      return
-    }
+    if (!outOfBand && !contextChanged) return
+    if (initial && activeSpoken === 0 && relTop >= 0 && relBottom <= viewH) return
 
     const max = Math.max(0, panel.scrollHeight - viewH)
     const target = Math.min(Math.max(0, panel.scrollTop + relTop - anchor), max)
-    setOffVoice(false)
     if (Math.abs(target - panel.scrollTop) < 2) return
 
     const farJump = Math.abs(target - panel.scrollTop) > viewH * 1.5
@@ -246,10 +228,20 @@ export function Player({
     panel.scrollTo({ top: target, behavior: instant ? 'auto' : 'smooth' })
   }, [highlight, player.ready, player.sceneIndex, activeSpoken, scriptLang, size, scriptFont, singleScene])
 
-  const snapToVoice = () => {
-    userScrollUntil.current = 0
-    setOffVoice(false)
+  const pauseVoiceFollowing = () => {
+    if (!followingNarration.current) return
+    followingNarration.current = false
+    setReadingAhead(true)
+    // Cancel any smooth scroll already under way before the gesture moves us.
     const panel = textRef.current
+    if (panel) panel.scrollTo({ top: panel.scrollTop, behavior: 'instant' })
+  }
+
+  const snapToVoice = () => {
+    followingNarration.current = true
+    setReadingAhead(false)
+    const panel = textRef.current
+    panel?.focus({ preventScroll: true })
     const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"] [data-w="${activeSpoken}"]`)
     if (!panel || !node) return
     const viewH = panel.clientHeight
@@ -260,20 +252,6 @@ export function Player({
       top: Math.min(Math.max(0, panel.scrollTop + relTop - anchor), max),
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     })
-  }
-
-  const checkVoiceInView = () => {
-    if (!highlight || activeSpoken < 0) {
-      if (offVoice) setOffVoice(false)
-      return
-    }
-    const panel = textRef.current
-    const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"] [data-w="${activeSpoken}"]`)
-    if (!panel || !node) return
-    const pr = panel.getBoundingClientRect()
-    const nr = node.getBoundingClientRect()
-    const isOff = nr.bottom < pr.top + 12 || nr.top > pr.bottom - 18
-    setOffVoice(isOff && Date.now() < userScrollUntil.current + 1500)
   }
 
   const isLast = player.sceneIndex === chapter.scenes.length - 1
@@ -457,17 +435,21 @@ export function Player({
 
       {/* ══ the script ══ */}
       <div className="script-stage">
+        {sceneImage && <div className="script-stage__art" aria-hidden="true"><img src={sceneImage} alt="" decoding="async" /></div>}
         <div
           ref={textRef}
           data-script-panel="true"
           className="script-panel"
-          onWheel={() => {
-            userScrollUntil.current = Date.now() + 4500
+          role="region"
+          aria-label="Chapter script"
+          tabIndex={0}
+          onWheel={(event) => { if (event.deltaY !== 0) pauseVoiceFollowing() }}
+          onTouchMove={pauseVoiceFollowing}
+          onKeyDown={(event) => {
+            if (event.target === event.currentTarget && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+              pauseVoiceFollowing()
+            }
           }}
-          onTouchMove={() => {
-            userScrollUntil.current = Date.now() + 4500
-          }}
-          onScroll={checkVoiceInView}
         >
           <div className="script-measure">
             {scriptLang !== lang && (
@@ -705,10 +687,10 @@ export function Player({
             )}
           </div>
         </div>
-        {offVoice && (
+        {readingAhead && highlight && player.ready && (
           <button type="button" className="script-follow-pill" onClick={snapToVoice}>
             <span className="script-follow-pill__dot" aria-hidden="true" />
-            Follow voice
+            Back to narration
           </button>
         )}
       </div>
@@ -993,7 +975,6 @@ export function Player({
             aria-valuemax={100}
             aria-valuenow={Math.round(player.progress * 100)}
             onClick={(e) => {
-              userScrollUntil.current = 0
               const r = e.currentTarget.getBoundingClientRect()
               if (r.width > 0) player.seek((e.clientX - r.left) / r.width)
             }}
@@ -1045,7 +1026,6 @@ export function Player({
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 8, perspective: 900 }}>
           <button
             onClick={() => {
-              userScrollUntil.current = 0
               player.skip(-15)
             }}
             style={plain}
@@ -1101,7 +1081,6 @@ export function Player({
           </button>
           <button
             onClick={() => {
-              userScrollUntil.current = 0
               player.skip(30)
             }}
             style={plain}
@@ -1283,9 +1262,9 @@ function SceneText({
     fontWeight: isSerif ? (active ? 390 : 350) : active ? 400 : 330,
   }
 
-  // A single sentence is just a paragraph, and with the highlight off every
-  // paragraph reads as calm literary prose while keeping paragraph breaks and quote styling.
-  if (totalSentences < 2 || !live) {
+  // With highlighting off, keep paragraph breaks and quote styling without
+  // assigning an active sentence. A one-sentence scene can still be highlighted.
+  if (!live || totalSentences === 0) {
     return (
       <div>
         {paragraphs.map((para, pIdx) => {
@@ -1300,7 +1279,7 @@ function SceneText({
                 ...base,
                 fontSize: (para.standaloneQuote && singleScene ? baseSize * 1.04 : baseSize) * scale,
                 marginBottom: gap,
-                color: active ? '#F0EAE0' : past ? '#857F75' : '#5E5951',
+                color: active ? '#F0EAE0' : past ? '#ABA298' : '#B8AEA0',
               }}
             >
               {para.sentences.map((s, sIdx) => (
@@ -1344,6 +1323,7 @@ function SceneText({
                   key={s.index}
                   data-w={s.index}
                   data-state={state}
+                  aria-current={state === 'active' ? 'true' : undefined}
                   data-active={active && s.index === spoken ? 'true' : undefined}
                   className="script-sentence"
                 >

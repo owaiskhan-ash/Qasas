@@ -680,6 +680,29 @@ for (const [name, hex] of [
 }
 ok('ember passes AA for its size class', contrast('#C9A227', ink) >= 4.5)
 
+// Read-along contrast and explicit resumption after wheel, touch, or key browsing.
+const sentenceColor = (state: string) => libraryCssSrc
+  .match(new RegExp(`\\.script-sentence\\[data-state='${state}'\\]\\s*\\{[^}]*?color:\\s*(#[0-9a-f]{6})`, 'i'))?.[1]
+const activeColor = sentenceColor('active')
+const pastColor = sentenceColor('past')
+const upcomingColor = sentenceColor('upcoming')
+ok('all read-along sentence states remain legible, with the active sentence brightest',
+  !!activeColor && !!pastColor && !!upcomingColor &&
+  [activeColor, pastColor, upcomingColor].every((color) => contrast(color, '#3a3835') >= 4.5) &&
+  luminance(activeColor) > Math.max(luminance(pastColor), luminance(upcomingColor)) &&
+  /aria-current=\{state === 'active'/.test(playerSrc))
+ok('script artwork is softened separately from the original player painting',
+  /<div className="script-stage__art" aria-hidden="true">/.test(playerSrc) &&
+  /\.script-stage__art > img \{[^}]*filter: blur/.test(libraryCssSrc))
+ok('manual script browsing blocks scene and sentence scrolling until explicitly resumed',
+  (playerSrc.match(/!followingNarration\.current\)/g) ?? []).length >= 3 &&
+  (playerSrc.match(/followingNarration\.current = true/g) ?? []).length === 1 &&
+  /onWheel=.*pauseVoiceFollowing/.test(playerSrc) &&
+  /onTouchMove=\{pauseVoiceFollowing\}/.test(playerSrc) &&
+  /onKeyDown=.*[\s\S]{0,215}pauseVoiceFollowing/.test(playerSrc) &&
+  /className="script-follow-pill" onClick=\{snapToVoice\}/.test(playerSrc) &&
+  playerSrc.includes('Back to narration') && !playerSrc.includes('userScrollUntil'))
+
 // 22. the ad-hoc greys must not come back, since the token above replaced them.
 const uiFiles = ['src/QasasApp.tsx', ...['Home', 'Library', 'Search', 'Settings'].map((f) => `src/screens/${f}.tsx`),
   ...['Player', 'MiniPlayer', 'RefTag'].map((f) => `src/components/${f}.tsx`)]
