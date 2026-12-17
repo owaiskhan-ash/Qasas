@@ -522,8 +522,8 @@ const adam1: Chapter = {
   scenes: [
     scene(
       'adam-c1-ground',
-      'adam-c1-ground.png',
-      'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
+      'adam-new-c1s0.webp',
+      'A sapphire reflection in a pool on dark earth',
       'Before there was anyone to watch',
       'Before there was anyone to watch, the earth was already here. Wide, dark, wet. Picture it: no name on any part of it, and no one to give one. And in the unseen, the angels stood in their ranks. They praised, and they declared His holiness. That was their work. Then the stillness broke. The first words ever spoken about the one who would walk this ground were spoken there, over the dust.',
       [Q('2:30')],
@@ -532,8 +532,8 @@ const adam1: Chapter = {
     ),
     scene(
       'adam-c1-decree',
-      'adam-c1-decree.png',
-      'A single blade of amber light falling from a black sky onto one bare patch of earth',
+      'adam-new-c1s1.webp',
+      'A golden shaft of light over bare earth',
       'I am placing',
       'Then your Lord spoke to the angels: "I am placing in the earth a successor." A khalīfah. One who comes after, who stands in a place, and who answers for what he does with it. God did not describe a crown. He described a trust, laid on bare ground before the one who would carry it had been made. And the word has not changed. Someone is answerable for this earth. That someone is you.',
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
@@ -546,8 +546,8 @@ const adam1: Chapter = {
     ),
     scene(
       'adam-c1-ranks',
-      'adam-c1-ranks.png',
-      'Ranks of pale luminous columns standing in ordered rows on a dark plain',
+      'adam-new-c1s2.webp',
+      'A blue glow reflected in rippling water',
       'The ones who were already there',
       'The angels did not argue. They asked. "Will You place in it one who corrupts it and sheds blood, while we glorify You with praise and declare Your holiness?" It is an honest question. They knew what a creature with a choice can do. They were not refusing, and they were not jealous. They asked, plainly, and then they kept standing at their posts. A question is not a rebellion. They knew the difference.',
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
@@ -560,8 +560,8 @@ const adam1: Chapter = {
     ),
     scene(
       'adam-c1-cloud',
-      'adam-c1-cloud.png',
-      'A wall of black cloud over a thin lit horizon, one point of light held behind the dark',
+      'adam-new-c1s3.webp',
+      'A violet glow beyond dark clouds',
       'What He knew',
       'The answer came back short. "I know what you do not know." No rebuke in it, and no promise that blood would never be shed. Only a knowledge the angels had not been given, held somewhere behind the dark. And that is where this story lives: in what God knew and they did not. Everything that follows, the clay, the names, the garden, the fall, is that one sentence opening.',
       [Q('2:30'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:30', degree: 'tafsir' }],
@@ -574,8 +574,8 @@ const adam1: Chapter = {
     ),
     scene(
       'adam-c1-clay',
-      'adam-c1-clay.png',
-      'The cut face of a bank of raw wet clay, a handful-shaped hollow taken from it',
+      'adam-new-c1s4.webp',
+      'An amber reflection in wet clay',
       'The shape of the answer',
       'Then the answer began to take a shape. The Qur’an says it plainly: He created him from dust. Clay, and water, and a length of time the Qur’an does not count. Until that moment the successor had existed only as a sentence spoken to angels. Now the earth itself was asked to give something. And the story bent down to the dust, where you and I begin.',
       [Q('2:30'), Q('3:59')],
@@ -612,8 +612,8 @@ const adam2: Chapter = {
   scenes: [
     scene(
       'adam-c2-handful',
-      'adam-c2-handful.png',
-      'Damp raw soil in low light, clods and small stones of many colours, a cupped hollow taken from it',
+      'adam-new-c2s0.webp',
+      'Contrasting soils with a streak of red earth',
       'What He took',
       'Before the first man was a handful. The ḥadīth says it was taken from the earth itself, from every kind of ground: red and white and black, soft and hard. The Qur’an gives the making four names. Dust. Clay. Clay left standing until it changed. Clay that rings when it is struck. Four words for one slow work, and not one of them is gold.',
       [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }, Q('32:7')],
@@ -625,8 +625,8 @@ const adam2: Chapter = {
     ),
     scene(
       'adam-c1-clay',
-      'adam-c1-clay.png',
-      'The cut face of a bank of raw wet clay, lit along its upper ridge',
+      'adam-new-c2s1.webp',
+      'A clay vessel with an amber-lit rim',
       'The clay that rings',
       'Then the clay was left to stand. It dried, and changed, and lost its wetness. What was left was a hollow form, and when it was struck it rang like a fired pot. That is the Qur’an’s own image for a man’s beginning. Something that sounded empty, because nothing had been put inside it yet. The body came first. The breath was still to come.',
       [Q('55:14'), Q('15:26')],
@@ -638,8 +638,8 @@ const adam2: Chapter = {
     ),
     scene(
       'adam-c2-vessel',
-      'adam-c2-vessel.png',
-      'A tall rough mass of wet clay standing in dim light, hollowed at the top, a circling trail of dust at its base',
+      'adam-new-c2s2.webp',
+      'A hollow clay vessel edged in ember light',
       'Hollow',
       'The form stood for as long as God willed. And Iblīs walked around it. He looked at it, and turned it over, and worked out what it was. Then he found the one thing that made it different from everything else made until then. It was hollow. It could be entered. It could be filled, and it could be emptied. He remembered that.',
       [{ work: 'Ṣaḥīḥ Muslim', loc: '2611a', degree: 'sahih' }],
@@ -647,8 +647,8 @@ const adam2: Chapter = {
     ),
     scene(
       'adam-c1-decree',
-      'adam-c1-decree.png',
-      'A blade of warm light falling from a black sky onto the standing clay form',
+      'adam-new-c2s3.webp',
+      'A soft blue glow in mist above clay',
       'Then We shaped him',
       'Then came the command, in its own order. "So when I have shaped him, and breathed into him of My spirit, fall down before him prostrate." The form first. Then the breath. And only then the bowing. Not a body made and a spirit added later, as an afterthought. Everything worth bowing to arrived with the breath.',
       [Q('15:29'), Q('38:72'), Q('17:61')],
@@ -660,8 +660,8 @@ const adam2: Chapter = {
     ),
     scene(
       'adam-c2-hollow',
-      'adam-c2-hollow.png',
-      'One hollow clay form in a pool of low light, many-coloured grains scattered at its base',
+      'adam-new-c2s4.webp',
+      'Varied dark earth with a glowing golden seam',
       'Why the children differ',
       'This is why the handful mattered. It was taken from every kind of ground, so that his children would come out like the ground. Red and white and black, and every shade between. Soft and hard. Gentle and difficult. No one is a copy of anyone else. Each of us is a different piece of the same earth, carried in one body. That is not a metaphor. It is how the making was done.',
       [{ work: 'Sunan Abī Dāwūd', loc: '4693', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: '2955, ḥasan ṣaḥīḥ', degree: 'hasan' }],
@@ -697,8 +697,8 @@ const adam3: Chapter = {
   scenes: [
     scene(
       'adam-c3-names',
-      'adam-c3-names.png',
-      'Many small unlike objects scattered on dark earth in pale light, each faintly lit as if named',
+      'adam-new-c3s0.webp',
+      'A stone, leaf and vessel illuminated by golden light',
       'He taught him the names',
       'The question was not settled by power. It was settled by a lesson. God taught the man the names of things, all of them. Then He set the named things in front of the angels and said: "Tell Me their names, if you are truthful." If the new creature were really the lesser one, this would have been a small test. It was not.',
       [Q('2:31')],
@@ -710,8 +710,8 @@ const adam3: Chapter = {
     ),
     scene(
       'adam-c1-decree',
-      'adam-c1-decree.png',
-      'A blade of warm amber light falling on one bare patch of dark earth',
+      'adam-new-c3s1.webp',
+      'A sapphire star reflected in still water',
       'What the angels said',
       'The angels did not guess, and they did not argue. They gave the only honest answer a being can give when knowledge has not been handed to it. "Glory be to You. We have no knowledge except what You have taught us. You are the All-Knowing, the All-Wise." They named their own limit. Then they called it His wisdom.',
       [Q('2:32')],
@@ -723,8 +723,8 @@ const adam3: Chapter = {
     ),
     scene(
       'adam-c1-ground',
-      'adam-c1-ground.png',
-      'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
+      'adam-new-c3s2.webp',
+      'Natural objects arranged in a line under amber light',
       'Say their names',
       'Then the command turned to the man. "O Adam, tell them their names." And he told them. One by one, correctly, in front of everyone who had asked. Then God said: "Did I not tell you that I know the unseen of the heavens and the earth, and I know what you disclose and what you conceal?" There was nothing left to argue about.',
       [Q('2:33')],
@@ -736,8 +736,8 @@ const adam3: Chapter = {
     ),
     scene(
       'adam-c3-bow',
-      'adam-c3-bow.png',
-      'A field of pale light where luminous columns bow low, one tall column of dark smoke standing at its edge',
+      'adam-new-c3s3.webp',
+      'One upright reed amid reeds bending in the wind',
       'But one',
       'Then came the command the whole story had been reaching for. "Bow to him." And they bowed, all together, creatures of light going low at once. Except one. Not because the command was unclear. Not because he had a question. Because he had an answer of his own, and he was keeping it.',
       [Q('2:34'), Q('15:30'), Q('15:31'), Q('7:11')],
@@ -745,8 +745,8 @@ const adam3: Chapter = {
     ),
     scene(
       'adam-c3-fire',
-      'adam-c3-fire.png',
-      'A single column of smokeless fire burning apart among ranks of pale luminous columns',
+      'adam-new-c3s4.webp',
+      'A glowing flame apart from distant lights',
       'Not one of them',
       'The Qur’an is clear about him, and it is easy to miss. He was not an angel who slipped. He was of the jinn, made of smokeless fire, standing in the ranks of light when the command came. And the verse says it plainly: "He was of the jinn, and he broke away from the command of his Lord."',
       [Q('18:50'), { work: 'Ṣaḥīḥ Muslim', loc: '2996', degree: 'sahih' }, { work: 'Sunan al-Tirmidhī', loc: 'on the three creations', degree: 'hasan' }],
@@ -786,8 +786,8 @@ const adam4: Chapter = {
   scenes: [
     scene(
       'adam-c3-bow',
-      'adam-c3-bow.png',
-      'A field of pale light where luminous columns bow low, one tall column of dark smoke standing upright at its edge',
+      'adam-new-c4s0.webp',
+      'Stone doorways and a crimson-lit threshold',
       'What are you',
       'The question came three times, and each time it closed a door. "What prevented you from bowing? Were you proud, or were you of the high ones?" And again: "What kept you from bowing to what I made with My own two hands?" And once more, shorter: "What is with you that you are not among those who bow?" None of them invite a story. They invite an answer.',
       [Q('7:12'), Q('38:75'), Q('15:32')],
@@ -799,8 +799,8 @@ const adam4: Chapter = {
     ),
     scene(
       'adam-c4-made',
-      'adam-c4-made.png',
-      'Two mounds side by side on dark ground, one of glowing ember-fire and one of dark clay, under one shaft of light',
+      'adam-new-c4s1.webp',
+      'A glowing flame beside clay',
       'The comparison',
       'And his answer is the first argument in the story. "I am better than him. You created me from fire, and You created him from clay." He answered a command with a comparison. And nobody had asked him what the two of them were made of. Both were made by the same hands. Every error that comes after this one begins in that small step.',
       [Q('7:12'), Q('38:76'), Q('15:33'), Q('17:61')],
@@ -812,8 +812,8 @@ const adam4: Chapter = {
     ),
     scene(
       'adam-c4-fall',
-      'adam-c4-fall.png',
-      'One thin streak of falling ember across a vast black plain, a seam of pale light far above',
+      'adam-new-c4s2.webp',
+      'An open gate and ember beyond its threshold',
       'Get out',
       'The reply was not a debate. It was a dismissal, three times over, and the words grow shorter and heavier. "Get down from here, for it is not for you to be proud in it." "Get out: you are among the humiliated." "Get out from here, for you are outcast." A going down. Not a lifting up.',
       [Q('7:13'), Q('15:34'), Q('38:77'), Q('7:18')],
@@ -825,8 +825,8 @@ const adam4: Chapter = {
     ),
     scene(
       'adam-c4-road',
-      'adam-c4-road.png',
-      'A single straight pale road running to a dark vanishing point across a black plain',
+      'adam-new-c4s3.webp',
+      'A shadow and ember on a circular stone',
       'Respite',
       'Then he did the thing that makes him dangerous rather than merely wrong. He did not curse. He did not sulk. He asked for time. "My Lord, give me respite until the day they are raised." And it was granted, to a fixed term he was not told. He was not forgiven. He was permitted. Those are not the same thing.',
       [Q('7:14'), Q('7:15'), Q('15:36'), Q('15:37'), Q('15:38'), Q('38:79'), Q('38:80')],
@@ -838,8 +838,8 @@ const adam4: Chapter = {
     ),
     scene(
       'adam-c4-watch',
-      'adam-c4-watch.png',
-      'A straight pale road with four faint dark wisps crouched at its four edges, never on the road itself',
+      'adam-new-c4s4.webp',
+      'A golden path through a dark desert',
       'The straight path, watched',
       'Then he said what he would do with the time, and the honesty of it is the chilling part. "Because You have led me astray, I will sit in wait for them on Your straight path." From before them, and behind them, on their right and on their left. Not to block the road. To stand beside it, and make it look uncertain. And then, in the same breath: "except Your sincere servants."',
       [Q('7:16'), Q('7:17'), Q('15:39'), Q('15:40'), Q('38:82'), Q('38:83')],
@@ -853,8 +853,8 @@ const adam4: Chapter = {
     ),
     scene(
       'adam-c1-ground',
-      'adam-c1-ground.png',
-      'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
+      'adam-new-c4s5.webp',
+      'A golden path guarded by stone borders',
       'No authority',
       'And the answer to that speech is not a threat. It is a limit. "Over My servants you have no authority, except those who follow you of their own choosing." He was given time. He was not given power. Every whisper he will ever make has to be accepted by someone before it can do anything. The road stays straight. He can only stand beside it, and talk.',
       [Q('15:42'), Q('17:65'), Q('7:27')],
@@ -894,8 +894,8 @@ const adam5: Chapter = {
   scenes: [
     scene(
       'adam-c5-garden',
-      'adam-c5-garden.png',
-      'A dark garden before dawn, trees layered from shadow into warm light, a pale path between them, fruit faintly glowing',
+      'adam-new-c5s0.webp',
+      'A luminous green leaf beside a garden pool',
       'Dwell',
       'The first word about the garden is not a warning. It is a gift. "Dwell, you and your wife, in the garden, and eat from it freely, wherever you wish." No one was told to earn it. No one was told to deserve it. Before the first prohibition in this story there is abundance. The order matters.',
       [Q('2:35'), Q('7:19')],
@@ -907,8 +907,8 @@ const adam5: Chapter = {
     ),
     scene(
       'adam-c1-decree',
-      'adam-c1-decree.png',
-      'A blade of warm amber light falling on one bare patch of dark earth',
+      'adam-new-c5s1.webp',
+      'A boundary of golden light before a tree',
       'One tree, and the word near',
       'Then one prohibition, and it is wider than the fruit. "Do not come near this tree." Not: do not eat. Do not come near. A boundary drawn with a margin between the person and the edge, the way every later command in the Qur’an keeps people from ruin. And it ends on a quiet word: "or you will be of the wrongdoers."',
       [Q('2:35'), Q('7:19')],
@@ -920,8 +920,8 @@ const adam5: Chapter = {
     ),
     scene(
       'adam-c5-tree',
-      'adam-c5-tree.png',
-      'A bare dark tree trunk at the edge of the frame, no leaves and no fruit, a wide clear margin around its base',
+      'adam-new-c5s2.webp',
+      'A turquoise leaf on an unnamed tree',
       'The tree is not named',
       'Notice what is never said. The most important object in the story is never named. Not wheat. Not a vine. Not a fig. This tree, and no more. What matters is not what grew on it, but what was said about it. The text leaves the rest out on purpose, to keep our eyes on the word.',
       [Q('2:35'), Q('7:19'), { work: 'Tafsīr Ibn Kathīr', loc: 'on 2:35', degree: 'tafsir' }],
@@ -933,8 +933,8 @@ const adam5: Chapter = {
     ),
     scene(
       'adam-c5-enemy',
-      'adam-c5-enemy.png',
-      'The edge of a dark garden with warm light between its trees, a coiling column of dark smoke waiting at the gate',
+      'adam-new-c5s3.webp',
+      'A dark shadow across a garden path',
       'The enemy, named',
       'Before a single whisper is described, the danger is named. "Adam, this is an enemy to you and to your wife, so do not let him drive you both out of the garden, and you become miserable." Not a monster. Not a serpent in the dark. An enemy, announced in advance, with his one tactic told. He wants you outside.',
       [Q('20:117'), Q('7:22'), Q('2:36')],
@@ -946,8 +946,8 @@ const adam5: Chapter = {
     ),
     scene(
       'adam-c5-enough',
-      'adam-c5-enough.png',
-      'Rich dark earth bearing a spring, the shadow of a broad leaf, and ripe faintly glowing fruit',
+      'adam-new-c5s4.webp',
+      'Blue light reflected in a sheltered garden pool',
       'Nothing to want',
       'Then the verses list what he already had. No hunger in it, and no nakedness. No thirst, and no burning sun. Four needs, all met, all guaranteed before anyone asked. So when the whisper came offering more, there was nothing missing for it to fill. The offer had to be a lie about what he lacked. The truth of what he wanted was already his.',
       [Q('20:118'), Q('20:119'), Q('15:40')],
@@ -989,8 +989,8 @@ const adam6: Chapter = {
   scenes: [
     scene(
       'adam-c5-tree',
-      'adam-c5-tree.png',
-      'A bare dark tree trunk at the edge of the frame, no leaves and no fruit, a wide clear margin around its base',
+      'adam-new-c6s0.webp',
+      'A red glimmer among ripples in a dark pool',
       'He swore',
       'The whisper arrived quietly, and it did not sound like a trap. It offered them the tree, and with it a life that never ends. Both were false. Then comes the detail that makes the story land. He swore to them: "I am to you a sincere adviser." Not a suggestion. An oath. And when they looked at him, they saw no monster. They saw a well-wisher. That is the whole method, and it has not changed since.',
       [Q('7:20'), Q('7:21'), Q('20:120')],
@@ -1002,8 +1002,8 @@ const adam6: Chapter = {
     ),
     scene(
       'adam-c5-garden',
-      'adam-c5-garden.png',
-      'A dark garden before dawn, trees layered from shadow into warm light, a pale path between them, fruit faintly glowing',
+      'adam-new-c6s1.webp',
+      'An unnamed tree against a crimson glimmer',
       'The promise was the oldest one',
       'Look closely at what he offered, because it was not a fruit. "Shall I show you the tree of immortality, and a kingdom that does not decay?" Everlasting life, and a rule that never fades. Two things the first man had never been asked to want. The first temptation was not to be wicked. It was to be more than he had been made to be.',
       [Q('7:20'), Q('20:120'), Q('7:27')],
@@ -1015,8 +1015,8 @@ const adam6: Chapter = {
     ),
     scene(
       'adam-c2-hollow',
-      'adam-c2-hollow.png',
-      'One hollow clay form in a pool of low light, many-coloured grains scattered at its base',
+      'adam-new-c6s2.webp',
+      'A displaced stone on a garden path',
       'One slip, not a campaign',
       'And then the verse refuses to make a drama of it. "So Shayṭān caused them both to slip." Not conquered. Not seduced. Not dragged. Slipped. One movement, on ground where they were already standing, in a place where they were already safe. The Qur’an does not linger on the fall. It moves to the next word: when they tasted it.',
       [Q('2:36'), Q('7:22'), Q('20:121')],
@@ -1030,8 +1030,8 @@ const adam6: Chapter = {
     ),
     scene(
       'adam-c6-leaves',
-      'adam-c6-leaves.png',
-      'Broad leaves fallen and overlapping on dark ground, layered over each other in haste',
+      'adam-new-c6s3.webp',
+      'Overlapping leaves with a green glow',
       'They covered themselves',
       'The first thing that happened after was not defiance. It was shame. And then it was work. Their covering was gone, and they began to lay the garden’s leaves over themselves, one over another. Not hiding from each other. Covering. The first human act after the fall is not a sin. It is decency, arriving in the wreckage.',
       [Q('7:22'), Q('20:121'), Q('7:27')],
@@ -1045,8 +1045,8 @@ const adam6: Chapter = {
     ),
     scene(
       'adam-c1-ground',
-      'adam-c1-ground.png',
-      'Vast dark wet earth under a black sky, one shallow hollow prepared in it',
+      'adam-new-c6s4.webp',
+      'Golden light falling on a path beside a garden tree',
       'And He called to them',
       'Then their Lord called to them. Not after a long silence. Not from a distance. Not with a verdict already written. Called. And what He called was a question that already held the answer. "Did I not forbid you that tree, and did I not tell you that Shayṭān is your clear enemy?" He was asking them to say it themselves.',
       [Q('7:22'), Q('2:37'), Q('20:122')],
@@ -1086,8 +1086,8 @@ const adam7: Chapter = {
   scenes: [
     scene(
       'adam-c7-shaft',
-      'adam-c7-shaft.png',
-      'A single narrow shaft of pale light falling through total darkness onto bare dark earth',
+      'adam-new-c7s0.webp',
+      'A golden beam illuminating a patch of earth',
       'He was given the words',
       'The verse does not say Adam found the words. It does not say he composed them. It says he received them. "Then Adam received words from his Lord." They were put in front of him at the worst moment of his life, by the One he had just disobeyed. Repentance in this story begins as a gift. The first thing after the fall is teaching.',
       [Q('2:37')],
@@ -1099,8 +1099,8 @@ const adam7: Chapter = {
     ),
     scene(
       'adam-c7-dawn',
-      'adam-c7-dawn.png',
-      'A wide horizon at first light graded from indigo through ash to a warm band of light on the earth',
+      'adam-new-c7s1.webp',
+      'Two stones together in warm amber light',
       'And what the words were',
       'And the words are given to us. "Our Lord, we have wronged ourselves. And if You do not forgive us and have mercy on us, we will surely be among the losers." Look at who is speaking. Not one of them, blaming the other. Both of them, together, carrying it between them. It is the shortest sentence in the story, and the heaviest.',
       [Q('7:23'), Q('2:37')],
@@ -1112,8 +1112,8 @@ const adam7: Chapter = {
     ),
     scene(
       'adam-c7-open',
-      'adam-c7-open.png',
-      'Dark earth broken open and layered, lit by a low pale light',
+      'adam-new-c7s2.webp',
+      'A turquoise drop in cracked earth',
       'Wronged ourselves',
       'Hear the confession slowly, because it is exact. They do not say: we sinned against You. They say: we wronged ourselves. The harm is named where it actually landed, by the ones who did it, with no defence and no comparison. That is what the Qur’an calls tawbah. A person finally describing the damage accurately, in the presence of the One who can repair it.',
       [Q('7:23'), Q('2:37')],
@@ -1125,8 +1125,8 @@ const adam7: Chapter = {
     ),
     scene(
       'adam-c1-decree',
-      'adam-c1-decree.png',
-      'A blade of warm amber light falling on one bare patch of dark earth',
+      'adam-new-c7s3.webp',
+      'Bands of golden light across a dark landscape',
       'Chosen, not tolerated',
       'Now the verse that reports the outcome. Watch its order. "Then his Lord chose him, and turned to him in mercy, and guided him." Three things, and the first is not forgiveness. It is selection. He was picked out at his lowest point, before he had done anything new. The fall is not the end of this story. It is not even the centre.',
       [Q('20:122'), Q('2:37')],
@@ -1138,8 +1138,8 @@ const adam7: Chapter = {
     ),
     scene(
       'adam-c7-road',
-      'adam-c7-road.png',
-      'A worn pale path crossing a dark plain toward a distant band of warm light',
+      'adam-new-c7s4.webp',
+      'A golden path leading from a garden gate',
       'The promise that outlasts the door',
       'The story ends outside the garden, and it ends on a promise. "Go down, all of you, from here." And in the same breath: "if guidance comes to you from Me, whoever follows My guidance will have no fear, and they will not grieve." The door closed. The road did not. And whoever follows it walks without fear, and without grief.',
       [Q('2:38'), Q('2:39'), Q('20:123'), Q('20:124')],

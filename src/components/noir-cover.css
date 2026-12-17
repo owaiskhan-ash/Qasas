@@ -25,3 +25,6 @@
 /* Yusuf artwork has its color accents baked in; don't mask them away. */
 .noir-cover[data-art^="yusuf-c"] img {filter:none}
 .noir-cover[data-art^="yusuf-c"] .cover-light {display:none}
+/* Adam's new paintings already contain their scene-specific color. */
+.noir-cover[data-art^="adam-new-c"] img {filter:none}
+.noir-cover[data-art^="adam-new-c"] .cover-light {display:none}
