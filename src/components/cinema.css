@@ -130,3 +130,6 @@
 @media(prefers-reduced-motion:reduce) {
   .noir * {animation:none!important;transition:none!important}
 }
+/* Keep the artwork's selective color in the full-screen player too. */
+.noir-motion .noir-cover[data-art^="yusuf-c"] img {filter:none}
+.noir-motion[data-art^="yusuf-c"]::after {display:none}
