@@ -1,11 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { readyStories, type ChapterRef } from './data/stories'
-import { chapterById } from './data/longChapters'
+import { chapterById, readyStories, type ChapterRef } from './data/stories'
+import type { LibraryCategoryId } from './data/libraryCategories'
 import { Home } from './screens/Home'
-import { ChapterBrowser, StoryDetail } from './screens/Library'
-import { LongerVersionDetail } from './screens/LongerVersion'
+import { CategoryDetail, CategoriesHome } from './screens/Categories'
+import { StoryDetail } from './screens/Library'
 import { Saved } from './screens/Saved'
 import { Search } from './screens/Search'
 import { Settings } from './screens/Settings'
@@ -22,8 +22,13 @@ import { queueStore } from './lib/queue'
 import { audio } from './lib/audioEngine'
 import { consumeLaunchChapter } from './lib/nativeBridge'
 
-type Tab = 'home' | 'chapters' | 'saved' | 'search'
-type PageRoute = { name: 'tabs'; tab: Tab } | { name: 'story'; id: string } | { name: 'longer'; id: string } | { name: 'settings' }
+type Tab = 'home' | 'categories' | 'saved' | 'search'
+type OriginTab = 'home' | 'categories'
+type PageRoute =
+  | { name: 'tabs'; tab: Tab }
+  | { name: 'category'; id: LibraryCategoryId }
+  | { name: 'story'; id: string; originTab?: OriginTab }
+  | { name: 'settings' }
 type Route = PageRoute | { name: 'player'; chapterId: string; sceneIndex?: number; autoPlay?: boolean }
 type HistoryEntry = { qasas?: number; route?: Route; page?: PageRoute; scroll?: number }
 const homeRoute: PageRoute = { name: 'tabs', tab: 'home' }
@@ -44,7 +49,13 @@ export default function App() {
   const onPlayerScreen = route.name === 'player'
   const activeChapter = chapterId ? chapterById(chapterId) : undefined
   const playerChapter = route.name === 'player' ? chapterById(route.chapterId) : undefined
-  const activeTab = page.name === 'tabs' ? page.tab : page.name === 'settings' ? null : 'home'
+  const activeTab = page.name === 'tabs'
+    ? page.tab
+    : page.name === 'settings'
+      ? null
+      : page.name === 'category'
+        ? 'categories'
+        : page.originTab ?? 'home'
 
   const applyRoute = useCallback((next: Route, background?: PageRoute, scroll?: number) => {
     currentRoute.current = next
@@ -155,7 +166,16 @@ export default function App() {
   const showPlayerChapters = () => {
     if (!playerChapter) return
     const id = playerChapter.storyId
-    navigate(readyStories.some((story) => story.id === id) ? { name: 'story', id } : { name: 'longer', id })
+    const originTab: OriginTab = page.name === 'tabs'
+      ? page.tab === 'categories' ? 'categories' : 'home'
+      : page.name === 'category'
+        ? 'categories'
+        : page.name === 'settings' ? 'home' : page.originTab ?? 'home'
+    if (readyStories.some((story) => story.id === id)) {
+      navigate({ name: 'story', id, originTab })
+    } else {
+      navigate({ name: 'tabs', tab: 'categories' })
+    }
   }
 
   return (
@@ -170,12 +190,12 @@ export default function App() {
         </header>}
 
         <div ref={content} className="app-content" inert={onPlayerScreen} aria-hidden={onPlayerScreen} style={{ visibility: onPlayerScreen ? 'hidden' : 'visible' }}>
-          {page.name === 'tabs' && page.tab === 'home' && <Home onOpenChapter={openChapter} onOpenStory={(id) => navigate({ name: 'story', id })} onOpenLongerVersion={(id) => navigate({ name: 'longer', id })} onBrowseChapters={() => goTab('chapters')} />}
-          {page.name === 'tabs' && page.tab === 'chapters' && <ChapterBrowser onOpenChapter={openChapter} />}
-          {page.name === 'tabs' && page.tab === 'saved' && <Saved onOpen={openChapter} onBrowse={() => goTab('chapters')} />}
+          {page.name === 'tabs' && page.tab === 'home' && <Home onOpenChapter={openChapter} onOpenStory={(id) => navigate({ name: 'story', id, originTab: 'home' })} onBrowseCategories={() => goTab('categories')} />}
+          {page.name === 'tabs' && page.tab === 'categories' && <CategoriesHome onOpenCategory={(id) => navigate({ name: 'category', id })} />}
+          {page.name === 'tabs' && page.tab === 'saved' && <Saved onOpen={openChapter} onBrowse={() => goTab('categories')} />}
           {page.name === 'tabs' && page.tab === 'search' && <Search onOpenChapter={openChapter} />}
+          {page.name === 'category' && <CategoryDetail categoryId={page.id} onBack={back} onOpenStory={(id) => navigate({ name: 'story', id, originTab: 'categories' })} />}
           {page.name === 'story' && <StoryDetail storyId={page.id} onBack={back} onOpenChapter={openChapter} />}
-          {page.name === 'longer' && <LongerVersionDetail versionId={page.id} onBack={back} onOpenChapter={openChapter} />}
           {page.name === 'settings' && <Settings onClose={back} />}
         </div>
 
@@ -183,7 +203,7 @@ export default function App() {
 
         {!onPlayerScreen && <nav className="app-nav q-bar-bottom" aria-label="Main navigation">
           <NavButton icon={<HomeIcon size={21} strokeWidth={1.6} />} label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
-          <NavButton icon={<GridIcon size={21} strokeWidth={1.6} />} label="Chapters" active={activeTab === 'chapters'} onClick={() => goTab('chapters')} />
+          <NavButton icon={<GridIcon size={21} strokeWidth={1.6} />} label="Categories" active={activeTab === 'categories'} onClick={() => goTab('categories')} />
           <NavButton icon={<BookmarkIcon size={21} strokeWidth={1.6} />} label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
           <NavButton icon={<SearchIcon size={21} strokeWidth={1.6} />} label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
         </nav>}

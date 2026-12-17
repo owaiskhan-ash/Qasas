@@ -1,20 +1,18 @@
-import { allChapters, longerVersions, readyStories, asset } from '../data/stories'
-import { playbackChapters } from '../data/longChapters'
+import { allChapters, readyStories, asset } from '../data/stories'
 import { useProgress } from '../lib/store'
 import { chapterSeconds } from '../lib/catalog'
 import { useLang } from '../lib/lang'
 import { FeatureChapter, SectionHeading, StoryCard, type OpenChapter } from '../components/LibraryCards'
 import { ChevronRight, PlayIcon } from '../components/Icons'
 
-export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowseChapters }: {
+export function Home({ onOpenChapter, onOpenStory, onBrowseCategories }: {
   onOpenChapter: OpenChapter
   onOpenStory: (id: string) => void
-  onOpenLongerVersion: (id: string) => void
-  onBrowseChapters: () => void
+  onBrowseCategories: () => void
 }) {
   const progress = useProgress()
   const { lang } = useLang()
-  const resume = [...playbackChapters]
+  const resume = [...allChapters]
     .filter((chapter) => progress[chapter.id] && !progress[chapter.id].done)
     .sort((a, b) => progress[b.id].at - progress[a.id].at)[0]
   const featured = resume ?? allChapters[0]
@@ -32,7 +30,7 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
 
       <section aria-label="Popular stories">
         <SectionHeading title="Popular stories">
-          <button type="button" className="text-link" onClick={onBrowseChapters}>See all <ChevronRight size={13} /></button>
+          <button type="button" className="text-link" onClick={onBrowseCategories}>See all <ChevronRight size={13} /></button>
         </SectionHeading>
         <div className="story-rail">
           {readyStories.map((story) => <StoryCard
@@ -44,24 +42,12 @@ export function Home({ onOpenChapter, onOpenStory, onOpenLongerVersion, onBrowse
             completed={story.chapters.filter((chapter) => progress[chapter.id]?.done).length}
             onOpen={() => onOpenStory(story.id)}
           />)}
-          {longerVersions.filter((version) => version.status === 'ready').map((version) => {
-            const chapters = playbackChapters.filter((chapter) => chapter.storyId === version.id)
-            return <StoryCard
-              key={version.id}
-              title={version.title}
-              cover={version.id === 'yusuf-in-depth' ? 'well.png' : version.cover}
-              label="In depth"
-              count={chapters.length}
-              completed={chapters.filter((chapter) => progress[chapter.id]?.done).length}
-              onOpen={() => onOpenLongerVersion(version.id)}
-            />
-          })}
         </div>
       </section>
 
       <section className="tonight" aria-label="For tonight">
         <SectionHeading title="For tonight">
-          <button type="button" className="text-link" onClick={onBrowseChapters}>See all <ChevronRight size={13} /></button>
+          <button type="button" className="text-link" onClick={onBrowseCategories}>See all <ChevronRight size={13} /></button>
         </SectionHeading>
         <button type="button" className="tonight-card q-tile" onClick={() => onOpenChapter(tonight)} aria-label={`Before you sleep: ${tonight.title}, ${tonightMinutes} minutes`}>
           <span className="tonight-card__art">

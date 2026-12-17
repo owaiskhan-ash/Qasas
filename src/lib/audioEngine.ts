@@ -25,10 +25,9 @@ import { prefsStore } from './prefs'
 import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
 import { findSilences, lineUp } from './silences'
-import { trackTiming } from '../data/longTimings'
 import { sceneTiming } from '../data/seasonTimings'
 
-type Clip = { file: string; scene: string | number; duration: number; lang?: Lang; path?: string }
+type Clip = { file: string; scene: string | number; duration: number; lang?: Lang }
 /** A scene as the engine is handed it: enough to find the spoken lines. */
 type SceneInput = { id: string; text: string; textHi?: string; image?: string; recited?: { loc: string; text: string }[] }
 /**
@@ -548,21 +547,23 @@ class AudioEngine {
         file: hasAudio ? meta!.file : '',
         scene: s.id,
         lang: trackLang,
-        path: hasAudio ? meta!.path : undefined,
         // Real durations come from music-metadata; a scene with no audio is
         // held for a reading-time estimate instead.
         duration: hasAudio ? meta!.duration : Math.max(3, s.text.split(/\s+/).length / 2.5),
       }
     })
-    // Long-form single-clip chapters carry pre-aligned quote timings derived
-    // from full-track clause-to-silence alignment. Multi-scene season chapters
-    // have the same kind of timings per scene (seasonTimings.json); a scene
-    // without them estimates from text and is refined in analyse().
-    const preAligned = scenes.length === 1 ? trackTiming(chapterId, trackLang) : undefined
-    const seasonAligned = scenes.length > 1 ? sceneTiming(chapterId, trackLang) : undefined
-    if (preAligned) {
-      this.marks = [
-        preAligned.quotes.map((q) => ({
+    // Each scene may have timings precomputed from the audio. Chapters
+    // without them fall back to speech-weighted estimates and silence analysis.
+    const aligned = sceneTiming(chapterId, trackLang)
+    const linesPerScene = this.sceneTexts.map((t, i) =>
+      speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text)),
+    )
+    this.marks = this.sceneTexts.map((t, i) => {
+      const pre = aligned?.scenes?.[i]
+      const lines = linesPerScene[i]
+      // Only trust precomputed timings that still match this scene's text.
+      if (pre && pre.quotes.length === lines.length) {
+        return pre.quotes.map((q) => ({
           start: q.start,
           end: q.end,
           exact: q.exact,
@@ -571,40 +572,18 @@ class AudioEngine {
           held: false,
           rested: false,
           lead: q.lead,
-        })),
-      ]
-      this.lined = [true]
-    } else {
-      const linesPerScene = this.sceneTexts.map((t, i) =>
-        speechSpans(t, (scenes[i].recited ?? []).map((r) => r.text)),
-      )
-      this.marks = this.sceneTexts.map((t, i) => {
-        const pre = seasonAligned?.scenes?.[i]
-        const lines = linesPerScene[i]
-        // Only trust a precomputed track that still matches this scene's text.
-        if (pre && pre.quotes.length === lines.length) {
-          return pre.quotes.map((q) => ({
-            start: q.start,
-            end: q.end,
-            exact: q.exact,
-            tail: q.tail,
-            aligned: true,
-            held: false,
-            rested: false,
-            lead: q.lead,
-          }))
-        }
-        const dur = this.clips[i]?.duration ?? 0
-        return lines.map((span) => {
-          const [start, end] = estimateSpan(t, span, dur)
-          return { start, end, exact: false, tail: false, held: false, rested: false, lead: 0.05 }
-        })
+        }))
+      }
+      const dur = this.clips[i]?.duration ?? 0
+      return lines.map((span) => {
+        const [start, end] = estimateSpan(t, span, dur)
+        return { start, end, exact: false, tail: false, held: false, rested: false, lead: 0.05 }
       })
-      this.lined = linesPerScene.map((lines, i) => {
-        const pre = seasonAligned?.scenes?.[i]
-        return !!pre && pre.quotes.length === lines.length
-      })
-    }
+    })
+    this.lined = linesPerScene.map((lines, i) => {
+      const pre = aligned?.scenes?.[i]
+      return !!pre && pre.quotes.length === lines.length
+    })
 
     this.offsets = []
     let acc = 0
@@ -622,7 +601,7 @@ class AudioEngine {
     this.resumeAfterLoad = null
     const startScene = resume ? Math.max(0, Math.min(resume.scene, this.clips.length - 1)) : 0
     // Resume proportionally inside the scene: the other language's reading of
-    // a long-form chapter can differ by 30+ seconds.
+    // a single-scene narration can differ by 30+ seconds.
     const sceneLen = this.clips[startScene]?.duration ?? 0
     const rawOffset = resume
       ? typeof resume.ratio === 'number' && sceneLen > 0
@@ -848,7 +827,7 @@ class AudioEngine {
   }
 
   private fileFor(clip: Clip) {
-    return clip.path ?? `audio/${clip.lang ?? this.loadedLang}/${clip.file}`
+    return `audio/${clip.lang ?? this.loadedLang}/${clip.file}`
   }
 
   /** Is the element streaming from the network, rather than reading the store? */

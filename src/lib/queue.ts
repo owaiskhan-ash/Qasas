@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { chapterById } from '../data/longChapters'
+import { chapterById } from '../data/stories'
 import { deleteStateTarget, pushStatePatch } from './dbSync'
 
 const KEY = 'qasas.queue.v1'

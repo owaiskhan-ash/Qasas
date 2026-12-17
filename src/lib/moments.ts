@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { chapterById } from '../data/longChapters'
+import { chapterById } from '../data/stories'
 import { pushStatePatch } from './dbSync'
 
 /** A remembered scene, rather than a copy of the story text. */

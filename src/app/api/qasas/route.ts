@@ -2,11 +2,9 @@ import { NextResponse } from "next/server";
 import {
   allChapters,
   categories,
-  longerVersions,
   readyStories,
   stories,
 } from "@/data/stories";
-import { allLongerChapters } from "@/data/longChapters";
 
 export async function GET() {
   const totalScenes = allChapters.reduce((n, c) => n + c.scenes.length, 0);
@@ -23,7 +21,6 @@ export async function GET() {
       chapters: allChapters.length,
       scenes: totalScenes,
       citations: totalCitations,
-      longFormChapters: allLongerChapters.length,
     },
     categories,
     seasons: stories.map((s) => ({
@@ -36,6 +33,5 @@ export async function GET() {
       cover: s.cover,
       chapterCount: s.chapters.length,
     })),
-    longerVersions,
   });
 }

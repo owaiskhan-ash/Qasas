@@ -30,7 +30,7 @@ const timings = rawTimings as unknown as Record<string, SeasonTiming>
  * with the clip's silences one quote at a time, which is right most of the
  * time and wrong by seconds often enough to hear. These timings come from
  * aligning the whole clause sequence against the whole clip's speech bursts
- * (scripts/build-season-timings.ts), the same way Yusuf in Depth already does.
+ * (scripts/build-season-timings.ts).
  */
 export function sceneTiming(chapterId: string, lang: Lang): SeasonTiming | undefined {
   return timings[`${lang}/${chapterId}`]
