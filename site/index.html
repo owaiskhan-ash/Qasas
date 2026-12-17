@@ -10,12 +10,12 @@
     />
     <meta name="theme-color" content="#07080A" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="assets/landing/mark.png" />
-    <link rel="apple-touch-icon" href="assets/landing/mark.png" />
+    <link rel="icon" href="assets/noir/mark.png" />
+    <link rel="apple-touch-icon" href="assets/noir/mark.png" />
     <link rel="canonical" href="https://qasas.justsimpleapps.online/" />
     <link rel="alternate" hreflang="en" href="https://qasas.justsimpleapps.online/" />
     <link rel="alternate" hreflang="x-default" href="https://qasas.justsimpleapps.online/" />
-    <link rel="preload" href="assets/fonts/amiri-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/site.css" />
 
@@ -26,14 +26,14 @@
     <meta property="og:title" content="Qasas · Stories of the Prophets audio book, free" />
     <meta
       property="og:description"
-      content="Eighteen nights of stories of the prophets and the righteous in English and Hinglish, every line sourced. Free, no account, made for the dark."
+      content="Twenty-five nights of stories of the prophets and the righteous in English and Hinglish, every line sourced. Free, no account, made for the dark."
     />
-    <meta property="og:image" content="https://qasas.justsimpleapps.online/assets/landing/og-image.jpg" />
+    <meta property="og:image" content="https://qasas.justsimpleapps.online/assets/noir/dream-share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Qasas: the best of stories, read aloud. Eleven stars over a black desert at night." />
+    <meta property="og:image:alt" content="A golden crescent and stars above a stone well in the desert." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://qasas.justsimpleapps.online/assets/landing/og-image.jpg" />
+    <meta name="twitter:image" content="https://qasas.justsimpleapps.online/assets/noir/dream-share.jpg" />
 
     <script type="application/ld+json">
       {
@@ -47,7 +47,7 @@
             "url": "https://qasas.justsimpleapps.online/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://qasas.justsimpleapps.online/assets/landing/mark.png"
+              "url": "https://qasas.justsimpleapps.online/assets/noir/mark.png"
             },
             "description": "Qasas is a free, ad-free audio book of the stories of the prophets, narrated in English and Hinglish, with every line sourced to the Qur'an, the two Sahih collections, or a named classical commentary.",
             "knowsLanguage": ["en", "hi", "ar"],
@@ -128,6 +128,8 @@
         ]
       }
     </script>
+    <link rel="preload" href="assets/noir/dream.webp" as="image" />
+    <link rel="stylesheet" href="assets/cinematic.css" />
   </head>
 
   <body>
@@ -135,7 +137,7 @@
 
     <div class="splash" id="splash">
       <div class="splash-inner">
-        <img class="splash-mark" src="assets/landing/mark.png" alt="Qasas oil lamp on an open manuscript" width="66" height="66" />
+        <img class="splash-mark" src="assets/noir/mark.png" alt="Qasas" width="66" height="66" />
         <div class="splash-title">
           <span>Qasas</span>
           <span class="ar" lang="ar">قصص الأنبياء</span>
@@ -145,44 +147,146 @@
       </div>
     </div>
 
-    <header class="nav" id="nav">
-      <a class="wordmark" href="./" aria-label="Qasas, home">
-        <span class="latin">Qasas</span>
-        <span class="ar" lang="ar">قصص</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/stories/" class="optional">Stories</a>
-        <a href="#player" class="optional">The Player</a>
-        <a href="#sourcing" class="optional">Sourcing</a>
-        <a href="#download" class="keep">Download</a>
-      </nav>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+      <defs>
+        <path id="i-play" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" stroke="none" fill="currentColor"/>
+        <path id="i-store" d="M3 2.2V22L13 12Z M4.6 1.2L14.1 11L17.2 7.9Z M18.6 8.7L15.2 12L18.6 15.3L22.6 13Q24 12 22.6 11Z M4.6 22.8L17.2 16.1L14.1 13Z" stroke="none" fill="currentColor"/>
+        <path id="i-download" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        <path id="i-next" d="M4 12h16m-7-7 7 7-7 7"/>
+        <path id="i-prev" d="M20 12H4m7-7-7 7 7 7"/>
+        <path id="i-close" d="m5 5 14 14M19 5 5 19"/>
+        <path id="i-menu" d="M3 8h18M3 16h18"/>
+      </defs>
+    </svg>
+    <header class="mast" id="nav">
+      <div class="wrap">
+        <a href="./" class="brand" aria-label="Qasas home"><img src="assets/noir/mark.png" width="46" height="46" alt="">Qasas</a>
+        <nav aria-label="Main" id="links">
+          <a href="#stories">Stories</a>
+          <a href="#player">The Player</a>
+          <a href="#sourcing">Sources</a>
+        </nav>
+        <a class="pill outline" href="#download"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg>Get the app</a>
+        <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+      </div>
     </header>
-
     <main id="main">
-      <!-- ─── hero ─── -->
-      <section class="hero grain" aria-labelledby="hero-title">
-        <div class="hero-art" aria-hidden="true">
-          <!--
-            One painting, five sizes: 1080 for a phone, 1600 for a small
-            laptop, 1920 for the common desktop, 2560 for a studio display,
-            3840 for a 4K panel. The browser picks the smallest that covers
-            its width at its pixel ratio, so a phone never downloads the 592 KB
-            4K frame, and a 1920 window does not jump to 2560 and then shrink
-            the result back down.
-
-            Each rung ships as WebP with a JPEG of the same size behind it.
-            WebP is not only smaller here, it is closer to the painting at the
-            same weight; the JPEG exists for the browsers that cannot read it,
-            and costs those browsers nothing because the source order means
-            they never request it.
-
-            The painting is the page's one light. Everything in it is black and
-            white oil except the lamp on the stone, which is the only warm thing
-            in the frame. The lamp sits low and near the centre, at 0.42 of the
-            width, so the type is placed against the empty sky above it and the
-            wash stays thin where the flame is.
-          -->
-          <picture>
+      <section class="opening" aria-labelledby="hero-title">
+        <div class="backdrop" aria-hidden="true">
+          <img class="active" alt="" src="assets/noir/dream.webp" fetchpriority="high">
+          <div class="starlight">
+            <canvas class="mist" width="560" height="112"></canvas>
+            <div class="moon"></div>
+          </div>
+          <div class="motes"></div>
+        </div>
+        <div class="wrap">
+          <div class="intro">
+            <div class="kicker">Cinematic audio stories</div>
+            <h1 id="hero-title">Stories of the<br><em>Prophets</em></h1>
+            <p>Hear the stories of the Qur’an in English or Hinglish, with original artwork and a source for every scene.</p>
+            <div class="actions">
+              <a class="pill primary" href="https://play.google.com/store/apps/details?id=app.qasas.reader"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-store"/></svg>Get it on Google Play</a>
+              <button id="listen" data-preview="0"><span class="circle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span>Listen to preview<span class="sound" aria-hidden="true"><i style="height:18%"></i><i style="height:32%"></i><i style="height:58%"></i><i style="height:28%"></i><i style="height:86%"></i><i style="height:46%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:36%"></i><i style="height:72%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:54%"></i><i style="height:34%"></i><i style="height:16%"></i></span></button>
+            </div>
+          </div>
+          <div class="filmbar">
+            <a href="#stories" class="explore"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>Scroll to explore</a>
+            <div class="sequence" role="group" aria-label="Featured story">
+              <span id="scene" aria-live="polite">Yūsuf <b>·</b> The Dream</span>
+              <span class="meter"><i></i></span>
+              <span id="number">01</span><span class="total">/ 04</span>
+              <button class="circle" id="motion" aria-label="Pause motion" title="Pause motion" hidden>
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg>
+              </button>
+              <button class="circle" id="prev" aria-label="Previous story"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+              <button class="circle" id="next" aria-label="Next story"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap collection" id="stories">
+        <div class="row">
+          <h2>Explore the stories</h2>
+          <a class="more" href="/stories/">View all stories <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></a>
+        </div>
+        <div class="posters">
+          <article class="poster">
+            <a href="/stories/yusuf/">
+              <img src="assets/landing/story-yusuf-960.jpg" srcset="assets/landing/story-yusuf-640.jpg 640w, assets/landing/story-yusuf-960.jpg 960w, assets/landing/story-yusuf-1280.jpg 1280w" sizes="(max-width: 760px) 55vw, 30vw" alt="" loading="lazy">
+              <span class="count">6 chapters</span>
+              <h3>Yūsuf</h3>
+              <span>The Best of Stories</span>
+            </a>
+            <button class="circle" data-preview="0" aria-label="Listen to Yūsuf preview"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="poster">
+            <a href="/stories/adam/">
+              <img src="assets/noir/adam-new-c1s0.webp" alt="" loading="lazy">
+              <span class="count">7 chapters</span>
+              <h3>Ādam</h3>
+              <span>The First Morning</span>
+            </a>
+            <button class="circle" data-preview="1" aria-label="Listen to Ādam preview"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="poster">
+            <a href="/stories/hud/">
+              <img src="assets/landing/story-hud-960.jpg" srcset="assets/landing/story-hud-640.jpg 640w, assets/landing/story-hud-960.jpg 960w, assets/landing/story-hud-1280.jpg 1280w" sizes="(max-width: 760px) 55vw, 30vw" alt="" loading="lazy">
+              <span class="count">5 chapters</span>
+              <h3>Hūd</h3>
+              <span>Strength Is Not a God</span>
+            </a>
+            <button class="circle" data-preview="2" aria-label="Listen to Hūd preview"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="poster">
+            <a href="/stories/maryam/">
+              <img src="assets/landing/story-maryam-960.jpg" srcset="assets/landing/story-maryam-640.jpg 640w, assets/landing/story-maryam-960.jpg 960w, assets/landing/story-maryam-1280.jpg 1280w" sizes="(max-width: 760px) 55vw, 30vw" alt="" loading="lazy">
+              <span class="count">7 chapters</span>
+              <h3>Maryam</h3>
+              <span>The Palm Tree</span>
+            </a>
+            <button class="circle" data-preview="3" aria-label="Listen to Maryam preview"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          </article>
+        </div>
+        <div class="facts"><span>25 nights</span><span>125 scenes</span><span>307 citations</span><span>English · Hinglish</span></div>
+        <article class="edition">
+          <div class="kicker">Special edition</div>
+          <h3>Iblīs</h3>
+          <p>From the first refusal to the last whisper. Follow twelve chapters told in English, with a new painting for every scene.</p>
+          <button data-preview="4"><span class="circle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span>Listen to The Command</button>
+        </article>
+      </section>
+      <section id="player" class="wrap split">
+        <div class="handset">
+          <picture class="phone-art"><source type="image/webp" srcset="assets/noir/yusuf-c1s0.webp"><img loading="lazy" src="assets/scenes/stars.jpg" alt="The sun, moon and stars over the hills of Canaan"></picture>
+          <div>Yūsuf · Chapter I</div>
+          <strong>The Dream</strong>
+          <p>In Canaan a boy dreamed.</p>
+          <button class="circle" data-preview="0" aria-label="Play The Dream"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+        </div>
+        <div>
+          <div class="kicker">The player</div>
+          <h2>Close your eyes.<br><em>Listen.</em></h2>
+          <p>Put on headphones for the gentle depth of Sanctuary echo. Follow the words as you listen, or turn off the screen and let the story continue.</p>
+          <details open><summary>Two Languages, One Story</summary><p>Switch between English and spoken Hindustani in Roman script. The narration and text change together.</p><small>125 scenes in each language · 40 min English audio · 42 min Hinglish audio</small></details>
+          <details><summary>Listening at night</summary><p>Set a sleep timer or stop at the end of a chapter. Qasas remembers where you left off.</p><a class="more" href="/night/">Night listening guide <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></a></details>
+          <details><summary>Offline by design</summary><p>Both languages come with the app. Your progress, saved verses and settings stay on your device.</p></details>
+        </div>
+      </section>
+      <section id="sourcing" class="source">
+        <div class="wrap">
+          <div class="kicker">Sources</div>
+          <h2>Trace every line.</h2>
+          <p>Open a citation as you listen. See which words come from the Qur’an, which come from a hadith, and where classical commentary adds context.</p>
+          <blockquote>
+            <span lang="ar" dir="rtl">نَحۡنُ نَقُصُّ عَلَيۡكَ أَحۡسَنَ ٱلۡقَصَصِ</span>
+            We relate to you the best of stories.
+            <cite>Qur’an 12:3</cite>
+          </blockquote>
+        </div>
+      </section>
+      <section id="download" class="closing">
+        <picture>
             <source
               type="image/webp"
               srcset="
@@ -206,508 +310,45 @@
               "
               sizes="100vw"
               alt=""
-              fetchpriority="high"
+              loading="lazy"
               decoding="async"
             />
           </picture>
-        </div>
-
-        <div class="rail">
-          <div class="hero-tag rise rise-1">
-            <span class="dot" aria-hidden="true"></span>
-            <span>Season one Released</span>
+        <div class="lamplight" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-tag"><span class="dot" aria-hidden="true"></span>Season one Released</div>
+          <h2>Begin <em>tonight.</em></h2>
+          <p>Free to listen. No ads or account required.</p>
+          <div class="actions">
+            <a class="pill primary" href="https://play.google.com/store/apps/details?id=app.qasas.reader"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-store"/></svg>Get it on Google Play</a>
+            <a href="https://github.com/owaiskhan-ash/Qasas/releases/download/apk-latest/qasas-debug.apk" class="pill outline"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg>Download APK</a>
           </div>
-          <p class="eyebrow rise rise-2">Read aloud · twenty-five nights · English &amp; Hinglish</p>
-          <h1 class="display hero-title rise rise-2" id="hero-title">
-            Stories of the Prophets,<br />read aloud.
-          </h1>
-          <p class="arabic rise rise-3" lang="ar">قصص الأنبياء</p>
-          <p class="lede hero-lede rise rise-4">
-            Four complete stories across twenty-five nights: Yūsuf, Ādam, Hūd, and Maryam.
-            Read aloud in English or Hinglish, with a citation beside every
-            line and the scene shifting on the screen.
-          </p>
-          <div class="hero-actions rise rise-5">
-            <a class="btn solid" href="#download">
-              Download for Android
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-                <path d="M8 2v9M4.5 8.5 8 12l3.5-3.5M3 14h10" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-          <div class="hero-meta rise rise-6">
-            <span>25 nights</span>
-            <span>125 scenes</span>
-            <span>307 citations</span>
-            <span>English · Hinglish</span>
-            <span>Free · no account</span>
-          </div>
-        </div>
-
-        <div class="scroll-cue" aria-hidden="true">
-          <span>Scroll</span>
-          <i></i>
-        </div>
-      </section>
-
-      <div class="rail"><hr class="hairline" /></div>
-
-      <!-- ─── what is finished ─── -->
-      <section class="band" id="stories" aria-labelledby="stories-title">
-        <div class="rail">
-          <p class="eyebrow">The library · Available now</p>
-          <h2 class="display" id="stories-title">Three stories, twenty-five nights.</h2>
-          <p class="lede" style="margin: 20px 0 0; max-width: 60ch">
-            Each story is narrated in full across English and Hinglish,
-            and every line carries the source it came from.
-          </p>
-          <p class="audio-facts">125 scenes in each language · 40 min English audio · 42 min Hinglish audio</p>
-          <ul class="story-cards">
-            <li>
-              <a href="/stories/yusuf/" class="story-card">
-                <span class="story-card__art">
-                  <img
-                    src="assets/landing/story-yusuf-960.jpg"
-                    srcset="
-                      assets/landing/story-yusuf-640.jpg 640w,
-                      assets/landing/story-yusuf-960.jpg 960w,
-                      assets/landing/story-yusuf-1280.jpg 1280w
-                    "
-                    sizes="(max-width: 720px) 92vw, 30vw"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="story-card__shade" aria-hidden="true"></span>
-                <span class="story-card__body">
-                  <span class="story-card__n">Yūsuf</span>
-                  <span class="story-card__t">The Best of Stories</span>
-                  <span class="story-card__m">6 nights · 29 scenes · 59 citations</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="/stories/adam/" class="story-card">
-                <span class="story-card__art"><img src="assets/scenes/dawn.jpg" alt="" loading="lazy" decoding="async" /></span>
-                <span class="story-card__shade" aria-hidden="true"></span>
-                <span class="story-card__body">
-                  <span class="story-card__n">Ādam</span>
-                  <span class="story-card__t">The First Morning</span>
-                  <span class="story-card__m">7 nights · 36 scenes · 96 citations</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="/stories/hud/" class="story-card">
-                <span class="story-card__art">
-                  <img
-                    src="assets/landing/story-hud-960.jpg"
-                    srcset="
-                      assets/landing/story-hud-640.jpg 640w,
-                      assets/landing/story-hud-960.jpg 960w,
-                      assets/landing/story-hud-1280.jpg 1280w
-                    "
-                    sizes="(max-width: 720px) 92vw, 30vw"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="story-card__shade" aria-hidden="true"></span>
-                <span class="story-card__body">
-                  <span class="story-card__n">Hūd</span>
-                  <span class="story-card__t">Strength Is Not a God</span>
-                  <span class="story-card__m">5 nights · 25 scenes · 80 citations</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="/stories/maryam/" class="story-card">
-                <span class="story-card__art">
-                  <img
-                    src="assets/landing/story-maryam-960.jpg"
-                    srcset="
-                      assets/landing/story-maryam-640.jpg 640w,
-                      assets/landing/story-maryam-960.jpg 960w,
-                      assets/landing/story-maryam-1280.jpg 1280w
-                    "
-                    sizes="(max-width: 720px) 92vw, 30vw"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="story-card__shade" aria-hidden="true"></span>
-                <span class="story-card__body">
-                  <span class="story-card__n">Maryam</span>
-                  <span class="story-card__t">The Palm Tree</span>
-                  <span class="story-card__m">7 nights · 35 scenes · 72 citations</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-          <p class="small" style="margin-top: 22px">
-            <a href="/stories/">All the stories, night by night</a> ·
-            <a href="/night/">Listening at night</a>
-          </p>
-        </div>
-      </section>
-
-      <div class="rail"><hr class="hairline" /></div>
-
-      <!-- ─── the verse ─── -->
-      <section class="quote grain" aria-label="Qur'an 12:3">
-        <div class="rail">
-          <p class="arabic" lang="ar">
-            نَحۡنُ نَقُصُّ عَلَيۡكَ أَحۡسَنَ ٱلۡقَصَصِ
-          </p>
-          <p class="translation">
-            We relate to you the best of stories.
-          </p>
-          <cite>Qur'an 12:3</cite>
-        </div>
-      </section>
-
-            <!-- ─── the player ─── -->
-      <section class="band" id="player" aria-labelledby="player-title">
-        <div class="rail">
-          <div class="stage">
-            <div class="device" role="img" aria-label="A phone showing the Qasas player: the scene art, the language switch for English and Hinglish, the current line, and its citation tag">
-              <div class="screen" aria-hidden="true">
-                <div class="screen-art" aria-hidden="true">
-                  <img class="on" src="assets/landing/story-yusuf-960.jpg" alt="" decoding="async" />
-                  <img src="assets/landing/story-maryam-960.jpg" alt="" loading="lazy" decoding="async" />
-                  <img src="assets/landing/cite-lamp-960.jpg" alt="" loading="lazy" decoding="async" />
-                </div>
-                <div class="screen-body">
-                  <div class="status">
-                    <span>21:04</span>
-                    <span style="color: var(--ember); opacity: 0.9">●  NIGHT IV</span>
-                  </div>
-
-                  <div class="screen-top" style="margin: 14px 0 0">
-                    <span class="back">
-                      <svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Chapters
-                    </span>
-                    <span class="lang" aria-hidden="true">
-                      <span class="on">EN</span><span>HI</span>
-                    </span>
-                  </div>
-
-                  <div class="screen-foot">
-                    <div class="caption" id="scene-caption">The Hall</div>
-                    <p class="scene-title" id="scene-title">The Cup</p>
-                    <p class="nowline" id="scene-line">
-                      <b>“I am Yūsuf, and this is my brother.”</b> Ten years went
-                      quiet between those two sentences.
-                    </p>
-                    <div class="tags">
-                      <span class="tag">Qur'an 12:90</span>
-                      <span class="tag">Ṣaḥīḥ al-Bukhārī</span>
-                    </div>
-                    <div class="bar"><i id="scene-bar"></i></div>
-                    <div class="times"><span id="scene-elapsed">1:12</span><span>2:58</span></div>
-                    <div class="transport">
-                      <span class="side">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor">
-                          <path d="M12 3v10L4 8z" stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                      <span class="play">
-                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
-                          <path d="M5 3.2 12.4 8 5 12.8z" />
-                        </svg>
-                      </span>
-                      <span class="side">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor">
-                          <path d="M4 3v10l8-5z" stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </div>
-
-                    <div class="mini">
-                      <img src="assets/scenes/stars.jpg" alt="" loading="lazy" decoding="async" />
-                      <span class="txt">
-                        <span class="k">Up next · Night I</span>
-                        <span class="n" style="display: block">The Dream</span>
-                      </span>
-                      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="stage-copy">
-              <p class="eyebrow">The Player</p>
-              <h2 class="display" id="player-title">Built to be listened to, not watched.</h2>
-              <p class="lede">
-                The scene changes on its own as the narration moves. The line you
-                are hearing brightens, its source sits beside it in small type,
-                and a gentle sanctuary reverb shapes the voice for listening in
-                the dark.
-              </p>
-
-              <dl class="specs">
-                <div class="spec"><dt>Scene sync</dt><dd>Automatic, per line</dd></div>
-                <div class="spec"><dt>Languages</dt><dd>English · Hinglish</dd></div>
-                <div class="spec"><dt>Spatial audio</dt><dd>Sanctuary echo &amp; stereo earphones</dd></div>
-                <div class="spec"><dt>Qur'an text</dt><dd>Uthmani script, never synthesised</dd></div>
-                <div class="spec"><dt>Sleep timer</dt><dd>5 to 30 min, or end of night</dd></div>
-                <div class="spec"><dt>Between nights</dt><dd>Autoplay continues</dd></div>
-                <div class="spec"><dt>Returning</dt><dd>Resumes where you stopped</dd></div>
-                <div class="spec"><dt>Screen off</dt><dd>Plays on, controls on the lock screen</dd></div>
-                <div class="spec"><dt>Home screen</dt><dd>2&times;1 widget, current scene</dd></div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="rail"><hr class="hairline" /></div>
-
-      <!-- ─── sourcing ─── -->
-      <section class="band" id="sourcing" aria-labelledby="sourcing-title">
-        <div class="rail">
-          <div class="split">
-            <div>
-              <p class="eyebrow">What We Left Out</p>
-              <h2 class="display" id="sourcing-title">
-                Every line sourced.
-                <br />
-                Silence, where the report runs out.
-              </h2>
-              <p class="lede" style="margin: 22px 0 0">
-                The rule was written before the script: a detail is narrated only
-                if it is in the Qur'an, in the two Ṣaḥīḥ collections, in a report
-                explicitly graded ḥasan, or in a named classical commentary cited
-                as commentary. Everything else is listed, with the reason it was
-                left out.
-              </p>
-              <div class="ref-list">
-                <div class="ref">
-                  <span class="c">Qur'an</span>
-                  <span class="q">Quotation from the Qur'an, <b>verse given exactly</b>, displayed in Uthmani script and never synthesised.</span>
-                </div>
-                <div class="ref">
-                  <span class="c">Ṣaḥīḥ</span>
-                  <span class="q">Bukhārī or Muslim, or a report <b>explicitly graded ṣaḥīḥ</b> by a recognised authority.</span>
-                </div>
-                <div class="ref">
-                  <span class="c">Ḥasan</span>
-                  <span class="q">Graded ḥasan, and cited as such rather than promoted.</span>
-                </div>
-                <div class="ref">
-                  <span class="c">Tafsīr</span>
-                  <span class="q">Classical commentary, <b>cited as commentary</b>, never as a report.</span>
-                </div>
-                <div class="ref">
-                  <span class="c">Weak</span>
-                  <span class="q">Appears only in the notes on what was left out. Never in narration.</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <figure class="cite-art">
-                <img
-                  src="assets/landing/cite-lamp-960.jpg"
-                  srcset="
-                    assets/landing/cite-lamp-640.jpg 640w,
-                    assets/landing/cite-lamp-960.jpg 960w,
-                    assets/landing/cite-lamp-1280.jpg 1280w
-                  "
-                  sizes="(max-width: 900px) 92vw, 44vw"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>The lamp on the blank page: the page carries the source, never an invented line.</figcaption>
-              </figure>
-              <div class="excerpt">
-                <div class="k">
-                  <span>Night I · The Dream</span>
-                  <span>Scene 1 of 5</span>
-                </div>
-                <p>
-                  In Canaan a boy dreamed. He woke with it still burning in him,
-                  and he could not keep it to himself. He went to his father and
-                  told him plainly what he had seen: eleven stars, and the sun,
-                  and the moon, all of them bowed low before him.<span class="cite">Qur'an 12:4</span>
-                </p>
-                <p style="border-top: 1px solid var(--smoke); padding-top: 16px; color: #b2ada4; font-size: 14px">
-                  Kana’an mein ek ladke ne khwaab dekha. Jab woh jaaga, toh woh khwaab ab bhi uske andar jal raha tha, aur woh use apne paas chhupa kar nahi rakh saka.
-                </p>
-                <span class="pulled">Then, from the notes at the end of the night:</span>
-                <p style="border-top: 1px solid var(--smoke); padding-top: 16px; margin-bottom: 0">
-                  <span style="color: var(--bone)">The night, the season, and which stars they were.</span>
-                  <br />
-                  <span style="font-size: 13px; color: #6f6c66">
-                    Not in the Qur'an nor in the Two Ṣaḥīḥs. Present only in late
-                    narrative collections, which contradict one another.
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="rail"><hr class="hairline" /></div>
-
-      <!-- ─── two languages ─── -->
-      <section class="band" aria-labelledby="lang-title">
-        <div class="rail">
-          <div>
-            <p class="eyebrow">Two Languages, One Story</p>
-            <h2 class="display" id="lang-title">The same night, in both.</h2>
-            <p class="lede" style="margin-top: 20px">
-              Direct language switches sit inside the player and change the voice
-              and the script together across English and Hinglish in Roman script,
-              so the words on screen are always the words
-              you are hearing.
-            </p>
-          </div>
-
-          <div class="lang-pair">
-            <div class="lang-panel">
-              <div class="who"><span>English</span><em>Narration</em></div>
-              <p class="en">
-                “They took him out past the last fields, to where the ground gives
-                way. And they cast him into the depths of the well.”
-              </p>
-              <p class="note">
-                Measured and plain, closer to reading than performance. Quotations
-                from the Qur'an appear in Uthmani script, never synthesised.
-              </p>
-            </div>
-            <div class="lang-panel">
-              <div class="who"><span>Hinglish</span><em>Roman · Spoken</em></div>
-              <p class="en">
-                “Woh use aakhri kheton se bhi door le gaye, wahan jahan zameen
-                bilkul khul jaati hai. Aur unhone use kuen ki gehrai mein daal
-                diya.”
-              </p>
-              <p class="note">
-                Conversational spoken Hindustani set in clean Roman script across
-                all twenty-five nights, scene for scene.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="rail"><hr class="hairline" /></div>
-
-      <!-- ─── download ─── -->
-      <section class="band download grain" id="download" aria-labelledby="download-title">
-        <div class="rail">
-          <p class="eyebrow">For Android</p>
-          <h2 class="display" id="download-title">Begin with Night I.</h2>
-          <p class="lede">
-            Free, no account, no advertising. Nothing leaves the phone: progress,
-            kept verses and your settings are stored only on the device. Every
-            story and both voice tracks ship bundled for offline listening.
-          </p>
-          <div class="dl-actions">
-            <a
-              class="btn solid"
-              href="https://play.google.com/store/apps/details?id=app.qasas.reader"
-              rel="noopener noreferrer"
-              >Get it on Google Play</a
-            >
-            <a
-              class="btn ghost"
-              href="https://github.com/owaiskhan-ash/Qasas/releases/download/apk-latest/qasas-debug.apk"
-              rel="noopener noreferrer"
-              >Direct download (APK)</a
-            >
-          </div>
-          <p class="dl-note">
-            Version 1.14.0 · Android 7.0 and above · Works offline
-          </p>
-          <p class="dl-detail">
-            Includes all 25 nights in English and Hinglish, sanctuary spatial
-            audio, lock-screen controls, and the 2&times;1 home-screen widget.
-          </p>
-          <div class="release-notes">
-            <p class="release-notes__k">New in 1.14.0</p>
-            <ul>
-              <li>
-                Thirty-five new paintings. Every scene of Maryam is repainted
-                in black and white oil, with the one object a scene turns on
-                keeping its colour.
-              </li>
-              <li>
-                Chapter cards are now full bleed paintings, with the title on a
-                graduated shadow so the frame is never cut in half.
-              </li>
-              <li>The landing page is redrawn around a single lamp.</li>
-            </ul>
-          </div>
+          <small>Version 1.14.0 · Android 7.0 and above</small>
         </div>
       </section>
     </main>
-
-    <!-- ─── footer ─── -->
-    <footer class="foot grain">
-      <div class="rail">
-        <div class="foot-top">
-          <div>
-            <div class="foot-mark">
-              <img src="assets/landing/mark.png" alt="" />
-              <div>
-                <div class="n">Qasas</div>
-                <div class="ar" lang="ar">قصص الأنبياء</div>
-              </div>
-            </div>
-            <p class="small">
-              Stories of the prophets, told carefully, read aloud, and sourced
-              line by line. Made for listening in the dark.
-            </p>
-          </div>
-
-          <div>
-            <h3>Listen</h3>
-            <ul>
-              <li><a href="/stories/">Stories</a></li>
-              <li><a href="/night/">Listening at night</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>This page</h3>
-            <ul>
-              <li><a href="#player">The Player</a></li>
-              <li><a href="#sourcing">Sourcing</a></li>
-              <li><a href="#download">Download</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Legal</h3>
-            <ul>
-              <li><a href="privacy">Privacy Policy</a></li>
-              <li><a href="terms">Terms of Use</a></li>
-              <li><a href="https://github.com/owaiskhan-ash/Qasas" rel="noopener noreferrer">Contact</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="foot-base">
-          <p>Qasas · Version 1.14.0 · © <span id="year">2026</span></p>
-          <div class="legal">
-            <a href="privacy">Privacy</a>
-            <a href="terms">Terms</a>
-          </div>
-        </div>
-      </div>
+    <footer class="wrap">
+      <a href="./" class="brand" aria-label="Qasas home"><img src="assets/noir/mark.png" width="46" height="46" alt="">Qasas</a>
+      <span>© <span id="year">2026</span> Qasas</span>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="https://github.com/owaiskhan-ash/Qasas">GitHub</a>
     </footer>
-
+    <dialog aria-labelledby="sample-title">
+      <form method="dialog"><button class="circle" aria-label="Close preview"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></form>
+      <div id="sample-art"></div>
+      <div class="sample-body">
+        <div id="sample-caption" class="kicker"></div>
+        <h2 id="sample-title"></h2>
+        <div class="languages">
+          <button data-lang="en">English</button><button data-lang="hi">Hinglish</button>
+        </div>
+        <audio controls preload="none" aria-label="Story preview"></audio>
+        <div role="status" id="status"></div>
+        <div class="transcript" tabindex="0"><p></p><small></small></div>
+      </div>
+    </dialog>
     <script src="assets/site.js" defer></script>
+    <script src="assets/cinematic.js" defer></script>
   </body>
 </html>
