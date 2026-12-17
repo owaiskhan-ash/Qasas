@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { asset } from '../data/stories'
-import { chapterById } from '../data/longChapters'
+import { asset, chapterById } from '../data/stories'
 import { verseText } from '../data/verses'
 import { useProgress } from '../lib/store'
 import { keptStore, useKept } from '../lib/kept'
@@ -79,5 +78,5 @@ export function Saved({ onOpen, onBrowse }: { onOpen: OpenChapter; onBrowse: () 
 }
 
 function EmptySaved({ title, children, onBrowse }: { title: string; children: ReactNode; onBrowse: () => void }) {
-  return <div className="library-empty"><BookmarkIcon size={28} /><h2>{title}</h2><p>{children}</p><button type="button" className="primary-small q-chip" onClick={onBrowse}>Browse chapters</button></div>
+  return <div className="library-empty"><BookmarkIcon size={28} /><h2>{title}</h2><p>{children}</p><button type="button" className="primary-small q-chip" onClick={onBrowse}>Browse categories</button></div>
 }

@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef, Scene } from '../data/stories'
-import { asset, roman } from '../data/stories'
-import { chapterById, nextChapter } from '../data/longChapters'
+import { asset, chapterById, nextChapter, roman } from '../data/stories'
 import { verseText } from '../data/verses'
-import { trackTiming } from '../data/longTimings'
 import { sceneTiming } from '../data/seasonTimings'
 import { speechWeight, splitSentences, splitStyledParagraphs, type SentenceRun } from '../lib/quotes'
 import { usePlayer } from '../lib/usePlayer'
@@ -26,9 +24,8 @@ const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString(
 /**
  * Which sentence of a scene is being spoken.
  *
- * Long-form single-clip chapters supply audio-aligned `[start, end]` sentence
- * timings (skipping zero-length entries when a line is absent from the recording).
- * Short multi-scene chapters fall back to speech-weighted estimation.
+ * A scene may supply audio-aligned `[start, end]` sentence timings. When those
+ * are unavailable, speech-weighted estimation keeps the highlight moving.
  */
 function readingIndex(parts: string[], elapsed: number, duration: number, timings?: [number, number][]) {
   if (duration <= 0 || parts.length < 2) return 0
@@ -80,8 +77,8 @@ export function Player({
   const player = usePlayer(chapter, initialScene, autoPlayOnOpen)
   const downloads = useDownloads()
   const { lang, setLang } = useLang()
-  // A long-form chapter can be published in one language before the other.
-  // Its script must always match the recording that will actually play.
+  // A chapter can be published in one language before the other. Its script
+  // must always match the recording that will actually play.
   const scriptLang: Lang = chapter.audioLanguages && !chapter.audioLanguages.includes(lang) ? 'en' : lang
   const { speed, size, scriptFont, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
@@ -97,26 +94,19 @@ export function Player({
   const userScrollUntil = useRef(0)
   const textRef = useRef<HTMLDivElement>(null)
 
-  const longForm = chapter.scenes.length === 1
+  const singleScene = chapter.scenes.length === 1
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]
-  const longTiming = useMemo(
-    () => (longForm ? trackTiming(chapter.id, scriptLang) : undefined),
-    [longForm, chapter.id, scriptLang],
-  )
-  // Season chapters carry the same audio-aligned sentence timings per scene,
-  // so the spoken line keeps pace with the voice instead of the text estimate.
-  const seasonTimingForChapter = useMemo(
-    () => (longForm ? undefined : sceneTiming(chapter.id, scriptLang)),
-    [longForm, chapter.id, scriptLang],
-  )
-  const sceneSentences = seasonTimingForChapter?.scenes?.[player.sceneIndex]?.sentences
+  // Audio-aligned sentence timings are optional; speech-weighted estimates
+  // remain the fallback when a scene has no precomputed alignment.
+  const chapterTiming = useMemo(() => sceneTiming(chapter.id, scriptLang), [chapter.id, scriptLang])
+  const sceneSentences = chapterTiming?.scenes?.[player.sceneIndex]?.sentences
   const activeText = scene ? shownText(scene, scriptLang) : ''
   const activeParts = useMemo(() => splitSentences(activeText), [activeText])
   const activeSceneElapsed = player.elapsed - (player.sceneOffsets[player.sceneIndex] ?? 0)
   const activeSceneDuration = playedLength(player, chapter)
   const activeSpoken = useMemo(
-    () => (highlight && scene ? readingIndex(activeParts, activeSceneElapsed, activeSceneDuration, longTiming?.sentences ?? sceneSentences) : -1),
-    [highlight, scene, activeParts, activeSceneElapsed, activeSceneDuration, longTiming, sceneSentences],
+    () => (highlight && scene ? readingIndex(activeParts, activeSceneElapsed, activeSceneDuration, sceneSentences) : -1),
+    [highlight, scene, activeParts, activeSceneElapsed, activeSceneDuration, sceneSentences],
   )
   const momentSaved = moments.some((m) => m.chapterId === chapter.id && m.scene === player.sceneIndex)
   // Paintings already on the device are shown from there, so the night keeps
@@ -194,8 +184,8 @@ export function Player({
     if (!first) void tick()
   }, [player.sceneIndex])
 
-  // Keep the lit sentence in view within a long scene (especially single-scene
-  // Yūsuf in Depth chapters, where sceneIndex stays 0 for the whole recording).
+  // Keep the lit sentence in view through a long single-scene recording, where
+  // sceneIndex stays at zero for the whole narration.
   useEffect(() => {
     if (!highlight || !player.ready || activeSpoken < 0) {
       // Reset this transient scroll indicator when highlighting is unavailable.
@@ -215,7 +205,7 @@ export function Player({
     lastSpoken.current = { scene: player.sceneIndex, index: activeSpoken, lang: scriptLang, size, scriptFont }
 
     // On multi-scene chapters, let the scene-level scroll own the start of a newly entered scene.
-    if (!longForm && sceneChanged && activeSpoken === 0) return
+    if (!singleScene && sceneChanged && activeSpoken === 0) return
 
     if (initial || jumped || contextChanged) {
       userScrollUntil.current = 0
@@ -232,7 +222,7 @@ export function Player({
     const relBottom = nodeRect.bottom - panelRect.top
     const anchor = Math.min(60, Math.max(28, viewH * 0.22))
     const topLimit = 22
-    const bottomLimit = longForm ? viewH * 0.64 : viewH * 0.8
+    const bottomLimit = singleScene ? viewH * 0.64 : viewH * 0.8
     const tallSentence = nodeRect.height > viewH * 0.52
 
     const outOfBand = relTop < topLimit || relBottom > bottomLimit || (tallSentence && relTop > anchor + 16)
@@ -253,7 +243,7 @@ export function Player({
     const farJump = Math.abs(target - panel.scrollTop) > viewH * 1.5
     const instant = initial || contextChanged || farJump || prefersReducedMotion()
     panel.scrollTo({ top: target, behavior: instant ? 'auto' : 'smooth' })
-  }, [highlight, player.ready, player.sceneIndex, activeSpoken, scriptLang, size, scriptFont, longForm])
+  }, [highlight, player.ready, player.sceneIndex, activeSpoken, scriptLang, size, scriptFont, singleScene])
 
   const snapToVoice = () => {
     userScrollUntil.current = 0
@@ -328,7 +318,7 @@ export function Player({
         style={{
           position: 'relative',
           flex: '0 0 auto',
-          height: longForm ? 'clamp(210px, 32vh, 276px)' : 'clamp(240px, 36.5vh, 320px)',
+          height: singleScene ? 'clamp(210px, 32vh, 276px)' : 'clamp(240px, 36.5vh, 320px)',
           background: t.ink,
           overflow: 'hidden',
         }}
@@ -503,26 +493,25 @@ export function Player({
                   })
                 : []
               const revealableLocs = new Set(revealable.map((v) => v.loc))
-              // In long-form chapters, s.refs expands a range like "Qur’an 12:1–7" into
-              // individual verse numbers; show the range once as the card heading instead
-              // of listing every unbundled verse as a separate non-clickable tag.
+              // A single-scene script may cite a verse range; show the range once as
+              // the card heading instead of listing each verse as a separate tag.
               const otherRefs = active
                 ? s.refs.filter((r) =>
-                    longForm ? r.degree !== 'quran' : !(r.degree === 'quran' && revealableLocs.has(r.loc)),
+                    singleScene ? r.degree !== 'quran' : !(r.degree === 'quran' && revealableLocs.has(r.loc)),
                   )
                 : []
-              const hasSources = active && (revealable.length > 0 || otherRefs.length > 0 || (longForm && !!s.caption))
+              const hasSources = active && (revealable.length > 0 || otherRefs.length > 0 || (singleScene && !!s.caption))
 
               return (
                 <div
                   key={i}
                   data-s={i}
-                  data-scene-active={!longForm && active ? 'true' : undefined}
-                  data-scene-past={!longForm && past ? 'true' : undefined}
-                  className={longForm ? 'script-long' : 'script-scene'}
-                  onClick={longForm ? undefined : () => player.jumpToScene(i)}
+                  data-scene-active={!singleScene && active ? 'true' : undefined}
+                  data-scene-past={!singleScene && past ? 'true' : undefined}
+                  className={singleScene ? 'script-single' : 'script-scene'}
+                  onClick={singleScene ? undefined : () => player.jumpToScene(i)}
                 >
-                  {!longForm && (
+                  {!singleScene && (
                     <div className="script-scene__kicker">
                       <span className="script-scene__num">{String(i + 1).padStart(2, '0')}</span>
                       <span className="script-scene__dot" aria-hidden="true" />
@@ -537,13 +526,13 @@ export function Player({
                     spoken={spoken}
                     scale={scale}
                     scriptFont={scriptFont}
-                    longForm={longForm}
+                    singleScene={singleScene}
                     live={active && highlight}
                   />
                   {hasSources && (
                     <div className="script-sources">
                       {otherRefs.length > 0 && <RefRow refs={otherRefs} />}
-                      {longForm ? (
+                      {singleScene ? (
                         <div className="script-verses-card q-raise-1" style={{ marginTop: otherRefs.length > 0 ? 10 : 0 }}>
                           <div
                             className="script-verses-card__head"
@@ -1158,7 +1147,7 @@ export function Player({
               </span>
             )}
             <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.8, color: t.muted, textTransform: 'uppercase', fontVariantNumeric: 'tabular-nums' }}>
-              {longForm ? `${Math.round(player.progress * 100)}%` : `${player.sceneIndex + 1} / ${chapter.scenes.length}`}
+              {singleScene ? `${Math.round(player.progress * 100)}%` : `${player.sceneIndex + 1} / ${chapter.scenes.length}`}
             </div>
             <button
               onClick={() => momentsStore.toggle(chapter.id, player.sceneIndex)}
@@ -1253,7 +1242,7 @@ function SceneText({
   spoken,
   scale,
   scriptFont,
-  longForm,
+  singleScene,
   live,
 }: {
   scene: Scene
@@ -1263,7 +1252,7 @@ function SceneText({
   spoken: number
   scale: number
   scriptFont: ScriptFont
-  longForm: boolean
+  singleScene: boolean
   /** Whether the spoken sentence should be picked out. */
   live: boolean
 }) {
@@ -1293,10 +1282,10 @@ function SceneText({
               key={pIdx}
               dir="ltr"
               data-plain-active={active ? 'true' : undefined}
-              className={para.standaloneQuote && longForm ? 'script-para script-para--quote' : 'script-para'}
+              className={para.standaloneQuote && singleScene ? 'script-para script-para--quote' : 'script-para'}
               style={{
                 ...base,
-                fontSize: (para.standaloneQuote && longForm ? baseSize * 1.04 : baseSize) * scale,
+                fontSize: (para.standaloneQuote && singleScene ? baseSize * 1.04 : baseSize) * scale,
                 marginBottom: gap,
                 color: active ? '#F0EAE0' : past ? '#857F75' : '#5E5951',
               }}
@@ -1328,10 +1317,10 @@ function SceneText({
             key={pIdx}
             dir="ltr"
             data-para-active={paraActive ? 'true' : undefined}
-            className={para.standaloneQuote && longForm ? 'script-para script-para--quote' : 'script-para'}
+            className={para.standaloneQuote && singleScene ? 'script-para script-para--quote' : 'script-para'}
             style={{
               ...base,
-              fontSize: (para.standaloneQuote && longForm ? baseSize * 1.04 : baseSize) * scale,
+              fontSize: (para.standaloneQuote && singleScene ? baseSize * 1.04 : baseSize) * scale,
               marginBottom: gap,
             }}
           >

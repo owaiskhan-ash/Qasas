@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
-import { allChapters, categories, longerVersions, readyStories } from '../data/stories'
-import { playbackChapters } from '../data/longChapters'
+import { allChapters, categories, readyStories } from '../data/stories'
 import { normaliseQuery } from '../lib/catalog'
 import { ChapterCollection, ChapterGrid, type OpenChapter } from '../components/LibraryCards'
 import { CloseIcon, SearchIcon } from '../components/Icons'
@@ -12,14 +11,13 @@ export function ChapterBrowser({ onOpenChapter }: { onOpenChapter: OpenChapter }
   const collections = [
     { id: 'all', label: 'All' },
     ...readyStories.map((story) => ({ id: story.id, label: story.prophet })),
-    ...longerVersions.filter((version) => version.status === 'ready').map((version) => ({ id: version.id, label: 'In depth' })),
   ]
   const chapters = useMemo(() => {
     const needle = normaliseQuery(query.trim())
-    return playbackChapters.filter((chapter) => {
+    return allChapters.filter((chapter) => {
       if (collection !== 'all' && chapter.storyId !== collection) return false
       if (theme !== 'all') {
-        const story = readyStories.find((item) => item.id === chapter.storyId || (chapter.storyId === 'yusuf-in-depth' && item.id === 'yusuf'))
+        const story = readyStories.find((item) => item.id === chapter.storyId)
         if (!story?.categories.includes(theme)) return false
       }
       return !needle || normaliseQuery(`${chapter.title} ${chapter.storyTitle} chapter ${chapter.index + 1} ${String(chapter.index + 1).padStart(2, '0')}`).includes(needle)

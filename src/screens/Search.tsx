@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { allChapters, asset, type ChapterRef, type Scene } from '../data/stories'
-import { playbackChapters } from '../data/longChapters'
 import { normaliseQuery } from '../lib/catalog'
 import { ChapterGrid, SectionHeading, type OpenChapter } from '../components/LibraryCards'
 import { CloseIcon, PlayIcon, SearchIcon } from '../components/Icons'
@@ -13,7 +12,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: OpenChapter }) {
   const results = useMemo<Hit[]>(() => {
     if (needle.length < 2) return []
     const hits: Hit[] = []
-    for (const chapter of playbackChapters) {
+    for (const chapter of allChapters) {
       const titleMatch = normaliseQuery(`${chapter.title} ${chapter.storyTitle}`).includes(needle)
       chapter.scenes.forEach((scene, index) => {
         if (titleMatch && index === 0) {

@@ -20,16 +20,14 @@
  */
 
 import { useSyncExternalStore } from 'react'
-import { asset, longerVersions, stories } from '../data/stories'
-import { nextChapter, playbackChapters } from '../data/longChapters'
+import { allChapters, asset, nextChapter, stories } from '../data/stories'
 import { langStore, type Lang } from './lang'
 import { prefsStore } from './prefs'
 
-type ManifestClip = { file: string; scene: number | string; duration: number; path?: string; lang?: Lang }
+type ManifestClip = { file: string; scene: number | string; duration: number }
 type Manifest = Record<string, ManifestClip[]>
 
-/** Long-form clips live outside audio/<lang>; ordinary clips keep that path. */
-const clipPath = (clip: ManifestClip, lang: Lang) => clip.path ?? `audio/${lang}/${clip.file}`
+const clipPath = (clip: ManifestClip, lang: Lang) => `audio/${lang}/${clip.file}`
 
 export type ChapterDownload = {
   /** Files this night needs to play with no signal, in the current language. */
@@ -379,7 +377,7 @@ function prune(keep: Set<string>) {
 let keepPaths = new Set<string>()
 
 function firstImage(chapterId: string) {
-  const chapter = playbackChapters.find((c) => c.id === chapterId)
+  const chapter = allChapters.find((c) => c.id === chapterId)
   const image = chapter?.scenes[0]?.image
   return image ? asset(image) : null
 }
@@ -387,7 +385,6 @@ function firstImage(chapterId: string) {
 /** The painting at the top of a season's page. */
 function storyCover(storyId: string) {
   const cover = stories.find((s) => s.id === storyId)?.cover
-    ?? longerVersions.find((version) => version.id === storyId)?.cover
   return cover ? asset(cover) : null
 }
 
@@ -396,7 +393,7 @@ function storyPaintings(storyId: string) {
   const out: string[] = []
   const cover = storyCover(storyId)
   if (cover) out.push(cover)
-  for (const c of playbackChapters) {
+  for (const c of allChapters) {
     if (c.storyId !== storyId) continue
     const p = firstImage(c.id)
     if (p) out.push(p)
@@ -431,7 +428,7 @@ function audioPaths(chapterId: string, lang: Lang): string[] {
 }
 
 function imagePaths(chapterId: string): string[] {
-  const chapter = playbackChapters.find((c) => c.id === chapterId)
+  const chapter = allChapters.find((c) => c.id === chapterId)
   if (!chapter) return []
   return Array.from(new Set(chapter.scenes.map((s) => `assets/scenes/${s.image}`)))
 }
@@ -475,7 +472,7 @@ function rebuild() {
   inflight.forEach((_, path) => pending.add(path))
   const lang = langStore.get()
   const chapters: Record<string, ChapterDownload> = {}
-  for (const c of playbackChapters) chapters[c.id] = statusFor(c.id, lang, pending)
+  for (const c of allChapters) chapters[c.id] = statusFor(c.id, lang, pending)
   let bytes = 0
   sizes.forEach((n) => {
     bytes += n
@@ -632,7 +629,7 @@ function replan() {
   for (const id of manual) want(id, lang, 1)
   if (auto) {
     for (const storyId of wantedStories) {
-      for (const c of playbackChapters) if (c.storyId === storyId) want(c.id, lang, 2)
+      for (const c of allChapters) if (c.storyId === storyId) want(c.id, lang, 2)
       // The header of the season's page, which no night counts among its own.
       const cover = storyCover(storyId)
       if (cover) enqueue(cover, 21)

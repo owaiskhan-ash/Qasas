@@ -114,7 +114,7 @@ export type StyledParagraph = {
 
 /**
  * Split a script into paragraphs of indexed sentences whose indices match
- * `splitSentences(text)` 1:1, preserving paragraph breaks in long-form scripts.
+ * `splitSentences(text)` 1:1, preserving paragraph breaks in long single-scene scripts.
  */
 export function splitParagraphs(text: string): IndexedSentence[][] {
   const paragraphs: IndexedSentence[][] = []

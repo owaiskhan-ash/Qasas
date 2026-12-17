@@ -1,7 +1,7 @@
 // Exercise the pure logic that has no DOM dependency.
 import { verseText, NUH_VERSES } from '../src/data/verses'
-import { allChapters, longerVersions, readyStories, stories } from '../src/data/stories'
-import { allLongerChapters, chapterById, nextChapter } from '../src/data/longChapters'
+import { allChapters, readyStories, stories } from '../src/data/stories'
+import { libraryCategories } from '../src/data/libraryCategories'
 import { estimateSpan, quoteSpans, speechSpans, splitSentences } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
 import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
@@ -436,7 +436,7 @@ for (const c of allChapters) {
 ok(`all ${allChapters.length} nights ship Roman Hinglish text and a Hinglish audio clip`, hiIncomplete.length === 0, hiIncomplete.join(', '))
 ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
 const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
-ok('Player frame clips scaled Ken Burns painting inside its stage', /height: longForm \? 'clamp\(210px, 32vh, 276px\)' : 'clamp\(240px, 36\.5vh, 320px\)'[^}]*overflow: 'hidden'/.test(playerUiSrc))
+ok('Player frame clips scaled Ken Burns painting inside its stage', /height: singleScene \? 'clamp\(210px, 32vh, 276px\)' : 'clamp\(240px, 36\.5vh, 320px\)'[^}]*overflow: 'hidden'/.test(playerUiSrc))
 
 // 39a. the player mounts a window of paintings, not the whole night.
 //
@@ -488,75 +488,19 @@ ok('the hero arabic name comes from data, not a literal', !/[\u0600-\u06FF]{2,}/
 ok('every ready story is rendered from data', /readyStories\.map\(\(story\) => <StoryCard/.test(homeSrc) && /title=\{story\.prophet\}/.test(homeSrc))
 ok('the story card count is derived from the data', /count=\{story\.chapters\.length\}/.test(homeSrc))
 
-// The long-form shelf opens a chapter list, and each ready chapter uses the
-// same Player as a season night. It stays out of the ordinary season shelf and
-// counts, but it is not a separate audio implementation.
-const appSrcForLonger = fsMod.readFileSync('src/QasasApp.tsx', 'utf8')
-const yusufLong = longerVersions.find((version) => version.id === 'yusuf-in-depth')
-const longManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { path?: string }[]>
-ok('Yusuf in Depth opens a chapter list from home', /onOpenLongerVersion\(version\.id\)/.test(homeSrc))
-ok('the app routes longer versions to their own screen', /name: 'longer'/.test(appSrcForLonger) && /<LongerVersionDetail/.test(appSrcForLonger))
-ok('Yusuf in Depth has all 17 planned chapters', yusufLong?.chapters.length === 17)
-const readyLonger = (yusufLong?.chapters ?? []).filter((chapter) => chapter.status === 'ready')
-ok('the long-form draft count follows ready chapters', readyLonger.length >= 3)
-ok('long-form chapters stay out of the ordinary season shelf', !allChapters.some((chapter) => chapter.storyId === 'yusuf-in-depth'))
-ok('every ready long-form chapter reaches the ordinary player',
-  allLongerChapters.length === readyLonger.length &&
-    allLongerChapters.every((chapter) =>
-      chapter.scenes.length === 1 &&
-      chapter.scenes[0].text.length > 1000 &&
-      !!chapter.scenes[0].textHi &&
-      chapter.audioLanguages?.includes('en'),
-    ),
-  `${allLongerChapters.length} ready`,
-)
-ok('the shared player lookup opens long-form chapters', chapterById('yusuf-in-depth-1')?.title === 'The Best of Stories')
-ok('long-form autoplay stays inside the collection', (() => {
-  const after2 = nextChapter('yusuf-in-depth-2')
-  const after3 = nextChapter('yusuf-in-depth-3')
-  return after2?.id === 'yusuf-in-depth-3' && (!after3 || after3.storyId === 'yusuf-in-depth')
-})())
-// Every long chapter is its own painting, described for a reader who cannot see
-// it, and that painting ships. Two chapters sharing one picture read as one
-// story, and an undescribed painting is invisible to a screen reader.
-const longArtMissing = (yusufLong?.chapters ?? [])
-  .filter((chapter) => chapter.art)
-  .map((chapter) => chapter.art!.image)
-  .filter((image) => !shipped.has(image))
-// Every chapter in the shelf is painted. A chapter without art silently falls
-// back to the version cover, which makes two chapters look like one story, so
-// that must be a failure rather than a state the app can drift back into.
-const longChaptersAll = yusufLong?.chapters ?? []
-const longUnpainted = longChaptersAll.filter((chapter) => !chapter.art).map((c) => c.id)
-ok('every long-form chapter has its own painting', longUnpainted.length === 0, longUnpainted.join(', '))
-ok('every long-form painting that is named ships',
-  longArtMissing.length === 0, longArtMissing.join(', '))
-ok('the painted thumbnails cover the shelf',
-  longChaptersAll.filter((chapter) => chapter.art).length === longChaptersAll.length,
-  `${longChaptersAll.filter((chapter) => chapter.art).length} painted`)
-ok('long-form thumbnails are distinct paintings',
-  new Set((yusufLong?.chapters ?? []).filter((c) => c.art).map((c) => c.art!.image)).size ===
-    (yusufLong?.chapters ?? []).filter((c) => c.art).length)
-ok('every long-form thumbnail is described',
-  (yusufLong?.chapters ?? []).filter((c) => c.art).every((chapter) => (chapter.art?.alt ?? '').length > 12))
-ok('the player opens a long chapter on its own painting',
-  allLongerChapters.every((chapter) => {
-    const art = yusufLong?.chapters.find((c) => c.id === chapter.id)?.art
-    return !art || chapter.scenes[0]?.image === art.image
-  }))
-ok('the long-form chapter list opens the shared player', /onOpenChapter=\{openChapter\}/.test(appSrcForLonger) && /chapterById\(route\.chapterId\)/.test(appSrcForLonger) && /chapter=\{playerChapter\}/.test(appSrcForLonger))
-for (const chapter of yusufLong?.chapters ?? []) {
-  for (const [lang, src] of Object.entries(chapter.audio ?? {})) {
-    ok(`long-form audio ships ${chapter.id} ${lang}`, fsMod.existsSync(`public/${src}`), src)
-    ok(`long-form manifest points at ${chapter.id} ${lang}`, longManifest[`${lang}/${chapter.id}`]?.[0]?.path === src)
-  }
-}
+// The ordinary Yusuf season remains part of the Prophets collection.
+const regularYusuf = readyStories.find((story) => story.id === 'yusuf')
+ok('the regular Yusuf story remains available', !!regularYusuf && regularYusuf.chapters.length > 0 && allChapters.some((chapter) => chapter.storyId === 'yusuf'))
+const audioManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { file: string; scene: number; duration: number }[]>
+ok('audio manifest keys resolve to ordinary story chapters', Object.keys(audioManifest).every((key) => {
+  const [lang, chapterId] = key.split('/')
+  return (lang === 'en' || lang === 'hi') && allChapters.some((chapter) => chapter.id === chapterId)
+}))
+ok('audio manifest uses the ordinary scene audio layout', Object.values(audioManifest).flat().every((clip) => !('path' in clip)))
 
-// A one-scene chapter cannot resume from a scene number. It must keep the
-// playhead too, or a cold open restarts the whole recording.
+// A saved playhead is kept across a cold open.
+const progressChapter = allChapters.find((chapter) => chapter.storyId === 'yusuf') ?? allChapters[0]!
 const realLocalStorage = globalThis.localStorage
-// loadProgress() and the state sync are guarded by `typeof window`, so the
-// store needs a window (and a fetch for the sync patch) in this Node run.
 const realWindow = (globalThis as unknown as { window?: unknown }).window
 const realFetch = globalThis.fetch
 ;(globalThis as unknown as { window?: unknown }).window = {}
@@ -568,16 +512,16 @@ try {
     setItem: (key: string, value: string) => { values.set(key, value) },
     removeItem: (key: string) => { values.delete(key) },
   } as Storage
-  saveProgress('yusuf-in-depth-1', 0, false, 125)
-  const savedLong = loadProgress()['yusuf-in-depth-1']
-  ok('long-form progress keeps the playhead', savedLong?.scene === 0 && savedLong.elapsed === 125)
+  saveProgress(progressChapter.id, 0, false, 125)
+  const savedProgress = loadProgress()[progressChapter.id]
+  ok('chapter progress keeps the playhead', savedProgress?.scene === 0 && savedProgress.elapsed === 125)
 } finally {
   globalThis.localStorage = realLocalStorage
   ;(globalThis as unknown as { window?: unknown }).window = realWindow
   globalThis.fetch = realFetch
 }
 const usePlayerResumeSrc = fsMod.readFileSync('src/lib/usePlayer.ts', 'utf8')
-ok('a single-scene chapter resumes from its saved playhead',
+ok('a chapter resumes from its saved playhead',
   /if \(savedElapsed > 0\) audio\.seekTo\(savedElapsed\)/.test(usePlayerResumeSrc) &&
     /saveProgress\(chapter\.id, snap\.sceneIndex, ended, snap\.elapsed\)/.test(usePlayerResumeSrc),
 )
@@ -664,7 +608,7 @@ ok('no off-palette greys remain', strayGreys.length === 0, strayGreys.join(' '))
 // 23. a theme must not offer a season that has not shipped. Tapping one opens a
 // page with nothing on it.
 const libSrc = fsMod.readFileSync('src/screens/Library.tsx', 'utf8')
-ok('the themes screen lists only ready seasons', /readyStories\.map\(/.test(libSrc) && /longerVersions\.filter\(\(version\) => version\.status === 'ready'\)/.test(libSrc))
+ok('the chapter browser lists only ready seasons', /readyStories\.map\(/.test(libSrc))
 
 
 // 24. the app must be operable without sight, and readable without perfect eyes.
@@ -752,14 +696,8 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
 
   const clips = (chapter: string, n: number) =>
     Array.from({ length: n }, (_, i) => ({ scene: i, file: `${chapter}-${i}.mp3`, duration: 10 }))
-  const manifest: Record<string, { scene: number; file: string; duration: number; path?: string }[]> = {}
+  const manifest: Record<string, { scene: number; file: string; duration: number }[]> = {}
   for (const c of allChapters) manifest[`en/${c.id}`] = clips(c.id, c.scenes.length)
-  manifest['en/yusuf-in-depth-1'] = [{
-    scene: 0,
-    file: 'yusuf-in-depth-1.mp3',
-    duration: 326.504,
-    path: 'audio/longer/en/yusuf-in-depth-1.mp3',
-  }]
   const fetched: string[] = []
   g.fetch = async (path: string) => {
     if (String(path).includes('manifest.json')) return { ok: true, json: async () => manifest }
@@ -966,23 +904,6 @@ ok('load() resets started only for a new night', /ready: false, playing: false, 
     allChapters.filter((c) => c.storyId === 'adam').every((c) => planned.chapters[c.id].state !== 'saving') &&
       !fetched.some((p) => p.includes('audio/en/adam-')))
 
-  // Long-form recordings use the same engine, but their files live under
-  // audio/longer. The manifest path must survive into the download store and
-  // the element, or the shared player would look in audio/en and go silent.
-  const longEngine = new Engine()
-  await longEngine.load(
-    'yusuf-in-depth-1',
-    [{ id: 'yusuf-in-depth-1-script', text: 'Before there was a well, there was a dream.' }],
-    { title: 'Yusuf in Depth', album: 'Qasas in Depth' },
-  )
-  await idle()
-  await longEngine.play()
-  await pause(20)
-  const longEl = elOf(longEngine)
-  ok('long-form clips use their explicit manifest path',
-    fetched.includes('audio/longer/en/yusuf-in-depth-1.mp3'))
-  ok('long-form audio plays through the shared engine', longEl.src.startsWith('blob:'))
-  longEngine.pause()
 
   await downloads.clear()
   g.window = saved.window
@@ -1329,7 +1250,6 @@ ok(
 // shelf, nothing may link to the anchors that used to hold them, and no CSS
 // may be left behind for a component that is no longer on the page.
 const siteHtml = fsMod.readFileSync('site/index.html', 'utf8')
-const audioManifest = JSON.parse(fsMod.readFileSync('public/audio/manifest.json', 'utf8')) as Record<string, { file: string; scene: number; duration: number }[]>
 const sceneTotal = allChapters.reduce((n, c) => n + c.scenes.length, 0)
 const seasonIds = new Set(allChapters.map((chapter) => chapter.id))
 const audioStats = Object.fromEntries(['en', 'hi'].map((lang) => {
@@ -1536,18 +1456,16 @@ const ogPaths = Array.from(new Set(
 const missingOg = ogPaths.filter((f) => !fsMod.existsSync(`site/assets/${f}`))
 ok('the link card exists where the page points', ogPaths.length > 0 && missingOg.length === 0, missingOg.join(', '))
 
-// 32b. the download the page offers must be the release it claims.
+// 32b. the page's direct download follows the stable latest APK release.
 //
-// The page sat at version 1.9.0 while the app was at 1.12.0, so the direct
-// download link pointed at a release three versions old. Every version the
-// page states, and the tag in the download URL, must match package.json and
-// the Android manifest.
+// The latest-release tag is refreshed by the main-branch Android workflow, so
+// the landing page should not keep pointing at an older versioned APK.
 const pkg = JSON.parse(fsMod.readFileSync('package.json', 'utf8')) as { version: string }
 const gradleSrc = fsMod.readFileSync('android/app/build.gradle', 'utf8')
 const gradleVersion = gradleSrc.match(/versionName "([^"]+)"/)?.[1]
 ok('the app version matches package.json', gradleVersion === pkg.version, `${gradleVersion} vs ${pkg.version}`)
-const downloadTag = siteHtml.match(/releases\/download\/(v[\d.]+)\/qasas-debug\.apk/)?.[1]
-ok('the direct download points at the current release', downloadTag === `v${pkg.version}`, downloadTag ?? 'no link')
+const downloadTag = siteHtml.match(/releases\/download\/([^/]+)\/qasas-debug\.apk/)?.[1]
+ok('the direct download points at the stable latest APK', downloadTag === 'apk-latest', downloadTag ?? 'no link')
 const stated = Array.from(new Set((siteHtml.match(/Version ([\d.]+)/g) || []).map((m) => m.replace('Version ', ''))))
 ok('the page states the current version everywhere', stated.length > 0 && stated.every((v) => v === pkg.version), stated.join(', '))
 ok('the structured data states the current version',
@@ -1913,8 +1831,8 @@ const downloadsSrc = fsMod.readFileSync('src/lib/downloads.ts', 'utf8')
 
 ok('tapping a prophet on the shelf opens their nights',
   /onOpen=\{\(\) => onOpenStory\(story\.id\)\}/.test(homeSrc2) && !/setSelected/.test(homeSrc2))
-ok('the home screen hands the prophet to the nights page',
-  /onOpenStory=\{\(id\) => navigate\(\{ name: 'story', id \}\)\}/.test(appSrc2))
+ok('the home screen hands the prophet to its chapters',
+  /onOpenStory=\{\(id\) => navigate\(\{ name: 'story', id, originTab: 'home' \}\)\}/.test(appSrc2))
 ok('the hero opens the chapter it shows', /<FeatureChapter[\s\S]{0,200}?onOpen=\{onOpenChapter\}/.test(homeSrc2))
 const libraryCardsSrc = fsMod.readFileSync('src/components/LibraryCards.tsx', 'utf8')
 ok('the nights page saves the season it shows', /downloads\.planStory\(id\)/.test(libraryCardsSrc))
@@ -1949,11 +1867,6 @@ const usedAppImages = new Set<string>()
 for (const s of stories) {
   usedAppImages.add(s.cover)
   for (const c of s.chapters) for (const sc of c.scenes) usedAppImages.add(sc.image)
-}
-// Long-form chapters ship their own paintings too, outside the season shelf.
-for (const v of longerVersions) {
-  usedAppImages.add(v.cover)
-  for (const c of v.chapters) if (c.art) usedAppImages.add(c.art.image)
 }
 const shippedAppImages = fsMod.readdirSync('public/assets/scenes')
 const unusedAppImages = shippedAppImages.filter((f) => !usedAppImages.has(f))
@@ -2044,7 +1957,7 @@ ok('the locked seasons ship timings too', !!seasonTimings['en/adam-1'] && !!seas
 ok('the engine uses the precomputed season timings',
   /sceneTiming\(chapterId, trackLang\)/.test(engineSrc4) && /pre\.quotes\.length === lines\.length/.test(engineSrc4))
 ok('the player follows the precomputed season sentences',
-  /sceneTiming\(chapter\.id, scriptLang\)/.test(playerSrc2) && /longTiming\?\.sentences \?\? sceneSentences/.test(playerSrc2))
+  /sceneTiming\(chapter\.id, scriptLang\)/.test(playerSrc2) && /readingIndex\(activeParts, activeSceneElapsed, activeSceneDuration, sceneSentences\)/.test(playerSrc2))
 const adamChapters = scriptChapters.filter((c) => c.id.startsWith('adam-'))
 const adamQuoteDrift = adamChapters.flatMap((c) => c.scenes.flatMap((s, i) =>
   quoteSpans(s.text).length === quoteSpans(s.textHi ?? '').length ? [] : [`${c.id}/${i}`],
@@ -2529,6 +2442,50 @@ ok('a speed this build does not offer is not lifted', liftSpeed(2) === null && l
   g.clearInterval = saved.clearInterval
   g.OfflineAudioContext = saved.OfflineAudioContext
 }
+
+
+
+// 45. Categories remain the first library choice, with companions separate from Prophets.
+const qasasAppSrc = fsMod.readFileSync('src/QasasApp.tsx', 'utf8')
+const categoriesScreenSrc = fsMod.readFileSync('src/screens/Categories.tsx', 'utf8')
+const audioManifestText = fsMod.readFileSync('public/audio/manifest.json', 'utf8')
+ok(
+  'the bottom dock opens Categories instead of a flat Chapters list',
+  /label="Categories" active=\{activeTab === 'categories'\}/.test(qasasAppSrc) && !/label="Chapters" active=\{activeTab === 'chapters'\}/.test(qasasAppSrc),
+)
+ok(
+  'Prophets, Sahaba and Iblis stay distinct top-level shelves',
+  ['prophets', 'sahaba', 'iblis'].every((id) => libraryCategories.some((category) => category.id === id)),
+)
+ok(
+  'Prophets and Sahaba remain separate categories',
+  libraryCategories.some((category) => category.id === 'prophets') &&
+    libraryCategories.some((category) => category.id === 'sahaba' && category.status === 'coming') &&
+    /categoryId === 'prophets'/.test(categoriesScreenSrc) && /categoryId === 'sahaba'/.test(categoriesScreenSrc),
+)
+ok(
+  'every category has its own lightweight noir artwork',
+  libraryCategories.every((category) => {
+    const path = `public/${category.image}`
+    return fsMod.existsSync(path) && fsMod.statSync(path).size < 350_000
+  }),
+  libraryCategories.map((category) => `${category.id}:${Math.round(fsMod.statSync(`public/${category.image}`).size / 1024)}KB`).join(' · '),
+)
+ok(
+  'category cards layer art, color glow and legible title copy',
+  /major-category-card__image/.test(categoriesScreenSrc) && /major-category-card__glow/.test(categoriesScreenSrc) && /\.major-category-card__glow/.test(fsMod.readFileSync('src/app/library.css', 'utf8')),
+)
+ok(
+  'Prophets opens the regular story shelf and other collections show preparation states',
+  /readyStories\.map\(/.test(categoriesScreenSrc) && /category-coming/.test(categoriesScreenSrc),
+)
+ok(
+  'the audio manifest contains only ordinary story tracks',
+  Object.keys(JSON.parse(audioManifestText) as Record<string, unknown>).every((key) => {
+    const [lang, chapterId] = key.split('/')
+    return (lang === 'en' || lang === 'hi') && allChapters.some((chapter) => chapter.id === chapterId)
+  }),
+)
 
 console.log(fail === 0 ? '\nALL PASS' : `\n${fail} FAILURES`)
 process.exit(fail === 0 ? 0 : 1)

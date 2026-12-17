@@ -5,8 +5,7 @@ import type { Lang } from '../src/lib/lang'
 
 /**
  * Precompute audio-aligned quote and sentence timings for the multi-scene
- * season chapters (Maryam, Hud, Yusuf), the same way Yusuf in Depth already
- * has them in yusufInDepthTimings.json.
+ * season chapters (Maryam, Hud, and Yusuf).
  *
  * The runtime estimates a spoken line's position from the text and then lines
  * it up with the clip's silences one quote at a time. That is right most of the
