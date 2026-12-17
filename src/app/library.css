@@ -206,6 +206,30 @@
   box-shadow: inset 0 12px 24px -18px rgba(0, 0, 0, 0.95);
 }
 
+.script-stage__art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.script-stage__art > img {
+  position: absolute;
+  inset: -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  object-fit: cover;
+  filter: blur(14px) brightness(0.62) saturate(0.5);
+  opacity: 0.35;
+}
+
+.script-stage__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.66), rgba(7, 8, 10, 0.82));
+}
+
 .script-stage::before,
 .script-stage::after {
   content: '';
@@ -238,6 +262,12 @@
   -webkit-overflow-scrolling: touch;
   padding: 20px 22px 92px;
   scrollbar-width: none;
+  z-index: 1;
+}
+
+.script-panel:focus-visible {
+  outline: 2px solid #dfbc6d;
+  outline-offset: -2px;
 }
 
 .script-measure {
@@ -367,20 +397,24 @@
 }
 
 .script-sentence {
-  transition: color 260ms ease, text-shadow 260ms ease;
+  transition: color 260ms ease, background-color 260ms ease;
 }
 
 .script-sentence[data-state='active'] {
-  color: #f4eee1;
-  text-shadow: 0 0 22px rgba(201, 162, 39, 0.14);
+  color: #fff6e7;
+  background-color: #d7a9502b;
+  box-shadow: inset 0 -1px 0 #dfbc6d94;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .script-sentence[data-state='past'] {
-  color: #969084;
+  color: #aba298;
 }
 
 .script-sentence[data-state='upcoming'] {
-  color: #6b655c;
+  color: #b8aea0;
 }
 
 .script-quote {
@@ -394,11 +428,11 @@
 }
 
 .script-sentence[data-state='past'] .script-quote {
-  color: #a69a84;
+  color: #bdb096;
 }
 
 .script-sentence[data-state='upcoming'] .script-quote {
-  color: #7b7263;
+  color: #c4b7a2;
 }
 
 .script-honorific {
@@ -568,6 +602,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 34px;
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid rgba(209, 174, 89, 0.5);
@@ -575,11 +610,16 @@
   backdrop-filter: blur(10px);
   color: #e7c97e;
   font-family: var(--q-mono-font);
-  font-size: 8.5px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(232, 226, 214, 0.12);
+}
+
+.script-follow-pill:focus-visible {
+  outline: 2px solid #f6e7c6;
+  outline-offset: 3px;
 }
 
 .script-follow-pill__dot {
