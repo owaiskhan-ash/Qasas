@@ -1,0 +1,105 @@
+/* Paper and light. The paintings retain their individual colour accents. */
+:root {
+  --q-ink:#070709;
+  --q-surface:#111319;
+  --q-edge:#303137;
+  --q-brass:#c9a96e;
+  --q-gold:#e8c881;
+  --q-candle:#e8d5aa;
+  --q-text:#f2ede3;
+  --q-secondary:#c6c3bd;
+  --q-muted:#a8a6a2;
+  --q-stone:#98958f;
+  --q-action:linear-gradient(115deg,#f3dfb2 0%,#e8c881 58%,#d6b375 100%);
+  --q-label:500 10px/1.5 var(--q-mono-font);
+}
+.app-shell {
+  color:var(--q-text);
+  font-optical-sizing:auto;
+  text-rendering:optimizeLegibility;
+}
+.app-shell .app-content,.app-shell .app-header {background-color:var(--q-ink)}
+.app-shell .app-header {border-color:#ffffff14}
+.app-shell .library-page:not(.home-page,.collection-page) {padding-bottom:36px}
+.app-shell .page-heading h1,.settings-page h1 {
+  font:400 44px/1.13 var(--q-display-font);
+  color:var(--q-text);letter-spacing:-.7px;
+}
+.app-shell :is(.page-eyebrow,.card-eyebrow,.marquee-meta,.poster-subtitle,.episode-number,.noir-title span,.mini-kicker) {
+  color:var(--q-gold);font:var(--q-label);letter-spacing:1.6px;
+}
+.app-shell .mini-kicker {letter-spacing:1.1px}
+.app-shell .chapter-card__collection {font-size:11px;font-weight:650;letter-spacing:.3px;color:var(--q-candle)}
+.app-shell :is(.chapter-card__title,.episode-title,.tonight-card__title) {
+  font:400 22px/1.13 var(--q-display-font);color:var(--q-text);text-wrap:pretty;
+}
+.app-shell .chapter-card--wide .chapter-card__title {display:block}
+.app-shell .section-heading h2 {font:400 25px/1.2 var(--q-display-font);letter-spacing:-.2px}
+.app-shell .episodes .section-heading h2 {font-size:22px}
+.app-shell :is(.text-link,.back-link,.download-all) {color:var(--q-gold);font-size:12px;font-weight:650}
+.app-shell .download-all:disabled {color:var(--q-muted)}
+.app-shell :is(.marquee-play,.poster-play,.noir-play,.mini-toggle) {background:var(--q-action);color:#1b140a}
+.app-shell :is(.marquee-play,.poster-play) {font:750 14px/1.25 var(--q-body-font)}
+.app-shell .marquee-copy h1,.app-shell .poster-name h1,.app-shell .noir-title h1 {color:var(--q-text);letter-spacing:-.55px}
+.app-shell .marquee-copy p {
+  font:400 14px/1.36 var(--q-reading-font);color:#e3ded5;max-width:310px;
+}
+.app-shell .poster-credits p {font:400 14px/1.54 var(--q-reading-font);color:#dedad3}
+.app-shell :is(.chapter-card__meta,.chapter-status,.episode-time,.story-card__footer,.tonight-card__meta,.collection-progress,.narration-title-credit) {color:var(--q-secondary);font-size:11px}
+.app-shell :is(.chapter-status,.episode-time span) {color:var(--q-gold)}
+.app-shell .episode-time,.noir-times {font-variant-numeric:tabular-nums}
+.app-shell .noir-times span:nth-child(2) {font:var(--q-label);color:var(--q-candle);letter-spacing:1.1px}
+.app-shell .noir {background:var(--q-ink); --gold:var(--q-gold);--soft:var(--q-secondary);color:var(--q-text)}
+.app-shell .noir-buttons button:not(.noir-play) {font-size:11px}
+.app-shell .noir-modes button {font-weight:680}
+.app-shell .dock .nav-button[aria-current] {color:var(--q-gold)}
+.app-shell .dock .nav-button:not([aria-current]) {color:var(--q-secondary)}
+.app-shell .app-brand > span:last-child {color:var(--q-candle)}
+.app-shell .mini-name {font-size:20px;color:var(--q-text)}
+.app-shell .categories-intro,.app-shell .category-coming p,.app-shell .library-empty p {
+  font-size:14px;line-height:1.55;color:var(--q-secondary);
+}
+.app-shell .major-category-card {
+  min-height:170px;aspect-ratio:auto;border-color:#ffffff21;background:var(--q-surface);
+}
+.app-shell .major-category-card__image,.app-shell .category-coming__image {filter:grayscale(1) contrast(1.08) brightness(1.22)}
+.app-shell .category-light {
+  filter:saturate(1.9) brightness(1.5);
+  mask-image:radial-gradient(ellipse 27% 28% at 72% 51%,black 12%,transparent);
+}
+.app-shell .major-category-card__shade {background:linear-gradient(90deg,#070709f5,#070709aa 51%,#0707090d),linear-gradient(transparent 40%,#0707098c)}
+.app-shell .major-category-card__eyebrow {color:var(--q-candle);font:var(--q-label);letter-spacing:1px;text-wrap:balance}
+.app-shell .major-category-card__mark {font:var(--q-label);color:var(--q-gold);flex:none}
+.app-shell .major-category-card__title {font-size:33px;color:var(--q-text);line-height:1.12;text-wrap:balance}
+.app-shell .major-category-card__description {font-size:12.5px;line-height:1.45;color:#e0ddd6;text-wrap:pretty}
+.app-shell :is(.major-category-card__status,.story-card__badge,.chapter-card__number) {font:var(--q-label);color:var(--q-candle)}
+.app-shell :is(.chapter-card,.scene-result,.saved-verse,.library-search,.filter-pill) {background:var(--q-surface);border-color:#ffffff20}
+.app-shell .library-search {border-radius:15px;color:var(--q-candle);padding:2px 15px;gap:12px}
+.app-shell .library-search:focus-within {border-color:var(--q-brass);box-shadow:0 0 0 3px #c9a96e1a}
+.app-shell .library-search input {font-size:16px;caret-color:var(--q-gold)}
+.app-shell .library-search input::placeholder {color:var(--q-muted);font-size:14px}
+.app-shell .filter-pill {font:650 13px var(--q-body-font);color:var(--q-secondary);min-height:39px}
+.app-shell .filter-pill[aria-pressed=true] {background:#c9a96e1f;border-color:#c9a96e80;color:var(--q-gold)}
+.app-shell .filter-count {font-size:10px;color:var(--q-candle)}
+.app-shell .saved-filters {gap:5px}
+.app-shell .saved-filters .filter-pill {font-size:12px;padding-inline:6px;min-width:max-content}
+.app-shell :is(.scene-result__excerpt,.chapter-results-heading p,.chapter-results-heading select,.chapter-options__panel button) {font-size:12.5px;color:var(--q-secondary)}
+.app-shell .scene-result__excerpt {line-height:1.5}
+.app-shell .chapter-options__panel {background:var(--q-surface);border-color:var(--q-edge)}
+.app-shell .saved-verse__arabic {font-size:24px;line-height:2.2}
+.settings-page {padding-bottom:40px}
+.settings-page .q-chip {font-variant-numeric:tabular-nums}
+.app-shell :is(.script-scene__kicker,.script-verse-btn__label,.script-verse-chip,.script-verses-card__head,.script-verses-card__head span:last-child) {font:var(--q-label);letter-spacing:1.1px}
+.app-shell .script-scene__kicker,.app-shell .script-verses-card__head span:last-child {color:var(--q-muted)}
+.app-shell .script-scene[data-scene-active=true] .script-scene__kicker {color:var(--q-gold)}
+.app-shell .script-verse-btn__hint {font-size:12px;color:var(--q-candle)}
+.app-shell .script-sentence[data-state=active] {background-color:#c9a96e33;color:#fff8e9}
+@media(max-width:360px) {
+  .app-shell .saved-filters {display:grid;grid-template-columns:repeat(2,1fr)}
+  .app-shell .mini-kicker {font-size:9px;letter-spacing:.6px}
+  .app-shell .mini-name {font-size:18px}
+  .app-shell .home-page .story-card__footer {font-size:10px}
+  .app-shell .chapter-card__title,.app-shell .episode-title {font-size:19px}
+  .app-shell .major-category-card__title {font-size:28px}
+  .app-shell .marquee-copy p {font-size:13px}
+}

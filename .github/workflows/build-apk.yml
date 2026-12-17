@@ -133,11 +133,19 @@ jobs:
 
       # A versioned release so a download can be pinned to a known build.
       - name: Publish versioned release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: >-
+          startsWith(github.ref, 'refs/tags/v') ||
+          (github.ref == 'refs/heads/main' && github.event_name == 'push' &&
+           startsWith(github.event.head_commit.message, 'Release Qasas v1.14.0 (Noir)'))
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ github.ref_name }}" \
+          tag="$GITHUB_REF_NAME"
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            tag=v1.14.0
+            test "v$(node -p 'require("./package.json").version')" = "$tag"
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" \
             out/qasas-debug.apk out/qasas-release.aab \
-            --title "Qasas ${{ github.ref_name }}${QASAS_RELEASE_AUDIO_CREDIT:-}" \
+            --title "Qasas ${tag}${QASAS_RELEASE_AUDIO_CREDIT:-}" \
             --generate-notes

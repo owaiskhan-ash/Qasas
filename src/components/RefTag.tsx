@@ -29,7 +29,7 @@ export function RefTag({ r }: { r: Ref }) {
         borderRadius: 5,
         background: `${colour}10`,
         fontFamily: font.mono,
-        fontSize: 8.5,
+        fontSize: 10,
         letterSpacing: 0.9,
         lineHeight: 1.5,
         color: colour,

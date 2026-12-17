@@ -1,0 +1,99 @@
+/* Keep the controls in the layout so they never float over a chapter. */
+.app-shell .dock {
+  position:relative; flex:none; isolation:isolate; z-index:31;
+  margin:5px 11px max(10px,env(safe-area-inset-bottom));
+  border-radius:24px; border:1px solid #ffffff21;
+  background:linear-gradient(145deg,#1d1e21,#101114 70%); overflow:hidden;
+  box-shadow:inset 0 1px #ffffff09,0 -8px 24px #0005,0 4px 10px #0006;
+}
+.dock button {cursor:pointer}
+.dock .app-nav {padding:0; margin-inline:5px; border:none; background:none}
+.dock .nav-button {min-height:62px; gap:2px; color:#b6b6ba; font-size:11px; font-weight:600}
+.dock .nav-button[aria-current] {color:#ffda90}
+.dock .nav-button[aria-current] .nav-button__icon {
+  background:none;box-shadow:none;filter:drop-shadow(0 0 6px #ffc25561)
+}
+.dock .nav-button[aria-current] svg {fill:#efb94a3d}
+.dock-light {
+  position:absolute; top:0; left:0; width:25%; height:100%; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,#f5bd5226,transparent 72%);
+}
+.dock-light::before {
+  content:""; display:block; margin:auto; width:33px; height:2px;
+  background:#ffda8d;box-shadow:0 1px 10px #f4c96d99; border-radius:0 0 4px 4px;
+}
+[data-tab=categories] .dock-light {transform:translateX(100%)}
+[data-tab=saved] .dock-light {transform:translateX(200%)}
+[data-tab=search] .dock-light {transform:translateX(300%)}
+.app-nav:not([data-tab]) .dock-light {opacity:0}
+.app-shell .app-brand {gap:8px}
+.brand-mark {width:38px;height:38px;border-radius:11px;box-shadow:0 0 12px #d5a45220}
+.app-brand > span:first-of-type {font:500 13px var(--q-mono-font);letter-spacing:3.6px;color:#fff8e9}
+.app-shell .app-brand > span:last-child {color:#edd39a;font-size:24px}
+.app-shell .app-header__actions {gap:9px}
+.app-header__actions .language-button,.app-header__actions .app-icon-button {
+  border-radius:50%;background:#0c0d10a1; border:1px solid #ffffff29;
+  width:37px; height:37px; color:#f1ebde; box-shadow:none;
+}
+.app-header__actions .language-button {font-size:11px}
+.mini {
+  position:relative;
+  background:linear-gradient(105deg,#ce9f3c12,transparent 70%);
+  padding:9px 10px 0 12px;
+}
+.mini-row {display:flex;gap:3px;align-items:center}
+.mini-row button {display:flex;align-items:center;justify-content:center; color:#dfdfde;flex:none;width:40px;height:43px}
+.mini-row .mini-expand {flex:1;min-width:0;gap:11px;text-align:left;justify-content:start;touch-action:pan-x}
+.mini-art {flex:none;width:46px;height:43px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #ffffff25}
+.mini-copy {display:flex;flex-direction:column;gap:3px;min-width:0}
+.mini-kicker {display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;font:9px/1.35 var(--q-mono-font);color:#f3ce85;letter-spacing:1.4px;text-transform:uppercase}
+.mini-name {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:20px/1.23 Amiri;color:#fffbf1}
+.mini-row .mini-toggle {border-radius:50%;height:40px;color:#1a1306;background:linear-gradient(130deg,#ffedba,#e3af54);box-shadow:0 2px 13px #f7bf5021}
+.mini .noir-seek {height:18px;z-index:2;margin:0 -3px}
+.mini .noir-track {height:2px; background:#ffffff21; margin-inline:5px}
+.mini .noir-track span {background:#edc478}
+.mini .noir-seek input::-webkit-slider-thumb {width:8px;height:8px}
+.mini-levels {display:flex;height:12px;gap:2px;align-items:center}
+.mini-levels i {width:2px;height:9px;background:currentColor;border-radius:1px}
+.mini-levels i:nth-child(odd) {height:6px}
+.mini-levels i:nth-child(2) {height:12px}
+@media(max-width:350px) {
+  .mini-row {gap:0}
+  .mini-row .mini-expand {gap:6px}
+  .mini-kicker {letter-spacing:.6px;font-size:8px}
+  .mini-name {font-size:17px}
+  .mini-art {width:36px;height:36px}
+  .mini-row button {width:36px}
+  .mini-row .mini-toggle {height:36px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .dock-light {transition:transform .46s cubic-bezier(.22,.82,.15,1),opacity .25s}
+  .dock .nav-button {transition:color .28s,transform .18s}
+  .dock .nav-button[aria-current] svg {animation:icon-pop .42s cubic-bezier(.2,.8,.28,1)}
+  .mini {animation:mini-in .32s ease-out}
+  .mini-art .noir-cover {animation:mini-in .45s ease-out}
+  .mini-levels i {animation:level .6s ease-in-out infinite alternate}
+  .mini-levels i:nth-child(2) {animation-delay:-.39s}
+  .mini-levels i:nth-child(3) {animation-delay:-.66s}
+  .mini-levels i:nth-child(4) {animation-delay:-.18s}
+  .mini-toggle svg,.noir-play svg,.noir-buttons button[aria-pressed=true] svg {animation:icon-pop .35s ease-out}
+  .mini-toggle,.mini-row button,.noir-buttons button,.noir-tools button,.poster-play,.marquee-actions button,.episode-open,.app-header button {
+    transition:scale .21s cubic-bezier(.2,.8,.28,1),filter .18s,background-color .3s;
+  }
+  :is(.mini-row button,.noir-buttons button,.noir-tools button,.poster-play,.marquee-actions button,.episode-open,.app-header button):active {
+    scale:.945;filter:brightness(1.16)
+  }
+  .noir-seek input::-webkit-slider-thumb {transition:transform .18s}
+  .noir-seek[data-scrubbing=true] input::-webkit-slider-thumb {transform:scale(1.5)}
+  .mini[data-playing=true] .mini-toggle,.noir[data-playing=true] .noir-play {animation:play-glow 2.7s ease-in-out alternate infinite}
+  .noir[data-finished=true] .noir-art {opacity:.26}
+  .noir-buttons button[aria-pressed=true] svg {filter:drop-shadow(0 0 5px #ffd98866)}
+  .app-content > .library-page:not(.collection-page) {animation:page-in .35s ease both}
+  .app-content[inert] * {animation-play-state:paused!important}
+  .noir .noir-top,.noir .noir-transport {animation:mini-in .45s ease-out}
+  @keyframes page-in {from {opacity:0;translate:0 5px}}
+  @keyframes icon-pop {0% {transform:scale(.8)} 55% {transform:scale(1.13)}}
+  @keyframes mini-in {from {opacity:0;transform:translateY(7px)}}
+  @keyframes level {to {transform:scaleY(.23)}}
+  @keyframes play-glow {to {box-shadow:0 0 0 4px #ebc26412,0 0 24px #f0b94d5c}}
+}

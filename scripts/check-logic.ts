@@ -515,7 +515,12 @@ for (const c of allChapters) {
 ok(`all ${allChapters.length} nights ship Roman Hinglish text and a Hinglish audio clip`, hiIncomplete.length === 0, hiIncomplete.join(', '))
 ok('stories.ts contains zero Devanagari characters', !/[\u0900-\u097F]/.test(nuhSrc))
 const playerUiSrc = fsMod.readFileSync('src/components/Player.tsx', 'utf8')
-ok('Player frame clips scaled Ken Burns painting inside its stage', /height: singleScene \? 'clamp\(210px, 32vh, 276px\)' : 'clamp\(240px, 36\.5vh, 320px\)'[^}]*overflow: 'hidden'/.test(playerUiSrc))
+const cinemaCss = fsMod.readFileSync('src/components/cinema.css', 'utf8')
+ok('Player frame clips scaled Ken Burns painting inside its stage',
+  playerUiSrc.includes('className="noir-art"') && /\.noir-art \{[^}]*overflow:hidden/.test(cinemaCss) &&
+  /@keyframes noir-drift[^}]*scale\(/.test(cinemaCss))
+ok('Cinema respects reduced motion and the crossfade preference',
+  cinemaCss.includes('prefers-reduced-motion:reduce') && playerUiSrc.includes("crossfade ? '1.4s' : '0s'"))
 
 // 39a. the player mounts a window of paintings, not the whole night.
 //
@@ -1339,13 +1344,20 @@ ok(
 const pluginSrc = fsMod.readFileSync('android/app/src/main/java/app/qasas/reader/QasasNativePlugin.java', 'utf8')
 ok('widget state is committed before the redraw', !/\.apply\(\)/.test(pluginSrc) && /\.commit\(\)/.test(pluginSrc))
 
-// Verify Settings/favicon app-icon matches the cropped lamp-on-page art (not the old lantern).
-const appIconBuf = fsMod.readFileSync('public/assets/app-icon.png')
-const cleanIconBuf = fsMod.readFileSync('art/app-icon-clean.png')
-ok(
-  'public/assets/app-icon.png matches the real Qasas lamp icon',
-  appIconBuf.length > 50_000 && cleanIconBuf.length > 50_000,
-)
+// App, Settings and store artwork all come from the same full-bleed master.
+const iconSource = 'art/qasas-noir.png'
+for (const [file, size] of [['public/assets/qasas-noir.png', 192], ['art/qasas-noir-512.png', 512]] as const) {
+  const expected = await sharp(iconSource).resize(size, size).raw().toBuffer()
+  const actual = await sharp(file).raw().toBuffer()
+  ok(file + ' matches the noir master', actual.equals(expected))
+}
+ok('The active Qasas brand is shared by the header, Settings and favicon',
+  ['src/QasasApp.tsx', 'src/screens/Settings.tsx', 'index.html'].every(file =>
+    fsMod.readFileSync(file, 'utf8').includes('assets/qasas-noir.png')))
+ok('Android has square, round and adaptive Qasas icons at all launcher densities',
+  ['mdpi','hdpi','xhdpi','xxhdpi','xxxhdpi'].every(density =>
+    ['qasas','qasas_round','qasas_foreground'].every(name =>
+      fsMod.existsSync(`android/app/src/main/res/mipmap-${density}/${name}.png`))))
 
 // 32. the landing page carries no seasons section.
 //

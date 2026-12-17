@@ -1,3 +1,6 @@
+import { SeekBar } from './SeekBar'
+import { NoirCover } from './NoirCover'
+import './cinema.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef, Scene } from '../data/stories'
 import { asset, chapterNarrationLanguage, nextChapter, nextQueuedChapter, roman } from '../data/stories'
@@ -9,7 +12,7 @@ import { useDownloads, useImageUrl, useImageUrls } from '../lib/downloads'
 import { useLang, LANGS, type Lang } from '../lib/lang'
 import { font, t } from '../lib/theme'
 import { useSleep, sleepStore } from '../lib/sleep'
-import { usePrefs, prefsStore, scaleFor, type ScriptFont } from '../lib/prefs'
+import { usePrefs, prefsStore, SPEEDS, scaleFor, type ScriptFont } from '../lib/prefs'
 import { keptStore, useKept } from '../lib/kept'
 import { momentsStore, useMoments } from '../lib/moments'
 import { queueStore, useQueue } from '../lib/queue'
@@ -17,7 +20,7 @@ import { tick, press } from '../lib/haptics'
 import { shareVerseCard } from '../lib/verseCard'
 import { autoplayGap } from '../lib/autoplay'
 import { RefRow } from './RefTag'
-import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon, BookmarkIcon } from './Icons'
+import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon, BookmarkIcon, SettingsIcon, SkipIcon } from './Icons'
 
 const pad = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`
 
@@ -49,6 +52,29 @@ function readingIndex(parts: string[], elapsed: number, duration: number, timing
     if (target < acc) return i
   }
   return parts.length - 1
+}
+
+// Keep aligned sentence boundaries. Estimate only the shorter cues within them.
+function captionAt(parts: string[], index: number, elapsed: number, duration: number,
+  timings: [number, number][] | undefined, limit: number) {
+  const text = parts[index] ?? ''
+  if (text.length <= limit) return text
+  const cues: string[] = []
+  let cue = ''
+  for (const word of text.split(/\s+/)) {
+    if (cue && (cue.length + word.length >= limit || (cue.length > limit * .55 && /[,;:]$/.test(cue)))) {
+      cues.push(cue)
+      cue = ''
+    }
+    cue = cue ? cue + ' ' + word : word
+  }
+  cues.push(cue)
+  const weights = parts.map(speechWeight)
+  const unit = duration / Math.max(1, weights.reduce((a, b) => a + b, 0))
+  const aligned = timings?.length === parts.length ? timings[index] : undefined
+  const start = aligned?.[0] ?? unit * weights.slice(0, index).reduce((a,b) => a + b, 0)
+  const span = aligned ? aligned[1] - start : unit * weights[index]
+  return cues[readingIndex(cues, elapsed - start, span)]
 }
 
 function prefersReducedMotion() {
@@ -105,10 +131,26 @@ export function Player({
   const activeParts = useMemo(() => splitSentences(activeText), [activeText])
   const activeSceneElapsed = player.elapsed - (player.sceneOffsets[player.sceneIndex] ?? 0)
   const activeSceneDuration = playedLength(player, chapter)
-  const activeSpoken = useMemo(
-    () => (highlight && scene ? readingIndex(activeParts, activeSceneElapsed, activeSceneDuration, sceneSentences) : -1),
-    [highlight, scene, activeParts, activeSceneElapsed, activeSceneDuration, sceneSentences],
-  )
+  const spoken = readingIndex(activeParts, activeSceneElapsed, activeSceneDuration, sceneSentences)
+  const activeSpoken = highlight ? spoken : -1
+  const [mode, setMode] = useState<'Cinema' | 'Read Along' | 'Listen'>(() => {
+    const saved = sessionStorage.getItem('qasas.playerMode')
+    return saved === 'Listen' || saved === 'Read Along' ? saved : 'Cinema'
+  })
+  const [idle, setIdle] = useState(false)
+  const [activity, wake] = useState(0)
+  const immersive = mode !== 'Read Along'
+  const [scrub, setScrub] = useState<number | null>(null)
+  const canHide = scrub === null && immersive && player.playing && !sheet && !openVerse
+  const hidden = canHide && idle
+  const reveal = () => { setIdle(false); wake(n => n + 1) }
+  useEffect(() => {
+    setIdle(false)
+    if (!canHide) return
+    const timer = window.setTimeout(() => setIdle(true), 4500)
+    return () => window.clearTimeout(timer)
+  }, [canHide, activity, mode])
+
   const momentSaved = moments.some((m) => m.chapterId === chapter.id && m.scene === player.sceneIndex)
   // Paintings already on the device are shown from there, so the night keeps
   // its pictures with no signal.
@@ -159,7 +201,7 @@ export function Player({
   // top of the panel rather than the middle, so the sentence you are hearing
   // sits where your eyes already are, not half a screen down.
   useEffect(() => {
-    if (lastScene.current === player.sceneIndex) return
+    if (immersive || lastScene.current === player.sceneIndex) return
     const first = lastScene.current === -1
     lastScene.current = player.sceneIndex
     if (!first) void tick()
@@ -184,12 +226,12 @@ export function Player({
         behavior: first || prefersReducedMotion() ? 'auto' : 'smooth',
       })
     }
-  }, [player.sceneIndex])
+  }, [player.sceneIndex, immersive])
 
   // Keep the lit sentence in view through a long single-scene recording, where
   // sceneIndex stays at zero for the whole narration.
   useEffect(() => {
-    if (!highlight || !player.ready || activeSpoken < 0 || !followingNarration.current) return
+    if (immersive || !highlight || !player.ready || activeSpoken < 0 || !followingNarration.current) return
     const panel = textRef.current
     const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"] [data-w="${activeSpoken}"]`)
     if (!panel || !node) return
@@ -226,7 +268,7 @@ export function Player({
     const farJump = Math.abs(target - panel.scrollTop) > viewH * 1.5
     const instant = initial || contextChanged || farJump || prefersReducedMotion()
     panel.scrollTo({ top: target, behavior: instant ? 'auto' : 'smooth' })
-  }, [highlight, player.ready, player.sceneIndex, activeSpoken, scriptLang, size, scriptFont, singleScene])
+  }, [highlight, player.ready, player.sceneIndex, activeSpoken, scriptLang, size, scriptFont, singleScene, immersive])
 
   const pauseVoiceFollowing = () => {
     if (!followingNarration.current) return
@@ -237,9 +279,13 @@ export function Player({
     if (panel) panel.scrollTo({ top: panel.scrollTop, behavior: 'instant' })
   }
 
-  const snapToVoice = () => {
+  const resumeFollowing = () => {
     followingNarration.current = true
     setReadingAhead(false)
+  }
+
+  const snapToVoice = () => {
+    resumeFollowing()
     const panel = textRef.current
     panel?.focus({ preventScroll: true })
     const node = panel?.querySelector<HTMLElement>(`[data-s="${player.sceneIndex}"] [data-w="${activeSpoken}"]`)
@@ -287,154 +333,64 @@ export function Player({
 
   const keptHere = openVerse ? keptList.some((k) => k.loc === openVerse.loc) : false
   const scale = scaleFor(size)
+  const caption = useMemo(() => captionAt(activeParts, spoken, activeSceneElapsed, activeSceneDuration,
+    sceneSentences, Math.floor(56 / scale)), [activeParts, spoken, activeSceneElapsed, activeSceneDuration, sceneSentences, scale])
+  const shownTime = scrub ?? player.elapsed
+  const shownProgress = player.duration ? shownTime / player.duration : 0
+  const shownScene = scrub === null ? player.sceneIndex :
+    Math.max(0, player.sceneOffsets.filter(offset => offset <= scrub).length - 1)
   const readerFont = scriptFont === 'sans' ? font.body : font.script
 
   return (
-    <div style={{ position: 'absolute', inset: 0, background: t.ink, display: 'flex', flexDirection: 'column', zIndex: 40 }}>
-      {/* ══ the frame ══ */}
-      <div
-        className="q-stage"
-        style={{
-          position: 'relative',
-          flex: '0 0 auto',
-          height: singleScene ? 'clamp(210px, 32vh, 276px)' : 'clamp(240px, 36.5vh, 320px)',
-          background: t.ink,
-          overflow: 'hidden',
-        }}
-      >
-        {chapter.scenes.map((s, i) =>
-          mounted.has(i) ? (
-            <img
-              key={i}
-              src={paintings[i]}
-              alt={s.alt}
-              decoding="async"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                opacity: i === player.sceneIndex ? 1 : 0,
-                transform: i === player.sceneIndex ? 'scale(1.06)' : 'scale(1.12)',
-                transition: crossfade
-                  ? 'opacity 1400ms cubic-bezier(.4,0,.1,1), transform 16000ms linear'
-                  : 'opacity 0ms linear',
-                filter: 'saturate(0.9) contrast(1.06)',
-              }}
-            />
-          ) : null,
-        )}
-
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(to top, #07080A 0%, rgba(7,8,10,0.82) 22%, rgba(7,8,10,0.05) 62%, rgba(7,8,10,0.7) 100%)',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            // vignette, plus the frame's own bevel: lit along the top edge,
-            // shaded along the bottom, so the painting reads as set into it.
-            boxShadow:
-              'inset 0 0 120px 40px rgba(0,0,0,0.85), inset 0 1px 0 rgba(232,226,214,0.09), inset 0 -1px 0 rgba(0,0,0,0.9)',
-            pointerEvents: 'none',
-          }}
-        />
-
-        {/* top bar */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            paddingTop: 'max(env(safe-area-inset-top), 14px)',
-            paddingBottom: 10,
-            paddingLeft: 18,
-            paddingRight: 18,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            zIndex: 10,
-          }}
-          className="q-fg-mid"
-        >
-          <button onClick={onClose} aria-label="Back" style={{ ...iconBtn, width: 40, height: 40 }}>
-            <BackIcon size={19} color={t.bone} />
-          </button>
-          {savingNext && (
-            <span
-              role="status"
-              style={{
-                flex: 1,
-                minWidth: 0,
-                textAlign: 'center',
-                fontFamily: font.mono,
-                fontSize: 8,
-                letterSpacing: 1.6,
-                color: t.muted,
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-              }}
-            >
-              Saving next chapter · {savingNext.done}/{savingNext.total}
-            </span>
-          )}
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            {englishOnly && <span
-              aria-label="English narration only"
-              style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.4, color: t.ash }}
-            >EN</span>}
-            {/* Alternative languages: only tracks actually available here. */}
-            {!englishOnly && LANGS.filter((l) => l !== lang && (!chapter.audioLanguages || chapter.audioLanguages.includes(l))).map((alt) => (
-              <button
-                key={alt}
-                onClick={() => setLang(alt)}
-                aria-label={`Switch to ${alt === 'hi' ? 'Hinglish' : 'English'}`}
-                style={{
-                  ...iconBtn,
-                  padding: '0 13px',
-                  border: `1px solid ${t.ember}80`,
-                  background: `${t.ember}14`,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: font.mono,
-                    fontSize: 8.5,
-                    letterSpacing: 1.4,
-                    color: t.ash,
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {alt === 'hi' ? 'HI' : 'EN'}
-                </span>
-              </button>
-            ))}
+    <div className="noir" data-playing={player.playing} data-finished={finished} data-mode={mode} data-idle={hidden} data-story={chapter.storyId}
+      onPointerDown={reveal} onKeyDown={reveal} onFocusCapture={reveal}>
+      <div className="noir-art" aria-hidden="true">
+        <span className="air" />
+        {chapter.scenes.map((frame, i) => mounted.has(i) && (
+          <div key={i} className="noir-frame" data-active={i === player.sceneIndex}
+            style={{ transitionDuration: crossfade ? '1.4s' : '0s' }}>
+            <div className="noir-motion" data-art={frame.image} style={{ animationPlayState: player.playing ? 'running' : 'paused' }}>
+              {frame.image === 'stars.png'
+                ? <NoirCover art={frame.image} image={paintings[i]} priority={i === player.sceneIndex} />
+                : <img src={paintings[i]} alt="" decoding="async"
+                    style={{objectPosition: frame.image === 'adam-c1-clay.png' ? '65% center' : 'center'}} />}
+              {frame.image === 'adam-c1-clay.png' && (
+                <svg className="clay-light" viewBox="0 0 1280 543" preserveAspectRatio="xMidYMid slice">
+                  <path d="M696 245 L710 229 719 226 732 202 750 198 771 178 792 176 807 183 824 182 846 192 859 205 869 225 M686 280 L691 301 708 317 714 338 737 347 756 362 793 368 808 361 M806 369 L816 392 806 419 812 438 M829 184 L833 162 848 145" />
+                </svg>
+              )}
+            </div>
           </div>
-        </div>
-
-        {/* bottom meta */}
-        <div className="q-fg-near" style={{ position: 'absolute', left: 22, right: 22, bottom: 12 }}>
-          <div style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ember, textTransform: 'uppercase', marginBottom: 8 }}>
-            Chapter {roman[chapter.index]} · {scene?.caption}
-          </div>
-          <h1 style={{ fontFamily: font.display, fontSize: 36, lineHeight: 1.05, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
-            {chapter.title}{chapter.narrationCredit && <span className="narration-title-credit">{chapter.narrationCredit}</span>}
-          </h1>
-        </div>
+        ))}
       </div>
-
-      {/* ══ the script ══ */}
-      <div className="script-stage">
+      <button className="noir-surface" aria-label={hidden ? 'Show controls' : 'Show playback controls'}
+        onClick={reveal} inert={sheet || !!openVerse} />
+      <div className="noir-top" inert={hidden || sheet || !!openVerse}>
+        <button onClick={onClose} aria-label="Back"><BackIcon size={19} /></button>
+        <div className="noir-title">
+          <span>{chapter.storyTitle} · Chapter {roman[chapter.index]}</span>
+          <h1>{chapter.title}</h1>
+          {chapter.narrationCredit && <small>{chapter.narrationCredit}</small>}
+          {savingNext && <small role="status">Saving next chapter · {savingNext.done}/{savingNext.total}</small>}
+        </div>
+        {englishOnly && <span className="noir-language" aria-label="English narration only">EN</span>}
+        {!englishOnly && LANGS.filter(l => l !== lang && (!chapter.audioLanguages || chapter.audioLanguages.includes(l))).map(alt =>
+          <button className="noir-language" key={alt} onClick={() => setLang(alt)}
+            aria-label={`Switch to ${alt === 'hi' ? 'Hinglish' : 'English'}`}>
+            {scriptLang.toUpperCase()}
+          </button>)}
+      </div>
+      {mode === 'Listen' && <div className="noir-listen" data-playing={player.playing}>
+        <div aria-hidden="true">{[9,16,29,18,34,22,12,24,14,8].map((height,i) =>
+          <i key={i} style={{height,animationDelay: -i * .31 + 's'}} />)}</div>
+        {scene.caption}
+      </div>}
+      {mode === 'Cinema' && <div className="noir-subtitles">
+        <div key={caption} style={{fontFamily: readerFont, fontSize: 20 * scale}}>
+          {renderWithHonorific(caption)}
+        </div>
+      </div>}
+      {!immersive && <div className="script-stage" inert={sheet || !!openVerse}>
         {sceneImage && <div className="script-stage__art" aria-hidden="true"><img src={sceneImage} alt="" decoding="async" /></div>}
         <div
           ref={textRef}
@@ -456,7 +412,7 @@ export function Player({
               <div
                 style={{
                   fontFamily: font.mono,
-                  fontSize: 8,
+                  fontSize: 10,
                   letterSpacing: 1.4,
                   color: t.ember,
                   textTransform: 'uppercase',
@@ -609,7 +565,7 @@ export function Player({
                       style={{
                         fontFamily: readerFont,
                         fontSize: (scriptFont === 'serif' ? 14.5 : 13.5) * scale,
-                        color: '#E8E2D6',
+                        color: t.bone,
                         lineHeight: 1.55,
                         fontWeight: 500,
                       }}
@@ -620,7 +576,7 @@ export function Player({
                       style={{
                         fontFamily: readerFont,
                         fontSize: (scriptFont === 'serif' ? 13.5 : 12.5) * scale,
-                        color: '#969084',
+                        color: t.ash,
                         lineHeight: 1.65,
                         marginTop: 4,
                         fontWeight: 400,
@@ -637,7 +593,7 @@ export function Player({
               <div
                 style={{
                   fontFamily: font.mono,
-                  fontSize: 8.5,
+                  fontSize: 10,
                   letterSpacing: 2,
                   color: t.muted,
                   textTransform: 'uppercase',
@@ -663,7 +619,7 @@ export function Player({
                   color: autoPlay ? t.ember : t.muted,
                   padding: '4px 0 12px',
                   fontFamily: font.mono,
-                  fontSize: 8.5,
+                  fontSize: 10,
                   letterSpacing: 2,
                   textTransform: 'uppercase',
                   cursor: 'pointer',
@@ -693,7 +649,7 @@ export function Player({
             Back to narration
           </button>
         )}
-      </div>
+      </div>}
 
       {/* ══ verse sheet ══ */}
       {openVerse && (
@@ -745,7 +701,7 @@ export function Player({
           >
             {openVerse.english ?? 'The verse as it stands in the Uthmanic text.'}
           </div>
-          <div className="vrs vrs-4" style={{ marginTop: 26, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
+          <div className="vrs vrs-4" style={{ marginTop: 26, fontFamily: font.mono, fontSize: 10, letterSpacing: 1.6, color: `${t.ember}90`, textTransform: 'uppercase' }}>
             Qur’an {openVerse.loc}
           </div>
           {chapter.storyId === 'iblis' && <a
@@ -771,7 +727,7 @@ export function Player({
                 borderRadius: 2,
                 padding: '11px 18px',
                 fontFamily: font.mono,
-                fontSize: 9,
+                fontSize: 10,
                 letterSpacing: 2,
                 textTransform: 'uppercase',
                 cursor: 'pointer',
@@ -798,7 +754,7 @@ export function Player({
                 borderRadius: 2,
                 padding: '11px 18px',
                 fontFamily: font.mono,
-                fontSize: 9,
+                fontSize: 10,
                 letterSpacing: 2,
                 textTransform: 'uppercase',
                 cursor: 'pointer',
@@ -826,7 +782,7 @@ export function Player({
                 borderRadius: 2,
                 padding: '11px 18px',
                 fontFamily: font.mono,
-                fontSize: 9,
+                fontSize: 10,
                 letterSpacing: 2,
                 textTransform: 'uppercase',
                 cursor: 'pointer',
@@ -861,17 +817,21 @@ export function Player({
               padding: '18px 22px calc(20px + env(safe-area-inset-bottom))',
               animation: prefersReducedMotion() ? 'none' : 'sheetUp 300ms cubic-bezier(.2,.7,.2,1) both',
             }}
-            className="q-sheet"
+            className="q-sheet noir-sheet" role="dialog" aria-label="Listening settings"
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-              <span style={{ fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: t.ash, textTransform: 'uppercase' }}>
-                Reading &amp; Sleep
+              <span style={{ fontFamily: font.mono, fontSize: 10, letterSpacing: 1.6, color: t.ash, textTransform: 'uppercase' }}>
+                Listening settings
               </span>
               <button onClick={() => setSheet(false)} aria-label="Close" style={{ ...iconBtn, width: 30, height: 30 }}>
                 <CloseIcon size={13} color={t.ash} />
               </button>
             </div>
 
+            <Row label="Playback speed">
+              {SPEEDS.map(rate => <Chip key={rate} on={speed === rate}
+                onClick={() => prefsStore.setSpeed(rate)}>{rate}×</Chip>)}
+            </Row>
             <Row label="Font">
               {([
                 { id: 'serif', label: 'Serif' },
@@ -957,220 +917,70 @@ export function Player({
                 ? `A sleep timer fades the last ${player.fadeSeconds} seconds out rather than cutting.`
                 : 'A sleep timer stops playback at the mark.'}
               {sleepNight ? ' Set to end with this chapter, so nothing follows you into the next.' : ''}
-              {' '}Playback speed and reverb are in Settings.
+
             </div>
           </div>
         </div>
       )}
 
       {/* ══ transport ══ */}
-      <div style={{ flex: '0 0 auto', padding: '6px 22px calc(16px + env(safe-area-inset-bottom))', background: t.ink, boxShadow: 'inset 0 1px 0 rgba(232,226,214,0.045)' }}>
-        {/* scene ticks */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={timeStyle}>{pad(player.elapsed)}</span>
-          <div
-            role="slider"
-            aria-label="Chapter progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(player.progress * 100)}
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect()
-              if (r.width > 0) player.seek((e.clientX - r.left) / r.width)
-            }}
-            style={{ flex: 1, height: 26, display: 'flex', alignItems: 'center', cursor: 'pointer', position: 'relative' }}
-          >
-            {/* the groove is cut into the panel; the ember lies proud of it */}
-            <div
-              style={{
-                position: 'relative',
-                height: 2,
-                width: '100%',
-                background: '#211F1B',
-                boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.9), 0 1px 0 rgba(232,226,214,0.05)',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: `${Math.max(0.5, player.progress * 100)}%`,
-                  background: t.ember,
-                  boxShadow: `0 0 9px -2px ${t.ember}90, inset 0 1px 0 rgba(232,226,214,0.4)`,
-                  transition: 'width 300ms linear',
-                }}
-              />
-              {/* where each scene begins, so the night is legible at a glance */}
-              {chapter.scenes.map((_, i) => {
-                if (i === 0) return null
-                const frac = sceneFraction(player, i)
-                return (
-                  <span
-                    key={i}
-                    style={{
-                      position: 'absolute',
-                      left: `${frac * 100}%`,
-                      top: -3,
-                      width: 1,
-                      height: 8,
-                      background: '#3A3730',
-                    }}
-                  />
-                )
-              })}
-            </div>
+      <div className="noir-transport" inert={hidden || sheet || !!openVerse}>
+        <div className="noir-tools">
+          <div className="noir-modes" role="group" aria-label="Player mode">
+            {(['Cinema', 'Read Along', 'Listen'] as const).map(option =>
+              <button key={option} aria-pressed={mode === option} onClick={() => {
+                if (mode === option) return
+                tick()
+              setMode(option)
+                sessionStorage.setItem('qasas.playerMode', option)
+                lastScene.current = -1
+                lastSpoken.current = null
+                resumeFollowing()
+                reveal()
+              }}>{option}</button>)}
           </div>
-          <span style={timeStyle}>{pad(Math.round(player.duration))}</span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 8, perspective: 900 }}>
-          <button
-            onClick={() => {
-              player.skip(-15)
-            }}
-            style={plain}
-            aria-label="Back 15 seconds"
-          >
-            <SkipIcon seconds={15} dir="back" />
-          </button>
-          <button
-            onClick={player.toggle}
-            aria-label={player.playing ? 'Pause' : 'Play'}
-            className="q-press"
-            style={{
-              width: 60,
-              height: 60,
-              borderRadius: '50%',
-              border: `1px solid ${t.ember}60`,
-              backgroundColor: 'rgba(14,16,19,0.55)',
-              // The dome: light on the upper rim, shade pooled beneath it.
-              backgroundImage:
-                'radial-gradient(118% 118% at 50% 6%, rgba(232,226,214,0.12), rgba(0,0,0,0) 54%), linear-gradient(180deg, rgba(23,26,30,0.9), rgba(7,8,10,0.95))',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              position: 'relative',
-              transform: 'translateZ(18px)',
-              boxShadow: [
-                'inset 0 1px 0 rgba(232,226,214,0.18)',
-                'inset 0 -8px 15px -9px rgba(0,0,0,0.95)',
-                '0 2px 4px rgba(0,0,0,0.7)',
-                '0 16px 28px -15px rgba(0,0,0,0.95)',
-                player.playing
-                  ? `0 0 26px -6px ${t.ember}80`
-                  : `inset 0 0 22px -12px ${t.ember}`,
-              ].join(', '),
-              transition: 'box-shadow 700ms ease',
-            }}
-          >
-            <GlyphSwap on={player.playing} a={<PauseIcon size={23} color={t.ember} />} b={<PlayIcon size={23} color={t.ember} />} />
-            {/* the sleep timer, as a cooling ring around play */}
-            {sleep.mode.kind === 'minutes' && (
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: -5,
-                  borderRadius: '50%',
-                  border: `1px solid ${t.ember}`,
-                  opacity: Math.max(0.12, Math.min(0.85, sleep.remaining / (sleep.mode.total * 60))),
-                  pointerEvents: 'none',
-                }}
-              />
-            )}
-          </button>
-          <button
-            onClick={() => {
-              player.skip(30)
-            }}
-            style={plain}
-            aria-label="Forward 30 seconds"
-          >
-            <SkipIcon seconds={30} dir="forward" />
+          <button className="noir-settings" onClick={() => setSheet(true)} aria-label="Listening settings"
+            data-timer={sleep.mode.kind !== 'off'}>
+            <SettingsIcon size={19} />
+            {sleep.mode.kind === 'minutes' ? pad(sleep.remaining) : sleepNight ? 'End' : speed + '×'}
           </button>
         </div>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginTop: 10,
-            paddingTop: 10,
-            borderTop: `1px solid ${t.smoke}`,
-          }}
-        >
-          <button
-            onClick={onShowChapters ?? onClose}
-            aria-label="View this story’s chapters"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 9,
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-            }}
-          >
-            <img
-              src={sceneImage}
-              alt=""
-              className="q-art"
-              style={{ width: 30, height: 30, objectFit: 'cover', borderRadius: 2, filter: 'saturate(0.8)' }}
-            />
-            <span
-              style={{
-                fontFamily: font.mono,
-                fontSize: 8.5,
-                letterSpacing: 1.8,
-                color: t.ash,
-                textTransform: 'uppercase',
-              }}
-            >
-              Chapters
-            </span>
+        <SeekBar player={player} scrub={scrub} preview={setScrub} />
+        <div className="noir-times">
+          <span>{pad(shownTime)}</span>
+          <span>{singleScene ? Math.round(shownProgress * 100) + '%' :
+            `Scene ${Math.min(shownScene + 1, chapter.scenes.length)} of ${chapter.scenes.length}`}</span>
+          <span>{pad(Math.round(player.duration))}</span>
+        </div>
+        <div className="noir-buttons">
+          <button onClick={onShowChapters ?? onClose} aria-label="View this story’s chapters">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11" />
+            </svg>
+            Chapters
           </button>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            {sleep.mode.kind === 'minutes' && (
-              <span style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.6, color: t.ember, fontVariantNumeric: 'tabular-nums' }}>
-                {pad(sleep.remaining)}
-              </span>
-            )}
-            <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.8, color: t.muted, textTransform: 'uppercase', fontVariantNumeric: 'tabular-nums' }}>
-              {singleScene ? `${Math.round(player.progress * 100)}%` : `${player.sceneIndex + 1} / ${chapter.scenes.length}`}
-            </div>
-            <button
-              onClick={() => momentsStore.toggle(chapter.id, player.sceneIndex)}
-              aria-label={momentSaved ? 'Remove saved moment' : 'Save this scene as a moment'}
-              aria-pressed={momentSaved}
-              title={momentSaved ? 'Saved moment' : 'Save moment'}
-              style={{ border: 'none', background: 'transparent', color: momentSaved ? t.ember : t.ash, padding: 4, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', fontFamily: font.mono, fontSize: 7.5, letterSpacing: 0.8, textTransform: 'uppercase', whiteSpace: 'nowrap' }}
-            >
-              <BookmarkIcon size={15} color={momentSaved ? t.ember : t.ash} />
-              {momentSaved ? 'Saved' : 'Save'}
-            </button>
-            <button
-              onClick={() => setSheet(true)}
-              aria-label="Listening settings"
-              className="q-chip"
-              style={{
-                border: `1px solid ${sleep.mode.kind !== 'off' || speed !== 1 || size !== 1 || scriptFont !== 'serif' ? `${t.ember}70` : '#28292D'}`,
-                background: '#101216',
-                borderRadius: 6,
-                padding: speed === 1 ? '4px 10px' : '5px 9px',
-                fontFamily: speed === 1 ? readerFont : font.mono,
-                fontSize: speed === 1 ? 12 : 8.5,
-                letterSpacing: speed === 1 ? 0.3 : 1.2,
-                color: sleep.mode.kind !== 'off' || speed !== 1 || size !== 1 || scriptFont !== 'serif' ? t.ember : '#C6C0B4',
-                cursor: 'pointer',
-                lineHeight: 1.2,
-              }}
-            >
-              {speed === 1 ? 'Aa' : `${speed}x`}
-            </button>
-          </div>
+          <button onClick={() => player.skip(-15)} aria-label="Back 15 seconds">
+            <SkipIcon seconds={15} />
+          </button>
+          <button className="noir-play" onClick={() => {
+            press()
+            if (finished) { player.seek(0); player.play() }
+            else player.toggle()
+          }} aria-label={player.playing ? 'Pause' : finished ? 'Replay' : 'Play'}>
+            {player.playing ? <PauseIcon size={32} /> : <PlayIcon size={32} />}
+            {sleep.mode.kind === 'minutes' && <span className="noir-sleep" style={{
+              opacity: Math.max(.15, sleep.remaining / (sleep.mode.total * 60))
+            }} />}
+          </button>
+          <button onClick={() => player.skip(30)} aria-label="Forward 30 seconds">
+            <SkipIcon seconds={30} />
+          </button>
+          <button onClick={() => { press(); momentsStore.toggle(chapter.id, player.sceneIndex) }}
+            aria-label={momentSaved ? 'Remove saved moment' : 'Save this scene as a moment'}
+            aria-pressed={momentSaved}>
+            <BookmarkIcon size={22} strokeWidth={1.6} />
+            {momentSaved ? 'Saved' : 'Save'}
+          </button>
         </div>
       </div>
     </div>
@@ -1194,13 +1004,6 @@ function shownText(scene: Scene, lang: Lang) {
 function playedLength(player: { duration: number; sceneShare?: number }, chapter: ChapterRef) {
   if (player.sceneShare) return player.sceneShare
   return player.duration > 0 ? player.duration / chapter.scenes.length : 0
-}
-
-/** Where a scene begins, as a fraction of the whole night. */
-function sceneFraction(player: { sceneOffsets?: number[]; duration: number }, index: number) {
-  const off = player.sceneOffsets
-  if (!off || !player.duration) return 0
-  return off[index] / player.duration
 }
 
 function renderWithHonorific(text: string) {
@@ -1344,7 +1147,7 @@ function SceneText({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 16 }}>
-      <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2.4, color: t.muted, textTransform: 'uppercase', marginBottom: 9 }}>
+      <div style={{ fontFamily: font.mono, fontSize: 10, letterSpacing: 2.4, color: t.muted, textTransform: 'uppercase', marginBottom: 9 }}>
         {label}
       </div>
       <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>{children}</div>
@@ -1365,7 +1168,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
         borderRadius: 6,
         padding: '8px 13px',
         fontFamily: font.mono,
-        fontSize: 9,
+        fontSize: 10,
         letterSpacing: 1.4,
         textTransform: 'uppercase',
         cursor: 'pointer',
@@ -1376,77 +1179,6 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
     </button>
   )
 }
-
-/**
- * Circular skip arrows.
- *
- * Both are built from the same two angles so they are exact mirrors of each
- * other: the arc always covers 300 degrees, leaving a gap where the arrowhead
- * sits. Forward runs clockwise and ends pointing down-right; back runs
- * counterclockwise and ends pointing down-left. The figure sits in the middle
- * of the ring at a size you can actually read.
- */
-function SkipIcon({ seconds, dir }: { seconds: number; dir: 'back' | 'forward' }) {
-  const R = 11.6
-  const C = 17
-  const rad = (deg: number) => (deg * Math.PI) / 180
-  const at = (deg: number) => [C + R * Math.cos(rad(deg)), C + R * Math.sin(rad(deg))] as const
-
-  // Forward: 300 degrees clockwise, ending at -60 (upper right).
-  // Back: the mirror of that, counterclockwise, ending at 240 (upper left).
-  const forward = dir === 'forward'
-  const from = forward ? 0 : 180
-  const to = forward ? 300 : 240
-  const sweep = forward ? 1 : 0
-
-  const [ax, ay] = at(from)
-  const [bx, by] = at(to)
-  const arc = `M${ax.toFixed(2)} ${ay.toFixed(2)} A${R} ${R} 0 1 ${sweep} ${bx.toFixed(2)} ${by.toFixed(2)}`
-
-  // Arrowhead at the end of the arc, tangent to the direction of travel.
-  const ang = rad(to)
-  const tx = forward ? -Math.sin(ang) : Math.sin(ang)
-  const ty = forward ? Math.cos(ang) : -Math.cos(ang)
-  const nx = Math.cos(ang)
-  const ny = Math.sin(ang)
-  const tipX = bx + tx * 4
-  const tipY = by + ty * 4
-  const head = `${tipX.toFixed(2)},${tipY.toFixed(2)} ${(bx + nx * 2.7).toFixed(2)},${(by + ny * 2.7).toFixed(2)} ${(bx - nx * 2.7).toFixed(2)},${(by - ny * 2.7).toFixed(2)}`
-
-  return (
-    <span
-      style={{
-        position: 'relative',
-        width: 38,
-        height: 38,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flex: '0 0 auto',
-      }}
-    >
-      <svg width="38" height="38" viewBox="0 0 34 34" fill="none" style={{ display: 'block' }} aria-hidden="true">
-        <path d={arc} stroke="#8C8A85" strokeWidth="1.7" strokeLinecap="round" />
-        <polygon points={head} fill="#8C8A85" />
-      </svg>
-      <span
-        style={{
-          position: 'absolute',
-          fontFamily: font.mono,
-          fontSize: 8.5,
-          lineHeight: 1,
-          letterSpacing: 0,
-          color: t.ash,
-          fontVariantNumeric: 'tabular-nums',
-          marginTop: 1,
-        }}
-      >
-        {seconds}
-      </span>
-    </span>
-  )
-}
-
 
 const iconBtn: React.CSSProperties = {
   height: 34,
@@ -1466,44 +1198,4 @@ const iconBtn: React.CSSProperties = {
   alignItems: 'center',
   justifyContent: 'center',
   cursor: 'pointer',
-}
-
-const plain: React.CSSProperties = { border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 0 }
-
-const timeStyle: React.CSSProperties = {
-  fontFamily: font.mono,
-  fontSize: 9.5,
-  letterSpacing: 0.8,
-  color: t.muted,
-  fontVariantNumeric: 'tabular-nums',
-}
-
-/**
- * Play/pause as one control rather than two glyphs swapping.
- *
- * The two icons sit on top of each other and cross-fade, while the button
- * itself gives a small settle. A hard swap reads as a flicker on a dark screen.
- */
-function GlyphSwap({ on, a, b }: { on: boolean; a: React.ReactNode; b: React.ReactNode }) {
-  return (
-    <span style={{ position: 'relative', width: 23, height: 23, display: 'block' }}>
-      {[{ k: 'a', node: a, vis: on }, { k: 'b', node: b, vis: !on }].map(({ k, node, vis }) => (
-        <span
-          key={k}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: vis ? 1 : 0,
-            transform: vis ? 'scale(1)' : 'scale(0.94)',
-            transition: 'opacity 220ms ease, transform 220ms ease',
-          }}
-        >
-          {node}
-        </span>
-      ))}
-    </span>
-  )
 }

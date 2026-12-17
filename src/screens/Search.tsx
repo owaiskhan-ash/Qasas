@@ -1,3 +1,4 @@
+import { NoirCover } from '../components/NoirCover'
 import { useMemo, useState } from 'react'
 import { allChapters, asset, type ChapterRef, type Scene } from '../data/stories'
 import { normaliseQuery } from '../lib/catalog'
@@ -47,7 +48,7 @@ export function Search({ onOpenChapter }: { onOpenChapter: OpenChapter }) {
         <div className="chapter-results-heading"><p role="status" aria-live="polite">{results.length}{results.length === 40 ? '+' : ''} {results.length === 1 ? 'match' : 'matches'}</p></div>
         <div className="chapter-grid">
           {results.map(({ chapter, scene, index, excerpt }) => <button type="button" key={`${chapter.id}:${index}`} className="scene-result q-tile" onClick={() => onOpenChapter(chapter, index)} aria-label={`Play ${chapter.title}, scene ${index + 1}`}>
-            <span className="chapter-card__art"><img src={asset(scene.image)} alt="" loading="lazy" /><span className="chapter-card__play"><PlayIcon size={20} /></span></span>
+            <span className="chapter-card__art"><NoirCover image={asset(scene.image)} art={scene.image} /><span className="chapter-card__play"><PlayIcon size={20} /></span></span>
             <span className="chapter-card__body"><span className="chapter-card__collection">{chapter.storyTitle} · Ch. {chapter.index + 1}</span><span className="chapter-card__title">{chapter.title}</span><span className="scene-result__excerpt">{excerpt}</span><span className="chapter-card__meta">Scene {index + 1}</span></span>
           </button>)}
         </div>

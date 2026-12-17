@@ -28,6 +28,7 @@ export function CategoriesHome({ onOpenCategory }: { onOpenCategory: (id: Librar
             style={{ '--category-accent': category.accent } as CSSProperties}
           >
             <img className="major-category-card__image" src={category.image} alt="" loading="lazy" decoding="async" />
+            <img className="major-category-card__image category-light" src={category.image} alt="" loading="lazy" decoding="async" />
             <span className="major-category-card__shade" aria-hidden="true" />
             <span className="major-category-card__glow" aria-hidden="true" />
             <span className="major-category-card__body">
@@ -58,6 +59,7 @@ export function CategoryDetail({
   if (categoryId === 'iblis') return <ChapterCollection
     id={iblisStory.id}
     title={iblisStory.prophet}
+    arabic={iblisStory.arabic}
     titleCredit={iblisStory.narrationCredit}
     subtitle={`${iblisStory.title} · English narration`}
     cover={iblisStory.cover}
@@ -86,6 +88,7 @@ export function CategoryDetail({
               title={story.prophet}
               arabic={story.arabic}
               cover={story.cover}
+              illuminated
               count={story.chapters.length}
               label="Prophet"
               onOpen={() => onOpenStory(story.id)}

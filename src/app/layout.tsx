@@ -10,18 +10,19 @@ import "@fontsource-variable/nunito-sans/wght-italic.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
+import "./noir-theme.css";
 
 export const metadata: Metadata = {
   title: "Qasas · stories of the prophets",
   description:
     "Stories of the prophets, told slowly: a cinematic audio reader in English and Roman Hinglish.",
   icons: {
-    icon: "/assets/app-icon.png",
+    icon: "/assets/qasas-noir.png",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080A",
+  themeColor: "#070709",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

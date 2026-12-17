@@ -10,7 +10,7 @@ import { tick, press } from '../lib/haptics'
 import { downloads, useDownloads } from '../lib/downloads'
 
 /** Kept in step with package.json when a release is cut. */
-const APP_VERSION = '1.11.0'
+const APP_VERSION = '1.14.0'
 
 const formatBytes = (n: number) =>
   n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`
@@ -38,17 +38,17 @@ export function Settings({ onClose }: { onClose: () => void }) {
   }, [])
 
   return (
-    <div style={{ paddingBottom: 140 }}>
+    <div className="settings-page">
       {/* header */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '4px 24px 20px',
+          padding: '18px 22px 22px',
         }}
       >
-        <h1 style={{ fontFamily: font.display, fontSize: 40, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
+        <h1 style={{ fontFamily: font.display, fontSize: 44, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
           Settings
         </h1>
         <button
@@ -57,10 +57,10 @@ export function Settings({ onClose }: { onClose: () => void }) {
             border: `1px solid ${t.smoke}`,
             background: 'transparent',
             color: t.ash,
-            borderRadius: 2,
-            padding: '7px 13px',
+            borderRadius: 20,
+            padding: '10px 15px',
             fontFamily: font.mono,
-            fontSize: 9,
+            fontSize: 10,
             letterSpacing: 2,
             textTransform: 'uppercase',
             cursor: 'pointer',
@@ -180,15 +180,15 @@ export function Settings({ onClose }: { onClose: () => void }) {
             onChange={(v) => prefsStore.set('stereo', v)}
           />
           <div style={{ padding: '12px 0 4px' }}>
-            <div style={{ fontFamily: font.body, fontSize: 14, color: t.bone, fontWeight: 400 }}>Reverence</div>
+            <div style={{ fontFamily: font.body, fontSize: 15, color: t.bone, fontWeight: 650 }}>Reverence</div>
             <div
               style={{
                 fontFamily: font.body,
-                fontSize: 11.5,
+                fontSize: 13,
                 color: t.muted,
                 lineHeight: 1.55,
                 margin: '3px 0 10px',
-                fontWeight: 300,
+                fontWeight: 400,
               }}
             >
               Gives the quoted lines, the words spoken in the story, a larger and darker room than the narration around
@@ -275,7 +275,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               fontSize: 12.5,
               color: t.ash,
               lineHeight: 1.8,
-              fontWeight: 300,
+              fontWeight: 400,
             }}
           >
             {started} {started === 1 ? 'chapter' : 'chapters'} opened, {kept.length}{' '}
@@ -331,7 +331,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             قصص الأنبياء
           </div>
 
-          <div style={{ fontFamily: font.body, fontSize: 13, color: t.ash, lineHeight: 1.8, fontWeight: 300 }}>
+          <div style={{ fontFamily: font.body, fontSize: 13, color: t.ash, lineHeight: 1.8, fontWeight: 400 }}>
             Stories of the prophets and the righteous, told slowly across {stats.seasons} seasons:{' '}
             {readyStories.map((s) => s.prophet).join(', ')}. Each chapter is built to be listened to in the dark and
             ends somewhere it is possible to stop.
@@ -343,7 +343,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               fontSize: 13,
               color: t.ash,
               lineHeight: 1.8,
-              fontWeight: 300,
+              fontWeight: 400,
               marginTop: 12,
             }}
           >
@@ -357,7 +357,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               fontSize: 13,
               color: t.ash,
               lineHeight: 1.8,
-              fontWeight: 300,
+              fontWeight: 400,
               marginTop: 12,
             }}
           >
@@ -382,7 +382,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             <Stat value={String(stats.citations)} label="Citations" />
           </div>
 
-          <div style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 2, color: t.muted, textTransform: 'uppercase', marginTop: 18 }}>
+          <div style={{ fontFamily: font.mono, fontSize: 10, letterSpacing: 2, color: t.muted, textTransform: 'uppercase', marginTop: 18 }}>
             Version {APP_VERSION}
           </div>
         </Group>
@@ -398,7 +398,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           }}
         >
           <img
-            src="assets/app-icon.png"
+            src="assets/qasas-noir.png"
             alt="Qasas"
             style={{
               width: 84,
@@ -411,7 +411,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontFamily: font.mono,
-              fontSize: 8,
+              fontSize: 10,
               letterSpacing: 3.4,
               color: t.muted,
               textTransform: 'uppercase',
@@ -423,15 +423,15 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontFamily: font.body,
-              fontSize: 10.5,
-              color: '#33302C',
-              fontWeight: 300,
+              fontSize: 12,
+              color: t.muted,
+              fontWeight: 400,
               marginTop: 6,
               textAlign: 'center',
               lineHeight: 1.6,
             }}
           >
-            A lamp on a page, lit for reading.
+            Stories of the prophets, read aloud.
           </div>
         </div>
       </div>
@@ -447,8 +447,8 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
       <div
         style={{
           fontFamily: font.mono,
-          fontSize: 9,
-          letterSpacing: 3,
+          fontSize: 10,
+          letterSpacing: 1.8,
           color: t.ember,
           textTransform: 'uppercase',
           paddingBottom: 10,
@@ -487,12 +487,11 @@ function Choice<T extends string | number>({
               border: `1px solid ${on ? `${t.ember}90` : t.smoke}`,
               background: on ? `${t.ember}18` : 'transparent',
               color: on ? t.ember : t.ash,
-              borderRadius: 2,
-              padding: '9px 15px',
-              fontFamily: font.mono,
-              fontSize: 9.5,
-              letterSpacing: 1.4,
-              textTransform: 'uppercase',
+              borderRadius: 22,
+              padding: '10px 14px',
+              fontFamily: font.body,
+              fontSize: 13,
+              fontWeight: 650,
               cursor: 'pointer',
             }}
             className="q-chip"
@@ -537,8 +536,8 @@ function Toggle({
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: font.body, fontSize: 14, color: t.bone, fontWeight: 400 }}>{title}</div>
-        <div style={{ fontFamily: font.body, fontSize: 11.5, color: t.muted, lineHeight: 1.55, marginTop: 3, fontWeight: 300 }}>
+        <div style={{ fontFamily: font.body, fontSize: 15, color: t.bone, fontWeight: 650 }}>{title}</div>
+        <div style={{ fontFamily: font.body, fontSize: 13, color: t.muted, lineHeight: 1.55, marginTop: 3, fontWeight: 400 }}>
           {detail}
         </div>
       </div>
@@ -604,7 +603,7 @@ function Danger({
       <div
         style={{
           fontFamily: font.mono,
-          fontSize: 9,
+          fontSize: 10,
           letterSpacing: 1.8,
           color: armed ? '#C86A5E' : t.ash,
           textTransform: 'uppercase',
@@ -612,7 +611,7 @@ function Danger({
       >
         {label}
       </div>
-      <div style={{ fontFamily: font.body, fontSize: 11, color: t.muted, marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>
+      <div style={{ fontFamily: font.body, fontSize: 12.5, color: t.muted, marginTop: 4, fontWeight: 400, lineHeight: 1.5 }}>
         {detail}
       </div>
     </button>
@@ -626,7 +625,7 @@ function Stat({ value, label }: { value: string; label: string }) {
       <div
         style={{
           fontFamily: font.mono,
-          fontSize: 7.5,
+          fontSize: 10,
           letterSpacing: 1.6,
           color: t.muted,
           textTransform: 'uppercase',
@@ -644,11 +643,11 @@ function Note({ children }: { children: React.ReactNode }) {
     <div
       style={{
         fontFamily: font.body,
-        fontSize: 11.5,
+        fontSize: 13,
         color: t.muted,
         lineHeight: 1.65,
         marginTop: 11,
-        fontWeight: 300,
+        fontWeight: 400,
       }}
     >
       {children}

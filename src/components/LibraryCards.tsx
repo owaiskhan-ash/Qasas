@@ -1,14 +1,16 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { ChapterRef } from '../data/stories'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { NoirCover } from './NoirCover'
+import './story.css'
+import { readyStories, type ChapterRef } from '../data/stories'
 import { useImageUrl, useDownloads, downloads } from '../lib/downloads'
 import { audio } from '../lib/audioEngine'
 import { useLang } from '../lib/lang'
 import { usePlayback, useProgress } from '../lib/store'
 import { queueStore, useQueue } from '../lib/queue'
 import { chapterPercent, chapterSeconds, clock } from '../lib/catalog'
-import { BackIcon, BookIcon, CheckIcon, ChevronRight, ClockIcon, DownloadIcon, PlayIcon, WaveIcon } from './Icons'
+import { BackIcon, BookIcon, CheckIcon, ChevronRight, ClockIcon, DownloadIcon, PlayIcon } from './Icons'
 
 export type OpenChapter = (chapter: ChapterRef, sceneIndex?: number) => void
 
@@ -17,11 +19,12 @@ export function SectionHeading({ title, children }: { title: string; children?: 
 }
 
 export function StoryCard({
-  title, cover, count, arabic, label, completed = 0, onOpen,
+  title, cover, count, arabic, label, illuminated, completed = 0, onOpen,
 }: {
   title: string
   cover: string
   count: number
+  illuminated?: boolean
   arabic?: string
   label?: string
   completed?: number
@@ -31,14 +34,15 @@ export function StoryCard({
   return (
     <button type="button" className="story-card q-tile" onClick={onOpen} aria-label={`${title}, ${count} chapters. View chapters`}>
       <span className="story-card__art">
-        <img src={image} alt="" loading="lazy" decoding="async" />
+        {illuminated ? <NoirCover image={image} art={cover} /> :
+          <img src={image} alt="" loading="lazy" decoding="async" />}
         {arabic && <span className="story-card__arabic" lang="ar" dir="rtl" aria-hidden="true">{arabic}</span>}
         {label && <span className="story-card__badge">{label}</span>}
       </span>
       <span className="story-card__body">
         <span className="story-card__title">{title}</span>
         <span className="story-card__footer">
-          <span><BookIcon size={13} /> {count} chapters{completed > 0 ? ` · ${completed} finished` : ''}</span>
+          <span><BookIcon size={13} /> {completed > 0 ? `${completed} of ${count} finished` : `${count} chapters`}</span>
           <span className="story-card__arrow" aria-hidden="true"><ChevronRight size={14} /></span>
         </span>
       </span>
@@ -47,37 +51,58 @@ export function StoryCard({
   )
 }
 
-export function FeatureChapter({ chapter, resume, onOpen }: { chapter: ChapterRef; resume: boolean; onOpen: OpenChapter }) {
+const hooks: Record<string, string> = {
+  yusuf: 'Eleven stars, the sun and the moon bowed before him.',
+  hud: 'They saw a cloud and hoped for rain.',
+  maryam: 'Before she was born, her mother made a vow.',
+}
+
+export function FeatureChapter({ chapter, resume, onOpen, active, onDetails }: {
+  chapter: ChapterRef; resume: boolean; onOpen: OpenChapter; active: boolean; onDetails: () => void
+}) {
   const progress = useProgress()
   const { lang } = useLang()
-  const image = useImageUrl(chapter.scenes[0]?.image)
+  const playing = useSyncExternalStore(audio.subscribe, () => {
+    const current = audio.getSnapshot()
+    return current.chapterId === chapter.id && current.playing
+  }, () => false)
+  const story = readyStories.find(s => s.id === chapter.storyId)
+  const art = chapter.storyId === 'yusuf' ? 'stars.png' : story?.cover ?? chapter.scenes[0].image
+  const image = useImageUrl(art)
   const seconds = chapterSeconds(chapter.id, lang)
   const percent = chapterPercent(chapter, progress[chapter.id], seconds)
   const minutes = Math.max(1, Math.round(seconds / 60))
   return (
-    <button type="button" className="feature-chapter q-tile" onClick={() => onOpen(chapter)} aria-label={`${resume ? 'Resume' : 'Play'} ${chapter.title}`}>
-      <span className="feature-chapter__art">
-        <img src={image} alt="" fetchPriority="high" />
-        <span className="feature-chapter__play" aria-hidden="true"><PlayIcon size={26} /></span>
-        <span className="feature-chapter__duration"><ClockIcon size={13} /> {minutes} MIN</span>
-      </span>
-      <span className="feature-chapter__strip">
-        <span className="feature-chapter__titles">
-          <span className="feature-chapter__title">{chapter.title}</span>
-          <span className="feature-chapter__meta">The story of {chapter.storyTitle}{chapter.storyId === 'iblis' ? '' : ' (AS)'}</span>
-        </span>
-        <span className="feature-chapter__audio" aria-hidden="true"><WaveIcon size={15} /> AUDIO</span>
-      </span>
-      {resume && <span className="feature-chapter__progress" style={{ width: `${percent}%` }} />}
-    </button>
+    <article className="marquee-slide" aria-label={chapter.storyTitle} inert={!active}>
+      <NoirCover art={art} image={image} priority={active} />
+      <span className="air" aria-hidden="true" />
+      <div className="marquee-copy">
+        <div className="marquee-meta">Chapter {chapter.index + 1} <span>✦</span> {minutes} min</div>
+        <h1>{chapter.storyTitle}</h1>
+        <p>{resume ? chapter.title : hooks[chapter.storyId] ?? chapter.title}</p>
+        <div className="marquee-actions">
+          <button className="marquee-play" onClick={() => onOpen(chapter)} aria-label={`${playing ? 'Open player for' : resume ? 'Resume' : 'Play'} ${chapter.title}`}>
+            {playing ? <span className="mini-levels" aria-hidden="true"><i/><i/><i/><i/></span> : <PlayIcon size={20} />}
+            {playing ? 'Open player' : resume ? 'Resume listening' : 'Begin listening'}
+            {resume && <span className="marquee-progress" style={{width: percent + '%'}} />}
+          </button>
+          <button className="marquee-info" aria-label={`About ${chapter.storyTitle}`} onClick={onDetails}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
   )
 }
 
-export function ChapterCard({ chapter, onOpen, showStory = false, options = true }: {
+export function ChapterCard({ chapter, onOpen, showStory = false, options = true, row = false }: {
   chapter: ChapterRef
   onOpen: OpenChapter
   showStory?: boolean
   options?: boolean
+  row?: boolean
 }) {
   const progress = useProgress()
   const { chapterId } = usePlayback()
@@ -88,12 +113,33 @@ export function ChapterCard({ chapter, onOpen, showStory = false, options = true
   const percent = chapterPercent(chapter, saved, seconds)
   const action = saved?.done ? 'Replay' : saved ? 'Resume' : 'Play'
 
+  if (row) return (
+    <article className="episode" data-current={chapterId === chapter.id}>
+      <button className="episode-open" onClick={() => onOpen(chapter)}
+        aria-label={`${action} ${chapter.storyTitle}, chapter ${chapter.index + 1}: ${chapter.title}`}>
+        <span className="episode-still">
+          <NoirCover image={image} art={chapter.scenes[0].image} />
+          <span className="episode-icon"><PlayIcon size={14} /></span>
+          {saved && <span className="episode-progress" style={{width: percent + '%'}} />}
+        </span>
+        <span className="episode-copy">
+          <span className="episode-number">Chapter {String(chapter.index + 1).padStart(2, '0')}</span>
+          <span className="episode-title">{chapter.title}</span>
+          <span className="episode-time">{clock(seconds)}
+            {saved && <span>{saved.done ? 'Finished' : `${Math.floor(percent)}% played`}</span>}
+          </span>
+        </span>
+      </button>
+      <ChapterOptions chapter={chapter} />
+    </article>
+  )
+
   return (
     <article className="chapter-card chapter-card--wide q-tile" data-current={chapterId === chapter.id ? 'true' : undefined}>
       <button type="button" className="chapter-card__open" onClick={() => onOpen(chapter)} aria-label={`${action} ${chapter.storyTitle}, chapter ${chapter.index + 1}: ${chapter.title}`}>
         {/* The painting is the card. The text sits on its lower shadow, so the
             frame is never cut in half by a solid panel. */}
-        <img className="chapter-card__img" src={image} alt="" loading="lazy" decoding="async" />
+        <NoirCover image={image} art={chapter.scenes[0].image} />
         <span className="chapter-card__shade" aria-hidden="true" />
         <span className="chapter-card__number">{String(chapter.index + 1).padStart(2, '0')}</span>
         <span className="chapter-card__play" aria-hidden="true"><PlayIcon size={18} /></span>
@@ -186,9 +232,10 @@ export function ChapterGrid({ chapters, onOpen, showStory = false, options = tru
   return <div className="chapter-grid">{chapters.map((chapter) => <ChapterCard key={chapter.id} chapter={chapter} onOpen={onOpen} showStory={showStory} options={options} />)}</div>
 }
 
-export function ChapterCollection({ id, title, subtitle, cover, chapters, about, titleCredit, onBack, onOpen }: {
+export function ChapterCollection({ id, title, arabic, subtitle, cover, chapters, about, titleCredit, onBack, onOpen }: {
   id: string
   title: string
+  arabic: string
   subtitle: string
   cover: string
   chapters: ChapterRef[]
@@ -227,30 +274,39 @@ export function ChapterCollection({ id, title, subtitle, cover, chapters, about,
   }
 
   return (
-    <div className="library-page collection-page">
-      <button type="button" className="back-link" onClick={onBack}><BackIcon size={16} /> Back</button>
-      <header className="collection-header">
-        <img src={image} alt="" />
-        <div className="collection-header__shade" />
-        <div className="collection-header__body">
-          <span className="card-eyebrow">{subtitle}</span>
-          <h1>{title}{titleCredit && <span className="narration-title-credit">{titleCredit}</span>}</h1>
-          <p>{chapters.length} chapters <span>·</span> {Math.round(duration / 60)} min</p>
+    <div className="library-page collection-page" data-story={id}>
+      <header className="story-poster">
+        <div className="poster-art">
+          <NoirCover image={image} art={cover} priority />
+          <span className="air" aria-hidden="true" />
         </div>
-        {start && <button type="button" className="collection-play q-knob q-press" onClick={() => onOpen(start)} aria-label={`${resume ? 'Continue' : 'Play'} ${title}`}><PlayIcon size={23} /></button>}
+        <div className="poster-credits">
+          <div className="poster-name">
+            <h1>{title}</h1>
+            <span lang="ar" dir="rtl">{arabic}</span>
+          </div>
+          <div className="poster-subtitle">{subtitle}</div>
+          <p>{about}</p>
+          {titleCredit && <small className="narration-title-credit">{titleCredit}</small>}
+          {start && <button className="poster-play" onClick={() => onOpen(start)}
+            aria-label={`${resume ? 'Continue' : 'Play'} ${title}`}>
+            <PlayIcon size={18} />
+            {resume ? 'Resume' : completed === chapters.length ? 'Replay' : 'Play'} chapter {start.index + 1}
+          </button>}
+        </div>
       </header>
-      <section aria-label={`${title} chapters`}>
-        <SectionHeading title="Chapters">
+      <section className="episodes" aria-label={`${title} chapters`}>
+        <SectionHeading title={`${chapters.length} chapters · ${Math.round(duration / 60)} min`}>
           <button type="button" className="download-all" disabled={downloaded || saving} onClick={() => void saveAll()}>
             {downloaded ? <CheckIcon size={14} /> : <DownloadIcon size={14} />}
             {downloaded ? 'Offline ready' : saving ? 'Downloading…' : downloadFailed ? 'Retry download' : 'Download all'}
           </button>
         </SectionHeading>
         {completed > 0 && <div className="collection-progress"><span>{completed} of {chapters.length} finished</span><span className="collection-progress__track"><span style={{ width: `${completed / chapters.length * 100}%` }} /></span></div>}
-        <ChapterGrid chapters={chapters} onOpen={onOpen} />
+        {chapters.map(chapter => <ChapterCard key={chapter.id} chapter={chapter} onOpen={onOpen} row />)}
         {chapters.length === 0 && <div className="library-empty"><h2>Chapters are on their way.</h2><button type="button" className="text-link" onClick={onBack}>Back to stories <ChevronRight size={14} /></button></div>}
       </section>
-      <details className="story-about"><summary>About this story <span aria-hidden="true">+</span></summary><p>{about}</p></details>
+
     </div>
   )
 }

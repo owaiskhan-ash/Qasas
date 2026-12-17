@@ -1,0 +1,58 @@
+/* Two depths of windblown dust. Only the layers move. */
+.air {position:absolute; inset:0; pointer-events:none; overflow:hidden; color:#ffdb88;mask-image:linear-gradient(transparent,black 35%,black 68%,transparent)}
+.air::before,.air::after {
+  content:""; position:absolute;inset:-24%;
+  background-image:radial-gradient(1.3px 1.3px at 14% 36%,currentColor,transparent),
+    radial-gradient(1px 1px at 45% 87%,#fff6e9,transparent),
+    radial-gradient(1.7px 1.7px at 66% 64%,currentColor,transparent),
+    radial-gradient(1px 1px at 89% 25%,#fff,transparent);
+  background-size:155px 119px;opacity:.55;
+}
+.air::after {background-size:213px 174px;opacity:.4;filter:blur(.6px)}
+.marquee-slide .air {bottom:40%}
+.noir-art .air {z-index:1;bottom:28%;opacity:.68;color:var(--light)}
+.noir:not([data-mode=Cinema]) .air {display:none}
+[data-story=iblis] .air {color:#ff7732}
+[data-story=maryam] .air {color:#ffeaba}
+@media(prefers-reduced-motion:no-preference) {
+  .air::before {animation:dust 19s ease-in-out infinite alternate}
+  .air::after {animation:dust 13s ease-in-out infinite alternate-reverse}
+  .noir[data-playing=false] .air::before,.noir[data-playing=false] .air::after,
+  .app-content[inert] .air::before,.app-content[inert] .air::after {animation-play-state:paused}
+  .marquee-slide[inert] .air {display:none}
+  .poster-art .cover-light,.marquee-slide:not([inert]) .cover-light {animation:light-pulse 5.8s ease-in-out infinite alternate}
+  .poster-art .noir-cover::before,.marquee-slide:not([inert]) .noir-cover::before {
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(118deg,transparent 31%,#ffecd314 44%,transparent 48%,#ffe2a20c 49%,transparent 58%);
+    mix-blend-mode:screen;animation:light-shaft 14s ease-in-out infinite alternate;
+  }
+  .marquee-play::after,.poster-play::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 34%,#fff8 49%,transparent 65%);
+    animation:shine 1.6s .2s ease both;
+  }
+  .poster-play {position:relative;overflow:hidden}
+  .marquee-slide:not([inert]) .marquee-copy {animation:title-in .46s ease-out}
+  .marquee-pages button::before {transition:width .32s ease,background-color .3s,box-shadow .3s}
+  .story-card .noir-cover {transition:scale .7s cubic-bezier(.2,.7,.2,1)}
+  .story-card:is(:hover,:focus-visible) .noir-cover {scale:1.07}
+  .poster-art,.story-card__art {view-transition-class:poster}
+  .home-page .story-card__art:has([data-art="cover-yusuf.png"]),[data-story=yusuf] .poster-art {view-transition-name:poster-yusuf}
+  .home-page .story-card__art:has([data-art="cover-hud.png"]),[data-story=hud] .poster-art {view-transition-name:poster-hud}
+  .home-page .story-card__art:has([data-art="cover-maryam.png"]),[data-story=maryam] .poster-art {view-transition-name:poster-maryam}
+  .mini-art,.noir-art {view-transition-name:now-playing}
+  .mini-toggle,.noir-play {view-transition-name:transport}
+  .app-content[inert] * {view-transition-name:none!important}
+  ::view-transition-group(*) {animation-duration:.43s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
+  ::view-transition-image-pair(*) {isolation:isolate;overflow:hidden}
+  ::view-transition-old(root),::view-transition-new(root) {animation-duration:.28s}
+  @keyframes dust {from {transform:translate3d(-5%,11%,0)} to {transform:translate3d(9%,-12%,0)}}
+  @keyframes light-pulse {from {opacity:.7} to {opacity:1}}
+  @keyframes light-shaft {from {transform:translateX(-20%);opacity:.25} to {transform:translateX(22%);opacity:.95}}
+  @keyframes shine {from {transform:translateX(-100%)} to {transform:translateX(100%)}}
+  @keyframes title-in {from {opacity:0;transform:translateY(6px)}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .air {display:none}
+  .app-shell *, .app-shell *::after,.app-shell *::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

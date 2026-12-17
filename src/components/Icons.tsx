@@ -8,31 +8,40 @@ const base = (size: number) => ({
   xmlns: 'http://www.w3.org/2000/svg',
 })
 
-export const HomeIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
-  <svg {...base(size)}>
-    <path d="M3.5 10.5 12 3.5l8.5 7" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h3.2V15a1.8 1.8 0 0 1 3.6 0v5.5H17a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+export const HomeIcon = ({ size = 24, color = 'currentColor', strokeWidth = 1.7 }: P) => (
+  <svg {...base(size)} stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round">
+    <path fillRule="evenodd" d="M3 11q0-1.8 1.5-3L10 3.6q2-1.6 4 0L19.5 8q1.5 1.2 1.5 3v7q0 3-3 3h-3v-5a3 3 0 0 0-6 0v5H6q-3 0-3-3Z" />
   </svg>
 )
 
-export const GridIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
-  <svg {...base(size)}>
-    <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" stroke={color} strokeWidth={strokeWidth} />
-    <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" stroke={color} strokeWidth={strokeWidth} />
-    <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" stroke={color} strokeWidth={strokeWidth} />
-    <rect x="13.5" y="13.5" width="7" height="7" rx="2.2" stroke={color} strokeWidth={strokeWidth} />
+export const GridIcon = ({ size = 24, color = 'currentColor', strokeWidth = 1.7 }: P) => (
+  <svg {...base(size)} stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="2" />
+    <path d="M17.5 2.5q.7 3.3 4 4-3.3.7-4 4-.7-3.3-4-4 3.3-.7 4-4Z"/>
+    <rect x="3" y="14" width="7" height="7" rx="2" />
+    <rect x="14" y="14" width="7" height="7" rx="2" />
   </svg>
 )
 
-export const BookmarkIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }: P) => (
-  <svg {...base(size)}>
-    <path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1Z" stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
+export const BookmarkIcon = ({ size = 24, color = 'currentColor', strokeWidth = 1.7 }: P) => (
+  <svg {...base(size)} stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round">
+    <path d="M4.8 6q0-3 3-3h8.4q3 0 3 3v14q0 1.5-1.3.7L12 17l-5.9 3.7q-1.3.8-1.3-.7Z"/>
+    <path d="M9.5 7.4h5" strokeLinecap="round" />
   </svg>
 )
+
+export function SkipIcon({seconds, size = 36}: {seconds: 15 | 30; size?: number}) {
+  return <svg {...base(size)} aria-hidden="true">
+    <path d="M9 4.2a8.5 8.5 0 1 1-4.8 4.7 M9 1 5.5 4.5 9 7"
+      transform={seconds === 30 ? 'translate(24 0) scale(-1 1)' : undefined}
+      stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round"/>
+    <text x="12" y="15.5" fontSize="7.5" textAnchor="middle" fill="currentColor" fontWeight="750">{seconds}</text>
+  </svg>
+}
 
 export const PlayIcon = ({ size = 24, color = 'currentColor' }: P) => (
   <svg {...base(size)}>
-    <path d="M8.2 5.4a1 1 0 0 1 1.53-.85l8.1 5.6a1.2 1.2 0 0 1 0 1.98l-8.1 5.6a1 1 0 0 1-1.53-.85V5.4Z" fill={color} />
+    <path d="M6.8 5.55a1.4 1.4 0 0 1 2.16-1.18l10.05 6.45a1.4 1.4 0 0 1 0 2.36L8.96 19.63a1.4 1.4 0 0 1-2.16-1.18Z" fill={color} />
   </svg>
 )
 
@@ -58,8 +67,8 @@ export const NextIcon = ({ size = 24, color = 'currentColor', strokeWidth = 2 }:
 
 export const SearchIcon = ({ size = 22, color = 'currentColor', strokeWidth = 2 }: P) => (
   <svg {...base(size)}>
-    <circle cx="11" cy="11" r="6.5" stroke={color} strokeWidth={strokeWidth} />
-    <path d="m16 16 4 4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <circle cx="10.5" cy="10.5" r="7.5" stroke={color} strokeWidth={strokeWidth} />
+    <path d="m16 16 5 5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 )
 

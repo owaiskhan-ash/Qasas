@@ -1,5 +1,9 @@
 'use client'
 
+import { flushSync } from 'react-dom'
+import { press, tick } from './lib/haptics'
+import './app/dock.css'
+import './app/motion.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { chapterById, readyStories, type ChapterRef } from './data/stories'
 import type { LibraryCategoryId } from './data/libraryCategories'
@@ -33,6 +37,15 @@ type Route = PageRoute | { name: 'player'; chapterId: string; sceneIndex?: numbe
 type HistoryEntry = { qasas?: number; route?: Route; page?: PageRoute; scroll?: number }
 const homeRoute: PageRoute = { name: 'tabs', tab: 'home' }
 
+// Only animate paired artwork. Play requests still run in the original tap.
+function expandArtwork(update: () => void) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update()
+    return
+  }
+  document.startViewTransition(() => flushSync(update))
+}
+
 export default function App() {
   const [route, setRoute] = useState<Route>(homeRoute)
   // Keep the browsing screen mounted beneath the player. Filtering and scroll
@@ -46,6 +59,7 @@ export default function App() {
   const historyReady = useRef(false)
   const { chapterId } = usePlayback()
   const { lang, setLang } = useLang()
+  const onPoster = page.name === 'story' || (page.name === 'category' && page.id === 'iblis')
   const onPlayerScreen = route.name === 'player'
   const activeChapter = chapterId ? chapterById(chapterId) : undefined
   const playerChapter = route.name === 'player' ? chapterById(route.chapterId) : undefined
@@ -81,7 +95,10 @@ export default function App() {
     const background = next.name === 'player' ? currentPage.current : next
     const scroll = next.name === 'player' ? oldScroll : 0
     window.history.pushState({ ...window.history.state, qasas: depth.current, route: next, page: background, scroll }, '')
-    applyRoute(next, background, scroll)
+    const apply = () => applyRoute(next, background, scroll)
+    if (next.name === 'story' && currentRoute.current.name === 'tabs' && currentRoute.current.tab === 'home') {
+      expandArtwork(apply)
+    } else apply()
   }, [applyRoute])
 
   const goTab = useCallback((tab: Tab) => {
@@ -99,6 +116,7 @@ export default function App() {
   }, [navigate])
 
   const openChapter = useCallback((chapter: ChapterRef, sceneIndex?: number) => {
+    press()
     playback.set({ chapterId: chapter.id })
     queueStore.take(chapter.id)
     const next: Route = { name: 'player', chapterId: chapter.id, sceneIndex, autoPlay: true }
@@ -184,9 +202,9 @@ export default function App() {
     <div className="app-surround">
       <div className="app-shell grain q-plate">
         {!onPlayerScreen && <header className="app-header q-bar-top">
-          {page.name === 'settings' ? <button type="button" className="app-icon-button q-chip" aria-label="Back" onClick={back}><BackIcon size={18} /></button> : <button type="button" className="app-brand" onClick={() => goTab('home')} aria-label="Qasas home"><span>QASAS</span><span lang="ar" dir="rtl">قصص</span></button>}
+          {page.name === 'settings' || onPoster ? <button type="button" className="app-icon-button q-chip" aria-label="Back" onClick={back}><BackIcon size={18} /></button> : <button type="button" className="app-brand" onClick={() => goTab('home')} aria-label="Qasas home"><img className="brand-mark" src="assets/qasas-noir.png" width="38" height="38" alt="" /><span>QASAS</span><span lang="ar" dir="rtl">قصص</span></button>}
           <div className="app-header__actions">
-            <button type="button" className="language-button q-chip" onClick={() => setLang(nextLang(lang))} aria-label={`Narration: ${lang === 'en' ? 'English' : 'Hinglish'}. Switch language`}>{lang === 'en' ? 'EN' : 'HI'}</button>
+            <button type="button" className="language-button q-chip" onClick={() => { tick(); setLang(nextLang(lang)) }} aria-label={`Narration: ${lang === 'en' ? 'English' : 'Hinglish'}. Switch language`}>{lang === 'en' ? 'EN' : 'HI'}</button>
             <button type="button" className="app-icon-button" aria-label="Settings" onClick={() => { if (page.name !== 'settings') navigate({ name: 'settings' }) }}><SettingsIcon size={19} /></button>
           </div>
         </header>}
@@ -201,14 +219,18 @@ export default function App() {
           {page.name === 'settings' && <Settings onClose={back} />}
         </div>
 
-        {!onPlayerScreen && activeChapter && <MiniPlayer chapter={activeChapter} withTabBar onOpen={() => navigate({ name: 'player', chapterId: activeChapter.id, autoPlay: false })} />}
+        {!onPlayerScreen && <footer className="dock">
+          {activeChapter && <MiniPlayer key={activeChapter.id} chapter={activeChapter}
+            onOpen={() => expandArtwork(() => navigate({ name: 'player', chapterId: activeChapter.id, autoPlay: false }))} />}
 
-        {!onPlayerScreen && <nav className="app-nav q-bar-bottom" aria-label="Main navigation">
-          <NavButton icon={<HomeIcon size={21} strokeWidth={1.6} />} label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
-          <NavButton icon={<GridIcon size={21} strokeWidth={1.6} />} label="Categories" active={activeTab === 'categories'} onClick={() => goTab('categories')} />
-          <NavButton icon={<BookmarkIcon size={21} strokeWidth={1.6} />} label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
-          <NavButton icon={<SearchIcon size={21} strokeWidth={1.6} />} label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
-        </nav>}
+          <nav className="app-nav" aria-label="Main navigation" data-tab={activeTab}>
+            <span className="dock-light" aria-hidden="true" />
+            <NavButton icon={<HomeIcon size={23} strokeWidth={1.7} />} label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
+            <NavButton icon={<GridIcon size={23} strokeWidth={1.7} />} label="Categories" active={activeTab === 'categories'} onClick={() => goTab('categories')} />
+            <NavButton icon={<BookmarkIcon size={23} strokeWidth={1.7} />} label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
+            <NavButton icon={<SearchIcon size={23} strokeWidth={1.7} />} label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
+          </nav>
+        </footer>}
 
         {route.name === 'player' && playerChapter && <Player key={playerChapter.id} chapter={playerChapter} initialScene={route.sceneIndex} autoPlayOnOpen={route.autoPlay} onClose={back} onShowChapters={showPlayerChapters} onOpenChapter={(id) => { const chapter = chapterById(id); if (chapter) openChapter(chapter, 0) }} />}
       </div>
@@ -217,5 +239,5 @@ export default function App() {
 }
 
 function NavButton({ icon, label, active, onClick }: { icon: ReactNode; label: string; active: boolean; onClick: () => void }) {
-  return <button type="button" className="nav-button q-press" aria-current={active ? 'page' : undefined} onClick={onClick}><span className="nav-button__icon">{icon}</span><span>{label}</span></button>
+  return <button type="button" className="nav-button q-press" aria-current={active ? 'page' : undefined} onClick={() => { tick(); onClick() }}><span className="nav-button__icon">{icon}</span><span>{label}</span></button>
 }
