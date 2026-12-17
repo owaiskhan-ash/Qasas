@@ -20,7 +20,7 @@
  */
 
 import { useSyncExternalStore } from 'react'
-import { allChapters, asset, nextChapter, stories } from '../data/stories'
+import { chapterById, chapterNarrationLanguage, playableChapters, asset, nextChapter, stories } from '../data/stories'
 import { langStore, type Lang } from './lang'
 import { prefsStore } from './prefs'
 
@@ -377,7 +377,7 @@ function prune(keep: Set<string>) {
 let keepPaths = new Set<string>()
 
 function firstImage(chapterId: string) {
-  const chapter = allChapters.find((c) => c.id === chapterId)
+  const chapter = playableChapters.find((c) => c.id === chapterId)
   const image = chapter?.scenes[0]?.image
   return image ? asset(image) : null
 }
@@ -393,7 +393,7 @@ function storyPaintings(storyId: string) {
   const out: string[] = []
   const cover = storyCover(storyId)
   if (cover) out.push(cover)
-  for (const c of allChapters) {
+  for (const c of playableChapters) {
     if (c.storyId !== storyId) continue
     const p = firstImage(c.id)
     if (p) out.push(p)
@@ -415,9 +415,10 @@ function hold(keep: Set<string>) {
 
 /** The narration track a night will actually use: Hinglish falls back to English. */
 function trackFor(chapterId: string, lang: Lang): Lang {
-  if (lang === 'en') return 'en'
-  const list = manifest[`${lang}/${chapterId}`]
-  return list?.some((c) => !!c.file && (c.duration ?? 0) > 0) ? lang : 'en'
+  const selected = chapterNarrationLanguage(chapterById(chapterId), lang)
+  if (selected === 'en') return 'en'
+  const list = manifest[`${selected}/${chapterId}`]
+  return list?.some((c) => !!c.file && (c.duration ?? 0) > 0) ? selected : 'en'
 }
 
 function audioPaths(chapterId: string, lang: Lang): string[] {
@@ -428,7 +429,7 @@ function audioPaths(chapterId: string, lang: Lang): string[] {
 }
 
 function imagePaths(chapterId: string): string[] {
-  const chapter = allChapters.find((c) => c.id === chapterId)
+  const chapter = playableChapters.find((c) => c.id === chapterId)
   if (!chapter) return []
   return Array.from(new Set(chapter.scenes.map((s) => `assets/scenes/${s.image}`)))
 }
@@ -472,7 +473,7 @@ function rebuild() {
   inflight.forEach((_, path) => pending.add(path))
   const lang = langStore.get()
   const chapters: Record<string, ChapterDownload> = {}
-  for (const c of allChapters) chapters[c.id] = statusFor(c.id, lang, pending)
+  for (const c of playableChapters) chapters[c.id] = statusFor(c.id, lang, pending)
   let bytes = 0
   sizes.forEach((n) => {
     bytes += n
@@ -629,7 +630,7 @@ function replan() {
   for (const id of manual) want(id, lang, 1)
   if (auto) {
     for (const storyId of wantedStories) {
-      for (const c of allChapters) if (c.storyId === storyId) want(c.id, lang, 2)
+      for (const c of playableChapters) if (c.storyId === storyId) want(c.id, lang, 2)
       // The header of the season's page, which no night counts among its own.
       const cover = storyCover(storyId)
       if (cover) enqueue(cover, 21)

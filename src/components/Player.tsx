@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChapterRef, Scene } from '../data/stories'
-import { asset, chapterById, nextChapter, roman } from '../data/stories'
+import { asset, chapterNarrationLanguage, nextChapter, nextQueuedChapter, roman } from '../data/stories'
 import { verseText } from '../data/verses'
 import { sceneTiming } from '../data/seasonTimings'
 import { speechWeight, splitSentences, splitStyledParagraphs, type SentenceRun } from '../lib/quotes'
@@ -79,7 +79,8 @@ export function Player({
   const { lang, setLang } = useLang()
   // A chapter can be published in one language before the other. Its script
   // must always match the recording that will actually play.
-  const scriptLang: Lang = chapter.audioLanguages && !chapter.audioLanguages.includes(lang) ? 'en' : lang
+  const scriptLang: Lang = chapterNarrationLanguage(chapter, lang)
+  const englishOnly = chapter.audioLanguages?.length === 1 && chapter.audioLanguages[0] === 'en'
   const { speed, size, scriptFont, autoplay: autoPlay, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
@@ -137,7 +138,7 @@ export function Player({
 
   const sceneImage = useImageUrl(scene?.image ?? 'stars.png')
   const next = useMemo(() => nextChapter(chapter.id), [chapter.id])
-  const queuedNext = queue.length ? chapterById(queue[0]) : undefined
+  const queuedNext = nextQueuedChapter(chapter, queue)
   const upNext = queuedNext ?? next
   // The next queued night (or the following story night), and whether it is
   // already on the device. It is fetched ahead while this one plays.
@@ -410,8 +411,12 @@ export function Player({
             </span>
           )}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            {/* alternative languages, always visible: one tap to switch directly */}
-            {LANGS.filter((l) => l !== lang && (!chapter.audioLanguages || chapter.audioLanguages.includes(l))).map((alt) => (
+            {englishOnly && <span
+              aria-label="English narration only"
+              style={{ fontFamily: font.mono, fontSize: 8.5, letterSpacing: 1.4, color: t.ash }}
+            >EN</span>}
+            {/* Alternative languages: only tracks actually available here. */}
+            {!englishOnly && LANGS.filter((l) => l !== lang && (!chapter.audioLanguages || chapter.audioLanguages.includes(l))).map((alt) => (
               <button
                 key={alt}
                 onClick={() => setLang(alt)}
@@ -445,7 +450,7 @@ export function Player({
             Chapter {roman[chapter.index]} · {scene?.caption}
           </div>
           <h1 style={{ fontFamily: font.display, fontSize: 36, lineHeight: 1.05, color: t.bone, margin: 0, letterSpacing: -0.8 }}>
-            {chapter.title}
+            {chapter.title}{chapter.narrationCredit && <span className="narration-title-credit">{chapter.narrationCredit}</span>}
           </h1>
         </div>
       </div>
@@ -476,7 +481,7 @@ export function Player({
                   marginBottom: 18,
                 }}
               >
-                Hinglish audio is not ready · showing the English script and narration
+                {englishOnly ? 'This chapter is narrated in English' : 'Hinglish audio is not ready · showing the English script and narration'}
               </div>
             )}
             {chapter.scenes.map((s, i) => {
@@ -761,6 +766,14 @@ export function Player({
           <div className="vrs vrs-4" style={{ marginTop: 26, fontFamily: font.mono, fontSize: 9, letterSpacing: 3, color: `${t.ember}90`, textTransform: 'uppercase' }}>
             Qur’an {openVerse.loc}
           </div>
+          {chapter.storyId === 'iblis' && <a
+            className="text-link"
+            href={`https://quran.com/${openVerse.loc.replace(':', '/')}`}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(event) => event.stopPropagation()}
+            style={{ marginTop: 10, textDecoration: 'underline' }}
+          >Open Qur’an {openVerse.loc}</a>}
 
           <div style={{ display: 'flex', gap: 10, marginTop: 26, flexWrap: 'wrap', justifyContent: 'center' }}>
             <button

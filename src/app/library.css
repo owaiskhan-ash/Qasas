@@ -759,47 +759,12 @@
 .category-coming p { position: relative; max-width: 35ch; margin: 0 auto; color: #d0cabb; font-size: 11px; line-height: 1.7; text-shadow: 0 1px 8px #000; }
 
 
-/* Source-visible script previews: the draft stays readable while its audio is pending. */
-.iblis-script-preview { display: grid; gap: 23px; margin-top: 22px; }
-.iblis-script-notice { padding: 17px 16px; border: 1px solid #95839755; border-radius: 11px; background: linear-gradient(135deg, #131119, #0b0c10 72%); }
-.iblis-script-notice .page-eyebrow { color: #c5aec7; }
-.iblis-script-notice h2 { margin: 7px 0 6px; color: #f0ebdf; font-family: var(--q-display-font); font-size: 24px; font-weight: 400; }
-.iblis-script-notice p { max-width: 58ch; margin: 0; color: #c1bdb5; font-size: 11px; line-height: 1.7; }
-.iblis-script-batch { display: grid; gap: 10px; }
-.iblis-script-batch > .section-heading { margin: 0; }
-.iblis-script-list { display: grid; gap: 8px; }
-.iblis-script-chapter { overflow: hidden; border: 1px solid #ffffff17; border-radius: 9px; background: #0b0c0f; }
-.iblis-script-chapter[open] { border-color: #95839770; background: #0e0e13; }
-.iblis-script-chapter > summary { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 18px; align-items: center; gap: 9px; min-height: 56px; padding: 10px 12px; color: #eee8db; list-style: none; cursor: pointer; }
-.iblis-script-chapter > summary::-webkit-details-marker { display: none; }
-.iblis-script-chapter > summary::after { content: '+'; color: #c4a7c6; font: 18px/1 var(--q-mono-font); text-align: right; }
-.iblis-script-chapter[open] > summary::after { content: '−'; }
-.iblis-script-chapter__number, .iblis-script-chapter__count { color: #a79da9; font: 8px/1.4 var(--q-mono-font); letter-spacing: .7px; text-transform: uppercase; }
-.iblis-script-chapter__title { min-width: 0; font-family: var(--q-display-font); font-size: 17px; line-height: 1.2; }
-.iblis-script-chapter__count { white-space: nowrap; }
-.iblis-script-scenes { display: grid; gap: 0; padding: 0 14px 12px; }
-.iblis-script-scene { padding: 15px 0; border-top: 1px solid #ffffff12; }
-.iblis-script-scene h3 { margin: 0 0 7px; color: #dec997; font-family: var(--q-display-font); font-size: 17px; font-weight: 400; }
-.iblis-script-scene > p { margin: 0; color: #d2cec4; font-size: 12px; line-height: 1.78; }
-.iblis-script-audio { display: block; width: min(100%, 460px); height: 36px; margin: 10px 0 0; }
-.iblis-script-citations { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-.iblis-script-citations span { padding: 3px 6px; border: 1px solid #c9a34f38; border-radius: 4px; color: #c9b47f; font: 8px/1.3 var(--q-mono-font); }
-.iblis-script-verse { margin: 12px 0 0; padding: 11px; border-inline-start: 2px solid #c9a34f77; border-radius: 0 6px 6px 0; background: #15130f; }
-.iblis-script-verse__arabic { margin: 0 0 8px; color: #efe3c5; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 19px; line-height: 1.8; }
-.iblis-script-verse__label { display: block; margin-bottom: 4px; color: #9d978a; font: 7px/1.4 var(--q-mono-font); letter-spacing: .7px; text-transform: uppercase; }
-.iblis-script-verse > p:not(.iblis-script-verse__arabic) { margin: 0; color: #d2cec4; font-size: 11px; line-height: 1.7; }
-.iblis-script-verse cite { display: block; margin-top: 7px; color: #bd9d62; font: 8px/1.4 var(--q-mono-font); font-style: normal; }
-
-@media (max-width: 420px) {
-  .iblis-script-chapter > summary { grid-template-columns: 49px minmax(0, 1fr) 18px; gap: 7px; padding-inline: 10px; }
-  .iblis-script-chapter__count { display: none; }
-  .iblis-script-chapter__title { font-size: 16px; }
-  .iblis-script-scenes { padding-inline: 11px; }
-}
-
 @media (max-width: 360px) {
   .major-category-card { min-height: 146px; padding: 16px 46px 16px 14px; }
   .major-category-card__title { font-size: 27px; }
   .major-category-card__description { max-width: 31ch; font-size: 9px; }
   .major-category-card__arrow { right: 10px; bottom: 10px; width: 27px; height: 27px; }
 }
+
+/* Attribution is part of the credited collection and chapter titles. */
+.narration-title-credit { display: block; margin-top: 5px; color: #e4d8c0; font: 600 10px/1.4 var(--q-body-font); letter-spacing: 0; }

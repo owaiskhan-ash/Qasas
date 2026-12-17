@@ -171,7 +171,9 @@ export default function App() {
       : page.name === 'category'
         ? 'categories'
         : page.name === 'settings' ? 'home' : page.originTab ?? 'home'
-    if (readyStories.some((story) => story.id === id)) {
+    if (id === 'iblis') {
+      navigate({ name: 'category', id: 'iblis' })
+    } else if (readyStories.some((story) => story.id === id)) {
       navigate({ name: 'story', id, originTab })
     } else {
       navigate({ name: 'tabs', tab: 'categories' })
@@ -194,7 +196,7 @@ export default function App() {
           {page.name === 'tabs' && page.tab === 'categories' && <CategoriesHome onOpenCategory={(id) => navigate({ name: 'category', id })} />}
           {page.name === 'tabs' && page.tab === 'saved' && <Saved onOpen={openChapter} onBrowse={() => goTab('categories')} />}
           {page.name === 'tabs' && page.tab === 'search' && <Search onOpenChapter={openChapter} />}
-          {page.name === 'category' && <CategoryDetail categoryId={page.id} onBack={back} onOpenStory={(id) => navigate({ name: 'story', id, originTab: 'categories' })} />}
+          {page.name === 'category' && <CategoryDetail categoryId={page.id} onBack={back} onOpenStory={(id) => navigate({ name: 'story', id, originTab: 'categories' })} onOpenChapter={openChapter} />}
           {page.name === 'story' && <StoryDetail storyId={page.id} onBack={back} onOpenChapter={openChapter} />}
           {page.name === 'settings' && <Settings onClose={back} />}
         </div>

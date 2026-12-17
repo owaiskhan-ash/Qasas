@@ -36,8 +36,8 @@ export const libraryCategories: LibraryCategory[] = [
   {
     id: 'iblis',
     title: 'Iblīs & the unseen',
-    subtitle: 'A Qur’an-only account',
-    description: 'Twenty-four chapters tracing the refusal, the warning, and the way back to God.',
+    subtitle: 'Qur’an, authentic hadith & tafsīr',
+    description: 'Six narrated chapters on the refusal, the whisper, and the way back to Allah.',
     image: 'assets/categories/unseen.webp',
     mark: '03',
     accent: '#958397',

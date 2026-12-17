@@ -37,7 +37,11 @@ jobs:
         run: npm run check
 
       - name: Build web app
-        run: npm run build
+        run: |
+          npm run build
+          if [ -f dist/audio/en/iblis-1-0.mp3 ]; then
+            printf '%s\n' 'QASAS_RELEASE_AUDIO_CREDIT= · Iblīs narration by elevenlabs.io' >> "$GITHUB_ENV"
+          fi
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -121,7 +125,7 @@ jobs:
         run: |
           gh release delete apk-latest --yes --cleanup-tag 2>/dev/null || true
           gh release create apk-latest out/qasas-debug.apk \
-            --title "Qasas: latest APK" \
+            --title "Qasas: latest APK${QASAS_RELEASE_AUDIO_CREDIT:-}" \
             --notes "Built from \`${{ github.sha }}\` on $(date -u +'%Y-%m-%d %H:%M UTC').
 
           **Install:** download \`qasas-debug.apk\`, open it on an Android phone, and allow
@@ -135,5 +139,5 @@ jobs:
         run: |
           gh release create "${{ github.ref_name }}" \
             out/qasas-debug.apk out/qasas-release.aab \
-            --title "Qasas ${{ github.ref_name }}" \
+            --title "Qasas ${{ github.ref_name }}${QASAS_RELEASE_AUDIO_CREDIT:-}" \
             --generate-notes
