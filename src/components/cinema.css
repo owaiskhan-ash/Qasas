@@ -135,3 +135,5 @@
 .noir-motion[data-art^="yusuf-c"]::after {display:none}
 .noir-motion .noir-cover[data-art^="adam-new-c"] img {filter:none}
 .noir-motion[data-art^="adam-new-c"]::after {display:none}
+.noir-motion .noir-cover[data-art^="iblis-noir-"] img {filter:none}
+.noir-motion[data-art^="iblis-noir-"]::after {display:none}

@@ -28,3 +28,6 @@
 /* Adam's new paintings already contain their scene-specific color. */
 .noir-cover[data-art^="adam-new-c"] img {filter:none}
 .noir-cover[data-art^="adam-new-c"] .cover-light {display:none}
+/* Iblis scene art already contains the selective-color highlights. */
+.noir-cover[data-art^="iblis-noir-"] img {filter:none}
+.noir-cover[data-art^="iblis-noir-"] .cover-light {display:none}
