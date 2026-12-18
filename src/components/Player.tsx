@@ -1,3 +1,4 @@
+import { Presets, SoundIcon, Soundscapes } from './Soundscapes'
 import { SeekBar } from './SeekBar'
 import { NoirCover } from './NoirCover'
 import './cinema.css'
@@ -18,7 +19,6 @@ import { momentsStore, useMoments } from '../lib/moments'
 import { queueStore, useQueue } from '../lib/queue'
 import { tick, press } from '../lib/haptics'
 import { shareVerseCard } from '../lib/verseCard'
-import { autoplayGap } from '../lib/autoplay'
 import { RefRow } from './RefTag'
 import { BackIcon, NextIcon, PauseIcon, PlayIcon, ChevronRight, CloseIcon, BookmarkIcon, SettingsIcon, SkipIcon } from './Icons'
 
@@ -107,11 +107,12 @@ export function Player({
   // must always match the recording that will actually play.
   const scriptLang: Lang = chapterNarrationLanguage(chapter, lang)
   const englishOnly = chapter.audioLanguages?.length === 1 && chapter.audioLanguages[0] === 'en'
-  const { speed, size, scriptFont, autoplay: autoPlay, crossfade, highlight } = usePrefs()
+  const { speed, size, scriptFont, autoplay: autoPlay, environment, adaptive, dim, crossfade, highlight } = usePrefs()
   const sleep = useSleep()
   const keptList = useKept()
   const moments = useMoments()
   const queue = useQueue()
+  const [mixer, setMixer] = useState(false)
   const [sheet, setSheet] = useState(false)
   const [openVerse, setOpenVerse] = useState<{ loc: string; arabic: string; english?: string } | null>(null)
   const [share, setShare] = useState<'idle' | 'working' | 'shared' | 'downloaded' | 'failed'>('idle')
@@ -141,7 +142,17 @@ export function Player({
   const [activity, wake] = useState(0)
   const immersive = mode !== 'Read Along'
   const [scrub, setScrub] = useState<number | null>(null)
-  const canHide = scrub === null && immersive && player.playing && !sheet && !openVerse
+  const preview = player.ready && player.duration > 0 && player.duration - player.elapsed <= 12 && autoPlay &&
+    sleep.mode.kind !== 'night' && (player.playing || player.bridging)
+  const [resumeNote, setResumeNote] = useState('')
+  useEffect(() => {
+    const resume = player.resume
+    if (!resume || Date.now() - resume.at > 4000) { setResumeNote(''); return }
+    setResumeNote('Left off at ' + pad(resume.from) + ' · Resumed at ' + pad(resume.to))
+    const timer = setTimeout(() => setResumeNote(''), 4000)
+    return () => clearTimeout(timer)
+  }, [player.resume])
+  const canHide = !preview && scrub === null && immersive && player.playing && !sheet && !openVerse
   const hidden = canHide && idle
   const reveal = () => { setIdle(false); wake(n => n + 1) }
   useEffect(() => {
@@ -308,18 +319,6 @@ export function Player({
   // letting autoplay carry them into the next one.
   const sleepNight = sleep.mode.kind === 'night'
 
-  // Rolling on. The guard used to be a ref that was set once and never
-  // cleared, so if you left and came back to the same night it would never
-  // roll again. Keying on the chapter re-arms it naturally.
-  useEffect(() => {
-    if (!finished || !upNext || !autoPlay || sleepNight) return
-    const timer = setTimeout(() => {
-      if (queuedNext?.id === upNext.id) queueStore.take(upNext.id)
-      onOpenChapter(upNext.id)
-    }, autoplayGap(chapter.storyId, upNext.storyId))
-    return () => clearTimeout(timer)
-  }, [finished, upNext, queuedNext, autoPlay, sleepNight, onOpenChapter, chapter.storyId])
-
   const toggleAutoPlay = () => {
     void tick()
     prefsStore.set('autoplay', !autoPlay)
@@ -342,7 +341,7 @@ export function Player({
   const readerFont = scriptFont === 'sans' ? font.body : font.script
 
   return (
-    <div className="noir" data-playing={player.playing} data-finished={finished} data-mode={mode} data-idle={hidden} data-story={chapter.storyId}
+    <div className="noir" data-dim={dim} data-playing={player.playing} data-finished={finished} data-mode={mode} data-idle={hidden} data-story={chapter.storyId}
       onPointerDown={reveal} onKeyDown={reveal} onFocusCapture={reveal}>
       <div className="noir-art" aria-hidden="true">
         <span className="air" />
@@ -817,17 +816,22 @@ export function Player({
               padding: '18px 22px calc(20px + env(safe-area-inset-bottom))',
               animation: prefersReducedMotion() ? 'none' : 'sheetUp 300ms cubic-bezier(.2,.7,.2,1) both',
             }}
-            className="q-sheet noir-sheet" role="dialog" aria-label="Listening settings"
+            className="q-sheet noir-sheet" role="dialog" aria-label={mixer ? 'Soundscapes' : 'Listening settings'}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
               <span style={{ fontFamily: font.mono, fontSize: 10, letterSpacing: 1.6, color: t.ash, textTransform: 'uppercase' }}>
-                Listening settings
+                {mixer ? 'Soundscapes' : 'Listening settings'}
               </span>
               <button onClick={() => setSheet(false)} aria-label="Close" style={{ ...iconBtn, width: 30, height: 30 }}>
                 <CloseIcon size={13} color={t.ash} />
               </button>
             </div>
 
+            {mixer ? <Soundscapes /> : <>
+            <Row label="Listening presets"><Presets onCinema={() => setMode('Cinema')} /></Row>
+            <button className="auto-next" role="switch" aria-checked={autoPlay} onClick={toggleAutoPlay}>
+              Autoplay next chapter <span />
+            </button>
             <Row label="Playback speed">
               {SPEEDS.map(rate => <Chip key={rate} on={speed === rate}
                 onClick={() => prefsStore.setSpeed(rate)}>{rate}×</Chip>)}
@@ -919,12 +923,18 @@ export function Player({
               {sleepNight ? ' Set to end with this chapter, so nothing follows you into the next.' : ''}
 
             </div>
+            </>}
           </div>
         </div>
       )}
 
       {/* ══ transport ══ */}
       <div className="noir-transport" inert={hidden || sheet || !!openVerse}>
+        {preview && upNext ? <button className="upcoming" onClick={() => {
+          if (queuedNext) queueStore.take(upNext.id)
+          onOpenChapter(upNext.id)
+        }}><b>Up next</b><span>{upNext.title}</span><ChevronRight size={14} /></button>
+          : resumeNote && <div className="upcoming" role="status">{resumeNote}</div>}
         <div className="noir-tools">
           <div className="noir-modes" role="group" aria-label="Player mode">
             {(['Cinema', 'Read Along', 'Listen'] as const).map(option =>
@@ -939,7 +949,9 @@ export function Player({
                 reveal()
               }}>{option}</button>)}
           </div>
-          <button className="noir-settings" onClick={() => setSheet(true)} aria-label="Listening settings"
+          <button className="fx-launch" aria-label="Soundscapes" data-on={environment !== 'off' || adaptive}
+            onClick={() => { setMixer(true); setSheet(true) }}><SoundIcon /></button>
+          <button className="noir-settings" onClick={() => { setMixer(false); setSheet(true) }} aria-label="Listening settings"
             data-timer={sleep.mode.kind !== 'off'}>
             <SettingsIcon size={19} />
             {sleep.mode.kind === 'minutes' ? pad(sleep.remaining) : sleepNight ? 'End' : speed + '×'}

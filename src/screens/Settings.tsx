@@ -1,3 +1,4 @@
+import { Presets } from '../components/Soundscapes'
 import { useMemo, useState } from 'react'
 import { font, t } from '../lib/theme'
 import { useLang, type Lang } from '../lib/lang'
@@ -92,6 +93,13 @@ export function Settings({ onClose }: { onClose: () => void }) {
         </Group>
 
         {/* ── reading ── */}
+        <Group label="Listening presets">
+          <Presets />
+          <p style={{fontSize:13, lineHeight:1.55, color:t.ash}}>
+            Cinema follows the scene. Bedtime dims the artwork and adds rain. Pure Voice clears effects.
+            Reflection slows the voice and extends pauses. Headphones adds subtle stereo depth.
+          </p>
+        </Group>
         <Group label="Speed">
           <Choice
             options={SPEEDS.map((s) => ({ id: s, label: `${s}x` }))}
@@ -145,13 +153,26 @@ export function Settings({ onClose }: { onClose: () => void }) {
         </Group>
 
         {/* ── listening ── */}
-        <Group label="Listening">
+        <Group label="Smart resume">
+          <Choice<'sentence' | 'rewind' | 'exact'> options={[
+            {id:'sentence',label:'Sentence start'}, {id:'rewind',label:'Back 5s'}, {id:'exact',label:'Exact spot'}
+          ]} value={prefs.resumeMode} onPick={v => prefsStore.set('resumeMode', v)} />
+          <p style={{fontSize:13, color:t.ash}}>Applies after a pause of one minute or more.</p>
+        </Group>
+        <Group label="Between chapters">
           <Toggle
             title="Autoplay the next chapter"
-            detail="When a chapter ends, begin the next one after a short pause."
+            detail="Continue directly into the next chapter or the next item in your queue."
             on={prefs.autoplay}
             onChange={(v) => prefsStore.set('autoplay', v)}
           />
+          <Choice<0 | 2 | 5> options={[
+            {id:0,label:'No pause'}, {id:2,label:'2 seconds'}, {id:5,label:'5 seconds'}
+          ]} value={prefs.chapterGap} onPick={v => prefsStore.set('chapterGap', v)} />
+          <Toggle title="Announce next chapter" detail="Read the next title aloud if a device voice is available."
+            on={prefs.announce} onChange={v => prefsStore.set('announce', v)} />
+        </Group>
+        <Group label="Listening">
           <Toggle
             title="Fade out on the sleep timer"
             detail="The last twenty seconds fall away rather than stopping dead."
@@ -167,6 +188,16 @@ export function Settings({ onClose }: { onClose: () => void }) {
               if (v) void press()
             }}
           />
+        </Group>
+        <Group label="Voice enhancements">
+          <Toggle title="Clarity" detail="Bring consonants and quieter details forward."
+            on={prefs.clarity} onChange={v => prefsStore.set('clarity', v)} />
+          <Toggle title="Warmth" detail="Add body to the lower tones of the voice."
+            on={prefs.warmth} onChange={v => prefsStore.set('warmth', v)} />
+          <Toggle title="Night listening" detail="Soften loud passages for more even volume."
+            on={prefs.nightVoice} onChange={v => prefsStore.set('nightVoice', v)} />
+          <Toggle title="Auto ducking" detail="Lower the soundscape while the narrator speaks."
+            on={prefs.ducking} onChange={v => prefsStore.set('ducking', v)} />
           <Toggle
             title="Sanctuary echo"
             detail="A very subtle warm reverb around the narration voice."
@@ -174,7 +205,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             onChange={(v) => prefsStore.set('echo', v)}
           />
           <Toggle
-            title="Stereo earphones"
+            title="Spatial stereo"
             detail="Gentle left-right spatial depth tuned for earphones."
             on={prefs.stereo}
             onChange={(v) => prefsStore.set('stereo', v)}

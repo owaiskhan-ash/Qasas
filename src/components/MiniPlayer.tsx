@@ -9,8 +9,8 @@ import { tick, press } from '../lib/haptics'
 import { NoirCover } from './NoirCover'
 import { SeekBar } from './SeekBar'
 
-export function MiniPlayer({chapter, onOpen}: {chapter: ChapterRef; onOpen: () => void}) {
-  const player = usePlayer(chapter)
+export function MiniPlayer({chapter, onOpen, continuePlaying}: {chapter: ChapterRef; continuePlaying?: boolean; onOpen: () => void}) {
+  const player = usePlayer(chapter, continuePlaying ? 0 : undefined)
   const [scrub, setScrub] = useState<number | null>(null)
   const touch = useRef(0)
   const scene = chapter.scenes[player.sceneIndex] ?? chapter.scenes[0]

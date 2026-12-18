@@ -4,7 +4,8 @@ import { categories, allChapters, chapterById, chapterNarrationLanguage, nextCha
 import { libraryCategories } from '../src/data/libraryCategories'
 import { estimateSpan, quoteSpans, speechSpans, splitSentences } from '../src/lib/quotes'
 import { findSilences, lineUp, silenceEndingNear, silenceStartingNear } from '../src/lib/silences'
-import { autoplayGap, CHAPTER_GAP_MS, NEW_PROPHET_GAP_MS } from '../src/lib/autoplay'
+import { sentenceStart } from '../src/lib/resume'
+import { autoplayGap } from '../src/lib/autoplay'
 import { loadProgress, saveProgress } from '../src/lib/store'
 
 // Every story's script is checked, whether its season is currently unlocked.
@@ -368,14 +369,13 @@ ok('Iblis dialogue is marked for hall echo',
     nuhArt.includes('nuh-light.png') ? 'nuh-light.png ships in its place' : 'nuh-light.png is missing')
 }
 
-// 10b. autoplay leaves a longer breath when the next night belongs to a
-// different prophet, while ordinary chapter changes keep the short gap.
-ok('the same prophet keeps the short autoplay gap', autoplayGap('nuh', 'nuh') === CHAPTER_GAP_MS)
-ok('a different prophet gets a little longer pause',
-  autoplayGap('nuh', 'hud') === NEW_PROPHET_GAP_MS && NEW_PROPHET_GAP_MS > CHAPTER_GAP_MS,
-  `${CHAPTER_GAP_MS}ms -> ${NEW_PROPHET_GAP_MS}ms`)
-ok('the player uses the story-aware autoplay gap',
-  /autoplayGap\(chapter\.storyId, upNext\.storyId\)/.test(fsMod.readFileSync('src/components/Player.tsx', 'utf8')))
+// 10d. The user controls the gap for both queued and sequential chapters.
+ok('chapter gap in milliseconds', autoplayGap(0) === 0 && autoplayGap(2) === 2000 && autoplayGap(5) === 5000)
+ok('resume follows aligned sentences', sentenceStart('One. Two.', 8, 10, [[0, 6], [7, 10]]) === 7)
+ok('resume falls back to weighted sentences', sentenceStart('One. One.', 8, 10) === 5)
+ok('the app handles completion for full and mini players',
+  playerAppSource.includes('audio.onChapterEnd = id =>') &&
+  playerAppSource.includes('autoplayGap(prefsStore.get().chapterGap)'))
 
 // 11. switching language mid night must hold the reader's place.
 //
@@ -552,7 +552,7 @@ ok('Cinema respects reduced motion and the crossfade preference',
     holdsWholeNight ? 'windowed mounting stays a local read' : 'focus no longer holds the night')
 }
 const settingsSrc = fsMod.readFileSync('src/screens/Settings.tsx', 'utf8')
-ok('Settings exposes Sanctuary echo and Stereo earphones toggles', /Sanctuary echo/.test(settingsSrc) && /Stereo earphones/.test(settingsSrc))
+ok('Settings exposes voice enhancements', ['Sanctuary echo','Spatial stereo','Clarity','Warmth','Night listening','Auto ducking'].every(label => settingsSrc.includes(label)))
 ok('Player removes Cast drawer and exposes direct alternative language switches', !/Season Cast/.test(playerUiSrc) && /LANGS\.filter/.test(playerUiSrc))
 ok('sanctuaryReverb uses decorrelated stereo ConvolverNode with normalize disabled', /normalize\s*=\s*false/.test(fsMod.readFileSync('src/lib/sanctuaryReverb.ts', 'utf8')))
 ok('Search indexes Hinglish textHi alongside English', /scene\.textHi/.test(fsMod.readFileSync('src/screens/Search.tsx', 'utf8')))

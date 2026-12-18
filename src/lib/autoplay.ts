@@ -1,12 +1,25 @@
-/**
- * The breath between two nights.
- *
- * Moving to the next chapter of the same prophet keeps the short gap that
- * autoplay has always used. Crossing into another prophet gets a little more
- * room, so the new story does not begin on the heels of the last one.
- */
-export const CHAPTER_GAP_MS = 2200
-export const NEW_PROPHET_GAP_MS = 4000
+import type { ChapterGap } from './prefs'
 
-export const autoplayGap = (currentStoryId: string, nextStoryId: string): number =>
-  currentStoryId === nextStoryId ? CHAPTER_GAP_MS : NEW_PROPHET_GAP_MS
+export const autoplayGap = (seconds: ChapterGap) => seconds * 1000
+
+/** A missing voice or stuck platform synthesizer must not block autoplay. */
+export async function announceTitle(title: string, signal: AbortSignal) {
+  if (signal.aborted || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return
+  await new Promise<void>(resolve => {
+    const utterance = new SpeechSynthesisUtterance(title)
+    utterance.lang = 'en'
+    const finish = () => {
+      signal.removeEventListener('abort', cancel)
+      clearTimeout(timer)
+      resolve()
+    }
+    const cancel = () => {
+      finish()
+      window.speechSynthesis.cancel()
+    }
+    const timer = setTimeout(cancel, 8000)
+    signal.addEventListener('abort', cancel, {once:true})
+    utterance.onend = utterance.onerror = finish
+    try { window.speechSynthesis.speak(utterance) } catch { finish() }
+  })
+}

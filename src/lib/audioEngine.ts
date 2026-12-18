@@ -22,6 +22,8 @@ import { downloads } from './downloads'
 import { langStore, type Lang } from './lang'
 import { publishNowPlaying, clearNowPlaying } from './nativeBridge'
 import { prefsStore } from './prefs'
+import { sentenceStart } from './resume'
+import { mixEnvironment, sceneSound } from './ambience'
 import { sanctuary } from './sanctuaryReverb'
 import { estimateSpan, speechSpans } from './quotes'
 import { findSilences, lineUp } from './silences'
@@ -54,6 +56,8 @@ type Mark = {
   lead: number
 }
 export type Snapshot = {
+  bridging?: boolean
+  resume?: { at: number; from: number; to: number }
   chapterId: string | null
   sceneIndex: number
   playing: boolean
@@ -196,8 +200,60 @@ class AudioEngine {
   /** Playback was stopped by the network, not by the reader: resume when it returns. */
   private resumeWhenOnline = false
 
-  private syncFx() {
+  private pausedAt = 0
+  private transition?: AbortController
+  private bridgeTimer?: ReturnType<typeof setTimeout>
+
+  beginBridge() {
+    this.cancelBridge()
+    const controller = new AbortController()
+    this.transition = controller
+    this.bridgeTimer = setTimeout(() => this.cancelBridge(), 18000)
+    this.set({ bridging: true })
+    return controller.signal
+  }
+
+  cancelBridge() {
+    clearTimeout(this.bridgeTimer)
+    this.transition?.abort()
+    this.transition = undefined
+    if (this.snap.bridging) this.set({bridging:false})
+  }
+
+  markResume(at: number) { this.pausedAt = at }
+
+  private restorePosition() {
+    const at = this.pausedAt
+    this.pausedAt = 0
+    const { chapterId, elapsed: from, sceneIndex: i, duration } = this.snap
+    if (!at || Date.now() - at < 60000 || !chapterId || from <= 0 || from >= duration) return
+    const mode = prefsStore.get().resumeMode
+    let to = from
+    if (mode === 'rewind') to = Math.max(0, from - 5)
+    if (mode === 'sentence') {
+      const base = this.offsets[i] ?? 0
+      const timings = sceneTiming(chapterId, this.clips[i]?.lang ?? this.loadedLang)?.scenes?.[i]?.sentences
+      to = base + sentenceStart(this.sceneTexts[i] ?? '', from - base, this.clips[i].duration, timings)
+    }
+    if (to < from) this.seekTo(to)
+    this.set({resume:{from, to, at:Date.now()}})
+  }
+
+  private syncEnvironment() {
     const p = prefsStore.get()
+    const scene = this.scenesCache[this.snap.sceneIndex]
+    const first = p.adaptive ? sceneSound(scene?.text ?? '') : p.environment
+    mixEnvironment(sanctuary.context, [
+      [first, this.gain * p.environmentLevel / 100],
+      [p.secondSound, this.gain * p.secondLevel / 100],
+    ], this.snap.playing || !!this.snap.bridging, p.ducking ? sanctuary.analyser : undefined)
+  }
+
+  private syncFx() {
+    this.syncEnvironment()
+    const p = prefsStore.get()
+    if (!p.autoplay) this.cancelBridge()
+    sanctuary.voice(p.clarity, p.warmth, p.nightVoice)
     sanctuary.apply(p.echo, p.stereo, p.reverence)
   }
 
@@ -336,7 +392,7 @@ class AudioEngine {
       return
     }
     el.pause()
-    await wait(HOLD_MS)
+    await wait(prefsStore.get().reflection ? 900 : HOLD_MS)
     if (!this.holding || ticket !== this.cueTicket) {
       sanctuary.hush(false)
       return
@@ -380,7 +436,10 @@ class AudioEngine {
     if (keys.every((k) => next[k] === this.snap[k])) return
     // progress is derived; recompute so consumers always see a consistent value
     next.progress = next.duration > 0 ? Math.min(1, next.elapsed / next.duration) : 0
+    const changed = next.playing !== this.snap.playing || next.bridging !== this.snap.bridging ||
+      (next.sceneIndex !== this.snap.sceneIndex && prefsStore.get().adaptive)
     this.snap = next
+    if (changed) this.syncEnvironment()
     this.listeners.forEach((l) => l())
   }
 
@@ -520,7 +579,8 @@ class AudioEngine {
     // an earlier load that finishes late can tell it has been superseded and
     // not overwrite the state with the wrong chapter.
     const ticket = ++this.loadTicket
-    this.set({ chapterId, ready: false, playing: false, started: false, sceneIndex: 0, elapsed: 0, duration: 0 })
+    this.pausedAt = 0
+    this.set({ chapterId, resume: undefined, ready: false, playing: false, started: false, sceneIndex: 0, elapsed: 0, duration: 0 })
 
     await this.ensureManifest()
     if (ticket !== this.loadTicket) return
@@ -647,12 +707,15 @@ class AudioEngine {
 
   /** 0 to 1. Used by the sleep timer's fade, not by a volume slider. */
   setGain(gain: number) {
+    if (this.gain === gain) return
     this.gain = Math.max(0, Math.min(1, gain))
     if (this.el) this.el.volume = this.gain
+    this.syncEnvironment()
   }
 
   async play() {
     if (!this.clips.length || !this.snap.ready) return
+    this.restorePosition()
     this.stopGap()
     this.resumeWhenOnline = false
     this.set({ playing: true })
@@ -660,6 +723,8 @@ class AudioEngine {
     const el = this.ensureElement()
     this.ensureFx()
     sanctuary.ensure(el)
+    this.cancelBridge()
+    this.syncFx()
     void sanctuary.resume(true)
     this.startWatchdog()
     const i = this.snap.sceneIndex
@@ -683,6 +748,8 @@ class AudioEngine {
   }
 
   pause() {
+    this.cancelBridge()
+    if (this.snap.playing) this.pausedAt = Date.now()
     this.stopGap()
     // A cue still resolving must not start audio after the reader has paused.
     this.cancelCue()
@@ -698,7 +765,7 @@ class AudioEngine {
   }
 
   toggle() {
-    if (this.snap.playing) this.pause()
+    if (this.snap.playing || this.snap.bridging) this.pause()
     else void this.play()
   }
 
@@ -715,6 +782,8 @@ class AudioEngine {
     // A zero-width scrub target divides by zero and would put NaN into the
     // playhead, which then propagates into elapsed and progress.
     if (!Number.isFinite(fraction)) return
+    this.pausedAt = 0
+    if (this.snap.progress >= .999) this.cancelBridge()
     const target = Math.max(0, Math.min(1, fraction)) * this.snap.duration
     let i = this.offsets.length - 1
     while (i > 0 && this.offsets[i] > target) i--
@@ -724,7 +793,7 @@ class AudioEngine {
     this.cancelHold()
     // The new position is not known until the element reports it again.
     sanctuary.setQuote(false)
-    this.set({ sceneIndex: i, elapsed: target, started: true })
+    this.set({ sceneIndex: i, elapsed: target, started: true, resume: undefined })
     this.publish(wasPlaying)
 
     void this.start(i, target - (this.offsets[i] ?? 0), wasPlaying)
@@ -778,6 +847,8 @@ class AudioEngine {
         // for it. Calling pause() from here stopped gaps and re-entered the
         // event, so a single pause or a track swap restarted the audio.
         onPause: () => {
+          this.cancelBridge()
+          if (this.snap.playing) this.pausedAt = Date.now()
           this.stopGap()
           this.cancelCue()
           this.stopWatchdog()
@@ -1188,6 +1259,10 @@ class AudioEngine {
     this.cancelHold()
     this.disarmHolds()
     const next = this.snap.sceneIndex + 1
+    if (this.snap.playing && next < this.clips.length && prefsStore.get().reflection) {
+      this.startGap(this.snap.sceneIndex, .8)
+      return
+    }
     if (next < this.clips.length) {
       this.set({ sceneIndex: next, elapsed: this.offsets[next] ?? this.snap.elapsed })
       this.publish()
@@ -1201,7 +1276,11 @@ class AudioEngine {
     }
   }
 
+  // Capture sleep and queue intent before progress subscribers clear the timer.
+  onChapterEnd?: (id: string) => void
+
   private endOfNight() {
+    if (this.snap.playing && this.snap.chapterId) this.onChapterEnd?.(this.snap.chapterId)
     this.set({ playing: false, elapsed: this.snap.duration })
     this.publish(false)
     this.cancelHold()

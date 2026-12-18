@@ -137,3 +137,11 @@
 .noir-motion[data-art^="adam-new-c"]::after {display:none}
 .noir-motion .noir-cover[data-art^="iblis-noir-"] img {filter:none}
 .noir-motion[data-art^="iblis-noir-"]::after {display:none}
+
+/* Listening settings */
+.auto-next{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e0dad1;font-size:13px}
+.auto-next{width:100%;padding:17px 2px;margin-bottom:14px;border-bottom:1px solid #ffffff17}
+.auto-next span{width:38px;height:22px;border-radius:20px;background:#454545;padding:3px}
+.auto-next span:after{content:'';display:block;background:#eee;border-radius:50%;width:16px;height:16px}
+.auto-next[aria-checked=true] span{background:var(--gold)}
+.auto-next[aria-checked=true] span:after{transform:translateX(16px);background:#181613}

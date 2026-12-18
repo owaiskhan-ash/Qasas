@@ -20,8 +20,10 @@
  */
 
 import { useSyncExternalStore } from 'react'
-import { chapterById, chapterNarrationLanguage, playableChapters, asset, nextChapter, stories } from '../data/stories'
+import { chapterById, chapterNarrationLanguage, playableChapters, asset, nextChapter, nextQueuedChapter, stories } from '../data/stories'
+import { decodeOpening } from './opening'
 import { langStore, type Lang } from './lang'
+import { queueStore } from './queue'
 import { prefsStore } from './prefs'
 
 type ManifestClip = { file: string; scene: number | string; duration: number }
@@ -134,6 +136,7 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | undefined> {
 function mimeFor(path: string) {
   if (path.endsWith('.mp3')) return 'audio/mpeg'
   if (path.endsWith('.png')) return 'image/png'
+  if (path.endsWith('.webp')) return 'image/webp'
   if (path.endsWith('.jpg') || path.endsWith('.jpeg')) return 'image/jpeg'
   if (path.endsWith('.json')) return 'application/json'
   return 'application/octet-stream'
@@ -300,7 +303,7 @@ async function store(path: string, blob: Blob, gen: number) {
   saveIndex()
   // A painting that has just arrived for a night in play is shown from the
   // device straight away.
-  if (keepPaths.has(path) && isImage(path)) warm(path)
+  if (path === openingClip || (keepPaths.has(path) && isImage(path))) warm(path)
 }
 
 async function readBlob(path: string): Promise<Blob | null> {
@@ -324,6 +327,8 @@ async function objectUrlFor(path: string): Promise<string | null> {
     if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return null
     const blob = await readBlob(path)
     if (!blob) return null
+    const existingUrl = objectUrls.get(path)
+    if (existingUrl) return existingUrl
     const url = URL.createObjectURL(blob)
     objectUrls.set(path, url)
     // Tell anything waiting for this URL, an <img> included.
@@ -343,15 +348,17 @@ function revoke(path: string) {
     /* already gone */
   }
   objectUrls.delete(path)
+  prepared.delete(path)
 }
 
 /** Prepare a file's blob URL ahead of time, so reading it is instant. */
 function warm(path: string) {
-  if (!cached.has(path) || objectUrls.has(path)) return
-  void objectUrlFor(path)
+  if (!cached.has(path)) return
+  if (path === openingClip && decodeAllowed) void prepareOpening(path)
+  else if (!objectUrls.has(path)) void objectUrlFor(path)
 }
 
-const isImage = (path: string) => path.endsWith('.png') || path.endsWith('.jpg') || path.endsWith('.jpeg')
+const isImage = (path: string) => /\.(png|jpe?g|webp)$/.test(path)
 
 /** The blob URL of a painting that is on the device, if one is ready. */
 function imageUrl(image: string): string | null {
@@ -375,6 +382,28 @@ function prune(keep: Set<string>) {
  * the thumbnail of every night of a season that has been opened.
  */
 let keepPaths = new Set<string>()
+let openingClip: string | undefined
+let decodeAllowed = false
+const prepared = new Set<string>()
+const preparing = new Set<string>()
+
+async function prepareOpening(path: string) {
+  if (preparing.has(path) || prepared.has(path) || pinned.has(path)) return
+  preparing.add(path)
+  try {
+    const url = await objectUrlFor(path)
+    if (!url || path !== openingClip || typeof OfflineAudioContext === 'undefined') return
+    const wav = await decodeOpening(url)
+    if (path !== openingClip || pinned.has(path) || objectUrls.get(path) !== url) return
+    objectUrls.set(path, URL.createObjectURL(wav))
+    prepared.add(path)
+    URL.revokeObjectURL(url)
+  } catch {
+    // The original compressed clip remains immediately playable.
+  } finally {
+    preparing.delete(path)
+  }
+}
 
 function firstImage(chapterId: string) {
   const chapter = playableChapters.find((c) => c.id === chapterId)
@@ -622,10 +651,38 @@ function replan() {
   }
 
   const focus = focused
+  const previousOpening = openingClip
+  openingClip = undefined
   if (focus) {
     // The night being read is always kept, so its own scene changes are instant.
     want(focus.chapterId, focus.lang, 0, focus.startScene)
+    const current = chapterById(focus.chapterId)
+    const upNext = current && (nextQueuedChapter(current, queueStore.get()) ?? nextChapter(current.id))
+    if (upNext && prefsStore.get().autoplay) {
+      // Promote the opening clip ahead of background downloads. If automatic
+      // downloads are off, only prepare audio already saved on the device.
+      const track = trackFor(upNext.id, lang)
+      const first = manifest[`${track}/${upNext.id}`]?.find(c => !!c.file && c.duration > 0)
+      openingClip = first && clipPath(first,track)
+      // Bound transient PCM memory on phones. Long single-clip chapters
+      // still get an immediately usable compressed blob URL.
+      decodeAllowed = !!first && first.duration <= 90
+      if (openingClip) {
+        warm(openingClip)
+        if (auto) enqueue(openingClip, 1)
+      }
+      if (auto) want(upNext.id, lang, 1)
+    }
     if (auto) nightsAfter(focus.chapterId, LOOKAHEAD).forEach((id, i) => want(id, focus.lang, i + 1))
+  }
+  if (previousOpening && previousOpening !== openingClip) {
+    // Taking a queued chapter triggers replan before React mounts its player.
+    // Keep its opening available through that handoff, then release stale URLs.
+    setTimeout(() => {
+      if (previousOpening === openingClip || pinned.has(previousOpening)) return
+      if (focused && audioPaths(focused.chapterId, focused.lang).includes(previousOpening)) return
+      revoke(previousOpening)
+    }, 2000)
   }
   for (const id of manual) want(id, lang, 1)
   if (auto) {
@@ -824,7 +881,14 @@ export function useImageUrls(images: string[]): string[] {
 
 /* ── reacting to the world ── */
 
-prefsStore.subscribe(() => replan())
+queueStore.subscribe(replan)
+let downloadPrefs = prefsStore.get()
+prefsStore.subscribe(() => {
+  const before = downloadPrefs
+  downloadPrefs = prefsStore.get()
+  if (before.autoDownload !== downloadPrefs.autoDownload || before.wifiOnly !== downloadPrefs.wifiOnly ||
+      before.autoplay !== downloadPrefs.autoplay) replan()
+})
 langStore.subscribe(() => {
   rebuild()
   replan()
