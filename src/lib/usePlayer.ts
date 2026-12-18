@@ -96,6 +96,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
     if (midway) {
       if (savedElapsed > 0) audio.seekTo(savedElapsed)
       else audio.cueScene(saved.scene)
+      audio.markResume(saved.at)
       if (playOnOpen) void audio.play()
     } else if (!live.current.playing) {
       // Never restart on a re-mount. The player and the mini player each hold
@@ -128,7 +129,7 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
   useEffect(() => {
     const apply = () => {
       const s = sleepStore.get()
-      if (s.mode.kind === 'off') return
+      if (s.mode.kind === 'off') { audio.setGain(1); return }
       // A hard stop at the mark is available for anyone who finds the fade odd.
       audio.setGain(prefsStore.get().fade ? sleepStore.gain() : 1)
       if (s.mode.kind === 'minutes' && s.remaining <= 0) {
@@ -159,7 +160,9 @@ export function usePlayer(chapter: Chapter | ChapterRef | null, initialScene?: n
   return {
     chapterId: snap.chapterId,
     sceneIndex: mine ? snap.sceneIndex : 0,
-    playing: mine && snap.playing,
+    playing: mine && (snap.playing || !!snap.bridging),
+    bridging: mine && !!snap.bridging,
+    resume: mine ? snap.resume : undefined,
     progress: mine ? snap.progress : 0,
     elapsed: mine ? snap.elapsed : 0,
     duration: mine ? snap.duration : 0,

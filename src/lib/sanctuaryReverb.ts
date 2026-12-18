@@ -8,6 +8,10 @@
  */
 
 type Matrix = {
+  analyser: AnalyserNode
+  body: BiquadFilterNode
+  presence: BiquadFilterNode
+  compressor: DynamicsCompressorNode
   ctx: AudioContext
   dryGain: GainNode
   /** Low shelf on the dry voice, lifted while a quoted line is spoken. */
@@ -190,7 +194,20 @@ class SanctuaryAudioGraph {
 
     try {
       const ctx = new Ctor()
-      const source = ctx.createMediaElementSource(el)
+      const analyser = ctx.createAnalyser()
+      analyser.fftSize = 1024
+      const body = ctx.createBiquadFilter()
+      body.type = 'lowshelf'
+      body.frequency.value = 220
+      const presence = ctx.createBiquadFilter()
+      presence.type = 'peaking'
+      presence.frequency.value = 3150
+      presence.Q.value = .85
+      const compressor = ctx.createDynamicsCompressor()
+      compressor.ratio.value = 1
+      compressor.threshold.value = 0
+      compressor.knee.value = 12
+      const source = ctx.createMediaElementSource(el).connect(analyser).connect(body).connect(presence).connect(compressor)
 
       const dryGain = ctx.createGain()
       dryGain.gain.value = 1
@@ -264,13 +281,26 @@ class SanctuaryAudioGraph {
       })
 
       this.attached.add(el)
-      this.graph = { ctx, dryGain, dryShelf, echoGain, airGain, hallGain, ll, rr, lr, rl }
+      this.graph = { analyser, body, presence, compressor, ctx, dryGain, dryShelf, echoGain, airGain, hallGain, ll, rr, lr, rl }
       this.syncGains(true)
       this.syncQuote(true)
     } catch {
       this.failed = true
     }
   }
+
+  get analyser() { return this.graph?.analyser }
+
+  voice(clarity: boolean, warmth: boolean, night: boolean) {
+    if (!this.graph) return
+    const { ctx, presence, body, compressor } = this.graph
+    presence.gain.setTargetAtTime(clarity ? 3.5 : 0, ctx.currentTime, .04)
+    body.gain.setTargetAtTime(warmth ? 3 : 0, ctx.currentTime, .04)
+    compressor.threshold.setTargetAtTime(night ? -26 : 0, ctx.currentTime, .04)
+    compressor.ratio.setTargetAtTime(night ? 3 : 1, ctx.currentTime, .04)
+  }
+
+  get context() { return this.graph?.ctx }
 
   /** Resume the Web Audio context when playback begins or resumes. */
   async resume(playing: boolean) {

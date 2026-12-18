@@ -5,7 +5,7 @@ import { press, tick } from './lib/haptics'
 import './app/dock.css'
 import './app/motion.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { chapterById, readyStories, type ChapterRef } from './data/stories'
+import { chapterById, nextChapter, nextQueuedChapter, readyStories, type ChapterRef } from './data/stories'
 import type { LibraryCategoryId } from './data/libraryCategories'
 import { Home } from './screens/Home'
 import { CategoryDetail, CategoriesHome } from './screens/Categories'
@@ -23,6 +23,7 @@ import { prefsStore } from './lib/prefs'
 import { sleepStore } from './lib/sleep'
 import { momentsStore } from './lib/moments'
 import { queueStore } from './lib/queue'
+import { announceTitle, autoplayGap } from './lib/autoplay'
 import { audio } from './lib/audioEngine'
 import { consumeLaunchChapter } from './lib/nativeBridge'
 
@@ -58,6 +59,7 @@ export default function App() {
   const pendingScroll = useRef<number | null>(null)
   const historyReady = useRef(false)
   const { chapterId } = usePlayback()
+  const miniStart = useRef<string | null>(null)
   const { lang, setLang } = useLang()
   const onPoster = page.name === 'story' || (page.name === 'category' && page.id === 'iblis')
   const onPlayerScreen = route.name === 'player'
@@ -72,6 +74,7 @@ export default function App() {
         : page.originTab ?? 'home'
 
   const applyRoute = useCallback((next: Route, background?: PageRoute, scroll?: number) => {
+    if (next.name === 'player') miniStart.current = null
     currentRoute.current = next
     setRoute(next)
     const nextPage = next.name === 'player' ? background : next
@@ -125,6 +128,48 @@ export default function App() {
       applyRoute(next)
     } else navigate(next)
   }, [navigate, applyRoute])
+
+  // A single completion handler survives minimising and expanding the player.
+  // Only a real end event can advance, never a pause or a seek near the end.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    audio.onChapterEnd = id => {
+      clearTimeout(timer)
+      const chapter = chapterById(id)
+      const sleep = sleepStore.get()
+      if (!chapter || !prefsStore.get().autoplay || sleep.mode.kind === 'night') return
+      const upNext = nextQueuedChapter(chapter, queueStore.get()) ?? nextChapter(id)
+      if (!upNext) return
+      const signal = audio.beginBridge()
+      const targetNow = () => {
+        const now = audio.getSnapshot()
+        const mode = sleepStore.get().mode
+        if (signal.aborted || now.chapterId !== id || now.playing || now.progress < .999 ||
+            playback.get().chapterId !== id || !prefsStore.get().autoplay || mode.kind === 'night' ||
+            (mode.kind === 'minutes' && Date.now() >= mode.endsAt) ||
+            (sleep.mode.kind === 'minutes' && Date.now() >= sleep.mode.endsAt)) return
+        return nextQueuedChapter(chapter, queueStore.get()) ?? nextChapter(id)
+      }
+      timer = setTimeout(async () => {
+        const candidate = targetNow()
+        if (!candidate) { if (!signal.aborted) audio.cancelBridge(); return }
+        if (prefsStore.get().announce) await announceTitle(candidate.title, signal)
+        const target = targetNow()
+        if (!target) { if (!signal.aborted) audio.cancelBridge(); return }
+        if (currentRoute.current.name === 'player') openChapter(target, 0)
+        else {
+          queueStore.take(target.id)
+          miniStart.current = target.id
+          playback.set({ chapterId: target.id })
+        }
+      }, autoplayGap(prefsStore.get().chapterGap))
+    }
+    return () => {
+      audio.cancelBridge()
+      audio.onChapterEnd = undefined
+      clearTimeout(timer)
+    }
+  }, [openChapter])
 
   useEffect(() => {
     if (pendingScroll.current !== null && content.current) {
@@ -220,7 +265,7 @@ export default function App() {
         </div>
 
         {!onPlayerScreen && <footer className="dock">
-          {activeChapter && <MiniPlayer key={activeChapter.id} chapter={activeChapter}
+          {activeChapter && <MiniPlayer key={activeChapter.id} chapter={activeChapter} continuePlaying={miniStart.current === activeChapter.id}
             onOpen={() => expandArtwork(() => navigate({ name: 'player', chapterId: activeChapter.id, autoPlay: false }))} />}
 
           <nav className="app-nav" aria-label="Main navigation" data-tab={activeTab}>

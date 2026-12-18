@@ -21,7 +21,26 @@ export type ScriptFont = (typeof SCRIPT_FONTS)[number]
 export const REVERENCE = [0, 1, 2] as const
 export type Reverence = (typeof REVERENCE)[number]
 
+export const environments = ['rain','waves','desert','fire','forest','thunder','night'] as const
+export type Sound = typeof environments[number]
+export type Environment = 'off' | Sound
+export type ResumeMode = 'exact' | 'sentence' | 'rewind'
+export type ChapterGap = 0 | 2 | 5
 type Prefs = {
+  environment: Environment
+  environmentLevel: number
+  secondSound: Environment
+  secondLevel: number
+  adaptive: boolean
+  clarity: boolean
+  warmth: boolean
+  nightVoice: boolean
+  ducking: boolean
+  chapterGap: ChapterGap
+  announce: boolean
+  resumeMode: ResumeMode
+  dim: boolean
+  reflection: boolean
   speed: Speed
   size: Size
   /** Reading typeface for the narration script in the player. */
@@ -55,6 +74,20 @@ const LEGACY_SPEED = 'qasas.prefs.v1'
 const LEGACY_AUTOPLAY = 'qasas.autoplay'
 
 const fallback: Prefs = {
+  environment: 'off',
+  environmentLevel: 30,
+  secondSound: 'off',
+  secondLevel: 20,
+  adaptive: false,
+  clarity: false,
+  warmth: false,
+  nightVoice: false,
+  ducking: true,
+  chapterGap: 0,
+  announce: false,
+  resumeMode: 'sentence',
+  dim: false,
+  reflection: false,
   speed: 1,
   size: 1,
   scriptFont: 'serif',
@@ -76,9 +109,21 @@ export function liftSpeed(saved: unknown): Speed | null {
 }
 
 function liftRest(parsed: Partial<Prefs>, out: Prefs) {
+  for (const key of ['environment','secondSound'] as const) {
+    const sound = parsed[key]
+    if (sound && (sound === 'off' || environments.includes(sound))) out[key] = sound
+  }
+  if (out.secondSound === out.environment) out.secondSound = 'off'
+  for (const key of ['environmentLevel','secondLevel'] as const) {
+    const value = parsed[key]
+    if (typeof value === 'number' && Number.isFinite(value)) out[key] = Math.min(100, Math.max(0,value))
+  }
+  const {chapterGap, resumeMode} = parsed
+  if (chapterGap === 0 || chapterGap === 2 || chapterGap === 5) out.chapterGap = chapterGap
+  if (resumeMode === 'sentence' || resumeMode === 'rewind' || resumeMode === 'exact') out.resumeMode = resumeMode
   if (SIZES.includes(parsed.size as Size)) out.size = parsed.size as Size
   if (SCRIPT_FONTS.includes(parsed.scriptFont as ScriptFont)) out.scriptFont = parsed.scriptFont as ScriptFont
-  for (const k of ['highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo', 'autoDownload', 'wifiOnly'] as const) {
+  for (const k of ['clarity','warmth','nightVoice','ducking','adaptive','announce','dim','reflection','highlight', 'crossfade', 'haptics', 'autoplay', 'fade', 'echo', 'stereo', 'autoDownload', 'wifiOnly'] as const) {
     if (typeof parsed[k] === 'boolean') out[k] = parsed[k] as boolean
   }
   if (REVERENCE.includes(parsed.reverence as Reverence)) out.reverence = parsed.reverence as Reverence
@@ -139,7 +184,27 @@ function save() {
   }
 }
 
+const clean = {
+  speed: 1, environment: 'off', secondSound: 'off', adaptive: false,
+  echo: false, stereo: false, reverence: 0, clarity: false, warmth: false,
+  nightVoice: false, ducking: false, dim: false, reflection: false,
+} as const
+export const presets = {
+  Cinema: {...clean, adaptive:true, environmentLevel:28, echo:true, stereo:true, reverence:1, ducking:true},
+  Bedtime: {...clean, speed:.9, environment:'rain', environmentLevel:22, warmth:true, nightVoice:true, ducking:true, dim:true},
+  'Pure Voice': clean,
+  Reflection: {...clean, speed:.9, warmth:true, reflection:true, reverence:1},
+  Headphones: {...clean, stereo:true, clarity:true, environment:'night', environmentLevel:17, ducking:true},
+} as const
+export type Preset = keyof typeof presets
+
 export const prefsStore = {
+  patch(values: Partial<Prefs>) {
+    prefs = { ...prefs, ...values }
+    save()
+    pushStatePatch({ prefs })
+    emit()
+  },
   get: () => prefs,
   subscribe(l: () => void) {
     listeners.add(l)
@@ -147,10 +212,7 @@ export const prefsStore = {
   },
   set<K extends keyof Prefs>(key: K, value: Prefs[K]) {
     if (prefs[key] === value) return
-    prefs = { ...prefs, [key]: value }
-    save()
-    pushStatePatch({ prefs })
-    emit()
+    this.patch({[key]: value})
   },
   setSpeed(speed: Speed) {
     this.set('speed', speed)
