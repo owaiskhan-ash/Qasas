@@ -1,31 +1,3 @@
-/* Keep the controls in the layout so they never float over a chapter. */
-.app-shell .dock {
-  position:relative; flex:none; isolation:isolate; z-index:31;
-  margin:5px 11px max(10px,env(safe-area-inset-bottom));
-  border-radius:24px; border:1px solid #ffffff21;
-  background:linear-gradient(145deg,#1d1e21,#101114 70%); overflow:hidden;
-  box-shadow:inset 0 1px #ffffff09,0 -8px 24px #0005,0 4px 10px #0006;
-}
-.dock button {cursor:pointer}
-.dock .app-nav {padding:0; margin-inline:5px; border:none; background:none}
-.dock .nav-button {min-height:62px; gap:2px; color:#b6b6ba; font-size:11px; font-weight:600}
-.dock .nav-button[aria-current] {color:#ffda90}
-.dock .nav-button[aria-current] .nav-button__icon {
-  background:none;box-shadow:none;filter:drop-shadow(0 0 6px #ffc25561)
-}
-.dock .nav-button[aria-current] svg {fill:#efb94a3d}
-.dock-light {
-  position:absolute; top:0; left:0; width:25%; height:100%; pointer-events:none;
-  background:radial-gradient(ellipse at 50% 0%,#f5bd5226,transparent 72%);
-}
-.dock-light::before {
-  content:""; display:block; margin:auto; width:33px; height:2px;
-  background:#ffda8d;box-shadow:0 1px 10px #f4c96d99; border-radius:0 0 4px 4px;
-}
-[data-tab=categories] .dock-light {transform:translateX(100%)}
-[data-tab=saved] .dock-light {transform:translateX(200%)}
-[data-tab=search] .dock-light {transform:translateX(300%)}
-.app-nav:not([data-tab]) .dock-light {opacity:0}
 .app-shell .app-brand {gap:8px}
 .brand-mark {width:38px;height:38px;border-radius:11px;box-shadow:0 0 12px #d5a45220}
 .app-brand > span:first-of-type {font:500 13px var(--q-mono-font);letter-spacing:3.6px;color:#fff8e9}
@@ -38,13 +10,15 @@
 .app-header__actions .language-button {font-size:11px}
 .mini {
   position:relative;
-  background:linear-gradient(105deg,#ce9f3c12,transparent 70%);
+  background:linear-gradient(115deg,#272522,#151519);
+  border:1px solid #ffffff21;border-radius:30px;margin-bottom:10px;
+  box-shadow:inset 0 1px #ffffff0d,0 5px 16px #0006;
   padding:9px 10px 0 12px;
 }
 .mini-row {display:flex;gap:3px;align-items:center}
 .mini-row button {display:flex;align-items:center;justify-content:center; color:#dfdfde;flex:none;width:40px;height:43px}
 .mini-row .mini-expand {flex:1;min-width:0;gap:11px;text-align:left;justify-content:start;touch-action:pan-x}
-.mini-art {flex:none;width:46px;height:43px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #ffffff25}
+.mini-art {flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;position:relative;border:1px solid #ffffff25}
 .mini-copy {display:flex;flex-direction:column;gap:3px;min-width:0}
 .mini-kicker {display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;font:9px/1.35 var(--q-mono-font);color:#f3ce85;letter-spacing:1.4px;text-transform:uppercase}
 .mini-name {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:20px/1.23 Amiri;color:#fffbf1}
@@ -67,10 +41,7 @@
   .mini-row .mini-toggle {height:36px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .dock-light {transition:transform .46s cubic-bezier(.22,.82,.15,1),opacity .25s}
-  .dock .nav-button {transition:color .28s,transform .18s}
-  .dock .nav-button[aria-current] svg {animation:icon-pop .42s cubic-bezier(.2,.8,.28,1)}
-  .mini {animation:mini-in .32s ease-out}
+  .mini {animation:dock-arrive .6s var(--spring)}
   .mini-art .noir-cover {animation:mini-in .45s ease-out}
   .mini-levels i {animation:level .6s ease-in-out infinite alternate}
   .mini-levels i:nth-child(2) {animation-delay:-.39s}
@@ -96,4 +67,101 @@
   @keyframes mini-in {from {opacity:0;transform:translateY(7px)}}
   @keyframes level {to {transform:scaleY(.23)}}
   @keyframes play-glow {to {box-shadow:0 0 0 4px #ebc26412,0 0 24px #f0b94d5c}}
+}
+
+/* A static frosted surface lets the lens move without re-blurring each frame. */
+.app-shell {
+  --disc:clamp(46px,14vw,56px);
+  --bottom:max(12px,env(safe-area-inset-bottom));
+  --clearance:calc(var(--disc) + var(--bottom) + 30px);
+}
+.app-shell:has(.dock .mini) {--clearance:calc(var(--disc) + var(--bottom) + 118px)}
+.app-shell .app-content {padding-bottom:var(--clearance);scroll-padding-bottom:var(--clearance)}
+.app-shell .dock {
+  --spring:cubic-bezier(.19,1.24,.32,1);
+  --slot:calc(var(--disc) + 3px);
+  position:absolute;bottom:var(--bottom);left:12px;right:12px;z-index:31;
+  max-width:410px;margin:auto;pointer-events:none;
+}
+.dock button {cursor:pointer;touch-action:manipulation}
+.app-shell .dock .app-nav,.app-shell .dock .mini {
+  pointer-events:auto;
+  border:0;border-radius:42px;
+  background:
+    radial-gradient(100% 120% at 14% -38%,#ffffff42,transparent 68%),
+    linear-gradient(158deg,#414149b8,#18191ec4 53%,#303039ba);
+  -webkit-backdrop-filter:blur(19px) saturate(155%);
+  backdrop-filter:blur(19px) saturate(155%);
+  box-shadow:inset 0 1px 1px #ffffff61,inset 0 -1px 1px #ffffff2b,
+    inset 0 0 0 1px #ffffff19,inset 0 -5px 12px #0003,0 8px 24px #0009;
+}
+.app-shell .dock .app-nav {
+  --index:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:6px;gap:3px;position:relative;overflow:hidden;
+}
+.app-shell .dock [data-tab=categories] {--index:1}
+.app-shell .dock [data-tab=saved] {--index:2}
+.app-shell .dock [data-tab=search] {--index:3}
+.dock .app-nav::before {
+  content:"";position:absolute;inset:6px calc(6px + 3 * var(--slot)) 6px 6px;
+  border-radius:99px;pointer-events:none;
+  transform:translate3d(calc(var(--slot) * var(--index)),0,0);
+  background:
+    radial-gradient(80% 78% at 28% -12%,#fff7dc77,transparent 75%),
+    radial-gradient(95% 70% at 78% 117%,#ffc56762,transparent 84%),
+    linear-gradient(130deg,#ffdc963d,#fff4da13 60%,#ffdc962e);
+  box-shadow:inset 1px 1px 1px #fff8e898,inset -1px -1px 1px #ffe2a465,
+    inset 0 0 9px #ffe7b826,0 3px 9px #0004;
+}
+.dock .app-nav:not([data-tab])::before {opacity:0}
+.app-shell .dock .nav-button {
+  --ink:#292a30;
+  position:relative;flex:0 0 var(--disc);min-width:0;height:var(--disc);min-height:0;
+  flex-direction:row;padding:0;gap:0;border-radius:99px;
+  font-size:15px;font-weight:750;letter-spacing:-.3px;
+}
+.app-shell .dock .nav-button[aria-current] {flex:1;color:#fff5dd;--ink:#453b2e}
+.app-shell .dock .nav-button__icon {
+  flex:none;width:26px;height:26px;color:#eeedf0;background:none;box-shadow:none;
+}
+.app-shell .dock .nav-button[aria-current] .nav-button__icon {background:none;box-shadow:none;color:#ffdc92}
+.dock .dock-label {display:none;white-space:nowrap}
+.dock [aria-current] .dock-label {display:block;margin-left:8px}
+.dock .detail {transform-box:fill-box;transform-origin:center}
+.dock .nav-button:focus-visible {outline:2px solid #ffda90;outline-offset:2px}
+.app-shell .dock .mini {padding-inline:14px;border-radius:34px}
+.app-shell .dock .mini-toggle {
+  background:linear-gradient(155deg,#fff5d9,#edcb85 48%,#bf8f46);
+  box-shadow:inset 0 1px 2px #fff, inset 0 -2px 4px #80541960,0 3px 9px #0004;
+}
+@media(max-width:360px) {
+  .app-shell .dock {left:7px;right:7px}
+  .app-shell .dock .nav-button {font-size:13px}
+  .dock [aria-current] .dock-label {margin-left:5px}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .app-shell .dock :is(.app-nav,.mini) {background:#212126;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .dock .app-nav::before {transition:transform .54s var(--spring),scale .48s var(--spring),opacity .2s}
+  .dock .app-nav:has(:active)::before {scale:.92 1.05;transition-duration:.13s}
+  .dock .nav-button {transition:scale .43s var(--spring)}
+  .dock .nav-button:active {scale:.85;transition-duration:.09s}
+  .dock [aria-current] .dock-label {animation:glass-label .42s var(--spring) both}
+  .dock [aria-current] .nav-button__icon svg {animation:dock-hop .58s ease-in-out}
+  @keyframes glass-label {0%,18% {opacity:0;transform:translateY(5px) scale(.86)}}
+  .dock [aria-current] .detail {animation:dock-spark .55s var(--spring) .12s backwards}
+  .dock [aria-label=Search][aria-current] .detail {animation-name:dock-sweep}
+  .dock [aria-label=Saved][aria-current] .detail {animation-name:dock-check;stroke-dasharray:14}
+  @keyframes dock-arrive {from {opacity:0;transform:translateY(14px) scale(.88)}}
+  @keyframes dock-hop {
+    0% {transform:scale(.82, .72) translateY(3px)}
+    34% {transform:translateY(-5px) scale(1.12,1.19) rotate(-9deg)}
+    57% {transform:translateY(2px) scale(1.09,.9) rotate(4deg)}
+    78% {transform:translateY(-1px) scale(.98,1.04)}
+  }
+  @keyframes dock-spark {from {transform:scale(.15) rotate(-125deg)}}
+  @keyframes dock-sweep {from {transform:translate(5px,4px);opacity:0}}
+  @keyframes dock-check {from {stroke-dashoffset:14}}
 }

@@ -101,3 +101,97 @@
   .marquee-meta {font-size:10px}
   .marquee-copy {padding-bottom:32px}
 }
+
+/* Home uses the same lit rim and smoked glass as the floating player. */
+.app-shell:has(.home-page) {
+  --bounce:cubic-bezier(.18,1.48,.34,1);
+  --pane:linear-gradient(145deg,#ffffff19,#fff1 32%,#fff0 62%,#ffffff0c),#17181daf;
+  --edge:inset 0 1px 1px #ffffff60,inset 0 0 0 1px #ffffff1c,inset 0 -1px 1px #ffffff21,0 6px 18px #0004;
+}
+.app-shell:has(.home-page) .app-header {padding-inline:16px;background:linear-gradient(#050609c9,transparent)}
+.app-shell:has(.home-page) .app-header__actions,
+.home-page :is(.marquee-copy,.story-card__body,.tonight-card,.text-link) {
+  background:var(--pane);box-shadow:var(--edge);border:none;
+  -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+}
+.app-shell:has(.home-page) .app-header__actions {padding:3px;gap:1px;border-radius:32px}
+.app-shell:has(.home-page) .app-header__actions button {border:0;background:none;width:39px;height:38px}
+.app-shell:has(.home-page) .language-button {font-weight:750}
+.app-shell:has(.home-page) .app-brand {text-shadow:0 1px 6px black}
+.home-page {
+  background:radial-gradient(ellipse at 15% 59%,#9673422b,transparent 40%),
+    radial-gradient(ellipse at 96% 78%,#5660842e,transparent 35%),#08090c;
+}
+.home-page .marquee-slide {height:clamp(425px,56svh,525px);padding-bottom:6px}
+.app-shell:has(.mini) .home-page .marquee-slide {height:clamp(390px,51svh,490px)}
+.home-page .marquee-slide .noir-cover {height:100%;top:0;mask-image:linear-gradient(black 65%,transparent)}
+.home-page .marquee-slide .noir-cover img {object-position:50% 42%}
+.home-page .marquee-slide .noir-cover[data-art] {height:78%;mask-image:linear-gradient(black 70%,transparent)}
+.home-page .marquee-slide .noir-cover[data-art="stars.png"] {height:72%}
+.app-shell:has(.home-page) .app-header::before {
+  content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;
+  background:linear-gradient(#06070aab,#06070a66);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  mask-image:linear-gradient(black 57%,transparent);
+}
+.app-shell:has(.home-page) .app-header {pointer-events:none}
+.app-shell:has(.home-page) .app-header button {pointer-events:auto}
+.home-page .marquee-slide::before {background:linear-gradient(#0002,transparent 40%,#090b1044 75%,transparent)}
+.home-page .marquee-copy {
+  position:relative;width:calc(100% - 28px);border-radius:30px;text-align:left;
+  padding:18px 19px 42px;text-shadow:0 2px 8px #0007;
+  background:radial-gradient(ellipse at 0 0,#fff2,transparent 55%),linear-gradient(140deg,#25262a88,#101116b3);
+}
+.home-page .marquee-copy h1 {font-size:clamp(44px,6.5svh,56px);line-height:1.05;margin:10px 0 1px}
+.app-shell .home-page .marquee-copy p {margin:0 0 14px;min-height:0;max-width:100%;text-wrap:pretty;color:#f0ede8}
+.home-page .marquee-actions {justify-content:start;gap:10px}
+.app-shell .home-page .marquee-play {
+  flex:1;min-height:46px;background:linear-gradient(155deg,#fff0c7,#edc77d 64%,#dca957);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px #93581554,0 3px 16px #eeb45027;
+}
+.home-page .marquee-info,.home-page .tonight-card__play {
+  background:linear-gradient(135deg,#ffffff24,#ffffff08);border:0;box-shadow:var(--edge);width:46px;height:46px;
+}
+.home-page .marquee-pages {bottom:12px}
+.home-page .marquee-pages button {width:20px;height:30px}
+.home-page .marquee-pages button::before {width:5px;height:5px;background:#fff6}
+.home-page .marquee-pages button[aria-current=true]::before {background:#ffdb94;transform:scaleX(2.9);box-shadow:0 0 6px #ffc76355}
+
+.home-page .section-heading {margin:16px 0 9px;min-height:36px}
+.app-shell .home-page .section-heading h2 {font-size:27px}
+.app-shell .home-page .text-link {padding:8px 12px;color:#ffe1a4;min-height:34px;border-radius:25px;gap:4px}
+.home-page .story-rail {grid-auto-columns:40%;gap:12px;scroll-snap-type:x mandatory}
+.app-shell .home-page .story-card {
+  height:clamp(184px,24svh,224px);border-radius:25px;border:0;
+  box-shadow:0 5px 12px #0005;scroll-snap-align:start;
+}
+.home-page .story-card::after {content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 1px #fff6,inset 0 0 0 1px #fff2}
+.home-page .story-card__art::after {background:linear-gradient(#0006,transparent 38%,#0003)}
+.home-page .story-card__arabic {top:17px;right:15px;font-size:28px;text-shadow:0 2px 8px #000}
+.home-page .story-card__body {inset:auto 7px 7px;border-radius:19px;padding:10px 8px;text-align:center;gap:4px;background:linear-gradient(155deg,#48494c75,#101115a8)}
+.home-page .story-card__title {font-size:26px}
+.app-shell .home-page .story-card__footer {color:#e3e0db;font-size:11px}
+.home-page .tonight-card {padding:10px;border-radius:30px;gap:13px}
+.home-page .tonight-card__art {width:68px;height:68px;border-radius:22px}
+.home-page .tonight-card__title {font-size:23px}
+.home-page .tonight-card__play {margin-right:4px;color:#ffdf9e}
+@media(prefers-reduced-motion:no-preference) {
+  .app-shell:has(.home-page) .app-header button,.app-shell .home-page button {
+    transition:scale .58s var(--bounce),translate .58s var(--bounce);
+  }
+  .app-shell:has(.home-page) .app-header button:active,.app-shell .home-page button:active {scale:.91;transition-duration:.09s}
+  .home-page .marquee-slide:not([inert]) .marquee-copy {animation:float-home .68s var(--bounce) both}
+  .home-page .marquee-slide:not([inert]) .marquee-actions {animation:float-home .62s .09s var(--bounce) both}
+  .home-page .marquee-pages button::before {transition:transform .55s var(--bounce)}
+  .home-page .story-card {animation:float-home .65s var(--bounce) backwards}
+  .home-page .story-card:nth-child(2) {animation-delay:.07s}
+  .home-page .story-card:nth-child(n+3) {animation-delay:.14s}
+  @keyframes float-home {from {opacity:0;transform:translateY(19px) scale(.94)}}
+  @supports (animation-timeline:view()) {
+    .home-page .story-card__body,.home-page .tonight-card {animation:rise-glass linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes rise-glass {from {translate:0 12px;scale:.93} 78% {translate:0 -2px;scale:1.02} to {translate:0;scale:1}}
+  }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .app-shell:has(.home-page) .app-header__actions,.home-page :is(.marquee-copy,.story-card__body,.tonight-card,.text-link) {background:#1c1d21;backdrop-filter:none}
+}

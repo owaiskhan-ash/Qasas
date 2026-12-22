@@ -810,11 +810,8 @@ export function Player({
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
-              background: '#0E1014',
-              borderTop: '1px solid #292722',
-              borderRadius: '14px 14px 0 0',
               padding: '18px 22px calc(20px + env(safe-area-inset-bottom))',
-              animation: prefersReducedMotion() ? 'none' : 'sheetUp 300ms cubic-bezier(.2,.7,.2,1) both',
+              animation: prefersReducedMotion() ? 'none' : 'glass-sheet 530ms cubic-bezier(.18,1.2,.32,1) both',
             }}
             className="q-sheet noir-sheet" role="dialog" aria-label={mixer ? 'Soundscapes' : 'Listening settings'}
           >

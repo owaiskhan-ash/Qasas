@@ -72,7 +72,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <div style={{ padding: '0 24px' }}>
+      <div style={{ padding: '0 14px' }}>
         {/* ── language ── */}
         <Group label="Narration language">
           <Choice
@@ -401,7 +401,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <div
             style={{
               display: 'flex',
-              gap: 24,
+              gap: 20,
+              flexWrap: 'wrap',
               marginTop: 20,
               paddingTop: 16,
               borderTop: `1px solid ${t.smoke}`,
@@ -474,7 +475,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div style={{ marginBottom: 34 }}>
+    <div className="settings-glass">
       <div
         style={{
           fontFamily: font.mono,
