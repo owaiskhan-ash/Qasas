@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 import { press, tick } from './lib/haptics'
 import './app/dock.css'
 import './app/motion.css'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { chapterById, nextChapter, nextQueuedChapter, readyStories, type ChapterRef } from './data/stories'
 import type { LibraryCategoryId } from './data/libraryCategories'
 import { Home } from './screens/Home'
@@ -15,7 +15,8 @@ import { Search } from './screens/Search'
 import { Settings } from './screens/Settings'
 import { Player } from './components/Player'
 import { MiniPlayer } from './components/MiniPlayer'
-import { HomeIcon, GridIcon, BookmarkIcon, SearchIcon, SettingsIcon, BackIcon } from './components/Icons'
+import { DockIcon } from './components/DockIcon'
+import { SettingsIcon, BackIcon } from './components/Icons'
 import { playback, usePlayback, hydrateProgressFromServer } from './lib/store'
 import { useLang, nextLang, langStore } from './lib/lang'
 import { keptStore } from './lib/kept'
@@ -269,11 +270,10 @@ export default function App() {
             onOpen={() => expandArtwork(() => navigate({ name: 'player', chapterId: activeChapter.id, autoPlay: false }))} />}
 
           <nav className="app-nav" aria-label="Main navigation" data-tab={activeTab}>
-            <span className="dock-light" aria-hidden="true" />
-            <NavButton icon={<HomeIcon size={23} strokeWidth={1.7} />} label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
-            <NavButton icon={<GridIcon size={23} strokeWidth={1.7} />} label="Categories" active={activeTab === 'categories'} onClick={() => goTab('categories')} />
-            <NavButton icon={<BookmarkIcon size={23} strokeWidth={1.7} />} label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
-            <NavButton icon={<SearchIcon size={23} strokeWidth={1.7} />} label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
+            <NavButton label="Home" active={activeTab === 'home'} onClick={() => goTab('home')} />
+            <NavButton label="Categories" active={activeTab === 'categories'} onClick={() => goTab('categories')} />
+            <NavButton label="Saved" active={activeTab === 'saved'} onClick={() => goTab('saved')} />
+            <NavButton label="Search" active={activeTab === 'search'} onClick={() => goTab('search')} />
           </nav>
         </footer>}
 
@@ -283,6 +283,29 @@ export default function App() {
   )
 }
 
-function NavButton({ icon, label, active, onClick }: { icon: ReactNode; label: string; active: boolean; onClick: () => void }) {
-  return <button type="button" className="nav-button q-press" aria-current={active ? 'page' : undefined} onClick={() => { tick(); onClick() }}><span className="nav-button__icon">{icon}</span><span>{label}</span></button>
+function NavButton({ label, active, onClick }: {
+  label: 'Home' | 'Categories' | 'Saved' | 'Search'
+  active: boolean
+  onClick: () => void
+}) {
+  const glyph = useRef<HTMLSpanElement>(null)
+  const previous = useRef<number | undefined>(undefined)
+  // Move the glyph from its last painted position without interpolating layout.
+  useLayoutEffect(() => {
+    const node = glyph.current
+    if (!node) return
+    const x = node.parentElement!.offsetLeft + node.offsetLeft
+    const last = previous.current
+    previous.current = x
+    if (last === undefined || x === last || !node.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const current = new DOMMatrixReadOnly(getComputedStyle(node).transform === 'none' ? undefined : getComputedStyle(node).transform)
+    node.getAnimations().forEach(animation => animation.cancel())
+    node.animate([{transform: 'translateX(' + (last + current.m41 - x) + 'px)'}, {transform:'translateX(0)'}],
+      {duration: 540, easing: 'cubic-bezier(.19,1.24,.32,1)'})
+  })
+  return <button type="button" className="nav-button" aria-label={label}
+    aria-current={active ? 'page' : undefined} onClick={() => { tick(); onClick() }}>
+    <span ref={glyph} className="nav-button__icon"><DockIcon name={label} /></span>
+    <span className="dock-label" aria-hidden="true">{label}</span>
+  </button>
 }

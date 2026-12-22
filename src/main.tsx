@@ -12,6 +12,7 @@ import '@fontsource/jetbrains-mono/500.css'
 import QasasApp from './QasasApp'
 import './app/globals.css'
 import './app/noir-theme.css'
+import './app/glass.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

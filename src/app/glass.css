@@ -1,0 +1,152 @@
+/* Frost the moving artwork only at the controls. Long lists use tinted layers. */
+.app-shell {
+  --liquid:cubic-bezier(.18,1.38,.32,1);
+  --rim:inset 0 1px 1px #ffffff58,inset 0 0 0 1px #ffffff19,inset 0 -1px 1px #ffffff18,0 5px 16px #0003;
+  --surface:linear-gradient(145deg,#ffffff17,#ffffff03 59%,#ffffff09),#17181dbf;
+  --lens:radial-gradient(100% 75% at 24% -15%,#fff7d955,transparent),linear-gradient(145deg,#f2cb863a,#ffda9114);
+  --lens-rim:inset 0 1px 1px #fff3c58c,inset 0 0 0 1px #ffdc952f,0 2px 7px #0003;
+  --frost:blur(19px) saturate(150%);
+}
+.app-shell:not(:has(.home-page)) .app-content {
+  background:radial-gradient(ellipse at 0 14%,#a4773426,transparent 45%),
+    radial-gradient(ellipse at 100% 74%,#7583ab26,transparent 50%),#08090c;
+}
+.app-shell:not(:has(.home-page,.collection-page)) .app-header {
+  background:linear-gradient(110deg,#211c16,#0b0c10 60%);border:0;
+}
+.app-shell:not(:has(.home-page)) .app-header :is(.app-icon-button,.language-button),
+.app-shell .noir-top :is(button,.noir-language),
+.app-shell :is(.poster-credits,.noir-transport,.chapter-options__panel,.noir-sheet) {
+  background:var(--surface);box-shadow:var(--rim);border:none;
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+}
+.app-shell :is(.noir-transport,.poster-credits) {
+  background:radial-gradient(ellipse at 4% 0,#ffffff1c,transparent 65%),linear-gradient(145deg,#27282d91,#111217cf);
+}
+.noir:not([data-mode="Read Along"]) .noir-motion {height:100%}
+.noir:not([data-mode="Read Along"]) .noir-art::after {
+  background:linear-gradient(#040506de, #04050655 18%,transparent 34%,#04050852 49%,#08090cdc 72%,#08090c80);
+}
+.app-shell .noir-transport {
+  margin:0 11px max(11px,env(safe-area-inset-bottom));padding:12px 14px 16px;
+  border-radius:34px;
+}
+.noir .noir-subtitles {padding-bottom:clamp(15px,3.5vh,34px)}
+.noir .noir-modes {
+  position:relative;isolation:isolate;border:0;gap:0;background:#06070b59;
+  box-shadow:inset 0 1px 3px #0006,0 1px #ffffff20;
+}
+.noir .noir-modes::before {
+  content:"";position:absolute;z-index:-1;inset:3px auto 3px 3px;width:calc((100% - 6px)/3);
+  border-radius:30px;background:var(--lens);box-shadow:var(--lens-rim);
+}
+.noir[data-mode="Read Along"] .noir-modes::before {transform:translateX(100%)}
+.noir[data-mode="Listen"] .noir-modes::before {transform:translateX(200%)}
+.noir .noir-modes button {flex:1 1 0;min-width:0;font-size:11px;padding:11px 0}
+.noir .noir-modes button[aria-pressed=true] {box-shadow:none;background:transparent;color:#ffe1a7}
+.noir .noir-tools :is(.fx-launch,.noir-settings),.noir-sheet button[aria-label=Close],
+.app-shell .episode .chapter-options__trigger,.app-shell .download-all {
+  background:linear-gradient(148deg,#ffffff1d,#fff1);box-shadow:var(--rim);border-radius:32px;
+}
+.noir .noir-tools .fx-launch {width:40px;height:40px;flex:none}
+.noir .noir-tools .noir-settings {padding:0 10px;min-height:40px;font-size:12px}
+.noir .noir-track {height:4px;background:#fff3;box-shadow:inset 0 1px 2px #0006}
+.noir .noir-track span {border-radius:inherit;background:linear-gradient(90deg,#d29a49,#ffdf9b)}
+.noir .noir-seek input::-webkit-slider-thumb {
+  width:15px;height:15px;box-shadow:inset 0 1px 2px white,0 0 10px #ffc26166;
+}
+.app-shell .noir-buttons .noir-play,.app-shell .poster-credits .poster-play {
+  background:linear-gradient(155deg,#fff3cf,#edc67a 60%,#c69242);
+  box-shadow:inset 0 1px 2px white,inset 0 -2px 4px #8958185c,0 5px 18px #e3a64533;
+  animation:none;
+}
+.noir .noir-buttons button:nth-child(even) {border-radius:50%;background:#ffffff09;box-shadow:inset 0 1px #fff3,inset 0 0 0 1px #fff1}
+.noir .noir-buttons button {color:#f1ece4}
+.noir .noir-buttons button[aria-pressed=true] {color:var(--gold)}
+.app-shell .noir-sheet {border-radius:32px 32px 0 0;background:linear-gradient(150deg,#303137e3,#101116f5)}
+.noir-sheet::before {content:"";display:block;margin:-7px auto 12px;width:36px;height:4px;border-radius:5px;background:#ffffff50}
+.noir-sheet .sound-grid button,.app-shell .listen-presets button,.noir-sheet .q-chip {
+  border-radius:22px!important;border:0!important;background:#ffffff0a!important;box-shadow:var(--rim);
+}
+.app-shell :is(.sound-grid,.listen-presets,.noir-sheet,.settings-glass) button[aria-pressed=true],
+.app-shell .filter-pill[aria-pressed=true] {background:var(--lens)!important;box-shadow:var(--lens-rim);color:#ffdd97!important}
+
+/* Story artwork continues underneath the frosted credits. */
+.collection-page .story-poster {padding-top:clamp(170px,27svh,260px)}
+.collection-page .poster-art {height:calc(100% - 42px);mask-image:linear-gradient(black 60%,transparent)}
+.collection-page .poster-art::after {background:linear-gradient(#0005,transparent 45%,#08090b55)}
+.collection-page .poster-credits {margin:0 14px;padding:20px 19px 16px;border-radius:30px}
+.collection-page .poster-name {justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.collection-page .poster-name h1 {font-size:clamp(44px,13vw,58px)}
+.collection-page .poster-name span {font-size:31px}
+.collection-page .poster-credits p {color:#f1ece4}
+.collection-page .episodes {padding-inline:14px}
+.collection-page .section-heading {margin:20px 3px 12px;gap:6px}
+.app-shell .download-all {padding:10px 12px}
+.app-shell :is(.episode,.settings-glass,.library-search,.filter-pill,.saved-verse,.scene-result,.category-coming,.script-verses-card,.script-leftout,.library-empty:not(.library-page)) {
+  background:var(--surface);box-shadow:var(--rim);border:0;border-radius:24px;
+}
+.collection-page .episode {padding:9px;margin-bottom:10px;gap:2px}
+.collection-page .episode[data-current=true] {box-shadow:var(--lens-rim);background:var(--lens)}
+.collection-page .episode-open {padding:0;gap:12px}
+.collection-page .episode-still {border-radius:17px;aspect-ratio:1.48}
+.collection-page .episode-icon {background:#1516199e;box-shadow:var(--rim);border:0}
+.collection-page .episode-time {flex-wrap:wrap;gap:5px}
+.app-shell .episode .chapter-options__trigger {width:36px;height:36px}
+.app-shell .chapter-options__panel {border-radius:21px;background:#17181dea}
+.app-shell .episode:has(.chapter-options[data-open]) {z-index:7}
+.app-shell .settings-glass {padding:18px;margin-bottom:14px}
+.app-shell :is(.major-category-card,.chapter-card,.story-grid .story-card) {border-radius:24px;box-shadow:var(--rim)}
+.app-shell :is(.major-category-card__arrow,.chapter-card__play,.story-grid .story-card__arrow) {background:var(--surface);box-shadow:var(--rim);border:none}
+.app-shell .library-search {min-height:50px;padding-inline:18px}
+.app-shell .library-search:focus-within {box-shadow:var(--lens-rim),0 0 0 1px #f3cd84}
+.app-shell .filter-pill {min-height:39px}
+.app-shell .library-empty:not(.library-page) {padding:24px 16px}
+@media(max-width:380px) {
+  .app-shell .noir-transport {margin-inline:6px;padding-inline:8px;border-radius:27px}
+  .noir .noir-tools {gap:4px}
+  .noir .noir-tools .fx-launch {width:36px;height:36px}
+  .noir .noir-tools .noir-settings {padding:0 6px;min-height:36px;gap:3px}
+  .noir .noir-modes button {font-size:10px;letter-spacing:-.2px}
+  .app-shell .episodes .section-heading h2 {font-size:18px}
+  .app-shell .download-all {padding:9px;font-size:10px}
+  .collection-page .episode-open {gap:8px}
+  .collection-page .episode-still {width:33%;aspect-ratio:1.2}
+  .app-shell .settings-glass {padding:15px 12px}
+}
+@media(max-height:630px) {
+  .app-shell .noir-transport {padding-block:7px;margin-bottom:max(5px,env(safe-area-inset-bottom))}
+  .noir .noir-subtitles {padding-bottom:7px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .noir .noir-modes::before {transition:transform .53s var(--liquid)}
+  .app-shell .noir .noir-transport {animation:glass-rise .6s var(--liquid);transition:opacity .32s,translate .52s var(--liquid)}
+  .noir[data-idle=true] .noir-transport {translate:0 24px}
+  .app-shell :is(.poster-credits,.settings-glass,.episode,.major-category-card,.scene-result,.saved-verse) {
+    animation:glass-rise .53s var(--liquid) backwards;
+  }
+  .app-shell :is(.episode,.major-category-card,.settings-glass):nth-child(2) {animation-delay:45ms}
+  .app-shell :is(.episode,.major-category-card,.settings-glass):nth-child(3) {animation-delay:85ms}
+  .app-shell :is(.episode,.settings-glass):nth-child(n+4) {animation-delay:125ms}
+  .app-shell :is(.noir,.collection-page,.settings-page,.categories-page,.category-detail-page,.saved-page,.search-page) button:not([role=switch]) {
+    transition:scale .52s var(--liquid),color .2s;
+  }
+  .app-shell :is(.noir,.collection-page,.settings-page,.categories-page,.category-detail-page,.saved-page,.search-page) button:not([role=switch]):active {
+    scale:.92;transition-duration:.08s;
+  }
+  .app-shell .noir .noir-play svg,.app-shell :is(.sound-grid,.noir-tools) button[aria-pressed=true] svg {animation:glass-pop .52s var(--liquid)}
+  .settings-glass .q-bead {transition:left .45s var(--liquid),background .2s!important}
+  @keyframes glass-pop {from {transform:scale(.54) rotate(-13deg)}}
+  @keyframes glass-rise {from {opacity:0;transform:translateY(17px) scale(.965)}}
+  @keyframes glass-sheet {from {transform:translateY(100%)}}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .app-shell {--frost:none;--surface:#202126}
+  .app-shell :is(.poster-credits,.noir-transport,.noir-sheet,.chapter-options__panel) {background:#17181d}
+}
+
+.app-shell .noir-buttons .noir-play {color:#291c0a}
+.noir-sheet button[aria-label=Close] {border-radius:50%!important}
+.noir .noir-settings {flex-shrink:0}
+.app-shell .script-scene {border-radius:22px}
+.app-shell .script-scene[data-scene-active=true] {background:var(--surface);box-shadow:var(--rim)}

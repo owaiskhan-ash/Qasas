@@ -11,6 +11,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 import "./noir-theme.css";
+import "./glass.css";
 
 export const metadata: Metadata = {
   title: "Qasas · stories of the prophets",
